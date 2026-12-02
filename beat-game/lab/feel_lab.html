@@ -291,7 +291,7 @@ function press(src,x,y){const now=performance.now();pendIn=now;
  for(const n of notes){if(n.st)continue;const d=t-n.t;if(Math.abs(d)<=V.winB/1000&&Math.abs(d)<bd){bd=Math.abs(d);best=n}}
  if(!best){vib(V.vTap);hitSound('tick');batter={swing:fxT,kind:'free'};return}
  const k=bd<=V.winP/1000?'perfect':bd<=V.winG/1000?'good':'bad';best.st=k;best.jt=t;cnt[k]++;
- if(k==='bad'){combo=0;fever=0}else{combo++;maxCombo=Math.max(maxCombo,combo)}
+ if(k!=='bad'){combo++;maxCombo=Math.max(maxCombo,combo)}   // BAD = 콤보 유지(+0) · 끊는 것은 MISS만(CHECK_v4 결정 3)
  if(best.hold&&k!=='bad'){best.hs='on';best.src=src;holdPulse(true);
    // 골프: 머리는 가볍게(진동 짧게·팝 없음), 점수는 뗄 때
    vib(V.vGood);padEdge(COL[k]);return}
@@ -299,7 +299,7 @@ function press(src,x,y){const now=performance.now();pendIn=now;
 function release(src){$('pad').classList.remove('down');if(!playing)return;const t=tJ();
  for(const n of notes)if(n.hs==='on'&&n.src===src){n.hs='done';holdPulse(false);const d=t-n.te;
    if(Math.abs(d)<=V.winG/1000){combo++;maxCombo=Math.max(maxCombo,combo);feel(Math.abs(d)<=V.winP/1000?'hold':'good')}
-   else{combo=0;fever=0;feel('bad',{word:WORD[skin][d<0?'early':'late']})}}}
+   else{feel('bad',{word:WORD[skin][d<0?'early':'late']})}}}
 let hpT=null;function holdPulse(on){clearInterval(hpT);if(on&&V.vHoldPulse>0)hpT=setInterval(()=>vib(V.vHoldPulse),Bs()*500)}
 function ripple(x,y){const r=document.createElement('div');r.className='rip';r.style.left=x+'px';r.style.top=y+'px';$('pad').appendChild(r);
  r.animate([{width:'20px',height:'20px',opacity:.9},{width:'120px',height:'120px',opacity:0}],{duration:V.ripMs,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>r.remove()}
@@ -360,7 +360,7 @@ function frame(now){const real=Math.min(.1,(now-prev)/1000);prev=now;
  if(playing&&sNow()>=-Bs()/2)ciFinish();
  if(playing){const t=tJ(),B=Bs();
    for(const n of notes){if(!n.st&&t>n.t+V.winB/1000){n.st='miss';cnt.miss++;combo=0;fever=0;feel('miss')}
-     if(n.hs==='on'&&t>n.te+V.winG/1000){n.hs='done';holdPulse(false);combo=0;fever=0;feel('bad',{word:WORD[skin].late})}}
+     if(n.hs==='on'&&t>n.te+V.winG/1000){n.hs='done';holdPulse(false);feel('bad',{word:WORD[skin].late})}}
    const done=Math.floor((t-8*B)/(8*B))+1;if(done>reps){reps=done;repTick()}
    if(reps>=6){stop();showRes()}}
  // 흔들림(그림 시계와 별개 · 실시간 감쇠)

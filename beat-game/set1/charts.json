@@ -1,10 +1,10 @@
 {
  "ja-decline-busy": {
-  "src": "set1/ja-decline-busy_A_95bpm.mp3",
+  "src": "set1/ja-decline-busy_A_95bpm_long.mp3",
   "B": 0.63178,
   "P": 4,
   "intro": 4,
-  "cyc": 3,
+  "cyc": 12,
   "chunks": [
    [
     "今日はちょっと",
@@ -57,11 +57,11 @@
   ]
  },
  "ja-schedule-free": {
-  "src": "set1/ja-schedule-free_B_115bpm.mp3",
+  "src": "set1/ja-schedule-free_B_115bpm_long.mp3",
   "B": 0.52266,
   "P": 4,
   "intro": 4,
-  "cyc": 3,
+  "cyc": 15,
   "chunks": [
    [
     "来週なら",
@@ -114,11 +114,11 @@
   ]
  },
  "ja-apology-trouble": {
-  "src": "set1/ja-apology-trouble_A_97bpm.mp3",
+  "src": "set1/ja-apology-trouble_A_97bpm_long.mp3",
   "B": 0.62113,
   "P": 4,
   "intro": 4,
-  "cyc": 3,
+  "cyc": 12,
   "chunks": [
    [
     "ご迷惑を",
@@ -171,11 +171,11 @@
   ]
  },
  "ja-confirm-correct": {
-  "src": "set1/ja-confirm-correct_A_109bpm.mp3",
+  "src": "set1/ja-confirm-correct_A_109bpm_long.mp3",
   "B": 0.55244,
   "P": 4,
   "intro": 4,
-  "cyc": 3,
+  "cyc": 14,
   "chunks": [
    [
     "これで",
@@ -228,11 +228,11 @@
   ]
  },
  "ja-aizuchi-agree": {
-  "src": "set1/ja-aizuchi-agree_B_126bpm.mp3",
+  "src": "set1/ja-aizuchi-agree_B_126bpm_long.mp3",
   "B": 0.47475,
   "P": 4,
   "intro": 4,
-  "cyc": 3,
+  "cyc": 16,
   "chunks": [
    [
     "たしかに",
@@ -292,11 +292,11 @@
   ]
  },
  "ja-shop-card": {
-  "src": "set1/ja-shop-card_B_114bpm.mp3",
+  "src": "set1/ja-shop-card_B_114bpm_long.mp3",
   "B": 0.52809,
   "P": 4,
   "intro": 4,
-  "cyc": 3,
+  "cyc": 15,
   "chunks": [
    [
     "カードで",
@@ -342,11 +342,11 @@
   ]
  },
  "ja-work-leave-first": {
-  "src": "set1/ja-work-leave-first_B_107bpm.mp3",
+  "src": "set1/ja-work-leave-first_B_107bpm_long.mp3",
   "B": 0.56308,
   "P": 4,
   "intro": 4,
-  "cyc": 3,
+  "cyc": 14,
   "chunks": [
    [
     "お先に",
@@ -406,11 +406,11 @@
   ]
  },
  "ja-request-favor": {
-  "src": "set1/ja-request-favor_A_104bpm.mp3",
+  "src": "set1/ja-request-favor_A_104bpm_long.mp3",
   "B": 0.57663,
   "P": 4,
   "intro": 4,
-  "cyc": 3,
+  "cyc": 13,
   "chunks": [
    [
     "お願いしても",
@@ -477,11 +477,11 @@
   ]
  },
  "ja-direction-station": {
-  "src": "set1/ja-direction-station_B_114bpm.mp3",
+  "src": "set1/ja-direction-station_B_114bpm_long.mp3",
   "B": 0.5272,
   "P": 8,
   "intro": 4,
-  "cyc": 3,
+  "cyc": 7,
   "chunks": [
    [
     "すみません",
@@ -570,11 +570,11 @@
   ]
  },
  "ja-thanks-helped": {
-  "src": "set1/ja-thanks-helped_B_112bpm.mp3",
+  "src": "set1/ja-thanks-helped_B_112bpm_long.mp3",
   "B": 0.53779,
   "P": 4,
   "intro": 4,
-  "cyc": 3,
+  "cyc": 14,
   "chunks": [
    [
     "本当に",
@@ -641,11 +641,11 @@
   ]
  },
  "ja-sign-return-tray": {
-  "src": "set1/ja-sign-return-tray_B_75bpm.mp3",
+  "src": "set1/ja-sign-return-tray_B_75bpm_long.mp3",
   "B": 0.80399,
   "P": 8,
   "intro": 4,
-  "cyc": 3,
+  "cyc": 5,
   "chunks": [
    [
     "恐れ入りますが",

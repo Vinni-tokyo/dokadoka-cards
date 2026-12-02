@@ -1,0 +1,469 @@
+[
+  {
+    "id": "ja-decline-busy",
+    "lang": "ja",
+    "text": "今日はちょっと、用事があって",
+    "reading": "きょうはちょっと、ようじがあって",
+    "meaning_ko": "오늘은 좀… 일이 있어서요 (권유를 부드럽게 거절)",
+    "ko_short": "오늘은 좀… 일이 있어서요",
+    "note_ko": "권유를 부드럽게 거절",
+    "chunks": [
+      {
+        "text": "今日はちょっと",
+        "beats": 2,
+        "reading": "きょうはちょっと",
+        "ruby": "<ruby>今日<rt>きょう</rt></ruby>はちょっと",
+        "ko_sound": "쿄-와 춋토",
+        "ko": "오늘은 좀"
+      },
+      {
+        "text": "用事があって",
+        "beats": 2,
+        "reading": "ようじがあって",
+        "ruby": "<ruby>用事<rt>ようじ</rt></ruby>があって",
+        "ko_sound": "요-지가 앗테",
+        "ko": "볼일이 있어서"
+      }
+    ],
+    "total_beats": 4,
+    "tags": [
+      "scene:거절",
+      "level:N4(추정)",
+      "pair:schedule(ja-schedule-free 와 거절/수락 대비)"
+    ],
+    "pitfalls": [
+      "きょう 장음: 쿄오(2모라). 「쿄」 한 번으로 줄이지 않기",
+      "は 는 조사라 「와」",
+      "ちょっと 촉음: 쵸·ㅅ·토 3모라, っ 자리에서 한 박 멈춤",
+      "ようじ 장음: 요오지(3모라)",
+      "あって 촉음: 앗·테. 빠뜨리면 「あて」가 되어 다른 말"
+    ],
+    "source": "https://oggi.jp/7696576 (断り方 예문 「その日はどうしても外せない用事があって…」 · 이 문장 그대로는 아님, 웹 확인 12-02)"
+  },
+  {
+    "id": "ja-schedule-free",
+    "lang": "ja",
+    "text": "来週なら空いてます",
+    "reading": "らいしゅうなら あいてます",
+    "meaning_ko": "다음 주라면 시간 돼요 (약속 대안 제시)",
+    "ko_short": "다음 주라면 시간 돼요",
+    "note_ko": "약속 대안 제시",
+    "chunks": [
+      {
+        "text": "来週なら",
+        "beats": 2,
+        "reading": "らいしゅうなら",
+        "ruby": "<ruby>来週<rt>らいしゅう</rt></ruby>なら",
+        "ko_sound": "라이슈-나라",
+        "ko": "다음 주라면"
+      },
+      {
+        "text": "空いてます",
+        "beats": 2,
+        "reading": "あいてます",
+        "ruby": "<ruby>空<rt>あ</rt></ruby>いてます",
+        "ko_sound": "아이테마스",
+        "ko": "비어 있어요"
+      }
+    ],
+    "total_beats": 4,
+    "tags": [
+      "scene:약속",
+      "level:N4(추정)",
+      "pair:schedule(ja-decline-busy 와 거절/수락 대비)",
+      "contrast:空いてます/空いてません"
+    ],
+    "pitfalls": [
+      "らいしゅう 장음: 라이슈우(5모라). 「라이슈」로 줄이지 않기",
+      "空いてます 는 空いています 의 회화 축약(い 탈락)",
+      "ます 의 す 는 거의 「스」 모음 없이(무성화)"
+    ],
+    "source": "https://eikaiwa.dmm.com/uknow/questions/22457 (「来週末の夜どっちか空いてる？」 처럼 空いてる 로 일정 묻는 용례. 이 문장 그대로는 근거 미확보)"
+  },
+  {
+    "id": "ja-apology-trouble",
+    "lang": "ja",
+    "text": "ご迷惑をおかけしました",
+    "reading": "ごめいわくを おかけしました",
+    "meaning_ko": "폐를 끼쳐 드렸습니다 (직장에서 사과)",
+    "ko_short": "폐를 끼쳐 드렸습니다",
+    "note_ko": "직장에서 사과",
+    "chunks": [
+      {
+        "text": "ご迷惑を",
+        "beats": 2,
+        "reading": "ごめいわくを",
+        "ruby": "ご<ruby>迷惑<rt>めいわく</rt></ruby>を",
+        "ko_sound": "고메-와쿠오",
+        "ko": "폐를"
+      },
+      {
+        "text": "おかけしました",
+        "beats": 2,
+        "reading": "おかけしました",
+        "ruby": "おかけしました",
+        "ko_sound": "오카케시마시타",
+        "ko": "끼쳐 드렸습니다"
+      }
+    ],
+    "total_beats": 4,
+    "tags": [
+      "scene:사과",
+      "scene:직장",
+      "level:N3(추정)"
+    ],
+    "pitfalls": [
+      "めい 는 실제로 「메에」 장음처럼 발음",
+      "を 는 「오」",
+      "おかけ 의 か·け 청음: 한국어 습관으로 어중에서 「오가게」처럼 탁해지기 쉬움",
+      "しました 의 し 는 무성화되어 짧게"
+    ],
+    "source": "https://forbesjapan.com/articles/detail/71419 (ご迷惑をおかけしました 뜻·사용 장면 · 웹 확인 12-02)"
+  },
+  {
+    "id": "ja-confirm-correct",
+    "lang": "ja",
+    "text": "これで合ってますか",
+    "reading": "これで あってますか",
+    "meaning_ko": "이거 맞나요? (내가 한 게 맞는지 확인)",
+    "ko_short": "이거 맞나요?",
+    "note_ko": "내가 한 게 맞는지 확인",
+    "chunks": [
+      {
+        "text": "これで",
+        "beats": 2,
+        "reading": "これで",
+        "ruby": "これで",
+        "ko_sound": "코레데",
+        "ko": "이걸로"
+      },
+      {
+        "text": "合ってますか",
+        "beats": 2,
+        "reading": "あってますか",
+        "ruby": "<ruby>合<rt>あ</rt></ruby>ってますか",
+        "ko_sound": "앗테마스카",
+        "ko": "맞나요"
+      }
+    ],
+    "total_beats": 4,
+    "tags": [
+      "scene:확인",
+      "level:N4(추정)",
+      "contrast:合ってますか/これでいいですか"
+    ],
+    "pitfalls": [
+      "あって 촉음: 앗·테. 빠뜨리면 「あてます(当てます·맞히다)」가 되어 뜻이 바뀜",
+      "合ってます 는 合っています 의 회화 축약",
+      "이 표현은 두 덩어리 길이 차이가 큼(3모라 대 6모라)"
+    ],
+    "source": "https://eikaiwa.dmm.com/uknow/questions/33223 (질문 제목 「これで合ってますか」 그대로 · 웹 확인 12-02)"
+  },
+  {
+    "id": "ja-aizuchi-agree",
+    "lang": "ja",
+    "text": "たしかに、そうですね",
+    "reading": "たしかに、そうですね",
+    "meaning_ko": "확실히, 그렇네요 (동의 맞장구)",
+    "ko_short": "확실히, 그렇네요",
+    "note_ko": "동의 맞장구",
+    "chunks": [
+      {
+        "text": "たしかに",
+        "beats": 2,
+        "reading": "たしかに",
+        "ruby": "たしかに",
+        "ko_sound": "타시카니",
+        "ko": "확실히"
+      },
+      {
+        "text": "そうですね",
+        "beats": 2,
+        "reading": "そうですね",
+        "ruby": "そうですね",
+        "ko_sound": "소-데스네",
+        "ko": "그렇네요"
+      }
+    ],
+    "total_beats": 4,
+    "tags": [
+      "scene:맞장구",
+      "level:N4(추정)"
+    ],
+    "pitfalls": [
+      "そう 장음: 소오(2모라)",
+      "たしか 의 し 무성화, 어중 か 는 청음(「다시가니」 X)",
+      "윗사람에게 たしかに 만 단독으로 쓰면 건방지게 들릴 수 있어 そうですね 를 붙인 형태로 고름"
+    ],
+    "source": "https://president.jp/articles/-/93569 (たしかに 단독 사용 주의 · 윗사람에겐 뒤에 말을 붙이라는 조언 · 예 「たしかに、そうなんですね」 · 웹 확인 12-02)"
+  },
+  {
+    "id": "ja-shop-card",
+    "lang": "ja",
+    "text": "カードで払えますか",
+    "reading": "カードで はらえますか",
+    "meaning_ko": "카드로 결제할 수 있나요? (가게 계산대)",
+    "ko_short": "카드로 결제할 수 있나요?",
+    "note_ko": "가게 계산대",
+    "chunks": [
+      {
+        "text": "カードで",
+        "beats": 2,
+        "reading": "カードで",
+        "ruby": "カードで",
+        "ko_sound": "카-도데",
+        "ko": "카드로"
+      },
+      {
+        "text": "払えますか",
+        "beats": 2,
+        "reading": "はらえますか",
+        "ruby": "<ruby>払<rt>はら</rt></ruby>えますか",
+        "ko_sound": "하라에마스카",
+        "ko": "낼 수 있나요"
+      }
+    ],
+    "total_beats": 4,
+    "tags": [
+      "scene:가게",
+      "level:N4(추정)",
+      "contrast:払えますか/払えませんか"
+    ],
+    "pitfalls": [
+      "カード 장음: 카아도(3모라). 한국어 「카드」(2음절)로 줄이기 쉬움",
+      "払える 는 가능형(払う → 払える)"
+    ],
+    "source": "https://sublearn.com/learn/ja/phrases/ja-ja-phrase-02754 (カードで払えますか · A2 표현 · 검색 결과 기준, 본문은 열지 못함(ko판 410))"
+  },
+  {
+    "id": "ja-work-leave-first",
+    "lang": "ja",
+    "text": "お先に失礼します",
+    "reading": "おさきに しつれいします",
+    "meaning_ko": "먼저 들어가 보겠습니다 (퇴근 인사)",
+    "ko_short": "먼저 들어가 보겠습니다",
+    "note_ko": "퇴근 인사",
+    "chunks": [
+      {
+        "text": "お先に",
+        "beats": 2,
+        "reading": "おさきに",
+        "ruby": "お<ruby>先<rt>さき</rt></ruby>に",
+        "ko_sound": "오사키니",
+        "ko": "먼저"
+      },
+      {
+        "text": "失礼します",
+        "beats": 2,
+        "reading": "しつれいします",
+        "ruby": "<ruby>失礼<rt>しつれい</rt></ruby>します",
+        "ko_sound": "시츠레-시마스",
+        "ko": "실례하겠습니다"
+      }
+    ],
+    "total_beats": 4,
+    "tags": [
+      "scene:직장",
+      "level:N4(추정)"
+    ],
+    "pitfalls": [
+      "しつれい 의 れい 는 「레에」 장음처럼",
+      "し·つ·す 가 무성화되어 짧게(시츠레에시마스 → 실제로는 「싯레에시마스」에 가깝게 들림)"
+    ],
+    "source": "https://cotoacademy.com/osaki-ni-shitsureishimasu/ (퇴근 때 쓰는 직장 표현 · 웹 확인 12-02)"
+  },
+  {
+    "id": "ja-request-favor",
+    "lang": "ja",
+    "text": "お願いしてもいいですか",
+    "reading": "おねがいしても いいですか",
+    "meaning_ko": "부탁 좀 드려도 될까요? (부탁 꺼내기)",
+    "ko_short": "부탁 좀 드려도 될까요?",
+    "note_ko": "부탁 꺼내기",
+    "chunks": [
+      {
+        "text": "お願いしても",
+        "beats": 2,
+        "reading": "おねがいしても",
+        "ruby": "お<ruby>願<rt>ねが</rt></ruby>いしても",
+        "ko_sound": "오네가이시테모",
+        "ko": "부탁해도"
+      },
+      {
+        "text": "いいですか",
+        "beats": 2,
+        "reading": "いいですか",
+        "ruby": "いいですか",
+        "ko_sound": "이-데스카",
+        "ko": "될까요"
+      }
+    ],
+    "total_beats": 4,
+    "tags": [
+      "scene:부탁",
+      "level:N4(추정)",
+      "contrast:〜てもいいですか(허락 구하기 틀)"
+    ],
+    "pitfalls": [
+      "いい 는 「이이」 2모라. 「이」 하나로 줄이지 않기",
+      "して 의 し 무성화"
+    ],
+    "source": "https://eikaiwa.dmm.com/uknow/questions/17145 (「お願い事していいですか？」 질문 · 본문 번역 「お願いしてもいい？」 · 정확히 같은 정중형은 페이지에 없음)"
+  },
+  {
+    "id": "ja-direction-station",
+    "lang": "ja",
+    "text": "すみません、駅までどのくらいかかりますか",
+    "reading": "すみません、えきまで どのくらい かかりますか",
+    "meaning_ko": "실례합니다, 역까지 얼마나 걸려요? (길 묻기)",
+    "ko_short": "실례합니다, 역까지 얼마나 걸려요?",
+    "note_ko": "길 묻기",
+    "chunks": [
+      {
+        "text": "すみません",
+        "beats": 2,
+        "reading": "すみません",
+        "ruby": "すみません",
+        "ko_sound": "스미마센",
+        "ko": "실례합니다"
+      },
+      {
+        "text": "駅まで",
+        "beats": 2,
+        "reading": "えきまで",
+        "ruby": "<ruby>駅<rt>えき</rt></ruby>まで",
+        "ko_sound": "에키마데",
+        "ko": "역까지"
+      },
+      {
+        "text": "どのくらい",
+        "beats": 2,
+        "reading": "どのくらい",
+        "ruby": "どのくらい",
+        "ko_sound": "도노쿠라이",
+        "ko": "얼마나"
+      },
+      {
+        "text": "かかりますか",
+        "beats": 2,
+        "reading": "かかりますか",
+        "ruby": "かかりますか",
+        "ko_sound": "카카리마스카",
+        "ko": "걸려요"
+      }
+    ],
+    "total_beats": 8,
+    "tags": [
+      "scene:길묻기",
+      "level:N4(추정)",
+      "contrast:駅まで/空港まで(장소 바꿔 끼우기)"
+    ],
+    "pitfalls": [
+      "かかります 의 어중 か 청음: 「가가리마스」처럼 탁해지기 쉬움",
+      "すみません 의 ん 은 끝에서 콧소리 한 모라",
+      "どのくらい 는 どのぐらい 로도 말함(둘 다 씀)"
+    ],
+    "source": "https://aiueo.cc/pages_v2/en/dialog/web/305.php (길 묻기 대화: 「すみません、駅へ行きたいんですが」「歩いてどのくらいですか」 · 이 문장 그대로는 아님)"
+  },
+  {
+    "id": "ja-thanks-helped",
+    "lang": "ja",
+    "text": "本当に助かりました",
+    "reading": "ほんとうに たすかりました",
+    "meaning_ko": "정말 큰 도움이 됐어요 (도움받은 뒤 감사)",
+    "ko_short": "정말 큰 도움이 됐어요",
+    "note_ko": "도움받은 뒤 감사",
+    "chunks": [
+      {
+        "text": "本当に",
+        "beats": 2,
+        "reading": "ほんとうに",
+        "ruby": "<ruby>本当<rt>ほんとう</rt></ruby>に",
+        "ko_sound": "혼토-니",
+        "ko": "정말"
+      },
+      {
+        "text": "助かりました",
+        "beats": 2,
+        "reading": "たすかりました",
+        "ruby": "<ruby>助<rt>たす</rt></ruby>かりました",
+        "ko_sound": "타스카리마시타",
+        "ko": "도움이 됐어요"
+      }
+    ],
+    "total_beats": 4,
+    "tags": [
+      "scene:감사",
+      "level:N4(추정)"
+    ],
+    "pitfalls": [
+      "ほんとう 장음: 혼토오(4모라). 회화에서는 ほんとに 로 줄기도 함",
+      "たすかり 의 す 무성화, 어중 か 청음(「다스가리」 X)",
+      "윗사람·거래처에는 가볍게 들릴 수 있음(동료·친구용)"
+    ],
+    "source": "https://oggi.jp/7476376 (助かりました 의 뜻·윗사람 사용 주의 · 「本当に」 결합형은 페이지에 없음 · 웹 확인 12-02)"
+  },
+  {
+    "id": "ja-sign-return-tray",
+    "lang": "ja",
+    "text": "恐れ入りますが食後の食器は返却口までお持ちください",
+    "reading": "おそれいりますが しょくごのしょっきは へんきゃくぐちまで おもちください",
+    "meaning_ko": "죄송하지만 식사 후 식기는 반납구까지 가져다주세요 (식당·푸드코트 테이블 안내문)",
+    "ko_short": "죄송하지만 다 드신 식기는 반납구로 가져다주세요",
+    "note_ko": "안내문 말투(恐れ入りますが + お〜ください 높임 부탁). 점원이 말로 하면 보통 「お食事が終わりましたら、食器はあちらの返却口へお願いします」처럼 「〜へお願いします」로 바꿔 말하고, 손님이 물을 때는 「食器はどこに返せばいいですか」(식기는 어디에 돌려놓으면 되나요?). 같은 틀 짝 후보(추가 안 함): 「整理券をお取りください」(번호표를 뽑아 주세요) · 「一列にお並びください」(한 줄로 서 주세요) · 「靴はこちらでお脱ぎください」(신발은 여기서 벗어 주세요).",
+    "chunks": [
+      {
+        "text": "恐れ入りますが",
+        "beats": 2,
+        "reading": "おそれいりますが",
+        "ruby": "<ruby>恐<rt>おそ</rt></ruby>れ<ruby>入<rt>い</rt></ruby>りますが",
+        "ko_sound": "오소레이리마스가",
+        "ko": "죄송하지만"
+      },
+      {
+        "text": "食後の食器は",
+        "beats": 2,
+        "reading": "しょくごのしょっきは",
+        "ruby": "<ruby>食後<rt>しょくご</rt></ruby>の<ruby>食器<rt>しょっき</rt></ruby>は",
+        "ko_sound": "쇼쿠고노 숏키와",
+        "ko": "식사 후 식기는"
+      },
+      {
+        "text": "返却口まで",
+        "beats": 2,
+        "reading": "へんきゃくぐちまで",
+        "ruby": "<ruby>返却口<rt>へんきゃくぐち</rt></ruby>まで",
+        "ko_sound": "헨캬쿠구치마데",
+        "ko": "반납구까지"
+      },
+      {
+        "text": "お持ちください",
+        "beats": 2,
+        "reading": "おもちください",
+        "ruby": "お<ruby>持<rt>も</rt></ruby>ちください",
+        "ko_sound": "오모치쿠다사이",
+        "ko": "가져다주세요"
+      }
+    ],
+    "total_beats": 8,
+    "tags": [
+      "scene:식당",
+      "sign:안내문",
+      "cushion:恐れ入りますが",
+      "pattern:お〜ください",
+      "level:N3(추정)"
+    ],
+    "pitfalls": [
+      "しょっき 촉음: 쇼키(3모라) X → 숏키(4모라), っ 자리 한 박 쉼",
+      "しょくご 의 く 무성화(쇼ㄱ고처럼 들림), しょくご·しょっき 둘 다 しょ 요음(「소쿠고」 X)",
+      "へんきゃくぐち 연탁: 口 くち → ぐち(「헨캬쿠쿠치」 X), きゃ 요음",
+      "お持ちください(오모치, 가져가 주세요) ≠ お待ちください(오마치, 기다려 주세요) — 모음 하나 차이"
+    ],
+    "source": "사용자 사진 2026-12-02 · 식당 테이블 안내 스티커 (문장 원문) · 返却口=へんきゃくぐち 읽기·「식당 식기 반납 장소」 뜻: https://www.nihongomaster.com/japanese/dictionary/word/156915/ (웹 확인 12-02)",
+    "set_id": "ja-my-photos",
+    "set_type": "situation",
+    "title_ko": "내가 찍은 일본어",
+    "story_ko": "사용자가 일본 생활에서 찍어 보낸 안내문·문장 모음",
+    "order": 1
+  }
+]
