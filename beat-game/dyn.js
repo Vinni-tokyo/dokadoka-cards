@@ -110,8 +110,9 @@ function player(g,key,x,y,st){st=st||{};
   if(ph<ps.pph-.5)ps.beatN++;ps.pph=ph;
   let pose,sx=1,sy=1,rot=0,dx=0,dy=0,jy=0,mouth=false;
   const kind=jump>0?ps.jk:null;
-  if(bonk>0){pose='dizzy';dx=-Math.round(6*bonk)+Math.round(Math.sin(t*40)*2*bonk);
-    if(bonk>.85){sx=1.25;sy=.8}}
+  // MISS(부드러운 실패 · FEEL P6): 빨강·떨림 없이 「꽥」 찌그러짐 → 느린 비틀 · 눈 X · 땀방울
+  if(bonk>0){pose='dizzy';dx=-Math.round(4*bonk)+Math.round(Math.sin(t*9)*bonk);
+    if(bonk>.85){sx=1.25;sy=.8}else if(bonk>.7){sx=.92;sy=1.08}}
   else if(st.hold){pose='brace';dx=((t*30|0)%2);sx=1.08;sy=.92}
   else if(jump>0){const p=1-Math.min(1,st.jump||0);jy=ext?st.jy:Math.round(Math.sin(p*Math.PI)*amp);dy=ext?0:-jy;
     pose=kind==='whiff'?'tap':kind==='free'?ps.airPose:kind==='hold'?'star':'jump';
@@ -138,10 +139,10 @@ function player(g,key,x,y,st){st=st||{};
   if(st.hold){const col=(t*12|0)%2?'#fff6a0':'#ffb84a',a=tint(cv,col);
     for(const [u,v] of [[2,0],[-2,0],[0,2],[0,-2],[2,-2],[-2,-2]])blit(g,a,cx+u,fy+v,sx,sy);
     if(Math.random()<.6)parts.push({ty:'px',x:cx0+rnd(-12,12),y:fy0-rnd(0,8),vx:0,vy:-rnd(.8,1.6),gr:0,life:22,max:22,s:(Math.random()<.3?2:1),c:Math.random()<.5?'#ffe066':'#fff'})}
-  const flash=bonk>.8&&(t*20|0)%2;
-  blit(g,flash?tint(cv,'#ff6a6a'):cv,cx,fy,sx,sy,rot);
+  blit(g,cv,cx,fy,sx,sy,rot);
   // 위에 얹는 것
-  if(bonk>0){for(let i=0;i<3;i++){const a=t*7+i*2.094;star5(g,cx+Math.cos(a)*10,y+2+dy+Math.sin(a)*3-2,i%2?'#fff':'#ffe066')}}
+  if(bonk>0){for(let i=0;i<3;i++){const a=t*7+i*2.094;star5(g,cx+Math.cos(a)*10,y+2+dy+Math.sin(a)*3-2,i%2?'#fff':'#ffe066')}
+    const sw=Math.round((1-bonk)*6),hx=cx+13,hy=y+8+dy+sw;px(g,K,hx-1,hy-1,4,6);px(g,'#9be7ff',hx,hy,2,4);px(g,'#ffffff',hx,hy,1,1)}   // 큰 땀방울(흘러내림)
   if(kind==='bad'){px(g,K,cx+11,y+3+dy,3,5);px(g,'#9be7ff',cx+12,y+4+dy,1,3)}
   if(st.hold){const s=(t*8|0)%2?3:2;star5(g,cx0+14,fy0-30+((t*6|0)%3),'#fff');if(s===3)star5(g,cx0-14,fy0-24,'#ffe066')}
 }
@@ -219,10 +220,10 @@ function judge(kind,x,y){
     for(let i=0;i<14;i++){const a=-Math.PI*(i/13);parts.push({ty:i%2?'star':'px',x,y:sy,vx:Math.cos(a)*rnd(1,2.4),vy:Math.sin(a)*rnd(1.4,2.6),gr:.08,life:30,max:30,s:2,c:['#9bffb0','#fff','#ffe066'][i%3]})}}
   else if(kind==='bad'){
     for(let i=0;i<5;i++)parts.push({ty:'puff',x:x+rnd(-8,8),y:sy+rnd(-2,4),vx:rnd(-.3,.3),vy:-rnd(.2,.5),r0:2,r1:rnd(4,6),life:30,max:30,c:i%2?'#9a8aa8':'#c9b6d9'})}
-  else if(kind==='miss'){addShake(3,.25,1,0);
+  else if(kind==='miss'){   // 흔들림 없음(FEEL P6)
     parts.push({ty:'impact',x:x+10,y:sy,life:10,max:10});
     for(let i=0;i<2;i++)parts.push({ty:'sweat',x:x-6+i*14,y:y-30,vx:i?1:-1,vy:-1.2,gr:.12,life:22,max:22});
-    for(let i=0;i<6;i++){const a=rnd(-2.6,-.4);parts.push({ty:'px',x:x+10,y:sy,vx:Math.cos(a)*2,vy:Math.sin(a)*2,gr:.1,life:18,max:18,s:2,c:i%2?'#ff6a6a':'#fff'})}}
+    for(let i=0;i<6;i++){const a=rnd(-2.6,-.4);parts.push({ty:'px',x:x+10,y:sy,vx:Math.cos(a)*2,vy:Math.sin(a)*2,gr:.1,life:18,max:18,s:2,c:i%2?'#9be7ff':'#fff'})}}
 }
 function fx(g,dt){const k=Math.min(3,(dt||1/60)*60);
   parts=parts.filter(p=>{if(p.delay>0){p.delay-=k;return true}p.life-=k;return p.life>0});
@@ -237,7 +238,7 @@ function fx(g,dt){const k=Math.min(3,(dt||1/60)*60);
       case 'rays':for(let i=0;i<8;i++){const a=i*Math.PI/4+Math.PI/8,r0=6+q*26,r1=r0+8*(1-q)+2;
         line(g,i%2?'#fff':p.c,p.x+Math.cos(a)*r0,p.y+Math.sin(a)*r0,p.x+Math.cos(a)*r1,p.y+Math.sin(a)*r1,2)}break;
       case 'impact':{const R=Math.round(4+8*Math.min(1,q*3));for(let i=0;i<8;i++){const a=i*Math.PI/4,r=i%2?R*.55:R;
-        line(g,'#ff4a4a',p.x,p.y,p.x+Math.cos(a)*r,p.y+Math.sin(a)*r,2)}disc(g,p.x,p.y,Math.round(R*.35),'#fff');break}
+        line(g,'#e7a0b4',p.x,p.y,p.x+Math.cos(a)*r,p.y+Math.sin(a)*r,2)}disc(g,p.x,p.y,Math.round(R*.35),'#fff');break}
       case 'sweat':px(g,K,p.x-1,p.y-1,4,5);px(g,'#9be7ff',p.x,p.y,2,3);break;
     }}}
 
