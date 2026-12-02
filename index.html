@@ -17,6 +17,15 @@ h1 .sub{display:block;font-size:13px;font-weight:400;color:var(--ink-3);margin-t
 .notice{display:none;margin:18px 0 0;padding:12px 15px;border:1px solid var(--accent-line);background:var(--accent-soft);color:#6f4a2b;border-radius:10px;font-size:12.5px;line-height:1.7}
 .notice.on{display:block}
 /* 별도 서비스(어학 앱이 아닌 것) — 언어 섹션 위 한 줄 */
+/* 12-02 게임 배너: 메인 맨 위에서 바로 보이게 */
+.beat{display:flex;align-items:center;gap:14px;margin:18px 0 4px;padding:16px 18px;border-radius:16px;text-decoration:none;max-width:720px;
+ background:linear-gradient(135deg,#3a2e52,#5a3f7a);color:#fff4e0;border:3px solid #2b1d2e;box-shadow:0 0 0 3px #f2c94c,0 6px 0 #2b1d2e}
+.beat:active{transform:translateY(3px);box-shadow:0 0 0 3px #f2c94c,0 3px 0 #2b1d2e}
+.beat .ic{flex:none;width:56px;height:56px;border-radius:12px;background:#f2c94c;color:#2b1d2e;display:flex;align-items:center;justify-content:center;font-size:30px}
+.beat b{display:block;font-size:19px;letter-spacing:.5px}
+.beat small{display:block;font-size:13px;line-height:1.5;opacity:.9;margin-top:2px;word-break:keep-all}
+.beat .go{margin-left:auto;flex:none;background:#3f7a4a;border:2px solid #2b1d2e;border-radius:10px;padding:8px 12px;font-weight:700;font-size:15px;white-space:nowrap}
+.beatsub{display:flex;gap:14px;margin:8px 2px 0;font-size:13px}.beatsub a{color:var(--ink-2)}
 .svc{display:flex;align-items:center;gap:14px;margin-top:22px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-decoration:none;color:var(--ink);max-width:720px}
 .svc:hover{border-color:var(--brand-line)}
 .svc .ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center;font-size:22px}
@@ -112,6 +121,9 @@ h1 .sub{display:block;font-size:13px;font-weight:400;color:var(--ink-3);margin-t
 <div class="wrap">
  <p class="eyebrow">Video → Learning cards</p>
  <h1>도카도카 어학 학습<span class="sub">ドカドカ語学 · Dokadoka Languages — YouTube 영상 한 편 = 학습 콘텐츠 한 세트</span></h1>
+ <a class="beat" href="beat-game/index.html?v=4"><span class="ic" aria-hidden="true">🥁</span><span><b>도카도카 비트 · 일본어 리듬 게임</b>
+  <small>박자에 맞춰 왼손 F(폰은 탭)로 치며 일상 일본어 표현을 수십 번 반복 · 이어폰 지연 보정</small></span><span class="go">▶ 하기</span></a>
+ <div class="beatsub"><a href="beat-game/lab/feel_lab.html">🧪 손맛 실험실</a><a href="beat-game/index.html?v=4">⏱ 처음이면 타이밍 맞추기부터</a></div>
  <p class="lead">배우고 싶은 언어의 영상을 고르면 그 영상의 자막으로 만든 카드 앱이 열립니다. 대사 카드 · 대본 · 구간 재생 · 표현/단어 · 퀴즈 · 일일 분량이 한 파일에 들어 있습니다.
   각 앱은 독립된 폴더라 폴더째 복사해도 그대로 동작합니다.</p>
  <div class="notice" id="fileNotice">로컬 파일(<code>file://</code>)로 열었습니다. 각 앱의 카드·대본은 쓸 수 있지만 YouTube 는 이 상태에서 페이지 안 재생을 거부합니다.
