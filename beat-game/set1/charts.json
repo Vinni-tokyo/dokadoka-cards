@@ -1,0 +1,643 @@
+{
+ "ja-decline-busy": {
+  "src": "set1/ja-decline-busy_A_95bpm.mp3",
+  "B": 0.63178,
+  "P": 4,
+  "intro": 4,
+  "cyc": 3,
+  "chunks": [
+   [
+    "今日はちょっと",
+    2
+   ],
+   [
+    "用事があって",
+    2
+   ]
+  ],
+  "jp": "今日はちょっと、用事があって",
+  "ko": "오늘은 좀… 일이 있어서요 (권유를 부드럽게 거절)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "きょ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "う",
+    "err_ms": 37.2
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "よ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "じ",
+    "err_ms": 2.4
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "あ",
+    "err_ms": 22.3
+   }
+  ]
+ },
+ "ja-schedule-free": {
+  "src": "set1/ja-schedule-free_B_115bpm.mp3",
+  "B": 0.52266,
+  "P": 4,
+  "intro": 4,
+  "cyc": 3,
+  "chunks": [
+   [
+    "来週なら",
+    2
+   ],
+   [
+    "空いてます",
+    2
+   ]
+  ],
+  "jp": "来週なら空いてます",
+  "ko": "다음 주라면 시간 돼요 (약속 대안 제시)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "ら",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "しゅ",
+    "err_ms": 40.5
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "う",
+    "err_ms": 6.0
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "あ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "て",
+    "err_ms": 23.3
+   }
+  ]
+ },
+ "ja-apology-trouble": {
+  "src": "set1/ja-apology-trouble_A_97bpm.mp3",
+  "B": 0.62113,
+  "P": 4,
+  "intro": 4,
+  "cyc": 3,
+  "chunks": [
+   [
+    "ご迷惑を",
+    2
+   ],
+   [
+    "おかけしました",
+    2
+   ]
+  ],
+  "jp": "ご迷惑をおかけしました",
+  "ko": "폐를 끼쳐 드렸습니다 (직장에서 사과)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "ご",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "く",
+    "err_ms": 52.2
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "お",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "け",
+    "err_ms": 26.1
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 46.4
+   }
+  ]
+ },
+ "ja-confirm-correct": {
+  "src": "set1/ja-confirm-correct_A_109bpm.mp3",
+  "B": 0.55244,
+  "P": 4,
+  "intro": 4,
+  "cyc": 3,
+  "chunks": [
+   [
+    "これで",
+    2
+   ],
+   [
+    "合ってますか",
+    2
+   ]
+  ],
+  "jp": "これで合ってますか",
+  "ko": "이거 맞나요? (내가 한 게 맞는지 확인)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "こ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "で",
+    "err_ms": 19.8
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "あ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "て",
+    "err_ms": 20.8
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 4.8
+   }
+  ]
+ },
+ "ja-aizuchi-agree": {
+  "src": "set1/ja-aizuchi-agree_B_126bpm.mp3",
+  "B": 0.47475,
+  "P": 4,
+  "intro": 4,
+  "cyc": 3,
+  "chunks": [
+   [
+    "たしかに",
+    2
+   ],
+   [
+    "そうですね",
+    2
+   ]
+  ],
+  "jp": "たしかに、そうですね",
+  "ko": "확실히, 그렇네요 (동의 맞장구)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "た",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "し",
+    "err_ms": 41.3
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "か",
+    "err_ms": 33.6
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "そ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "う",
+    "err_ms": 5.2
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 36.1
+   }
+  ]
+ },
+ "ja-shop-card": {
+  "src": "set1/ja-shop-card_B_114bpm.mp3",
+  "B": 0.52809,
+  "P": 4,
+  "intro": 4,
+  "cyc": 3,
+  "chunks": [
+   [
+    "カードで",
+    2
+   ],
+   [
+    "払えますか",
+    2
+   ]
+  ],
+  "jp": "カードで払えますか",
+  "ko": "카드로 결제할 수 있나요? (가게 계산대)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "カ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "ド",
+    "err_ms": 3.0
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "は",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "ら",
+    "err_ms": 8.6
+   }
+  ]
+ },
+ "ja-work-leave-first": {
+  "src": "set1/ja-work-leave-first_B_107bpm.mp3",
+  "B": 0.56308,
+  "P": 4,
+  "intro": 4,
+  "cyc": 3,
+  "chunks": [
+   [
+    "お先に",
+    2
+   ],
+   [
+    "失礼します",
+    2
+   ]
+  ],
+  "jp": "お先に失礼します",
+  "ko": "먼저 들어가 보겠습니다 (퇴근 인사)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "お",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "き",
+    "err_ms": 8.7
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "に",
+    "err_ms": 46.4
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "し",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "れ",
+    "err_ms": 2.9
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "し",
+    "err_ms": 17.4
+   }
+  ]
+ },
+ "ja-request-favor": {
+  "src": "set1/ja-request-favor_A_104bpm.mp3",
+  "B": 0.57663,
+  "P": 4,
+  "intro": 4,
+  "cyc": 3,
+  "chunks": [
+   [
+    "お願いしても",
+    2
+   ],
+   [
+    "いいですか",
+    2
+   ]
+  ],
+  "jp": "お願いしてもいいですか",
+  "ko": "부탁 좀 드려도 될까요? (부탁 꺼내기)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "お",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "が",
+    "err_ms": 1.9
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "し",
+    "err_ms": 32.9
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "も",
+    "err_ms": 52.2
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 38.7
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "か",
+    "err_ms": 32.9
+   }
+  ]
+ },
+ "ja-direction-station": {
+  "src": "set1/ja-direction-station_B_114bpm.mp3",
+  "B": 0.5272,
+  "P": 8,
+  "intro": 4,
+  "cyc": 3,
+  "chunks": [
+   [
+    "すみません",
+    2
+   ],
+   [
+    "駅まで",
+    2
+   ],
+   [
+    "どのくらい",
+    2
+   ],
+   [
+    "かかりますか",
+    2
+   ]
+  ],
+  "jp": "すみません、駅までどのくらいかかりますか",
+  "ko": "실례합니다, 역까지 얼마나 걸려요? (길 묻기)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "み",
+    "err_ms": 54.6
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "せ",
+    "err_ms": 28.0
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "え",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 9.2
+   },
+   {
+    "pos": 8,
+    "type": "tap",
+    "len": 1,
+    "syl": "ど",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 9,
+    "type": "tap",
+    "len": 1,
+    "syl": "く",
+    "err_ms": 32.5
+   },
+   {
+    "pos": 12,
+    "type": "tap",
+    "len": 1,
+    "syl": "か",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 14,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 59.1
+   }
+  ]
+ },
+ "ja-thanks-helped": {
+  "src": "set1/ja-thanks-helped_B_112bpm.mp3",
+  "B": 0.53779,
+  "P": 4,
+  "intro": 4,
+  "cyc": 3,
+  "chunks": [
+   [
+    "本当に",
+    2
+   ],
+   [
+    "助かりました",
+    2
+   ]
+  ],
+  "jp": "本当に助かりました",
+  "ko": "정말 큰 도움이 됐어요 (도움받은 뒤 감사)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "ほ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "と",
+    "err_ms": 15.5
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "に",
+    "err_ms": 31.1
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "た",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "か",
+    "err_ms": 25.1
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 25.3
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "た",
+    "err_ms": 57.8
+   }
+  ]
+ }
+}
