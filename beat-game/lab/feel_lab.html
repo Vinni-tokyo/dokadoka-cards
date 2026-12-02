@@ -14,7 +14,7 @@ button,select{font-family:inherit;font-size:14px;color:var(--txt);background:var
 button.on{background:#7a5a2a;box-shadow:inset 0 -3px 0 #5a3f1a,0 0 0 2px var(--gold)}
 #app{height:100vh;height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;overflow:hidden;position:relative}
 #top{flex:none;height:48px;display:flex;align-items:center;gap:8px;padding:0 10px}
-#reps{font-size:28px;color:var(--gold)}#reps small{font-size:13px;color:var(--mut)}
+#reps{font-size:28px;color:var(--gold);white-space:nowrap}#reps small{font-size:13px;color:var(--mut)}
 #combo{margin-left:auto;font-size:18px;text-align:right}#combo small{font-size:12px;color:var(--mut)}
 #top button{height:40px}
 #stageW{flex:none;position:relative;overflow:hidden;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
@@ -57,30 +57,36 @@ canvas#cv{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;i
 #res.on{display:flex}#res .big{font-size:64px;color:var(--gold)}#res .rk{font-size:96px;color:var(--gold);width:140px;height:140px;border:6px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;transform:rotate(-12deg);margin:10px}
 </style></head><body>
 <div id="app">
- <div id="top"><button id="bSheet">⚙ 값</button><span id="reps">×0 <small>반복</small></span><span id="combo">0 <small>COMBO</small></span></div>
+ <div id="top"><button id="bSheet" aria-label="손맛 미세 조정">⚙</button><span id="reps">×0 <small>반복</small></span><button id="bFit" style="font-size:12px;padding:2px 6px;height:30px;white-space:nowrap">🎯 자동 +0</button><button id="bRefit" style="font-size:12px;padding:2px 6px;height:30px">↺</button><span id="combo">0 <small>COMBO</small></span></div>
  <div id="stageW"><div id="stage"><canvas id="cv" width="256" height="144"></canvas></div><div id="banner"></div></div>
  <div id="band"></div>
  <div id="state">▶ 시작을 누르세요</div>
  <div id="pad"><div id="padEdge"></div><div id="pop"></div><div id="padIn"><div class="say" id="say">탭 / F</div><div class="lb" id="lb">아무 때나 눌러 손맛을 느껴 보세요</div></div><button id="go">▶ 시작</button></div>
 
  <div id="sheet">
-  <h3>🎧 장치 · 지연 (이어폰 모드)</h3>
+  <h3>🎧 손맛 미세 조정 · 지금 장치</h3>
   <div class="row" id="profs"></div>
   <div class="note" id="profNote"></div>
+  <div id="sl_basic"></div>
+  <div class="sl"><span>효과음</span><div class="row" id="sfxm" style="margin:0"></div><b></b></div>
+  <div class="row"><button id="bReset">이 장치 기본값으로</button></div>
+  <details id="adv"><summary style="font-size:15px;padding:8px 0;color:var(--gold)">고급 (히트스톱 · 팝 · 진동 세부 · 수동 보정 · 시험 도구)</summary>
+  <h3>⏱ 수동 보정 · 지연</h3>
   <div class="row"><button id="calA">🔊 소리로 맞추기</button><button id="calV">👁 눈으로 맞추기</button></div>
   <div id="sl_dev"></div>
-  <div class="note">소리 지연 A = 소리 박과 내 탭의 차이(판정이 이만큼 기다림) · 눈 지연 V = 화면 번쩍임과 탭의 차이 · 그림 늦추기 = A − V(화면 신호를 소리에 맞춰 늦게 그림). 「가짜 블루투스 지연」은 PC 에서 에어팟 느낌을 흉내 내는 시험용(소리만 늦춤).</div>
+  <div class="note">자동 맞춤이 켜져 있으면 판정·그림 모두 「지연」 값으로 맞춘다(탭 기준). 끄면 A(소리)·V(눈) 두 단계 보정을 쓰고 그림은 A − V 만큼 늦춘다. 「가짜 블루투스 지연」은 PC 시험용(소리만 늦춤).</div>
   <h3>🎮 놀이 · 박자</h3>
   <div class="row" id="skins"></div><div class="row" id="pats"></div>
   <div id="sl_play"></div>
   <h3>⏸ 히트스톱 (그림만 멈춤 · 소리·판정 시계는 계속)</h3><div id="sl_hs"></div>
   <h3>📳 흔들림 · 스쿼시</h3><div id="sl_sh"></div>
   <h3>💥 판정 팝 · 파티클 · 패드</h3><div id="sl_pop"></div>
-  <h3>🔈 효과음</h3><div class="row" id="sfxm"></div><div id="sl_sfx"></div>
-  <h3>📳 진동 (ms · 0 = 끔)</h3><div id="sl_vib"></div>
+  <h3>🔈 효과음 세부</h3><div id="sl_sfx"></div>
+  <h3>📳 진동 세부 (ms · 0 = 끔)</h3><div id="sl_vib"></div>
   <h3>▶ 이벤트 미리 보기 (박 없이 효과만)</h3><div class="row" id="evs"></div>
-  <h3>📋 값</h3><div class="row"><button id="bCopy">값 복사(JSON)</button><button id="bReset">기본값으로</button></div>
+  <h3>📋 값</h3><div class="row"><button id="bCopy">값 복사(JSON)</button></div>
   <textarea id="out" style="width:100%;height:70px;display:none;font-size:11px"></textarea>
+  </details>
   <h3>🔎 진단</h3><div id="dbg"></div>
  </div>
  <div id="cal"><div id="calT" style="font-size:20px;color:var(--gold)"></div><div id="calD" class="note" style="font-size:14px"></div><div id="calPad"><div id="calFlash"></div><span id="calN">탭</span></div><button id="calX" style="margin-top:10px">닫기</button></div>
@@ -93,11 +99,15 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.pa
 // ── 기본값 = FEEL_SPEC_v1 표 (key: [기본, 최소, 최대, 간격, 단위, 이름, 묶음])
 const SPEC={
  fakeBT:[0,0,300,10,'ms','가짜 블루투스 지연','dev'],
+ autoFit:[1,0,1,1,'','자동 맞춤(탭 기준)','basic'],
+ A:[200,0,400,5,'ms','지연(자동이 고침)','basic'],
+ vibScale:[1,0,2,0.1,'×','진동 세기','basic'],
+ shScale:[1,0,2,0.1,'×','흔들림 세기','basic'],
  visAuto:[1,0,1,1,'','그림 늦추기 자동(A−V)','dev'],
  visManual:[0,-100,300,5,'ms','그림 늦추기 수동','dev'],
  bpm:[100,70,150,1,'BPM','템포','play'],
  winP:[60,30,90,5,'ms','PERFECT 창 ±','play'],winG:[120,80,160,5,'ms','GOOD 창 ±','play'],winB:[200,140,260,10,'ms','BAD 창 ±','play'],
- showBand:[1,0,1,1,'','박 칸 보이기','play'],
+ showBand:[1,0,1,1,'','박 칸 보이기','basic'],
  hsPerfect:[55,0,120,5,'ms','PERFECT','hs'],hsGood:[16,0,60,4,'ms','GOOD','hs'],hsHold:[70,0,140,5,'ms','HOLD 성공','hs'],hsFever:[90,0,200,10,'ms','FEVER 진입','hs'],hsRank:[120,0,250,10,'ms','결과 도장','hs'],
  shPerfect:[3,0,8,1,'px','PERFECT 흔들림','sh'],shGood:[1,0,4,1,'px','GOOD 흔들림','sh'],shMiss:[0,0,6,1,'px','MISS 흔들림','sh'],shFever:[5,0,10,1,'px','FEVER 흔들림','sh'],
  shDecay:[160,60,400,10,'ms','흔들림 감쇠(1/e)','sh'],shHz:[28,10,50,1,'Hz','흔들림 빠르기','sh'],
@@ -106,19 +116,20 @@ const SPEC={
  partPerfect:[22,0,60,2,'개','PERFECT 파티클','pop'],partGood:[10,0,40,2,'개','GOOD 파티클','pop'],
  ripple:[1,0,1,1,'','손가락 물결','pop'],ripMs:[220,100,400,20,'ms','물결 시간','pop'],
  tailOn:[1,0,1,1,'','꼬리 층(블루투스 성공음)','sfx'],
- sfxVol:[0.45,0,1,0.05,'','효과음 크기(목소리=1)','sfx'],comboPitch:[1,0,2,1,'반음','콤보 5마다 음 올림','sfx'],tapTick:[0.25,0,1,0.05,'','탭 딸깍 크기','sfx'],
+ sfxVol:[0.45,0,1,0.05,'','효과음 크기(목소리=1)','basic'],comboPitch:[1,0,2,1,'반음','콤보 5마다 음 올림','sfx'],tapTick:[0.25,0,1,0.05,'','탭 딸깍 크기','sfx'],
  vTap:[0,0,30,2,'ms','판정 없는 탭','vib'],vPerfect:[22,0,60,2,'ms','PERFECT','vib'],vGood:[12,0,40,2,'ms','GOOD','vib'],vBad:[6,0,30,2,'ms','BAD','vib'],vMiss:[0,0,40,2,'ms','MISS(자동)','vib'],
  vHoldPulse:[6,0,20,1,'ms','HOLD 유지 펄스','vib'],vHoldOk:[35,0,80,5,'ms','HOLD 성공','vib'],vFever:[1,0,1,1,'','FEVER 패턴 켬','vib'],
 };
-let V=Object.fromEntries(Object.entries(SPEC).map(([k,s])=>[k,s[0]]));Object.assign(V,LS.get('dkb.lab.V',{}));
-// 장치 프로필: 각각 소리 지연 A · 눈 지연 V · 효과음 방식
+// 장치 프로필(게임 설정 「손맛 미세 조정」과 같은 키 체계): dkbeat.feel.<profile> = 그 장치의 모든 값 · dkbeat.feel.cur = 지금 장치
 const PROF_DEF={speaker:{name:'📱 폰 스피커',A:40,Vv:20,sfx:'instant'},wired:{name:'🎧 유선',A:30,Vv:20,sfx:'instant'},bt:{name:'🎧 블루투스(에어팟)',A:200,Vv:20,sfx:'baked'}};
-let PROF=Object.assign(JSON.parse(JSON.stringify(PROF_DEF)),LS.get('dkb.lab.prof',{}));
-let prof=LS.get('dkb.lab.cur','bt');
-let skin=LS.get('dkb.lab.skin','bat'),pat=LS.get('dkb.lab.pat','straight');
-const save=()=>{LS.set('dkb.lab.V',V);LS.set('dkb.lab.prof',PROF);LS.set('dkb.lab.cur',prof);LS.set('dkb.lab.skin',skin);LS.set('dkb.lab.pat',pat)};
-const P=()=>PROF[prof];
-const visDelay=()=>V.visAuto?(P().A-P().Vv):V.visManual;   // ms
+const base=p=>Object.assign(Object.fromEntries(Object.entries(SPEC).map(([k,s])=>[k,s[0]])),{A:PROF_DEF[p].A,Vv:PROF_DEF[p].Vv,sfx:PROF_DEF[p].sfx});
+const loadFeel=p=>Object.assign(base(p),LS.get('dkbeat.feel.'+p,{}));
+let prof=LS.get('dkbeat.feel.cur','bt');if(!PROF_DEF[prof])prof='bt';
+let V=loadFeel(prof);
+let {skin,pat}=Object.assign({skin:'bat',pat:'straight'},LS.get('dkbeat.feel.lab',{}));
+const save=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof);LS.set('dkbeat.feel.lab',{skin,pat})};
+const P=()=>({get name(){return PROF_DEF[prof].name},get A(){return V.A},set A(x){V.A=x},get Vv(){return V.Vv},set Vv(x){V.Vv=x},get sfx(){return V.sfx},set sfx(x){V.sfx=x}});
+const visDelay=()=>V.autoFit?P().A:V.visAuto?(P().A-P().Vv):V.visManual;   // ms
 // ── 오디오: 모든 소리는 master → (가짜 BT 지연) → 출력
 let ac=null,master,delayN,sfxBus;
 function AC(){if(ac)return ac;ac=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
@@ -163,6 +174,25 @@ const Bs=()=>60/V.bpm;
 const sNow=()=>ac?ac.currentTime-t0-lat():0;         // 출력으로 나간 곡 시각(가짜 BT 는 모름 → 보정 A 가 흡수)
 const tJ=()=>sNow()-P().A/1000;                         // 판정 시각
 const tVis=()=>sNow()-visDelay()/1000;                  // 그림 시각(소리가 귀에 닿는 때에 맞춤)
+// ── 자동 맞춤(탭 기준 적응 보정 · FEEL_SPEC §4-4)
+// e = (판정 시각 − 가장 가까운 박) · 최근 FIT.N 개의 중앙값 m · 흩어짐 MAD
+// |m| ≥ minM 이고 MAD ≤ maxMad 일 때만 A += clamp(gain·m, ±step) · A ∈ [0,400]
+const FIT={N:16,minN:8,minM:15,maxMad:45,z:3,persist:3,gain:.25,step:40,lo:0,hi:400};   // persist: 조건이 3탭 연속일 때만   // z: 쏠림이 흔들림보다 확실히 클 때만(|m| ≥ z·1.4826·MAD/√n)
+let fitBuf=[],fitRun=0,fitLog=[],ciTaps=[],ciDone=false;
+const med=a=>{const b=[...a].sort((x,y)=>x-y),n=b.length;return n?(n%2?b[n>>1]:(b[n/2-1]+b[n/2])/2):0};
+function fitPush(e){fitBuf.push(e);if(fitBuf.length>FIT.N)fitBuf.shift();if(fitBuf.length<FIT.minN)return 0;
+ const m=med(fitBuf),mad=med(fitBuf.map(x=>Math.abs(x-m)));
+ if(!V.autoFit||Math.abs(m)<Math.max(FIT.minM,FIT.z*1.4826*mad/Math.sqrt(fitBuf.length))||mad>FIT.maxMad){fitRun=0;return 0}
+ if(++fitRun<FIT.persist)return 0;fitRun=0;
+ const old=P().A,nw=Math.round(Math.max(FIT.lo,Math.min(FIT.hi,old+Math.max(-FIT.step,Math.min(FIT.step,FIT.gain*m))))),d=nw-old;
+ if(!d)return 0;P().A=nw;fitBuf=fitBuf.map(x=>x-d);   // 기준이 바뀐 만큼 쌓인 표본도 옮긴다(같은 쏠림을 두 번 따라가지 않게)
+ fitLog.unshift(`${new Date().toLocaleTimeString()} m=${Math.round(m)} MAD=${Math.round(mad)} → A ${old}→${P().A}`);fitLog.length=Math.min(fitLog.length,8);save();return d}
+function fitSample(){const B=Bs(),t=tJ();if(t<-B/2)return;   // 카운트인은 따로
+ let tgt=null,bd=9;for(const n of notes){const d=Math.abs(t-n.t);if(d<bd){bd=d;tgt=n.t}}
+ if(bd>B/2)tgt=Math.round(t/B)*B;const e=(t-tgt)*1000;if(Math.abs(e)<=B*500)fitPush(Math.round(e))}
+function ciSample(){const B=Bs(),s=sNow();if(s>=-B/2)return;const k=Math.round(s/B);if(k<-4||k>-1)return;const e=(s-k*B)*1000;if(Math.abs(e)<=B*500)ciTaps.push(Math.round(e))}
+function ciFinish(){if(ciDone)return;ciDone=true;if(!V.autoFit||ciTaps.length<3)return;const m=Math.round(med(ciTaps)),old=P().A;
+ P().A=Math.max(FIT.lo,Math.min(FIT.hi,m));fitBuf=[];fitLog.unshift(`카운트인 ${ciTaps.length}번 [${ciTaps.join(',')}] → A ${old}→${P().A}`);fitLog.length=Math.min(fitLog.length,8);save()}
 function mkCycle(c){const B=Bs(),e=B/2,base=c*8*B;
  for(const n of PATS[pat].notes){const t=base+4*B+n.pos*e;notes.push({c,pos:n.pos,t,te:n.hold?t+n.hold*e:t,hold:n.hold||0,st:null,hs:null,call:base+n.pos*e,off:n.pos%2===1})}}
 function scheduler(){if(!playing)return;const B=Bs(),ahead=ac.currentTime-t0+.2;
@@ -176,13 +206,16 @@ function scheduler(){if(!playing)return;const B=Bs(),ahead=ac.currentTime-t0+.2;
    schedUpTo+=B/2}}
 let schedT=null;
 async function start(){AC();await ac.resume();notes=[];combo=0;maxCombo=0;reps=0;fever=0;cnt={perfect:0,good:0,bad:0,miss:0};
- t0=ac.currentTime+.3;schedUpTo=0;playing=true;clearInterval(schedT);schedT=setInterval(scheduler,25);scheduler();$('go').style.display='none';$('res').classList.remove('on')}
+ const B=Bs();t0=ac.currentTime+.3+4*B;ciTaps=[];ciDone=false;   // 카운트인 4박: 「따라 쳐 보세요」 → 첫 추정
+ for(let i=0;i<4;i++){const at=t0-(4-i)*B;tone(at,i===3?1760:1320,.05,.45,'square');noise(at,.03,.3,6000)}
+ schedUpTo=0;playing=true;clearInterval(schedT);schedT=setInterval(scheduler,25);scheduler();$('go').style.display='none';$('res').classList.remove('on')}
 function stop(){playing=false;clearInterval(schedT);$('go').style.display='block';$('go').textContent='▶ 다시'}
 // ── 손맛 상태(그림 시계 fxT 는 히트스톱 동안 멈춘다)
 let fxT=0,hsUntil=0,shake={amp:0,t:-9,ax:1,ay:1},sqT=-9,popS=null,parts=[],flights=[],bannerS=null,batter={swing:-9,kind:''};
 function hitstop(ms){if(ms>0)hsUntil=Math.max(hsUntil,performance.now()+ms)}
-function doShake(px,ax=1,ay=1){if(px>0)shake={amp:px,t:performance.now(),ax,ay}}
-function vib(p){try{if(navigator.vibrate&&p&&(p>0||p.length))navigator.vibrate(p)}catch(e){}}
+function doShake(px,ax=1,ay=1){px*=V.shScale;if(px>0)shake={amp:px,t:performance.now(),ax,ay}}
+function vib(p){if(!V.vibScale)return;if(typeof p==='number')p=Math.round(p*V.vibScale);else if(p)p=p.map((x,i)=>i%2?x:Math.round(x*V.vibScale));
+ try{if(navigator.vibrate&&p&&(p>0||p.length))navigator.vibrate(p)}catch(e){}}
 const COL={perfect:'#ffe066',good:'#9be7ff',bad:'#c9b6d9',miss:'#e7a0b4',hold:'#9bffb0'};
 const WORD={bat:{perfect:'홈런!',good:'안타',bad:'파울',miss:'스트라이크',hold:'홈런!',early:'파울(빨라)',late:'파울(늦어)'},
  golf:{perfect:'나이스 샷!',good:'온 그린',bad:'벙커',miss:'헛스윙',hold:'나이스 샷!',early:'슬라이스',late:'훅'},
@@ -213,7 +246,7 @@ let inLat=[],pendIn=null;
 function press(src,x,y){const now=performance.now();pendIn=now;
  const pad=$('pad');pad.classList.add('down');if(V.ripple&&x!=null)ripple(x,y);sqT=fxT;
  if(!playing){vib(V.vTap);playNow('tick');batter={swing:fxT,kind:'free'};return}
- const t=tJ();let best=null,bd=9;
+ ciSample();const t=tJ();fitSample();let best=null,bd=9;   // 이번 탭은 갱신 전 offset 으로 판정
  for(const n of notes){if(n.st)continue;const d=t-n.t;if(Math.abs(d)<=V.winB/1000&&Math.abs(d)<bd){bd=Math.abs(d);best=n}}
  if(!best){vib(V.vTap);playNow('tick');batter={swing:fxT,kind:'free'};return}
  const k=bd<=V.winP/1000?'perfect':bd<=V.winG/1000?'good':'bad';best.st=k;best.jt=t;cnt[k]++;
@@ -282,6 +315,7 @@ function frame(now){const real=Math.min(.1,(now-prev)/1000);prev=now;
  if(pendIn!=null){inLat.push(now-pendIn);if(inLat.length>20)inLat.shift();pendIn=null}
  const stopped=now<hsUntil,dt=stopped?0:real;fxT+=dt;
  // 자동 MISS · 반복 수
+ if(playing&&sNow()>=-Bs()/2)ciFinish();
  if(playing){const t=tJ(),B=Bs();
    for(const n of notes){if(!n.st&&t>n.t+V.winB/1000){n.st='miss';cnt.miss++;combo=0;fever=0;feel('miss')}
      if(n.hs==='on'&&t>n.te+V.winG/1000){n.hs='done';holdPulse(false);combo=0;fever=0;feel('bad',{word:WORD[skin].late})}}
@@ -300,8 +334,10 @@ function frame(now){const real=Math.min(.1,(now-prev)/1000);prev=now;
  // 윗줄 · 상태
  $('reps').innerHTML='×'+reps+' <small>반복</small>';$('combo').innerHTML=combo+' <small>COMBO'+(fever?' · FEVER':'')+'</small>';$('combo').style.color=fever?'#ffe066':'';
  const t=tVis(),B=Bs(),resp=playing&&t>=0&&Math.floor(t/(4*B))%2===1;$('pad').classList.toggle('live',resp);
- $('state').textContent=!playing?'▶ 시작 · 언제든 눌러 보기':t<0?'준비…':resp?'✋ 치기 — 들은 리듬 그대로':'👂 듣기 — '+(skin==='bat'?'투수가 외치며 와인드업':skin==='golf'?'앞 덩어리 = 백스윙(길게)':'신호를 듣기');
- $('say').textContent=resp?(skin==='golf'?'누르고… 떼!':'쳐!'):'탭 / F';
+ const ci=playing&&sNow()<0?Math.min(4,Math.ceil(-sNow()/B)):0;
+ $('state').textContent=!playing?'▶ 시작 · 언제든 눌러 보기':ci?'🥁 카운트에 따라 쳐 보세요 · '+ci:t<0?'준비…':resp?'✋ 치기 — 들은 리듬 그대로':'👂 듣기 — '+(skin==='bat'?'투수가 외치며 와인드업':skin==='golf'?'앞 덩어리 = 백스윙(길게)':'신호를 듣기');
+ $('say').textContent=ci?String(ci):resp?(skin==='golf'?'누르고… 떼!':'쳐!'):'탭 / F';
+ $('bFit').textContent=V.autoFit?'🎯 +'+P().A+'ms':'🎯 끔';
  dbg(now);requestAnimationFrame(frame)}
 function repTick(){const e=$('reps');e.animate([{transform:'scale(1.35)',color:'#fff'},{transform:'scale(1)'}],{duration:180,easing:'ease-out'})}
 function showRes(){const tot=cnt.perfect+cnt.good+cnt.bad+cnt.miss||1,acc=(cnt.perfect+cnt.good*.7+cnt.bad*.3)/tot,rk=acc>=.95?'S':acc>=.85?'A':acc>=.7?'B':'C';rankCard(rk)}
@@ -328,25 +364,28 @@ $('calPad').addEventListener('pointerdown',e=>{e.preventDefault();calTap()});$('
 $('calA').onclick=()=>calStart('A');$('calV').onclick=()=>calStart('V');
 // ── 설정 시트
 function sliders(group,el){const box=$(el);box.innerHTML='';for(const [k,s] of Object.entries(SPEC)){if(s[6]!==group)continue;
- const d=document.createElement('div');d.className='sl';d.innerHTML=`<span>${s[5]}</span><input type="range" min="${s[1]}" max="${s[2]}" step="${s[3]}" value="${V[k]}"><b>${V[k]}${s[4]}</b>`;
- const inp=d.querySelector('input');inp.oninput=()=>{V[k]=+inp.value;d.querySelector('b').textContent=V[k]+s[4];save();if(k==='fakeBT')setFake();if(k==='showBand')mkBand();if(k.startsWith('vis'))sheetUI()};box.appendChild(d)}}
+ const d=document.createElement('div');d.className='sl';const sw=s[1]===0&&s[2]===1&&s[3]===1;   // 켬/끔 은 스위치
+ d.innerHTML=sw?`<span>${s[5]}</span><label style="display:flex;align-items:center;gap:6px"><input type="checkbox" ${V[k]?'checked':''} style="width:26px;height:26px">${V[k]?'켬':'끔'}</label><b></b>`:`<span>${s[5]}</span><input type="range" min="${s[1]}" max="${s[2]}" step="${s[3]}" value="${V[k]}"><b>${V[k]}${s[4]}</b>`;
+ const inp=d.querySelector('input');inp.oninput=inp.onchange=()=>{V[k]=sw?(inp.checked?1:0):+inp.value;if(sw)inp.parentNode.lastChild.textContent=V[k]?'켬':'끔';else d.querySelector('b').textContent=V[k]+s[4];save();if(k==='fakeBT')setFake();if(k==='showBand')mkBand();if(k.startsWith('vis'))sheetUI()};box.appendChild(d)}}
 function chips(el,obj,cur,on){const b=$(el);b.innerHTML='';for(const [k,v] of Object.entries(obj)){const x=document.createElement('button');x.textContent=typeof v==='string'?v:v.name;x.className=k===cur?'on':'';x.onclick=()=>{on(k);sheetUI()};b.appendChild(x)}}
-function sheetUI(){chips('profs',PROF,prof,k=>{prof=k;save()});
+function sheetUI(){chips('profs',PROF_DEF,prof,k=>{save();prof=k;V=loadFeel(k);fitBuf=[];setFake();mkBand();save()});
  $('profNote').innerHTML=`지금: <b>${P().name}</b> · 소리 지연 A <b>${P().A}ms</b> · 눈 지연 V <b>${P().Vv}ms</b> · 그림 늦추기 <b>${visDelay()}ms</b> · 효과음 <b>${({instant:'즉시',baked:'박에 박기',both:'박에 박기+즉시 약하게',off:'끔'})[P().sfx]}</b>`;
  chips('skins',SKINS,skin,k=>{skin=k;if(k==='golf')pat='golf';else if(pat==='golf')pat='straight';save()});
  chips('pats',PATS,pat,k=>{pat=k;save();if(playing){stop();start()}});
- chips('sfxm',{instant:'즉시(탭 순간)',baked:'박에 박기(예약)',both:'둘 다(즉시는 40%)',off:'끔'},P().sfx,k=>{P().sfx=k;save()});
- for(const [g,el] of [['dev','sl_dev'],['play','sl_play'],['hs','sl_hs'],['sh','sl_sh'],['pop','sl_pop'],['sfx','sl_sfx'],['vib','sl_vib']])sliders(g,el)}
+ chips('sfxm',{instant:'즉시',baked:'박에 박기',both:'둘 다',off:'끔'},P().sfx,k=>{P().sfx=k;save()});
+ for(const [g,el] of [['basic','sl_basic'],['dev','sl_dev'],['play','sl_play'],['hs','sl_hs'],['sh','sl_sh'],['pop','sl_pop'],['sfx','sl_sfx'],['vib','sl_vib']])sliders(g,el)}
 const EVS={PERFECT:()=>{combo++;feel('perfect')},GOOD:()=>{combo++;feel('good')},BAD:()=>{combo=0;feel('bad')},MISS:()=>{combo=0;fever=0;feel('miss')},'HOLD 성공':()=>{combo++;feel('hold')},
  '콤보 5':()=>{combo=4;EVS.PERFECT()},'FEVER(10)':()=>{combo=9;EVS.PERFECT()},'SUPER(20)':()=>{combo=19;EVS.PERFECT()},'결과 S':()=>{reps=6;rankCard('S')},'결과 C':()=>{reps=6;rankCard('C')}};
 const evb=$('evs');for(const [k,f] of Object.entries(EVS)){const b=document.createElement('button');b.textContent=k;b.onclick=()=>{AC();ac.resume();$('sheet').classList.remove('on');setTimeout(f,250)};evb.appendChild(b)}
 $('bSheet').onclick=()=>{$('sheet').classList.toggle('on');sheetUI()};
-$('bCopy').onclick=()=>{const s=JSON.stringify({V,profiles:PROF,cur:prof,skin,pat},null,0);const o=$('out');o.style.display='block';o.value=s;o.select();try{navigator.clipboard.writeText(s)}catch(e){}};
-$('bReset').onclick=()=>{V=Object.fromEntries(Object.entries(SPEC).map(([k,s])=>[k,s[0]]));PROF=JSON.parse(JSON.stringify(PROF_DEF));save();setFake();mkBand();sheetUI()};
+$('bCopy').onclick=()=>{const s=JSON.stringify({profile:prof,V,skin,pat},null,0);const o=$('out');o.style.display='block';o.value=s;o.select();try{navigator.clipboard.writeText(s)}catch(e){}};
+$('bReset').onclick=()=>{V=base(prof);fitBuf=[];fitLog.unshift('기본값으로');save();setFake();mkBand();sheetUI()};
 // ── 진단: 장치 바뀜 감지(안드로이드 Chrome 에서 오는지 실기기 확인용) · 지연 수치
 const devLog=[];try{navigator.mediaDevices&&navigator.mediaDevices.addEventListener('devicechange',()=>{devLog.unshift(new Date().toLocaleTimeString()+' devicechange');devLog.length=Math.min(devLog.length,4);
  if(ac)devLog.unshift('outputLatency='+Math.round((ac.outputLatency||0)*1000)+'ms');banner('🎧 장치 바뀜?')})}catch(e){}
+$('bFit').onclick=()=>{V.autoFit=V.autoFit?0:1;save()};
+$('bRefit').onclick=()=>{fitBuf=[];fitLog.unshift('다시 맞추기(다음 카운트인으로 새로 잼)');if(!playing)start()};
 let dbgT=0;function dbg(now){if(now-dbgT<500||!$('sheet').classList.contains('on'))return;dbgT=now;const avg=inLat.length?Math.round(inLat.reduce((a,b)=>a+b,0)/inLat.length):'-';
- $('dbg').textContent=`입력→다음 그림 평균 ${avg}ms (≤17 목표)\noutputLatency ${ac?Math.round((ac.outputLatency||0)*1000):'-'}ms · baseLatency ${ac?Math.round((ac.baseLatency||0)*1000):'-'}ms\n진동 API ${'vibrate' in navigator?'있음':'없음'} · devicechange ${navigator.mediaDevices&&'ondevicechange' in navigator.mediaDevices?'있음':'없음'}\n${devLog.join('\n')}`}
+ $('dbg').textContent=`입력→다음 그림 평균 ${avg}ms (≤17 목표)\noutputLatency ${ac?Math.round((ac.outputLatency||0)*1000):'-'}ms · baseLatency ${ac?Math.round((ac.baseLatency||0)*1000):'-'}ms\n진동 API ${'vibrate' in navigator?'있음':'없음'} · devicechange ${navigator.mediaDevices&&'ondevicechange' in navigator.mediaDevices?'있음':'없음'}\n${devLog.join('\n')}\n── 자동 맞춤 [${P().name}] ${V.autoFit?'켬':'끔'} · A=${P().A}ms\ne(최근 ${fitBuf.length}) [${fitBuf.join(',')}]\nm=${Math.round(med(fitBuf))} MAD=${Math.round(med(fitBuf.map(x=>Math.abs(x-med(fitBuf)))))} (따라감: |m|≥max(${FIT.minM}, ${FIT.z}·1.48·MAD/√n) · MAD≤${FIT.maxMad})\n${fitLog.join('\n')}`}
 mkBand();requestAnimationFrame(frame);
 </script></body></html>
