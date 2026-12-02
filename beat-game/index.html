@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>도카도카 비트 시안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b1d2e;--panel:#4a3b52;--panel2:#3a2e42;--edge:#8a6a9a;--gold:#f2c94c;--txt:#fff4e0}
+*{box-sizing:border-box}
+body{margin:0;background:#1d1624;color:var(--txt);font-family:"DotGothic16",system-ui,sans-serif;display:flex;justify-content:center}
+.wrap{width:100%;max-width:720px;padding:12px 16px 24px}
+.frame{position:relative;border:4px solid var(--ink);border-radius:10px;box-shadow:0 0 0 4px var(--edge),0 0 0 8px var(--ink);overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}
+canvas{display:block;width:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+.pnl{position:absolute;background:var(--panel);border:3px solid var(--ink);box-shadow:inset 0 0 0 2px var(--panel2);border-radius:6px;padding:4px 8px}
+#phrase{left:2%;top:3%;min-width:44%}
+#phrase .jp{font-size:clamp(14px,3.6vw,24px);color:var(--gold);letter-spacing:1px}
+#phrase .jp b{color:#fff;text-shadow:0 0 6px #fff8}
+#phrase .ko{font-size:clamp(10px,2.4vw,14px);opacity:.85}
+#reps{right:2%;top:3%;text-align:right;font-size:clamp(18px,5vw,34px);color:#fff}
+#reps small{display:block;font-size:clamp(9px,2vw,12px);opacity:.8}
+.bub{position:absolute;background:#fff4e0;color:var(--ink);border:3px solid var(--ink);border-radius:6px;padding:2px 8px;font-size:clamp(11px,2.8vw,18px);white-space:nowrap;transform:translateX(-50%);display:none}
+.bub:after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-6px;border:6px solid transparent;border-top-color:var(--ink)}
+#bubN{left:72%;top:36%}
+#bubP{left:28%;top:36%}
+#judge{position:absolute;left:28%;top:22%;transform:translateX(-50%);font-size:clamp(14px,4vw,26px);color:#fff;text-shadow:2px 2px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink)}
+#judge{opacity:0}#judge.pop{animation:pop .5s ease-out forwards}
+@keyframes pop{0%{transform:translateX(-50%) scale(1.8);opacity:1}40%{transform:translateX(-50%) scale(1)}100%{transform:translateX(-50%) translateY(-10px) scale(1);opacity:0}}
+#flash{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .15s}
+#score{right:2%;top:27%;text-align:right;font-size:clamp(12px,3vw,18px);color:#fff}
+#score small{display:block;font-size:clamp(9px,2vw,12px);color:var(--gold)}
+#result{position:absolute;inset:0;background:#1d1624e6;display:none;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;text-align:center}
+#result .rank{font-size:clamp(40px,12vw,80px);color:var(--gold);text-shadow:4px 4px 0 var(--ink)}
+#result table{font-size:clamp(11px,2.6vw,15px);border-collapse:collapse}#result td{padding:1px 10px}
+#hint{position:absolute;left:0;right:0;bottom:3%;text-align:center;font-size:clamp(10px,2.4vw,14px);color:#fff;text-shadow:1px 1px 0 var(--ink)}
+/* 박자 줄: 어느 박에 칠지 */
+#lane{position:relative;margin-top:14px;background:var(--panel);border:3px solid var(--ink);box-shadow:inset 0 0 0 2px var(--panel2);border-radius:8px;padding:8px 10px 10px}
+#lmode{font-size:13px;margin-bottom:4px;display:flex;justify-content:space-between}
+#lmode b{color:var(--gold)}
+#lchunks,#lcells{display:grid;grid-template-columns:repeat(var(--P,4),1fr);gap:6px}
+#lchunks b{text-align:center;font-weight:normal;font-size:clamp(13px,3.4vw,20px);color:#fff9;border-bottom:3px solid #fff3;padding-bottom:2px}
+#lchunks b.lit{color:#fff;border-color:var(--gold);text-shadow:0 0 6px #fff8}
+.cell{position:relative;height:56px;background:#0003;border:2px solid var(--ink);border-radius:6px;display:flex;align-items:center;justify-content:center;margin-top:6px}
+.cell .dot{width:22px;height:22px;border-radius:50%;background:#fff2;border:3px solid var(--ink)}
+.cell .ring{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid var(--gold);opacity:0;pointer-events:none}
+.cell.target .dot{background:var(--gold)}
+.cell.now .dot{background:#fff;box-shadow:0 0 10px var(--gold)}
+.cell.heard .dot{background:#9be7ff}
+.cell.perfect .dot{background:#ffe066;box-shadow:0 0 8px #ffe066}.cell.good .dot{background:#9be7ff}.cell.bad .dot{background:#b9a6c9}.cell.miss .dot{background:#ff8a8a}
+#lhead{position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 6px #fff;opacity:.85;display:none}
+#keyhint{margin-top:8px;font-size:13px;text-align:center;opacity:.9}
+kbd{font-family:inherit;display:inline-block;min-width:26px;padding:1px 6px;margin:0 2px;background:#fff4e0;color:var(--ink);border:2px solid var(--ink);border-bottom-width:4px;border-radius:5px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;align-items:center}
+.row span{font-size:13px;opacity:.8;width:52px}
+button{font-family:inherit;font-size:14px;color:var(--txt);background:var(--panel);border:3px solid var(--ink);box-shadow:inset 0 -3px 0 var(--panel2);border-radius:6px;padding:6px 10px;cursor:pointer}
+button.on{background:#7a5a2a;color:#fff;box-shadow:inset 0 -3px 0 #5a3f1a,0 0 0 2px var(--gold)}
+button canvas{width:24px;display:inline-block;vertical-align:middle;margin-right:4px}
+#play{background:#3f7a4a;font-size:16px}
+.note{font-size:12px;opacity:.65;line-height:1.6;margin-top:10px}
+</style></head>
+<body><div class="wrap">
+<div class="frame" id="stage">
+  <canvas id="cv" width="256" height="144"></canvas>
+  <div class="pnl" id="phrase"><div class="jp" id="jp">ありがとうございます</div><div class="ko">고맙습니다</div></div>
+  <div class="pnl" id="reps">×0<small>오늘 반복</small></div>
+  <div class="pnl" id="score">0<small>COMBO 0</small></div>
+  <div id="flash"></div>
+  <div class="bub" id="bubN"></div>
+  <div class="bub" id="bubP">あなたの番!</div>
+  <div id="judge"></div>
+  <div id="result"></div>
+  <div id="hint">▶ 시작 → 할아버지가 보낸 블록이 내 발에 닿을 때 왼손 F (폰은 화면 탭)</div>
+</div>
+<div id="lane">
+  <div id="lmode"><span id="lstate">준비</span><span id="lmsg"></span></div>
+  <div id="lchunks"></div>
+  <div id="lcells" style="position:relative"><div id="lhead"></div></div>
+  <div id="keyhint">왼손 검지 <kbd>F</kbd> &nbsp;·&nbsp; <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd> 아무 키나 · 폰은 화면 탭</div>
+</div>
+<div class="row"><span>테마</span><div id="themes" class="row" style="margin:0"></div></div>
+<div class="row"><span>캐릭터</span><div id="chars" class="row" style="margin:0"></div></div>
+<div class="row"><span>표현</span><div id="songs" class="row" style="margin:0"></div></div>
+<div class="row"><span></span><button id="play">▶ 시작</button></div>
+<p class="note"><a href="../index.html" style="color:inherit">⌂ 메인</a> · 시안 · 그림은 전부 새로 찍은 도트(캐릭터 12×18 격자) · 음원은 우리 레트로(칩튠) 반주판(원어민 발화 속도 그대로) · 판정은 오디오 시각 기준이라 기기 지연 보정 전입니다.</p>
+</div>
+<audio id="au" preload="auto"></audio>
+<script>
+const W=256,H=144,cv=document.getElementById('cv'),g=cv.getContext('2d');
+// ── 곡(표현) 목록. B = 박 길이(초 · 원어민 발화 길이에서 계산), P = 표현 박 수, intro = 카운트인 박 수, cyc = 콜·리스폰스 반복 수
+const SONGS=[
+ {jp:'ありがとうございます',ko:'고맙습니다',src:'chant_chip_114bpm.mp3',B:0.526914,P:4,intro:4,cyc:6,chunks:[['ありがとう',2],['ございます',2]],tag:'114'},
+ {jp:'ありがとうございます',ko:'고맙습니다',src:'chant_chip_149bpm.mp3',B:0.402935,P:4,intro:4,cyc:6,chunks:[['ありがとう',2],['ございます',2]],tag:'149'},
+];
+// ── 캐릭터: 12×18 격자(문자 = 색). 위 2줄은 귀·뿔·리본·모자 자리
+const BODY=[
+"...kkkkkk...","..khhhhhhk..",".khhhhhhhhk.",".khhshhshhk.",".kssssssssk.",".ksessssesk.",
+".kssssssssk.","..kpsssspk..","...kkkkkk...","..kccaacck..",".kcccccccck.",".ksccccccsk.",
+"..kddddddk..","..kddkkddk..","..kbbkkbbk..","..kkk..kkk.."];
+const CH={
+ haru:{name:'하루',sub:'닌자',top:["............","............"],edit:{3:".kaaaaaaaak."},
+   pal:{h:'#3a3a5a',s:'#f3c9a0',e:'#2b1d2e',p:'#f29a9a',c:'#3f5f8f',a:'#d94b4b',d:'#2e3f66',b:'#5a3b2b'}},
+ tama:{name:'타마',sub:'고양이',top:[".kk......kk.",".khk....khk."],edit:{},
+   pal:{h:'#f2a65a',s:'#f9dcb5',e:'#2b1d2e',p:'#f29a9a',c:'#6bb36b',a:'#ffffff',d:'#4a8a4a',b:'#f2a65a'}},
+ yuki:{name:'유키',sub:'무녀',top:["............","....kaak...."],edit:{11:".kwccccccwk."},
+   pal:{h:'#2b2238',s:'#f6d2b5',e:'#2b1d2e',p:'#f29a9a',c:'#ffffff',a:'#d94b4b',d:'#d94b4b',b:'#f0e6d0',w:'#f6d2b5'}},
+ aka:{name:'아카',sub:'꼬마 오니',top:["...y....y...","..kyk..kyk.."],edit:{},
+   pal:{h:'#3b2a22',s:'#ef8a7a',e:'#2b1d2e',p:'#d9473b',c:'#f2c94c',a:'#2b1d2e',d:'#f2c94c',b:'#7a4a2a',y:'#fff1b0'}},
+};
+const NPC={top:["..kkkkkkkk..",".kaaaaaaaak."],edit:{2:".kaaaaaaaak."},
+   pal:{h:'#cfcfcf',s:'#f0c8a0',e:'#2b1d2e',p:'#f2a0a0',c:'#7a5a9a',a:'#8a5a3a',d:'#5a3f7a',b:'#4a3428'}};
+function rows(c){const r=BODY.map((x,i)=>c.edit[i]||x);return c.top.concat(r)}
+function spr(ctx,c,x,y,sc=2){const R=rows(c);ctx.fillStyle='#2b1d2e';
+  R.forEach((row,j)=>{for(let i=0;i<row.length;i++){const ch=row[i];if(ch==='.')continue;
+    ctx.fillStyle=ch==='k'?'#2b1d2e':(c.pal[ch]||'#f0f');ctx.fillRect(x+i*sc,y+j*sc,sc,sc)}})}
+// ── 배경(테마). 낮은 해상도에 픽셀로 그리고 확대한다
+const P=(c,x,y,w=1,h=1)=>{g.fillStyle=c;g.fillRect(x|0,y|0,w,h)};
+function disc(cx,cy,r,c){for(let y=-r;y<=r;y++){const w=Math.floor(Math.sqrt(r*r-y*y));P(c,cx-w,cy+y,2*w+1,1)}}
+function bands(cols,y0,y1){const h=(y1-y0)/cols.length;cols.forEach((c,i)=>{P(c,0,y0+i*h,W,Math.ceil(h)+1);
+  if(i){for(let x=(i%2);x<W;x+=2)P(cols[i-1],x,y0+i*h)}})}
+function tree(x,y,s,cs,trunk){P(trunk,x-2,y,5,s*1.6);P('#2b1d2e',x-3,y,1,s*1.6);
+  disc(x,y-s*.2,s,cs[0]);disc(x-s*.7,y+s*.2,s*.7,cs[0]);disc(x+s*.7,y+s*.1,s*.75,cs[0]);
+  disc(x-s*.2,y-s*.45,s*.65,cs[1]);disc(x+s*.45,y-s*.1,s*.45,cs[1]);disc(x-s*.35,y-s*.7,s*.3,cs[2])}
+function cloud(x,y,s){disc(x,y,s,'#e3eef7');disc(x+s*1.1,y-2,s*1.1,'#e3eef7');disc(x+s*2.2,y,s*.9,'#e3eef7');
+  disc(x,y-1,s-1,'#fff');disc(x+s*1.1,y-3,s*1.1-1,'#fff');disc(x+s*2.2,y-1,s*.9-1,'#fff')}
+let T=0,fx=[];
+const THEMES={
+ forest:{name:'숲길 마을',sub:'낮',draw(){
+   bands(['#7fc8f8','#9fd8fb','#bfe6fd','#dff3ff'],0,96);
+   disc(128,74,24,'#f5c46a');disc(128,74,22,'#ffe9a8');
+   for(let i=0;i<4;i++)cloud(((i*80+T*6)%(W+60))-40,86+(i%2)*4,7);
+   tree(28,58,22,['#4a8f3f','#6db152','#9ad673'],'#6b4a32');tree(222,52,26,['#4a8f3f','#6db152','#9ad673'],'#6b4a32');
+   for(let x=0;x<W;x+=10)disc(x,100,7,x%20?'#4f9a44':'#5aa84c');
+   P('#7cc35b',0,102,W,42);for(let x=0;x<W;x+=6)P('#6db152',x,110+(x%12?0:6),3,1);P('#5a9a47',0,140,W,4)}},
+ shrine:{name:'신사의 노을',sub:'저녁',draw(){
+   bands(['#f07a6a','#ff9e7a','#ffbd8a','#ffdca8'],0,96);
+   disc(150,86,16,'#ffe0a0');disc(150,86,14,'#fff2cc');
+   const R='#d9473b',D='#2b1d2e';P(D,96,42,66,5);P(R,98,43,62,3);P(R,102,52,54,3);P(D,102,55,54,1);
+   P(D,108,47,8,50);P(R,109,47,6,49);P(D,142,47,8,50);P(R,143,47,6,49);
+   tree(24,56,22,['#b5452c','#e2683c','#f6a55a'],'#5a3a2a');tree(232,60,20,['#b5452c','#e2683c','#f6a55a'],'#5a3a2a');
+   [[60,86],[196,86]].forEach(([x,y])=>{P(D,x-5,y,11,3);P('#9a9aa2',x-4,y+1,9,1);P('#8a8a92',x-3,y+3,7,6);P('#ffd27a',x-2,y+4,5,3);P('#7a7a82',x-2,y+9,5,8);P('#6a6a72',x-5,y+17,11,3)});
+   for(let x=0;x<W;x+=10)disc(x,101,6,'#a8813a');
+   P('#d9b58a',0,103,W,41);for(let y=108;y<144;y+=8)for(let x=(y/8%2)*8;x<W;x+=16)P('#c9a274',x,y,14,6);P('#b8915f',0,140,W,4);
+   if(T%3<.04)fx.push({x:Math.random()*W,y:-2,vx:.3,vy:.35,life:400,c:'#f6a55a',leaf:1})}},
+ night:{name:'여름 축제',sub:'밤',draw(){
+   bands(['#141838','#1b1f4b','#252a63','#2f3577'],0,100);
+   for(let i=0;i<40;i++){const x=(i*53)%W,y=(i*29)%70;if(Math.sin(T*3+i)>-.2)P(i%5?'#cfd6ff':'#fff',x,y)}
+   disc(40,24,9,'#fff4c8');disc(44,21,8,'#252a63');
+   [[20,74,'#d94b4b'],[92,70,'#3f7ad9'],[170,72,'#d94b4b'],[234,74,'#e0a030']].forEach(([x,y,c])=>{
+     P('#2b1d2e',x-20,y-2,40,3);for(let i=0;i<38;i+=6)P(i%12?c:'#fff4e0',x-19+i,y+1,6,5);P('#3a2a3a',x-18,y+6,36,24);P('#ffcf6a',x-14,y+10,28,6);P('#2b1d2e',x-18,y+29,36,2)});
+   for(let x=-4;x<W;x+=16){const y=56+Math.round(4*Math.sin(x/40));P('#2b1d2e',x,y-3,1,3);
+     const sw=Math.round(Math.sin(T*2+x)*1);disc(x+sw,y+2,3,'#ff6a3a');P('#ffd27a',x+sw-1,y+1,2,2)}
+   P('#3a3354',0,102,W,42);for(let x=0;x<W;x+=8)P('#453d63',x,104+(x%16?0:20),5,2);P('#2b2440',0,140,W,4)}},
+};
+// ── 상태
+let theme='forest',char='haru',si=0,playing=false,T0=0;
+let notes=[],score=0,combo=0,maxCombo=0,cnt={},hopT=0,hopAmp=0,bonkT=0,npcHop=0,lastCallBeat=-1,shock=[];
+const au=document.getElementById('au'),$=id=>document.getElementById(id);
+const S=()=>SONGS[si];
+let actx=null;
+function sfx(kind){try{actx=actx||new AudioContext();const o=actx.createOscillator(),gn=actx.createGain(),t=actx.currentTime;o.type=kind==='miss'?'sawtooth':'square';
+ const f={perfect:[1319,1976],good:[1175,1175],bad:[220,180],miss:[110,70]}[kind];o.frequency.setValueAtTime(f[0],t);o.frequency.setValueAtTime(f[1],t+.05);
+ gn.gain.setValueAtTime(kind==='miss'?.05:.07,t);gn.gain.exponentialRampToValueAtTime(.001,t+(kind==='perfect'?.16:.1));o.connect(gn).connect(actx.destination);o.start(t);o.stop(t+.18)}catch(e){}}
+// 박자 줄은 표현 박 수(P)에 맞춰 그린다
+function buildLane(){const s=S(),lc=$('lchunks'),ce=$('lcells');$('lane').style.setProperty('--P',s.P);lc.innerHTML='';let b=1;
+ s.chunks.forEach(([tx,n])=>{const e=document.createElement('b');e.style.gridColumn=b+'/'+(b+n);e.textContent=tx;lc.appendChild(e);b+=n});
+ ce.querySelectorAll('.cell').forEach(c=>c.remove());for(let i=0;i<s.P;i++){const c=document.createElement('div');c.className='cell';c.innerHTML='<i class="ring"></i><i class="dot"></i>';ce.insertBefore(c,$('lhead'))}}
+function chunkOf(k){let b=0;for(let i=0;i<S().chunks.length;i++){b+=S().chunks[i][1];if(k<b)return i}return 0}
+function setSong(i){si=i;au.src=S().src;au.load();buildLane();mkSongs()}
+function mkSongs(){const sb=$('songs');sb.innerHTML='';SONGS.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x.jp+' · '+Math.round(60/x.B)+'BPM';b.className=i===si?'on':'';
+ b.onclick=e=>{e.stopPropagation();stop();setSong(i)};sb.appendChild(b)})}
+// ── 선택 버튼
+function mkBtns(){const tb=$('themes');tb.innerHTML='';
+ Object.entries(THEMES).forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t.name+' · '+t.sub;b.className=k===theme?'on':'';
+   b.onclick=e=>{e.stopPropagation();theme=k;fx=[];mkBtns()};tb.appendChild(b)});
+ const cb=$('chars');cb.innerHTML='';
+ Object.entries(CH).forEach(([k,c])=>{const b=document.createElement('button');const m=document.createElement('canvas');m.width=12;m.height=18;
+   spr(m.getContext('2d'),c,0,0,1);b.appendChild(m);b.append(c.name+' · '+c.sub);b.className=k===char?'on':'';
+   b.onclick=e=>{e.stopPropagation();char=k;mkBtns()};cb.appendChild(b)})}
+mkBtns();setSong(0);
+const playBtn=$('play');
+function stop(){au.pause();au.currentTime=0;playing=false;playBtn.textContent='▶ 시작'}
+function start(){const s=S();notes=[];for(let c=0;c<s.cyc;c++)for(let k=0;k<s.P;k++)notes.push({c,k,t:(s.intro+c*2*s.P+s.P+k)*s.B,st:null,jt:0});
+ score=0;combo=0;maxCombo=0;cnt={perfect:0,good:0,bad:0,miss:0};lastCallBeat=-1;$('result').style.display='none';
+ actx=actx||new AudioContext();actx.resume();au.currentTime=0;au.play();playing=true;playBtn.textContent='■ 멈춤'}
+playBtn.onclick=e=>{e.stopPropagation();playing?stop():start()};
+function finish(){if(!playing)return;playing=false;playBtn.textContent='▶ 다시';showResult()}
+au.onended=finish;   // 마지막 음표 2박 뒤에도 끝낸다(ended 이벤트에만 기대지 않음)
+// ── 판정: 아직 판정 안 된 가장 가까운 음표(±200ms)
+const WIN={perfect:.06,good:.12,bad:.2},BASE={perfect:300,good:150,bad:50},AMP={perfect:16,good:11,bad:6,whiff:3};
+const COL={perfect:'#ffe066',good:'#9be7ff',bad:'#c9b6d9',miss:'#ff6a6a'};
+function tap(){if(!playing)return;const t=au.currentTime;let best=null,bd=9;
+ for(const n of notes){if(n.st)continue;const d=Math.abs(t-n.t);if(d<bd){bd=d;best=n}}
+ if(!best||bd>WIN.bad){jump('whiff');const s=S(),w=(t/s.B-s.intro)%(2*s.P);if(t/s.B>=s.intro&&w<s.P-.5)pop('지금은 듣기','#fff',1);return}
+ const j=bd<=WIN.perfect?'perfect':bd<=WIN.good?'good':'bad';judge(best,j,t)}
+function judge(n,j,t){n.st=j;n.jt=t;cnt[j]++;
+ if(j==='miss'){combo=0;bonkT=1;flash('#ff3b3b',.35);pop('MISS',COL.miss);sfx('miss');return}
+ combo++;maxCombo=Math.max(maxCombo,combo);score+=Math.round(BASE[j]*(1+Math.min(combo,40)/40));
+ jump(j);pop(j.toUpperCase()+(combo>1?'  '+combo:''),COL[j]);sfx(j);
+ const PX=71,GY=128,N=j==='perfect'?22:j==='good'?10:5;
+ if(j==='perfect'){flash('#fff',.35);shock.push({x:PX,y:GY-4,r:2,life:1})}
+ for(let i=0;i<N;i++){const a=Math.random()*6.28,v=j==='bad'?.4:1+Math.random()*1.5;
+   fx.push({x:PX,y:GY-4,vx:Math.cos(a)*v,vy:j==='bad'?-.3-Math.random()*.4:Math.sin(a)*v-1.2,life:j==='bad'?30:40,leaf:j==='bad',
+     c:j==='bad'?'#9a8aa8':theme==='night'?['#ff6a3a','#ffd27a','#7cf0ff','#ff8ad8'][i%4]:j==='perfect'?['#fff6a0','#ffe066','#fff'][i%3]:'#9be7ff'})}}
+function jump(j){hopT=1;hopAmp=AMP[j]}
+function pop(txt,col,soft){const e=$('judge');e.textContent=txt;e.style.color=col;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}
+function flash(c,a){const f=$('flash');f.style.transition='none';f.style.background=c;f.style.opacity=a;requestAnimationFrame(()=>{f.style.transition='opacity .25s';f.style.opacity=0})}
+function showResult(){const tot=notes.length,acc=(cnt.perfect+cnt.good*.7+cnt.bad*.3)/tot,rk=acc>=.95?'S':acc>=.85?'A':acc>=.7?'B':'C';
+ const r=$('result');r.innerHTML=`<div class="rank">${rk}</div><div>SCORE ${score.toLocaleString()} · 최대 콤보 ${maxCombo}</div>
+ <table><tr><td style="color:${COL.perfect}">PERFECT</td><td>${cnt.perfect}</td><td style="color:${COL.good}">GOOD</td><td>${cnt.good}</td></tr>
+ <tr><td style="color:${COL.bad}">BAD</td><td>${cnt.bad}</td><td style="color:${COL.miss}">MISS</td><td>${cnt.miss}</td></tr></table>
+ <div>「${S().jp}」 오늘 <b style="color:var(--gold)">${S().cyc*2}번</b> 듣고 쳤어요</div>`;r.style.display='flex'}
+document.getElementById('stage').addEventListener('pointerdown',e=>{if(e.target.closest('#result')){$('result').style.display='none';return}tap()});
+// 왼손 기본 자리(A·S·D·F, 주 키 F). 스페이스도 남겨 둔다(안내에서는 뺌). 누르고 있을 때의 자동 반복은 무시
+const KEYS=new Set(['KeyF','KeyD','KeyS','KeyA','Space']);
+addEventListener('keydown',e=>{if(KEYS.has(e.code)){e.preventDefault();if(!e.repeat)tap()}});
+// ── 블록: 부르는 박에 할아버지가 굴려 보내고, 정확히 P박 뒤(내가 칠 박)에 내 발밑에 닿는다
+const BCOL=['#f29a4a','#5ac8c8','#b98ae0','#7cd67c'],PXc=71,NXc=176,GY=131;
+function block(x,y,c){P('#2b1d2e',x-5,y-10,10,10);P(c,x-4,y-9,8,8);P('#fff6',x-4,y-9,8,2);P('#0002',x-4,y-3,8,2)}
+// ── 그리기
+let prev=performance.now();
+function frame(now){const dtm=(now-prev)/1000;prev=now;T+=dtm;
+ const s=S(),B=s.B,t=playing?au.currentTime:0,nb=t/B-s.intro,inPlay=playing&&nb>=0,w=inPlay?((nb%(2*s.P))+2*s.P)%(2*s.P):-1;
+ const call=inPlay&&w<s.P&&nb<s.cyc*2*s.P, resp=inPlay&&w>=s.P, k=Math.floor(call?w:w-s.P), ph=(t/B)%1;
+ THEMES[theme].draw();
+ const bob=playing?Math.round(2*Math.max(0,1-ph*3)):Math.round(Math.sin(T*3));
+ // 할아버지는 부르는 박마다 블록을 던지며 들썩
+ if(call){const cb=Math.floor(t/B);if(cb!==lastCallBeat){lastCallBeat=cb;npcHop=1}}
+ hopT=Math.max(0,hopT-dtm*3.2);npcHop=Math.max(0,npcHop-dtm*5);bonkT=Math.max(0,bonkT-dtm*2.5);
+ // 자동 MISS: 박이 지나 200ms 가 넘도록 안 친 음표
+ if(playing)for(const n of notes)if(!n.st&&t>n.t+WIN.bad)judge(n,'miss',t);
+ if(playing&&notes.length&&t>notes[notes.length-1].t+2*B)finish();
+ // 블록
+ for(const n of notes){const sp=n.t-s.P*B;if(t<sp)continue;const u=(t-sp)/(s.P*B),c=BCOL[chunkOf(n.k)%4];
+   if(!n.st){if(u>1.6)continue;const x=NXc+(PXc-NXc)*Math.min(u,1.25),y=GY-Math.round(9*Math.abs(Math.sin(Math.PI*Math.min(u,1)*s.P)));block(x,y,c)}
+   else if(n.st==='miss'&&t-n.jt<.35){const d=(t-n.jt)/.35;g.globalAlpha=1-d;block(PXc-6-d*30,GY,c);g.globalAlpha=1}}
+ // 그림자 + 캐릭터(점프 높이 = 판정)
+ const jy=Math.round(Math.sin((1-hopT)*Math.PI)*hopAmp*(hopT>0?1:0)),sx=bonkT>0?Math.round(Math.sin(T*60)*2*bonkT):0;
+ P('#0003',58+Math.round(jy/4),133,26-Math.round(jy/2),3);P('#0003',172,133,26,3);
+ if(bonkT>0){g.globalAlpha=.6+.4*Math.abs(Math.sin(T*30))}
+ spr(g,CH[char],59+sx,96-(jy?0:bob)-jy);g.globalAlpha=1;
+ if(bonkT>.3){P('#ff6a6a',62,88,2,2);P('#ffd27a',72,86,2,2);P('#ff6a6a',80,89,2,2)}
+ spr(g,NPC,173,96-bob-Math.round(npcHop*5));
+ // 효과
+ fx=fx.filter(p=>p.life-->0&&p.y<H);fx.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(!p.leaf)p.vy+=.06;P(p.c,p.x,p.y,2,2)});
+ shock=shock.filter(q=>(q.life-=dtm*3)>0);shock.forEach(q=>{q.r+=dtm*90;g.strokeStyle='rgba(255,240,160,'+q.life+')';g.lineWidth=2;g.beginPath();g.arc(q.x,q.y,q.r,0,6.28);g.stroke()});
+ // HUD
+ const cur=call?chunkOf(k):-1;
+ jp.innerHTML=s.chunks.map((c,i)=>i===cur?'<b>'+c[0]+'</b>':c[0]).join('');document.querySelector('#phrase .ko').textContent=s.ko;
+ bubN.style.display=call?'block':'none';if(call)bubN.textContent=s.chunks[cur][0];
+ bubP.style.display=resp&&k<1?'block':'none';
+ const pos=inPlay?(call?w:w-s.P):0;lhead.style.display=inPlay?'block':'none';lhead.style.left=((pos+.5)/s.P*100)+'%';
+ lstate.innerHTML=!playing?'준비':!inPlay?'<b>준비…</b>':call?'👂 <b>듣기</b> — 할아버지가 블록을 보낸다':'✋ <b>치기</b> — 블록이 발에 닿을 때 <kbd>F</kbd>';
+ lmsg.textContent=call&&k===s.P-1?'다음 차례 →':'';
+ const cyc=Math.floor(nb/(2*s.P)),cn=notes.filter(n=>n.c===(call?cyc:cyc));
+ [...document.querySelectorAll('#lchunks b')].forEach((b,i)=>b.className=(call&&cur===i)||(resp&&chunkOf(k)===i)?'lit':'');
+ [...document.querySelectorAll('.cell')].forEach((c,i)=>{const n=cn.find(x=>x.k===i);let cl='cell';
+   if(resp){cl+=' target';if(n&&n.st)cl+=' '+n.st;else if(i===k&&ph<.25)cl+=' now'}else if(call&&i<=k)cl+=' heard';c.className=cl;
+   const due=n?n.t-t:9,vis=n&&!n.st&&due>=0&&due<=B;const r=c.querySelector('.ring');r.style.opacity=vis?1-due/B*.4:0;r.style.transform='scale('+(vis?1+2.2*due/B:1)+')'});
+ const reps=inPlay?Math.min(s.cyc*2,Math.floor(nb/s.P)):(notes.length&&!playing?s.cyc*2:0);   // 판이 끝나도 그 판의 반복 수를 남긴다
+ $('reps').innerHTML='×'+reps+'<small>오늘 반복</small>';
+ $('score').innerHTML=score.toLocaleString()+'<small>COMBO '+combo+(combo>=5?' ×'+(1+Math.min(combo,40)/40).toFixed(1):'')+'</small>';
+ $('hint').style.display=playing||$('result').style.display==='flex'?'none':'block';
+ requestAnimationFrame(frame)}
+const bubN=$('bubN'),bubP=$('bubP'),lhead=$('lhead'),lstate=$('lstate'),lmsg=$('lmsg'),jp=$('jp');
+requestAnimationFrame(frame);
+</script></body></html>
