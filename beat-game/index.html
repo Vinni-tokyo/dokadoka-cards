@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>도카도카 비트 시안</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -80,6 +81,8 @@ button canvas{width:24px;display:inline-block;vertical-align:middle;margin-right
   <div id="fev">FEVER!</div>
   <div id="result"></div>
   <button id="go">▶ 시작</button>
+  <div class="pnl" id="calask" style="display:none;left:8%;right:8%;top:24%;text-align:center;z-index:6;padding:8px">처음이면 내 기기 소리 지연을 먼저 맞춰요(10초)<br>
+   <button id="ca1" style="margin-top:6px">⏱ 타이밍 맞추기</button> <button id="ca2" style="margin-top:6px">건너뛰기</button></div>
   <div id="hint">▶ 시작 → 할아버지가 보낸 블록이 내 발에 닿을 때 왼손 F (폰은 화면 탭)</div>
 </div>
 <div id="lane">
@@ -88,15 +91,16 @@ button canvas{width:24px;display:inline-block;vertical-align:middle;margin-right
   <div id="lcells" style="position:relative"><div id="lhead"></div></div>
   <div id="keyhint">왼손 검지 <kbd>F</kbd> &nbsp;·&nbsp; <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd> 아무 키나 · 폰은 화면 탭</div>
 </div>
+<div class="row"><span>타이밍</span><button id="calb">⏱ 타이밍 맞추기</button><button id="om">−10</button><b id="ov" style="min-width:64px;text-align:center">0ms</b><button id="op">+10</button></div>
+<p class="note" style="margin-top:0">블루투스 이어폰은 소리가 늦게 나요. 이어폰·스피커를 바꾸면 타이밍을 다시 맞춰 주세요.</p>
 <div class="row"><span>테마</span><div id="themes" class="row" style="margin:0"></div></div>
 <div class="row"><span>캐릭터</span><div id="chars" class="row" style="margin:0"></div></div>
 <div class="row"><span>표현</span><div id="songs" class="row" style="margin:0"></div></div>
 <div class="row"><span></span><button id="play">▶ 시작</button></div>
-<p class="note"><a href="../index.html" style="color:inherit">⌂ 메인</a> · 시안 · 그림은 전부 새로 찍은 도트(캐릭터 12×18 격자) · 음원은 우리 레트로(칩튠) 반주판(원어민 발화 속도 그대로) · 판정은 오디오 시각 기준이라 기기 지연 보정 전입니다.</p>
+<p class="note"><a href="../index.html" style="color:inherit">⌂ 메인</a> · <a href="lab/feel_lab.html" style="color:inherit">🧪 손맛 실험실</a> · 시안 · 그림은 전부 새로 찍은 도트(캐릭터 12×18 격자) · 음원은 우리 레트로(칩튠) 반주판(원어민 발화 속도 그대로) · 판정은 오디오 시계(AudioContext) 기준 + 기기 지연 보정(타이밍 맞추기).</p>
 </div>
-<audio id="au" preload="auto"></audio>
 <!-- 연출(도트 아티스트 dyn.js). 없거나 깨져도 아래 기본 그리기로 돈다 -->
-<script src="dyn.js" onerror=""></script>
+<script src="dyn.js?v=4" onerror=""></script>
 <script>
 const W=256,H=144,cv=document.getElementById('cv'),g=cv.getContext('2d');
 // ── 곡(표현) 목록. B = 박 길이(초 · 원어민 발화 길이에서 계산), P = 표현 박 수, intro = 카운트인 박 수, cyc = 콜·리스폰스 반복 수
@@ -110,7 +114,7 @@ const SONGS=[
 // notes: 8분 칸 위치(pos 0 = 표현 첫 박). 악보가 없는 곡은 정박(0,2,4,..)
 const songNotes=s=>s.notes||Array.from({length:s.P},(_,k)=>({pos:2*k,type:'tap'}));
 // 작곡가 악보(set1/charts.json)가 있으면 곡으로 붙인다. 없으면 기존 곡만. src 는 set1/ 기준(이미 set1/ 로 시작하면 그대로)
-fetch('set1/charts.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(J=>{if(!J)return;
+fetch('set1/charts.json?v=4',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(J=>{if(!J)return;
  Object.entries(J).forEach(([id,e])=>{if(!e||!e.src||!e.B||!e.P||!Array.isArray(e.notes))return;
   SONGS.push({...e,id,src:/^(set1\/|\/|https?:)/.test(e.src)?e.src:'set1/'+e.src,intro:e.intro??4,cyc:e.cyc??6,label:'♪ '+e.jp+' · '+Math.round(60/e.B)+'BPM · 악보'})});
  mkSongs()}).catch(()=>{});
@@ -179,7 +183,19 @@ let theme='forest',char='haru',si=0,playing=false,T0=0;
 let notes=[],score=0,combo=0,maxCombo=0,cnt={},hcnt={ok:0,bad:0,tot:0},hopT=0,hopAmp=0,lastKind='free',bonkT=0,npcHop=0,shock=[];
 let jy=0,vy=0,fever=0,bowT=0;   // 점프 높이(px)·속도: 공중에서 다시 누르면 다시 솟는다
 const GRAV=900;
-const au=document.getElementById('au'),$=id=>document.getElementById(id);
+const $=id=>document.getElementById(id);
+// ── 시계: AudioContext 하나. 곡은 디코드해 BufferSource 로 재생(속도 그대로). songT = 지금 귀에 들리는 곡 위치(출력 지연 뺌)
+//    판정·그림은 tj() = songT − offset(타이밍 맞추기로 잰 나머지 지연: 입력·블루투스 등)
+const actx0=window.AudioContext||window.webkitAudioContext;
+let actx=null,bufs={},srcNode=null,t0=0,lat=0,songEnd=0,ended=false;
+const AC=()=>actx=actx||new actx0();
+const outLat=()=>{const a=AC();return (a.outputLatency||0)+(a.baseLatency||0)};
+function songT(){return actx&&playing?actx.currentTime-t0-lat:0}
+let offset=0;try{const v=localStorage.getItem('dkbeat.offset');if(v!==null&&isFinite(+v))offset=+v}catch(e){}
+const hasOffset=()=>{try{return localStorage.getItem('dkbeat.offset')!==null}catch(e){return calDone}};
+let calDone=false,askedCal=false;
+const tj=()=>songT()-offset/1000;
+function getBuf(src){if(!bufs[src])bufs[src]=fetch(src).then(r=>r.arrayBuffer()).then(a=>new Promise((ok,no)=>AC().decodeAudioData(a,ok,no)));return bufs[src]}
 const S=()=>SONGS[si];
 // ── DYN(연출) 호출: 없거나 예외면 false → 기본 그리기. 그리기 상태는 save/restore 로 격리
 const dynErr={};
@@ -187,7 +203,6 @@ function dyn(name,...a){const D=window.DYN;if(!D||typeof D[name]!=='function')re
  const ctx=a[0]&&a[0].fillRect?a[0]:null;if(ctx)ctx.save();
  try{const r=D[name](...a);return r===undefined?true:r}catch(e){if(!dynErr[name]){dynErr[name]=1;console.warn('DYN.'+name+' 실패 → 기본 그리기',e)}return false}
  finally{if(ctx)ctx.restore()}}
-let actx=null;
 function sfx(kind){try{actx=actx||new AudioContext();const o=actx.createOscillator(),gn=actx.createGain(),t=actx.currentTime;o.type=kind==='miss'?'sawtooth':'square';
  const f={perfect:[1319,1976],good:[1175,1175],bad:[220,180],miss:[110,70],hold:[1568,2093]}[kind];o.frequency.setValueAtTime(f[0],t);o.frequency.setValueAtTime(f[1],t+.05);
  gn.gain.setValueAtTime(kind==='miss'?.05:.07,t);gn.gain.exponentialRampToValueAtTime(.001,t+(kind==='perfect'||kind==='hold'?.16:.1));o.connect(gn).connect(actx.destination);o.start(t);o.stop(t+.18)}catch(e){}}
@@ -200,7 +215,7 @@ function buildLane(){const s=S(),C=2*s.P,lc=$('lchunks'),ce=$('lcells'),NN=songN
  NN.forEach(nt=>{if(nt.type!=='hold')return;const h=document.createElement('div');h.className='hbar';h.dataset.pos=nt.pos;
    h.style.left=((nt.pos+.5)/C*100)+'%';h.style.width=(nt.len/C*100)+'%';ce.insertBefore(h,$('lhead'))})}
 function chunkOf(k){let b=0;for(let i=0;i<S().chunks.length;i++){b+=S().chunks[i][1];if(k<b)return i}return 0}
-function setSong(i){si=i;au.src=S().src;au.load();buildLane();mkSongs()}
+function setSong(i){si=i;getBuf(S().src).catch(()=>{});buildLane();mkSongs()}
 function mkSongs(){const sb=$('songs');sb.innerHTML='';SONGS.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x.label||x.jp+' · '+Math.round(60/x.B)+'BPM';b.className=i===si?'on':'';
  b.onclick=e=>{e.stopPropagation();stop();setSong(i)};sb.appendChild(b)})}
 // ── 선택 버튼
@@ -213,25 +228,27 @@ function mkBtns(){const tb=$('themes');tb.innerHTML='';
    b.onclick=e=>{e.stopPropagation();char=k;mkBtns()};cb.appendChild(b)})}
 mkBtns();setSong(0);
 const playBtn=$('play');
-function stop(){au.pause();au.currentTime=0;playing=false;playBtn.textContent='▶ 시작'}
-function start(){const s=S(),NN=songNotes(s),e=s.B/2;notes=[];
+function stopSrc(){if(srcNode){srcNode.onended=null;try{srcNode.stop()}catch(e){}srcNode=null}}
+function stop(){stopSrc();playing=false;playBtn.textContent='▶ 시작'}
+async function start(){if(cal)return;if(!hasOffset()&&!askedCal){$('calask').style.display='block';return}
+ const s=S(),NN=songNotes(s),e=s.B/2;stopSrc();AC().resume();let buf;try{buf=await getBuf(s.src)}catch(err){pop('음원을 못 불러왔어요','#fff');return}notes=[];
  for(let c=0;c<s.cyc;c++)NN.forEach(nt=>{const t=(s.intro+c*2*s.P+s.P)*s.B+nt.pos*e,hold=nt.type==='hold';
    notes.push({c,pos:nt.pos,type:hold?'hold':'tap',len:hold?nt.len:0,syl:nt.syl,t,te:hold?t+nt.len*e:t,st:null,jt:0,hold:null,src:null,thrown:0})});
  // 음표마다 판정 창: 앞쪽(wE)·뒤쪽(wL) = min(BAD ±200ms, 이웃 음표까지 간격의 절반) → 칸 사이 입력은 더 가까운 음표 몫
  notes.forEach((n,i)=>{n.wE=i?Math.min(WIN.bad,(n.t-notes[i-1].t)/2):WIN.bad;n.wL=i<notes.length-1?Math.min(WIN.bad,(notes[i+1].t-n.t)/2):WIN.bad});
  hcnt={ok:0,bad:0,tot:notes.filter(n=>n.type==='hold').length};
  score=0;combo=0;maxCombo=0;fever=0;cnt={perfect:0,good:0,bad:0,miss:0};$('result').style.display='none';
- actx=actx||new AudioContext();actx.resume();au.currentTime=0;au.play();playing=true;playBtn.textContent='■ 멈춤'}
+ await actx.resume();srcNode=actx.createBufferSource();srcNode.buffer=buf;srcNode.connect(actx.destination);lat=outLat();t0=actx.currentTime+.08;srcNode.start(t0);
+ songEnd=buf.duration;ended=false;srcNode.onended=()=>{ended=true;finish()};playing=true;playBtn.textContent='■ 멈춤'}
 playBtn.onclick=e=>{e.stopPropagation();playing?stop():start()};
 // 무대 안 시작/다시 버튼(폰에서 아래 버튼을 누르면 무대가 밀려나므로). 무대 탭은 언제나 캐릭터 움직임
 const goBtn=$('go');goBtn.addEventListener('pointerdown',e=>e.stopPropagation());goBtn.onclick=e=>{e.stopPropagation();start()};
 function finish(){if(!playing)return;playing=false;bowT=1.6;playBtn.textContent='▶ 다시';showResult()}
-au.onended=finish;   // 마지막 음표 2박 뒤에도 끝낸다(ended 이벤트에만 기대지 않음)
 // ── 판정: 자기 창(wE·wL) 안에 든 미판정 음표 중 가장 가까운 것. GOOD 경계도 그 창을 넘지 않는다. 판정 밖이면 자유 동작(점수·콤보 영향 없음)
 const WIN={perfect:.06,good:.12,bad:.2},BASE={perfect:300,good:150,bad:50},AMP={perfect:16,good:11,bad:6,hold:14};
 const COL={perfect:'#ffe066',good:'#9be7ff',bad:'#c9b6d9',miss:'#ff6a6a',hold:'#9bffb0'};
 const PXc=71,NXc=176,GY=131;
-function tap(src){const t=playing?au.currentTime:null;
+function tap(src){if(cal){calTap();return}const t=playing?tj():null;
  if(t===null){free(null);return}
  let best=null,bd=9,bw=0;for(const n of notes){if(n.st)continue;const d=t-n.t,w=d<0?n.wE:n.wL;if(Math.abs(d)<=w&&Math.abs(d)<bd){bd=Math.abs(d);best=n;bw=w}}
  if(!best){free(t);return}
@@ -257,7 +274,7 @@ function burst(j){const N=j==='perfect'||j==='hold'?22:j==='good'?10:5;
 function endHold(n,t){const d=t-n.te;n.src=null;
  if(Math.abs(d)<=WIN.good){n.hold='ok';hcnt.ok++;score+=100;pop('HOLD!  +100',COL.hold);sfx('hold');jump('hold',AMP.hold);if(!dyn('judge','hold',PXc,GY-4))burst('hold')}
  else{n.hold='bad';hcnt.bad++;pop(d<0?'BAD · 일찍 뗌':'BAD · 늦게 뗌',COL.bad);sfx('bad');dyn('judge','bad',PXc,GY-4)}}
-function release(src){if(!playing)return;const t=au.currentTime;for(const n of notes)if(n.hold==='on'&&n.src===src)endHold(n,t)}
+function release(src){if(!playing)return;const t=tj();for(const n of notes)if(n.hold==='on'&&n.src===src)endHold(n,t)}
 const holding=()=>notes.some(n=>n.hold==='on');
 // 점프: 땅이면 새로 뛰고, 공중이면 그 자리에서 다시 솟는다(연타해도 끊기지 않음)
 function jump(kind,amp){hopT=1;hopAmp=amp;lastKind=kind;vy=Math.max(vy,Math.sqrt(2*GRAV*amp))}
@@ -269,16 +286,37 @@ function showResult(){const tot=notes.length,acc=(cnt.perfect+cnt.good*.7+cnt.ba
  <table><tr><td style="color:${COL.perfect}">PERFECT</td><td>${cnt.perfect}</td><td style="color:${COL.good}">GOOD</td><td>${cnt.good}</td></tr>
  <tr><td style="color:${COL.bad}">BAD</td><td>${cnt.bad}</td><td style="color:${COL.miss}">MISS</td><td>${cnt.miss}</td></tr>
  ${hcnt.tot?`<tr><td style="color:${COL.hold}">HOLD 성공</td><td colspan="3">${hcnt.ok} / ${hcnt.tot}</td></tr>`:''}</table>
+ ${(()=>{const h=notes.filter(n=>n.st&&n.st!=='miss');if(!h.length)return '';const m=Math.round(h.reduce((a,n)=>a+(n.jt-n.t),0)/h.length*1000),b=notes.filter(n=>n.st==='bad'),late=b.filter(n=>n.jt>n.t).length,side=Math.max(late,b.length-late);
+   return `<div style="font-size:clamp(10px,2.4vw,14px)">평균 어긋남 ${m>=0?'+':''}${m}ms(${m>=0?'늦게':'일찍'})${b.length>=3&&side/b.length>=.7?' · <b style="color:var(--gold)">타이밍 맞추기를 다시 해 보세요</b>':''}</div>`})()}
  <div>「${S().jp}」 오늘 <b style="color:var(--gold)">${S().cyc*2}번</b> 듣고 쳤어요</div><button id="again" style="background:#3f7a4a;position:absolute;right:3%;top:5%">▶ 다시</button>`;r.style.display='flex';
  const ag=$('again');ag.addEventListener('pointerdown',e=>e.stopPropagation());ag.onclick=e=>{e.stopPropagation();start()}}
 // 입력: 언제든 캐릭터가 움직인다. hold 는 누른 손(키 코드·포인터 id)을 기억했다가 그 손을 뗄 때 끝낸다
-document.getElementById('stage').addEventListener('pointerdown',e=>{if(e.target.closest('#result')){$('result').style.display='none';return}tap('p'+e.pointerId)});
+document.getElementById('stage').addEventListener('pointerdown',e=>{if(e.target.closest('#calask'))return;if(e.target.closest('#result')){$('result').style.display='none';return}tap('p'+e.pointerId)});
 addEventListener('pointerup',e=>release('p'+e.pointerId));addEventListener('pointercancel',e=>release('p'+e.pointerId));
 // 왼손 기본 자리(A·S·D·F, 주 키 F). 스페이스도 남겨 둔다(안내에서는 뺌). 누르고 있을 때의 자동 반복은 무시
 const KEYS=new Set(['KeyF','KeyD','KeyS','KeyA','Space']);
 addEventListener('keydown',e=>{if(KEYS.has(e.code)){e.preventDefault();if(!e.repeat)tap(e.code)}});
 addEventListener('keyup',e=>{if(KEYS.has(e.code))release(e.code)});
-addEventListener('blur',()=>{if(playing)for(const n of notes)if(n.hold==='on')endHold(n,au.currentTime)});
+addEventListener('blur',()=>{if(playing)for(const n of notes)if(n.hold==='on')endHold(n,tj())});
+// ── 타이밍 맞추기: 100BPM 칩 클릭 12번에 맞춰 탭 → 마지막 8번의 (탭 − 박) 중앙값 = offset(ms). 귀로만 맞춘다(화면 박 표시 없음)
+let cal=null;
+const ovUpd=()=>{$('ov').textContent=(offset>=0?'+':'')+offset+'ms'};
+function saveOffset(){calDone=true;try{localStorage.setItem('dkbeat.offset',String(offset))}catch(e){}ovUpd()}
+function calStart(){$('calask').style.display='none';askedCal=true;stop();$('result').style.display='none';
+ AC().resume().then(()=>{const n=12,iv=.6,st=actx.currentTime+.8;
+  for(let i=0;i<n;i++){const o=actx.createOscillator(),gn=actx.createGain(),t=st+i*iv;o.type='square';o.frequency.value=i%4?1000:1500;
+    gn.gain.setValueAtTime(.12,t);gn.gain.exponentialRampToValueAtTime(.001,t+.04);o.connect(gn).connect(actx.destination);o.start(t);o.stop(t+.05)}
+  cal={st,iv,n,taps:[],lat:outLat()}})}
+function calTap(){jump('free',8);if(!cal.st)return;const h=actx.currentTime-cal.lat,k=Math.round((h-cal.st)/cal.iv);if(k<0||k>=cal.n)return;
+ const d=h-(cal.st+k*cal.iv);if(Math.abs(d)<cal.iv/2)cal.taps.push({k,d})}
+function calFinish(){const a=cal.taps.slice(-8).map(x=>x.d).sort((x,y)=>x-y);cal=null;
+ if(a.length<4){pop('탭이 적어요 · 다시 맞춰 주세요','#fff');return}
+ const med=a.length%2?a[a.length>>1]:(a[a.length/2-1]+a[a.length/2])/2;offset=Math.round(med*1000);saveOffset();pop('보정 '+(offset>=0?'+':'')+offset+'ms','#9bffb0')}
+$('calb').onclick=e=>{e.stopPropagation();calStart()};
+$('ca1').onclick=e=>{e.stopPropagation();calStart()};
+$('ca2').onclick=e=>{e.stopPropagation();askedCal=true;$('calask').style.display='none';start()};
+$('om').onclick=e=>{e.stopPropagation();offset-=10;saveOffset()};$('op').onclick=e=>{e.stopPropagation();offset+=10;saveOffset()};
+ovUpd();
 // ── 블록: 콜 구간의 같은 칸에서 할아버지가 던지고, 정확히 P박 뒤(내가 칠 칸)에 내 발밑에 닿는다
 const BCOL=['#f29a4a','#5ac8c8','#b98ae0','#7cd67c'];
 function block(x,y,c){P('#2b1d2e',x-5,y-10,10,10);P(c,x-4,y-9,8,8);P('#fff6',x-4,y-9,8,2);P('#0002',x-4,y-3,8,2)}
@@ -286,7 +324,7 @@ const xAt=(s,u)=>NXc+(PXc-NXc)*u;
 // ── 그리기
 let prev=performance.now();
 function frame(now){const dtm=Math.min(.1,(now-prev)/1000);prev=now;T+=dtm;
- const s=S(),B=s.B,t=playing?au.currentTime:0,nb=t/B-s.intro,inPlay=playing&&nb>=0,w=inPlay?((nb%(2*s.P))+2*s.P)%(2*s.P):-1;
+ const s=S(),B=s.B,t=playing?tj():0,nb=t/B-s.intro,inPlay=playing&&nb>=0,w=inPlay?((nb%(2*s.P))+2*s.P)%(2*s.P):-1;
  const call=inPlay&&w<s.P&&nb<s.cyc*2*s.P, resp=inPlay&&w>=s.P, k=Math.floor(call?w:w-s.P), ph=((t/B)%1+1)%1;
  const beatPh=playing?ph:(T/0.5)%1,beat=Math.floor(nb);
  // 피버: 콤보 10 이상이면 0→1 로 오른다(MISS 면 judge 에서 0)
@@ -298,6 +336,7 @@ function frame(now){const dtm=Math.min(.1,(now-prev)/1000);prev=now;T+=dtm;
  const bob=playing?Math.round(2*Math.max(0,1-ph*3)):Math.round(Math.sin(T*3));
  hopT=Math.max(0,hopT-dtm*3.2);bowT=Math.max(0,bowT-dtm);npcHop=Math.max(0,npcHop-dtm*5);bonkT=Math.max(0,bonkT-dtm*2.5);
  vy-=GRAV*dtm;jy=Math.max(0,jy+vy*dtm);if(jy===0&&vy<0)vy=0;
+ if(cal&&cal.st&&actx.currentTime>cal.st+(cal.n-1)*cal.iv+.5)calFinish();
  if(playing){
    for(const n of notes){if(!n.thrown&&t>=n.t-s.P*B&&t<n.t){n.thrown=1;npcHop=1}   // 던질 때 할아버지가 들썩
      if(!n.st&&t>n.t+n.wL){judge(n,'miss',t);if(n.type==='hold')n.hold='lost'}     // 자동 MISS
@@ -342,7 +381,7 @@ const hasD=!!window.DYN;
  const C=2*s.P,e8=inPlay?(call?w:w-s.P)*2:0;   // 마디 안 위치(8분 칸 단위 · 연속)
  lhead.style.display=inPlay?'block':'none';lhead.style.left=((e8+.5)/C*100)+'%';
  const cyc=Math.floor(nb/(2*s.P)),cn=notes.filter(n=>n.c===cyc),nx=cn.find(n=>!n.st);
- lstate.innerHTML=!playing?'준비':!inPlay?'<b>준비…</b>':call?'👂 <b>듣기</b> — 할아버지가 블록을 보낸다':
+ lstate.innerHTML=cal?'⏱ <b>타이밍 맞추기</b> — 딸깍 소리에 맞춰 <kbd>F</kbd> / 탭 ('+Math.max(0,Math.min(cal.n,cal.st?Math.floor((actx.currentTime-cal.lat-cal.st)/cal.iv)+1:0))+'/'+cal.n+')':!playing?'준비':!inPlay?'<b>준비…</b>':call?'👂 <b>듣기</b> — 할아버지가 블록을 보낸다':
    (nx&&nx.type==='hold'?'✋ <b>길게</b> — 누르고 있다가 막대 끝에서 떼기':'✋ <b>치기</b> — 블록이 발에 닿을 때 <kbd>F</kbd>');
  lmsg.textContent=call&&k===s.P-1?'다음 차례 →':'';
  [...document.querySelectorAll('#lchunks b')].forEach((b,i)=>b.className=(call&&cur===i)||(resp&&chunkOf(k)===i)?'lit':'');
@@ -354,7 +393,7 @@ const hasD=!!window.DYN;
  const reps=inPlay?Math.min(s.cyc*2,Math.floor(nb/s.P)):(notes.length&&!playing?s.cyc*2:0);   // 판이 끝나도 그 판의 반복 수를 남긴다
  $('reps').innerHTML='×'+reps+'<small>오늘 반복</small>';
  $('score').innerHTML=score.toLocaleString()+'<small>COMBO '+combo+(combo>=5?' ×'+(1+Math.min(combo,40)/40).toFixed(1):'')+(fever>0?' · FEVER':'')+'</small>';
- goBtn.style.display=playing||$('result').style.display==='flex'?'none':'block';goBtn.textContent=notes.length?'▶ 다시':'▶ 시작';
+ goBtn.style.display=playing||cal||$('result').style.display==='flex'?'none':'block';goBtn.textContent=notes.length?'▶ 다시':'▶ 시작';
  $('hint').style.display=playing||$('result').style.display==='flex'?'none':'block';
  requestAnimationFrame(frame)}
 const bubN=$('bubN'),bubP=$('bubP'),lhead=$('lhead'),lstate=$('lstate'),lmsg=$('lmsg'),jp=$('jp');

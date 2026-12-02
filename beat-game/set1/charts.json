@@ -639,5 +639,112 @@
     "err_ms": 57.8
    }
   ]
+ },
+ "ja-sign-return-tray": {
+  "src": "set1/ja-sign-return-tray_B_75bpm.mp3",
+  "B": 0.80399,
+  "P": 8,
+  "intro": 4,
+  "cyc": 3,
+  "chunks": [
+   [
+    "恐れ入りますが",
+    2
+   ],
+   [
+    "食後の食器は",
+    2
+   ],
+   [
+    "返却口まで",
+    2
+   ],
+   [
+    "お持ちください",
+    2
+   ]
+  ],
+  "jp": "恐れ入りますが食後の食器は返却口までお持ちください",
+  "ko": "죄송하지만 식사 후 식기는 반납구까지 가져다주세요 (식당·푸드코트 테이블 안내문)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "お",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 45.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 43.5
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "しょ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "ご",
+    "err_ms": 36.3
+   },
+   {
+    "pos": 8,
+    "type": "tap",
+    "len": 1,
+    "syl": "へ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 9,
+    "type": "tap",
+    "len": 1,
+    "syl": "く",
+    "err_ms": 4.4
+   },
+   {
+    "pos": 10,
+    "type": "tap",
+    "len": 1,
+    "syl": "で",
+    "err_ms": 2.9
+   },
+   {
+    "pos": 12,
+    "type": "tap",
+    "len": 1,
+    "syl": "お",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 13,
+    "type": "tap",
+    "len": 1,
+    "syl": "く",
+    "err_ms": 16.0
+   },
+   {
+    "pos": 14,
+    "type": "tap",
+    "len": 1,
+    "syl": "さ",
+    "err_ms": 8.7
+   }
+  ]
  }
 }

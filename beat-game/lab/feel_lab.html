@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>손맛 실험실</title>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<!-- 도카도카 비트 손맛 실험 페이지 v1 (ux-designer · 12-02) · 게임 본 파일과 분리된 독립 페이지
+     값의 정본은 FEEL_SPEC_v1.md. 여기 기본값 = 명세 기본값. 슬라이더로 바꾼 값은 「값 복사」로 내보낸다. -->
+<style>
+:root{--bg:#1d1624;--ink:#2b1d2e;--panel:#4a3b52;--panel2:#3a2e42;--gold:#f2c94c;--txt:#fff4e0;--mut:#cbb8d6;--cyan:#9be7ff;
+ --perfect:#ffe066;--good:#9be7ff;--bad:#c9b6d9;--miss:#e7a0b4;--hold:#9bffb0}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overscroll-behavior:none}
+body{background:var(--bg);color:var(--txt);font-family:"DotGothic16",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,select{font-family:inherit;font-size:14px;color:var(--txt);background:var(--panel);border:3px solid var(--ink);border-radius:8px;padding:6px 10px;box-shadow:inset 0 -3px 0 var(--panel2)}
+button.on{background:#7a5a2a;box-shadow:inset 0 -3px 0 #5a3f1a,0 0 0 2px var(--gold)}
+#app{height:100vh;height:100dvh;max-width:520px;margin:0 auto;display:flex;flex-direction:column;overflow:hidden;position:relative}
+#top{flex:none;height:48px;display:flex;align-items:center;gap:8px;padding:0 10px}
+#reps{font-size:28px;color:var(--gold)}#reps small{font-size:13px;color:var(--mut)}
+#combo{margin-left:auto;font-size:18px;text-align:right}#combo small{font-size:12px;color:var(--mut)}
+#top button{height:40px}
+#stageW{flex:none;position:relative;overflow:hidden;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+#stage{will-change:transform}
+canvas#cv{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:crisp-edges}
+#band{flex:none;margin:8px 10px 0;display:grid;grid-template-columns:repeat(8,1fr);gap:4px;height:40px}
+#band .c{border-radius:8px;background:#0003;border:1px solid #2b1d2e88;display:flex;align-items:center;justify-content:center;position:relative}
+#band .c.beat{border:3px solid var(--ink)}#band .c i{width:16px;height:16px;border-radius:50%;border:3px solid var(--ink);background:#fff2}
+#band .c.t i{background:var(--gold)}#band .c.h i{background:var(--cyan)}#band .c.now i{background:#fff;box-shadow:0 0 10px var(--gold)}
+#band .c.perfect i{background:var(--perfect)}#band .c.good i{background:var(--good)}#band .c.bad i{background:var(--bad)}#band .c.miss i{background:var(--miss)}
+#band .ring{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;border:3px solid var(--gold);opacity:0;pointer-events:none}
+#state{flex:none;text-align:center;font-size:15px;color:var(--mut);height:22px;margin-top:4px}
+#pad{flex:1;min-height:260px;margin:6px 10px 10px;border-radius:18px;border:3px solid var(--ink);position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;
+ background:repeating-linear-gradient(45deg,#3a2e42 0 10px,#35293d 10px 20px);display:flex;flex-direction:column;align-items:center;justify-content:center}
+#pad.live{border-color:var(--gold);background:repeating-linear-gradient(45deg,#4a3b2a 0 10px,#43352a 10px 20px)}
+#pad.down{filter:brightness(1.25)}#pad.down #padIn{transform:translateY(3px) scale(.98)}
+#padIn{pointer-events:none;text-align:center;transition:transform 40ms}
+#padIn .say{font-size:34px}#padIn .lb{font-size:14px;color:var(--mut);margin-top:6px}
+#padEdge{position:absolute;inset:0;border-radius:15px;pointer-events:none;opacity:0}
+.rip{position:absolute;border-radius:50%;border:4px solid #fff;pointer-events:none;transform:translate(-50%,-50%)}
+#pop{position:absolute;left:50%;top:12%;transform-origin:50% 60%;font-size:40px;white-space:nowrap;pointer-events:none;opacity:0;
+ text-shadow:3px 3px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink)}
+#pop small{display:block;text-align:center;font-size:20px;color:#fff}
+#banner{position:absolute;left:0;right:0;top:30%;text-align:center;font-size:44px;color:var(--perfect);pointer-events:none;opacity:0;
+ text-shadow:3px 3px 0 #d9473b,-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink)}
+#go{position:absolute;bottom:18%;left:50%;transform:translateX(-50%);font-size:22px;padding:10px 26px;background:#3f7a4a;z-index:3}
+/* 설정 시트 */
+#sheet{position:absolute;left:0;right:0;bottom:0;top:48px;background:#1d1624f7;z-index:10;overflow:auto;padding:8px 12px 40px;display:none}
+#sheet.on{display:block}
+#sheet h3{font-size:16px;color:var(--gold);margin:14px 0 4px;font-weight:normal;border-bottom:2px solid var(--panel);padding-bottom:2px}
+.sl{display:grid;grid-template-columns:118px 1fr 62px;gap:6px;align-items:center;font-size:13px;min-height:34px}
+.sl input{width:100%}.sl b{font-weight:normal;text-align:right;color:var(--cyan)}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.note{font-size:12px;color:var(--mut);line-height:1.5;margin:4px 0}
+#dbg{font-family:ui-monospace,monospace;font-size:11px;color:#9bffb0;white-space:pre-wrap;background:#0006;padding:6px;border-radius:6px}
+#cal{position:absolute;inset:48px 0 0 0;z-index:12;background:#1d1624;display:none;flex-direction:column;align-items:center;padding:16px;text-align:center}
+#cal.on{display:flex}#calPad{flex:1;width:100%;margin-top:12px;border-radius:18px;border:3px solid var(--gold);background:#3a2e42;display:flex;align-items:center;justify-content:center;font-size:30px;touch-action:none;position:relative;overflow:hidden}
+#calFlash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#res{position:absolute;inset:48px 0 0 0;z-index:9;background:#1d1624f2;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#res.on{display:flex}#res .big{font-size:64px;color:var(--gold)}#res .rk{font-size:96px;color:var(--gold);width:140px;height:140px;border:6px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;transform:rotate(-12deg);margin:10px}
+</style></head><body>
+<div id="app">
+ <div id="top"><button id="bSheet">⚙ 값</button><span id="reps">×0 <small>반복</small></span><span id="combo">0 <small>COMBO</small></span></div>
+ <div id="stageW"><div id="stage"><canvas id="cv" width="256" height="144"></canvas></div><div id="banner"></div></div>
+ <div id="band"></div>
+ <div id="state">▶ 시작을 누르세요</div>
+ <div id="pad"><div id="padEdge"></div><div id="pop"></div><div id="padIn"><div class="say" id="say">탭 / F</div><div class="lb" id="lb">아무 때나 눌러 손맛을 느껴 보세요</div></div><button id="go">▶ 시작</button></div>
+
+ <div id="sheet">
+  <h3>🎧 장치 · 지연 (이어폰 모드)</h3>
+  <div class="row" id="profs"></div>
+  <div class="note" id="profNote"></div>
+  <div class="row"><button id="calA">🔊 소리로 맞추기</button><button id="calV">👁 눈으로 맞추기</button></div>
+  <div id="sl_dev"></div>
+  <div class="note">소리 지연 A = 소리 박과 내 탭의 차이(판정이 이만큼 기다림) · 눈 지연 V = 화면 번쩍임과 탭의 차이 · 그림 늦추기 = A − V(화면 신호를 소리에 맞춰 늦게 그림). 「가짜 블루투스 지연」은 PC 에서 에어팟 느낌을 흉내 내는 시험용(소리만 늦춤).</div>
+  <h3>🎮 놀이 · 박자</h3>
+  <div class="row" id="skins"></div><div class="row" id="pats"></div>
+  <div id="sl_play"></div>
+  <h3>⏸ 히트스톱 (그림만 멈춤 · 소리·판정 시계는 계속)</h3><div id="sl_hs"></div>
+  <h3>📳 흔들림 · 스쿼시</h3><div id="sl_sh"></div>
+  <h3>💥 판정 팝 · 파티클 · 패드</h3><div id="sl_pop"></div>
+  <h3>🔈 효과음</h3><div class="row" id="sfxm"></div><div id="sl_sfx"></div>
+  <h3>📳 진동 (ms · 0 = 끔)</h3><div id="sl_vib"></div>
+  <h3>▶ 이벤트 미리 보기 (박 없이 효과만)</h3><div class="row" id="evs"></div>
+  <h3>📋 값</h3><div class="row"><button id="bCopy">값 복사(JSON)</button><button id="bReset">기본값으로</button></div>
+  <textarea id="out" style="width:100%;height:70px;display:none;font-size:11px"></textarea>
+  <h3>🔎 진단</h3><div id="dbg"></div>
+ </div>
+ <div id="cal"><div id="calT" style="font-size:20px;color:var(--gold)"></div><div id="calD" class="note" style="font-size:14px"></div><div id="calPad"><div id="calFlash"></div><span id="calN">탭</span></div><button id="calX" style="margin-top:10px">닫기</button></div>
+ <div id="res"></div>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+// ── 기본값 = FEEL_SPEC_v1 표 (key: [기본, 최소, 최대, 간격, 단위, 이름, 묶음])
+const SPEC={
+ fakeBT:[0,0,300,10,'ms','가짜 블루투스 지연','dev'],
+ visAuto:[1,0,1,1,'','그림 늦추기 자동(A−V)','dev'],
+ visManual:[0,-100,300,5,'ms','그림 늦추기 수동','dev'],
+ bpm:[100,70,150,1,'BPM','템포','play'],
+ winP:[60,30,90,5,'ms','PERFECT 창 ±','play'],winG:[120,80,160,5,'ms','GOOD 창 ±','play'],winB:[200,140,260,10,'ms','BAD 창 ±','play'],
+ showBand:[1,0,1,1,'','박 칸 보이기','play'],
+ hsPerfect:[55,0,120,5,'ms','PERFECT','hs'],hsGood:[16,0,60,4,'ms','GOOD','hs'],hsHold:[70,0,140,5,'ms','HOLD 성공','hs'],hsFever:[90,0,200,10,'ms','FEVER 진입','hs'],hsRank:[120,0,250,10,'ms','결과 도장','hs'],
+ shPerfect:[3,0,8,1,'px','PERFECT 흔들림','sh'],shGood:[1,0,4,1,'px','GOOD 흔들림','sh'],shMiss:[0,0,6,1,'px','MISS 흔들림','sh'],shFever:[5,0,10,1,'px','FEVER 흔들림','sh'],
+ shDecay:[160,60,400,10,'ms','흔들림 감쇠(1/e)','sh'],shHz:[28,10,50,1,'Hz','흔들림 빠르기','sh'],
+ sq:[0.22,0,0.4,0.02,'','스쿼시 세기','sh'],sqMs:[45,20,100,5,'ms','눌림 시간','sh'],
+ popScale:[1.7,1,2.5,0.05,'×','팝 시작 크기','pop'],popIn:[90,30,200,10,'ms','팝 줄어듦','pop'],popHold:[260,100,600,20,'ms','팝 머무름','pop'],popOut:[180,80,400,20,'ms','팝 사라짐','pop'],
+ partPerfect:[22,0,60,2,'개','PERFECT 파티클','pop'],partGood:[10,0,40,2,'개','GOOD 파티클','pop'],
+ ripple:[1,0,1,1,'','손가락 물결','pop'],ripMs:[220,100,400,20,'ms','물결 시간','pop'],
+ tailOn:[1,0,1,1,'','꼬리 층(블루투스 성공음)','sfx'],
+ sfxVol:[0.45,0,1,0.05,'','효과음 크기(목소리=1)','sfx'],comboPitch:[1,0,2,1,'반음','콤보 5마다 음 올림','sfx'],tapTick:[0.25,0,1,0.05,'','탭 딸깍 크기','sfx'],
+ vTap:[0,0,30,2,'ms','판정 없는 탭','vib'],vPerfect:[22,0,60,2,'ms','PERFECT','vib'],vGood:[12,0,40,2,'ms','GOOD','vib'],vBad:[6,0,30,2,'ms','BAD','vib'],vMiss:[0,0,40,2,'ms','MISS(자동)','vib'],
+ vHoldPulse:[6,0,20,1,'ms','HOLD 유지 펄스','vib'],vHoldOk:[35,0,80,5,'ms','HOLD 성공','vib'],vFever:[1,0,1,1,'','FEVER 패턴 켬','vib'],
+};
+let V=Object.fromEntries(Object.entries(SPEC).map(([k,s])=>[k,s[0]]));Object.assign(V,LS.get('dkb.lab.V',{}));
+// 장치 프로필: 각각 소리 지연 A · 눈 지연 V · 효과음 방식
+const PROF_DEF={speaker:{name:'📱 폰 스피커',A:40,Vv:20,sfx:'instant'},wired:{name:'🎧 유선',A:30,Vv:20,sfx:'instant'},bt:{name:'🎧 블루투스(에어팟)',A:200,Vv:20,sfx:'baked'}};
+let PROF=Object.assign(JSON.parse(JSON.stringify(PROF_DEF)),LS.get('dkb.lab.prof',{}));
+let prof=LS.get('dkb.lab.cur','bt');
+let skin=LS.get('dkb.lab.skin','bat'),pat=LS.get('dkb.lab.pat','straight');
+const save=()=>{LS.set('dkb.lab.V',V);LS.set('dkb.lab.prof',PROF);LS.set('dkb.lab.cur',prof);LS.set('dkb.lab.skin',skin);LS.set('dkb.lab.pat',pat)};
+const P=()=>PROF[prof];
+const visDelay=()=>V.visAuto?(P().A-P().Vv):V.visManual;   // ms
+// ── 오디오: 모든 소리는 master → (가짜 BT 지연) → 출력
+let ac=null,master,delayN,sfxBus;
+function AC(){if(ac)return ac;ac=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
+ master=ac.createGain();delayN=ac.createDelay(1);sfxBus=ac.createGain();sfxBus.connect(master);master.connect(delayN).connect(ac.destination);setFake();return ac}
+function setFake(){if(delayN)delayN.delayTime.value=V.fakeBT/1000}
+const lat=()=>ac?(ac.outputLatency||0)+(ac.baseLatency||0):0;
+function tone(at,f,dur,vol,type='square',f2,bus){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,at);if(f2)o.frequency.exponentialRampToValueAtTime(f2,at+dur);
+ g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+.003);g.gain.exponentialRampToValueAtTime(.0008,at+dur);o.connect(g).connect(bus||master);o.start(at);o.stop(at+dur+.02)}
+let noiseBuf=null;
+function noise(at,dur,vol,hp=3000,bus){if(!noiseBuf){noiseBuf=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+ const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noiseBuf;f.type='highpass';f.frequency.value=hp;g.gain.setValueAtTime(vol,at);g.gain.exponentialRampToValueAtTime(.0008,at+dur);
+ s.connect(f).connect(g).connect(bus||master);s.start(at);s.stop(at+dur+.02)}
+const semi=n=>Math.pow(2,n/12);
+// 효과음 층(FEEL_SPEC §3). 모두 1kHz 위 · 짧게 · 목소리보다 작게(sfxVol)
+const SFX={
+ tick(at){noise(at,.018,.5*V.tapTick*V.sfxVol,4000,sfxBus)},
+ perfect(at,c){const k=semi(c);tone(at,1319*k,.045,.35*V.sfxVol,'square',0,sfxBus);tone(at+.04,1976*k,.09,.3*V.sfxVol,'square',0,sfxBus);noise(at,.03,.25*V.sfxVol,6000,sfxBus)},
+ good(at,c){tone(at,1175*semi(c),.07,.3*V.sfxVol,'triangle',0,sfxBus)},
+ bad(at){tone(at,392,.06,.22*V.sfxVol,'triangle',330,sfxBus)},
+ miss(at){noise(at,.05,.18*V.sfxVol,800,sfxBus)},             // 부드러운 「퍽」 · 버저 없음
+ hold(at){[1568,1976,2349].forEach((f,i)=>tone(at+i*.045,f,.08,.28*V.sfxVol,'square',0,sfxBus))},
+ fever(at){for(let i=0;i<8;i++)tone(at+i*.025,784*semi(i*2),.05,.22*V.sfxVol,'square',0,sfxBus);noise(at+.2,.25,.3*V.sfxVol,5000,sfxBus)},
+ baked(at,acc){tone(at,acc?1760:1480,.035,.32*V.sfxVol,'square',0,sfxBus);noise(at,.02,.3*V.sfxVol,5000,sfxBus)},   // 곡에 박은 타격음(박 위에 정확히)
+ tail(at,big){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=big?2093:1568;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(.16*V.sfxVol*(big?1.4:1),at+.03);g.gain.exponentialRampToValueAtTime(.0008,at+.35);o.connect(g).connect(sfxBus);o.start(at);o.stop(at+.4);
+   const s=ac.createBufferSource(),f=ac.createBiquadFilter(),n=ac.createGain();noise(at,.001,0);s.buffer=noiseBuf;f.type='bandpass';f.frequency.value=2500;n.gain.setValueAtTime(0,at);n.gain.linearRampToValueAtTime(.12*V.sfxVol*(big?1.5:.6),at+.06);n.gain.exponentialRampToValueAtTime(.0008,at+.4);s.connect(f).connect(n).connect(sfxBus);s.start(at);s.stop(at+.45)},   // 꼬리 층: 날카로운 시작 없음 → 블루투스 지연이 덜 들킴
+ rank(at){tone(at,523,.08,.3*V.sfxVol,'square',0,sfxBus);tone(at+.08,784,.08,.3*V.sfxVol,'square',0,sfxBus);tone(at+.16,1047,.2,.3*V.sfxVol,'square',0,sfxBus);noise(at+.16,.2,.3*V.sfxVol,4000,sfxBus)},
+};
+const sfxMode=()=>P().sfx;   // instant | baked | both | off
+function playNow(name,...a){if(!ac)return;const m=sfxMode();if(m==='off')return;
+ // 블루투스(baked)에서도 타이밍과 무관한 축하음(FEVER·결과)은 즉시 울린다. 판정음은 baked 면 생략(이미 박 위에 울렸음)
+ const timing=['perfect','good','bad','miss','hold','tick'].includes(name);
+ if(timing&&m==='baked'){if(['perfect','good','hold'].includes(name)&&V.tailOn)SFX.tail(ac.currentTime,name!=='good');return}
+ if(timing&&m==='both'&&name!=='hold'){sfxBus.gain.setValueAtTime(.4,ac.currentTime)}else sfxBus.gain.setValueAtTime(1,ac.currentTime);
+ SFX[name](ac.currentTime,...a)}
+// ── 박자: 2마디 순환(마디1 = 콜(상대가 소리로 보여 줌) · 마디2 = 치기). 8분 칸 위치 pos
+const PATS={straight:{name:'정박',notes:[{pos:0},{pos:2},{pos:4},{pos:6}]},
+ off:{name:'엇박(체인지업)',notes:[{pos:0},{pos:1},{pos:2},{pos:4},{pos:7}]},
+ golf:{name:'골프(길게→떼기)',notes:[{pos:0,hold:4},{pos:6}]}};
+const SKINS={bat:'⚾ 야구 타석',golf:'⛳ 골프 스윙',plain:'○ 맨 과녁'};
+let playing=false,t0=0,schedUpTo=0,notes=[],combo=0,maxCombo=0,reps=0,fever=0,cnt={perfect:0,good:0,bad:0,miss:0};
+const Bs=()=>60/V.bpm;
+const sNow=()=>ac?ac.currentTime-t0-lat():0;         // 출력으로 나간 곡 시각(가짜 BT 는 모름 → 보정 A 가 흡수)
+const tJ=()=>sNow()-P().A/1000;                         // 판정 시각
+const tVis=()=>sNow()-visDelay()/1000;                  // 그림 시각(소리가 귀에 닿는 때에 맞춤)
+function mkCycle(c){const B=Bs(),e=B/2,base=c*8*B;
+ for(const n of PATS[pat].notes){const t=base+4*B+n.pos*e;notes.push({c,pos:n.pos,t,te:n.hold?t+n.hold*e:t,hold:n.hold||0,st:null,hs:null,call:base+n.pos*e,off:n.pos%2===1})}}
+function scheduler(){if(!playing)return;const B=Bs(),ahead=ac.currentTime-t0+.2;
+ while(schedUpTo<ahead){const k=Math.round(schedUpTo/(B/2)),at=t0+schedUpTo;   // 8분 단위로 진행
+   const c=Math.floor(k/16);if(!notes.some(n=>n.c===c))mkCycle(c);
+   if(k%2===0){const bi=(k/2)%8;noise(at,bi%4===0?.06:.025,bi%4===0?.35:.15,bi%4===0?1500:7000);if(bi%4===0)tone(at,90,.12,.5,'sine',45)}   // 메트로놈(킥·햇)
+   for(const n of notes){if(n.c!==c)continue;
+     if(Math.abs(n.call-(k*B/2))<1e-4)tone(at,n.off?660:880,(n.hold?n.hold*B/2:B/2)*.8,.42,'square');   // 콜 = 목소리 자리(가장 큼)
+     if(Math.abs(n.t-c*0-(k*B/2))<1e-4&&(sfxMode()==='baked'||sfxMode()==='both'))SFX.baked(at,n.pos===0);
+     if(n.hold&&Math.abs(n.te-(k*B/2))<1e-4&&(sfxMode()==='baked'||sfxMode()==='both'))SFX.baked(at,true)}
+   schedUpTo+=B/2}}
+let schedT=null;
+async function start(){AC();await ac.resume();notes=[];combo=0;maxCombo=0;reps=0;fever=0;cnt={perfect:0,good:0,bad:0,miss:0};
+ t0=ac.currentTime+.3;schedUpTo=0;playing=true;clearInterval(schedT);schedT=setInterval(scheduler,25);scheduler();$('go').style.display='none';$('res').classList.remove('on')}
+function stop(){playing=false;clearInterval(schedT);$('go').style.display='block';$('go').textContent='▶ 다시'}
+// ── 손맛 상태(그림 시계 fxT 는 히트스톱 동안 멈춘다)
+let fxT=0,hsUntil=0,shake={amp:0,t:-9,ax:1,ay:1},sqT=-9,popS=null,parts=[],flights=[],bannerS=null,batter={swing:-9,kind:''};
+function hitstop(ms){if(ms>0)hsUntil=Math.max(hsUntil,performance.now()+ms)}
+function doShake(px,ax=1,ay=1){if(px>0)shake={amp:px,t:performance.now(),ax,ay}}
+function vib(p){try{if(navigator.vibrate&&p&&(p>0||p.length))navigator.vibrate(p)}catch(e){}}
+const COL={perfect:'#ffe066',good:'#9be7ff',bad:'#c9b6d9',miss:'#e7a0b4',hold:'#9bffb0'};
+const WORD={bat:{perfect:'홈런!',good:'안타',bad:'파울',miss:'스트라이크',hold:'홈런!',early:'파울(빨라)',late:'파울(늦어)'},
+ golf:{perfect:'나이스 샷!',good:'온 그린',bad:'벙커',miss:'헛스윙',hold:'나이스 샷!',early:'슬라이스',late:'훅'},
+ plain:{perfect:'PERFECT',good:'GOOD',bad:'BAD',miss:'MISS',hold:'HOLD!',early:'BAD · 일찍',late:'BAD · 늦게'}};
+function pop(kind,word,sub){const e=$('pop');e.style.color=COL[kind];e.style.fontSize={perfect:40,hold:40,good:32,bad:26,miss:24}[kind]+'px';
+ e.innerHTML=word+(sub?'<small>'+sub+'</small>':'');popS={t:fxT}}
+function banner(txt){$('banner').textContent=txt;bannerS={t:fxT}}
+function burst(kind,x,y,n){const c=kind==='perfect'?['#fff6a0','#ffe066','#fff','#ffb84a']:kind==='hold'?['#9bffb0','#fff','#ffe066']:['#9be7ff','#fff'];
+ for(let i=0;i<n*(fever>=2?2:1);i++){const a=-Math.PI*Math.random(),v=1+Math.random()*1.8;parts.push({x,y,vx:Math.cos(a)*v*(kind==='bad'?.3:1),vy:Math.sin(a)*v-1,life:.6,c:c[i%c.length]})}}
+function padEdge(col){const e=$('padEdge');e.style.transition='none';e.style.boxShadow='inset 0 0 0 6px '+col;e.style.opacity=1;requestAnimationFrame(()=>{e.style.transition='opacity 160ms';e.style.opacity=0})}
+// 판정 결과 → 효과 (FEEL_SPEC 표 그대로)
+function feel(kind,opt={}){const w=WORD[skin],cpitch=Math.min(7,Math.floor(combo/5)*V.comboPitch);
+ if(kind==='perfect'){hitstop(V.hsPerfect);doShake(V.shPerfect);burst('perfect',...hitPt(),V.partPerfect);vib(V.vPerfect);playNow('perfect',cpitch)}
+ if(kind==='good'){hitstop(V.hsGood);doShake(V.shGood,0,1);burst('good',...hitPt(),V.partGood);vib(V.vGood);playNow('good',cpitch)}
+ if(kind==='bad'){burst('bad',...hitPt(),4);vib(V.vBad);playNow('bad')}
+ if(kind==='miss'){doShake(V.shMiss,1,0);vib(V.vMiss);playNow('miss')}
+ if(kind==='hold'){hitstop(V.hsHold);doShake(V.shPerfect);burst('hold',...hitPt(),V.partPerfect);vib(V.vHoldOk);playNow('hold')}
+ padEdge(COL[kind]);batter={swing:fxT,kind};
+ if(kind!=='miss'&&kind!=='bad')flights.push({t:fxT,kind});
+ const word=opt.word||w[kind];pop(kind,word,combo>=2&&kind!=='miss'&&kind!=='bad'?combo+' COMBO':'');
+ if(kind!=='miss'&&kind!=='bad')comboStep()}
+function comboStep(){if(combo===5){vib([12,30,12])}
+ if(combo===10){fever=1;banner('FEVER!');hitstop(V.hsFever);doShake(V.shFever);if(V.vFever)vib([30,40,30,40,80]);playNow('fever')}
+ if(combo===20){fever=2;banner('SUPER FEVER!');hitstop(V.hsFever);doShake(V.shFever);if(V.vFever)vib([30,40,30,40,80]);playNow('fever')}}
+const hitPt=()=>skin==='golf'?[96,112]:skin==='bat'?[84,98]:[128,72];
+// ── 입력: 누른 즉시(같은 이벤트 안에서) 패드·물결·스쿼시·진동 → 그다음 판정
+let inLat=[],pendIn=null;
+function press(src,x,y){const now=performance.now();pendIn=now;
+ const pad=$('pad');pad.classList.add('down');if(V.ripple&&x!=null)ripple(x,y);sqT=fxT;
+ if(!playing){vib(V.vTap);playNow('tick');batter={swing:fxT,kind:'free'};return}
+ const t=tJ();let best=null,bd=9;
+ for(const n of notes){if(n.st)continue;const d=t-n.t;if(Math.abs(d)<=V.winB/1000&&Math.abs(d)<bd){bd=Math.abs(d);best=n}}
+ if(!best){vib(V.vTap);playNow('tick');batter={swing:fxT,kind:'free'};return}
+ const k=bd<=V.winP/1000?'perfect':bd<=V.winG/1000?'good':'bad';best.st=k;best.jt=t;cnt[k]++;
+ if(k==='bad'){combo=0;fever=0}else{combo++;maxCombo=Math.max(maxCombo,combo)}
+ if(best.hold&&k!=='bad'){best.hs='on';best.src=src;holdPulse(true);
+   // 골프: 머리는 가볍게(진동 짧게·팝 없음), 점수는 뗄 때
+   vib(V.vGood);padEdge(COL[k]);return}
+ feel(k,{word:k==='bad'?WORD[skin][t<best.t?'early':'late']:null})}
+function release(src){$('pad').classList.remove('down');if(!playing)return;const t=tJ();
+ for(const n of notes)if(n.hs==='on'&&n.src===src){n.hs='done';holdPulse(false);const d=t-n.te;
+   if(Math.abs(d)<=V.winG/1000){combo++;maxCombo=Math.max(maxCombo,combo);feel(Math.abs(d)<=V.winP/1000?'hold':'good')}
+   else{combo=0;fever=0;feel('bad',{word:WORD[skin][d<0?'early':'late']})}}}
+let hpT=null;function holdPulse(on){clearInterval(hpT);if(on&&V.vHoldPulse>0)hpT=setInterval(()=>vib(V.vHoldPulse),Bs()*500)}
+function ripple(x,y){const r=document.createElement('div');r.className='rip';r.style.left=x+'px';r.style.top=y+'px';$('pad').appendChild(r);
+ r.animate([{width:'20px',height:'20px',opacity:.9},{width:'120px',height:'120px',opacity:0}],{duration:V.ripMs,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>r.remove()}
+$('pad').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;e.preventDefault();const r=$('pad').getBoundingClientRect();press('p'+e.pointerId,e.clientX-r.left,e.clientY-r.top)});
+addEventListener('pointerup',e=>release('p'+e.pointerId));addEventListener('pointercancel',e=>release('p'+e.pointerId));
+const KEYS=new Set(['KeyF','KeyD','KeyS','KeyA','Space']);
+addEventListener('keydown',e=>{if(!KEYS.has(e.code)||$('sheet').classList.contains('on'))return;e.preventDefault();if(e.repeat)return;if(cal){calTap();return}const r=$('pad').getBoundingClientRect();press(e.code,r.width/2,r.height*.6)});
+addEventListener('keyup',e=>{if(KEYS.has(e.code))release(e.code)});
+$('go').addEventListener('pointerdown',e=>e.stopPropagation());$('go').onclick=e=>{e.stopPropagation();start()};
+// ── 그리기
+const cv=$('cv'),g=cv.getContext('2d');const R=(c,x,y,w=1,h=1)=>{g.fillStyle=c;g.fillRect(x|0,y|0,w|0,h|0)};
+function bg(){const sky=fever===2?['#ff9ad8','#ffc47a','#fff1a0']:fever?['#7a6af0','#a08af8','#c8b8ff']:['#7fc8f8','#9fd8fb','#cfeeff'];
+ sky.forEach((c,i)=>R(c,0,i*34,256,35));
+ if(skin==='golf'){R('#6fbf55',0,104,256,40);R('#8fdc6a',150,100,106,8);R('#2b1d2e',230,70,1,32);R('#d9473b',231,70,10,6);R('#1d1624',226,103,8,2)}
+ else{R('#c9a274',0,104,256,40);R('#7cc35b',0,104,256,6);R('#e8d8b8',70,108,30,3);R('#fff',176,106,20,2)}}
+function person(x,y,body,sx=1,sy=1,arm=0){const w=12*sx,h=24*sy;g.save();g.translate(x,y);
+ R('#2b1d2e',-w/2-1,-h-1,w+2,h+2);R(body,-w/2,-h*.55,w,h*.55);R('#f3c9a0',-w/2,-h,w,h*.45);R('#2b1d2e',-w/4,-h*.8,2,2);R('#2b1d2e',w/4-2,-h*.8,2,2);
+ if(arm){g.rotate(arm);R('#8a5a3a',0,-h*.6,22,3)}g.restore()}
+function draw(dt){const tv=tVis(),B=Bs();g.setTransform(1,0,0,1,0,0);bg();
+ // 스쿼시: 누름(sqMs) 동안 납작 → 2배 시간 동안 늘었다가 → 원래
+ const q=(fxT-sqT)*1000,m=V.sqMs;let sx=1,sy=1;if(q<m){sx=1+V.sq;sy=1-V.sq}else if(q<3*m){const u=(q-m)/(2*m);sx=1-V.sq*.5*(1-u);sy=1+V.sq*.6*(1-u)}
+ const sw=(fxT-batter.swing);
+ if(skin==='bat'){
+   // 투수: 콜 마디에 와인드업(박마다 들썩)
+   const ph=playing?((tv/B)%1+1)%1:0,callBar=playing&&tv>=0&&Math.floor(tv/(4*B))%2===0;
+   person(200,104,'#3f5f8f',1,1+(callBar?.06*Math.max(0,1-ph*3):0),callBar?-.6:0);
+   // 공: 치기 칸 1박 전(체인지업 = 1.5박 전·느리게 시작) 손을 떠나 박에 홈
+   for(const n of notes){if(n.st&&n.st!=='miss')continue;const tr=n.off?1.5*B:B,u=(tv-(n.t-tr))/tr;if(u<0||u>1.25)continue;
+     const uu=n.off?u*u:u,x=196-(196-84)*uu,y=92-14*Math.sin(Math.PI*Math.min(uu,1))+ (n.off?3*Math.sin(u*20):0);
+     if(n.st==='miss'&&u>1)continue;R('#2b1d2e',x-3,y-3,6,6);R('#fff',x-2,y-2,4,4);R('#d9473b',x-1,y-2,1,4)}
+   const arm=sw<.18?-1.2+sw/.18*2.6:sw<.4?1.4:-.6;person(76,104,'#d94b4b',sx,sy,arm)}
+ else if(skin==='golf'){
+   let arm=.3;const h=notes.find(n=>n.hs==='on');if(h){const p=Math.min(1,Math.max(0,(tJ()-h.t)/(h.te-h.t)));arm=.3-p*2.6;
+     R('#2b1d2e',60,40,8,52);R('#3a2e42',61,41,6,50);const hgt=Math.round(50*p);R(p>.92?'#ffe066':'#9bffb0',61,91-hgt,6,hgt)}   // 백스윙 게이지
+   else if(sw<.4)arm=.3+2.4*Math.min(1,sw/.08);
+   person(90,108,'#3f7a4a',sx,sy,arm);if(!flights.some(f=>fxT-f.t<1.2))R('#fff',96,110,3,3)}
+ else{const c=notes.find(n=>!n.st&&n.t-tv<B&&n.t-tv>-0.1);R('#3a2e42',118,62,20,20);if(c){const r=10+40*Math.max(0,(c.t-tv)/B);g.strokeStyle='#f2c94c';g.lineWidth=2;g.beginPath();g.arc(128,72,r,0,6.28);g.stroke()}
+   person(128,120,'#d94b4b',sx,sy,0)}
+ // 날아가는 공(그림 시계 · 히트스톱이면 멈춤)
+ flights=flights.filter(f=>fxT-f.t<1.4);for(const f of flights){const u=(fxT-f.t);const [x0,y0]=hitPt();
+   const far=f.kind==='perfect'||f.kind==='hold',vx=skin==='golf'?(far?120:90):(far?160:120),vy=far?-150:-60;
+   const x=x0+vx*u,y=y0+vy*u+(far?110:140)*u*u;if(y>130||x>260)continue;const s=Math.max(1,3-Math.round(u*2));R('#fff',x,y,s,s);if(far&&Math.floor(u*30)%2)R('#ffe066',x-vx*.03,y-vy*.03,1,1)}
+ // 파티클
+ parts=parts.filter(p=>(p.life-=dt)>0);for(const p of parts){p.x+=p.vx*dt*60;p.y+=p.vy*dt*60;p.vy+=.08*dt*60;R(p.c,p.x,p.y,2,2)}}
+// 박 칸(사용자 결정 4-2: 어느 박에 칠지 늘 보여 준다)
+function mkBand(){const b=$('band');b.innerHTML='';b.style.display=V.showBand?'grid':'none';
+ for(let i=0;i<8;i++){const c=document.createElement('div');c.className='c'+(i%2?'':' beat');c.innerHTML='<i></i><b class="ring"></b>';b.appendChild(c)}}
+function band(){if(!V.showBand)return;const tv=tVis(),B=Bs(),cyc=Math.floor(tv/(8*B)),w=tv/B-cyc*8,resp=w>=4,cn=notes.filter(n=>n.c===cyc);
+ [...$('band').children].forEach((c,i)=>{const n=cn.find(x=>x.pos===i);let cl='c'+(i%2?'':' beat');
+   if(!n){c.querySelector('i').style.visibility='hidden'}else{c.querySelector('i').style.visibility='visible';if(resp){cl+=' t';if(n.st)cl+=' '+n.st}else if((w*2)>=i)cl+=' h'}
+   c.className=cl;const r=c.querySelector('.ring'),due=n&&resp&&!n.st?n.t-tv:9;r.style.opacity=due>=0&&due<=B?1-due/B*.4:0;r.style.transform='scale('+(1+2.2*Math.max(0,due)/B)+')'})}
+let prev=performance.now();
+function frame(now){const real=Math.min(.1,(now-prev)/1000);prev=now;
+ if(pendIn!=null){inLat.push(now-pendIn);if(inLat.length>20)inLat.shift();pendIn=null}
+ const stopped=now<hsUntil,dt=stopped?0:real;fxT+=dt;
+ // 자동 MISS · 반복 수
+ if(playing){const t=tJ(),B=Bs();
+   for(const n of notes){if(!n.st&&t>n.t+V.winB/1000){n.st='miss';cnt.miss++;combo=0;fever=0;feel('miss')}
+     if(n.hs==='on'&&t>n.te+V.winG/1000){n.hs='done';holdPulse(false);combo=0;fever=0;feel('bad',{word:WORD[skin].late})}}
+   const done=Math.floor((t-8*B)/(8*B))+1;if(done>reps){reps=done;repTick()}
+   if(reps>=6){stop();showRes()}}
+ // 흔들림(그림 시계와 별개 · 실시간 감쇠)
+ const st=$('stage');const sk=(now-shake.t)/1000,ka=shake.amp*Math.exp(-sk*1000/V.shDecay);
+ st.style.transform=ka>.3?`translate(${(Math.sin(sk*V.shHz*6.283)*ka*shake.ax).toFixed(1)}px,${(Math.cos(sk*V.shHz*5.1)*ka*shake.ay).toFixed(1)}px)`:'';
+ draw(dt);band();
+ // 판정 팝 곡선: popScale → 0.92(popIn) → 1.0(+60) → 머무름 → 위로 12px 빠지며 사라짐
+ if(popS){const e=$('pop'),u=(fxT-popS.t)*1000;let s=1,o=1,y=0;
+   if(u<V.popIn)s=V.popScale+(0.92-V.popScale)*(1-Math.pow(1-u/V.popIn,3));else if(u<V.popIn+60)s=.92+.08*(u-V.popIn)/60;
+   else if(u>V.popIn+60+V.popHold){const k=(u-V.popIn-60-V.popHold)/V.popOut;o=1-k;y=-12*k;if(k>=1){o=0;popS=null}}
+   e.style.opacity=o;e.style.transform=`translate(-50%,${y}px) scale(${s.toFixed(3)})`}
+ if(bannerS){const e=$('banner'),u=(fxT-bannerS.t)*1000;const s=u<120?2.4-1.4*u/120:1;e.style.opacity=u<700?1:Math.max(0,1-(u-700)/300);e.style.transform=`scale(${s}) rotate(${u<120?-8+11*u/120:3}deg)`;if(u>1000)bannerS=null}
+ // 윗줄 · 상태
+ $('reps').innerHTML='×'+reps+' <small>반복</small>';$('combo').innerHTML=combo+' <small>COMBO'+(fever?' · FEVER':'')+'</small>';$('combo').style.color=fever?'#ffe066':'';
+ const t=tVis(),B=Bs(),resp=playing&&t>=0&&Math.floor(t/(4*B))%2===1;$('pad').classList.toggle('live',resp);
+ $('state').textContent=!playing?'▶ 시작 · 언제든 눌러 보기':t<0?'준비…':resp?'✋ 치기 — 들은 리듬 그대로':'👂 듣기 — '+(skin==='bat'?'투수가 외치며 와인드업':skin==='golf'?'앞 덩어리 = 백스윙(길게)':'신호를 듣기');
+ $('say').textContent=resp?(skin==='golf'?'누르고… 떼!':'쳐!'):'탭 / F';
+ dbg(now);requestAnimationFrame(frame)}
+function repTick(){const e=$('reps');e.animate([{transform:'scale(1.35)',color:'#fff'},{transform:'scale(1)'}],{duration:180,easing:'ease-out'})}
+function showRes(){const tot=cnt.perfect+cnt.good+cnt.bad+cnt.miss||1,acc=(cnt.perfect+cnt.good*.7+cnt.bad*.3)/tot,rk=acc>=.95?'S':acc>=.85?'A':acc>=.7?'B':'C';rankCard(rk)}
+function rankCard(rk){const r=$('res');r.innerHTML=`<div class="big">×${reps||6}</div><div class="note" style="font-size:15px">이번 판 듣고 쳤어요</div><div class="rk" id="rk">${rk}</div>
+ <div class="note" style="font-size:15px">PERFECT ${cnt.perfect} · GOOD ${cnt.good} · BAD ${cnt.bad} · MISS ${cnt.miss} · 최대 ${maxCombo}</div><button id="again" style="margin-top:14px;font-size:20px;background:#3f7a4a">▶ 한 번 더</button>`;
+ r.classList.add('on');const k=$('rk');k.style.opacity=0;
+ setTimeout(()=>{k.style.opacity=1;k.animate([{transform:'rotate(-12deg) scale(3)',opacity:.3},{transform:'rotate(-12deg) scale(.9)',opacity:1,offset:.7},{transform:'rotate(-12deg) scale(1)'}],{duration:220,easing:'ease-in'})
+   .onfinish=()=>{hitstop(V.hsRank);doShake(rk==='S'?6:4);vib(rk==='C'?10:[25,30,40]);if(ac)SFX.rank(ac.currentTime)}},400);
+ $('again').onclick=()=>{r.classList.remove('on');start()}}
+// ── 보정: 🔊 소리(딸깍 12번 · 화면 표시 없음) / 👁 눈(번쩍 12번 · 소리 없음). 마지막 8번 중앙값
+let cal=null;
+function calStart(kind){AC();ac.resume().then(()=>{stop();$('sheet').classList.remove('on');$('cal').classList.add('on');
+ $('calT').textContent=kind==='A'?'🔊 딸깍 소리에 맞춰 탭':'👁 번쩍임에 맞춰 탭';$('calD').textContent=kind==='A'?'지금 쓰는 이어폰을 낀 채로 · 화면은 안 봐도 돼요':'소리 없음 · 화면이 번쩍일 때';
+ const n=12,iv=.6,st=ac.currentTime+.8;cal={kind,n,iv,st,taps:[]};
+ if(kind==='A')for(let i=0;i<n;i++)tone(st+i*iv,i%4?1000:1500,.04,.5,'square')})}
+function calTap(){if(!cal)return;const h=cal.kind==='A'?ac.currentTime-lat()-cal.st:ac.currentTime-cal.st;const k=Math.round(h/cal.iv);if(k<0||k>=cal.n)return;const d=h-k*cal.iv;if(Math.abs(d)<cal.iv/2)cal.taps.push(d);
+ vib(10);$('calN').textContent=cal.taps.length+'/12'}
+function calTick(){if(!cal)return;const h=ac.currentTime-cal.st,k=Math.floor(h/cal.iv);
+ if(cal.kind==='V'){const ph=h-k*cal.iv;$('calFlash').style.opacity=k>=0&&k<cal.n&&ph<.06?.9:0}
+ if(h>cal.n*cal.iv+.3){const a=cal.taps.slice(-8).sort((x,y)=>x-y);if(a.length>=4){const med=Math.round(a[a.length>>1]*1000);if(cal.kind==='A')P().A=med;else P().Vv=med;save();
+   $('calD').textContent=(cal.kind==='A'?'소리 지연 A = ':'눈 지연 V = ')+med+'ms · 그림 늦추기 = '+visDelay()+'ms'}else $('calD').textContent='탭이 적어요 · 다시';cal=null;sheetUI()}}
+setInterval(calTick,16);
+$('calPad').addEventListener('pointerdown',e=>{e.preventDefault();calTap()});$('calX').onclick=()=>{cal=null;$('cal').classList.remove('on')};
+$('calA').onclick=()=>calStart('A');$('calV').onclick=()=>calStart('V');
+// ── 설정 시트
+function sliders(group,el){const box=$(el);box.innerHTML='';for(const [k,s] of Object.entries(SPEC)){if(s[6]!==group)continue;
+ const d=document.createElement('div');d.className='sl';d.innerHTML=`<span>${s[5]}</span><input type="range" min="${s[1]}" max="${s[2]}" step="${s[3]}" value="${V[k]}"><b>${V[k]}${s[4]}</b>`;
+ const inp=d.querySelector('input');inp.oninput=()=>{V[k]=+inp.value;d.querySelector('b').textContent=V[k]+s[4];save();if(k==='fakeBT')setFake();if(k==='showBand')mkBand();if(k.startsWith('vis'))sheetUI()};box.appendChild(d)}}
+function chips(el,obj,cur,on){const b=$(el);b.innerHTML='';for(const [k,v] of Object.entries(obj)){const x=document.createElement('button');x.textContent=typeof v==='string'?v:v.name;x.className=k===cur?'on':'';x.onclick=()=>{on(k);sheetUI()};b.appendChild(x)}}
+function sheetUI(){chips('profs',PROF,prof,k=>{prof=k;save()});
+ $('profNote').innerHTML=`지금: <b>${P().name}</b> · 소리 지연 A <b>${P().A}ms</b> · 눈 지연 V <b>${P().Vv}ms</b> · 그림 늦추기 <b>${visDelay()}ms</b> · 효과음 <b>${({instant:'즉시',baked:'박에 박기',both:'박에 박기+즉시 약하게',off:'끔'})[P().sfx]}</b>`;
+ chips('skins',SKINS,skin,k=>{skin=k;if(k==='golf')pat='golf';else if(pat==='golf')pat='straight';save()});
+ chips('pats',PATS,pat,k=>{pat=k;save();if(playing){stop();start()}});
+ chips('sfxm',{instant:'즉시(탭 순간)',baked:'박에 박기(예약)',both:'둘 다(즉시는 40%)',off:'끔'},P().sfx,k=>{P().sfx=k;save()});
+ for(const [g,el] of [['dev','sl_dev'],['play','sl_play'],['hs','sl_hs'],['sh','sl_sh'],['pop','sl_pop'],['sfx','sl_sfx'],['vib','sl_vib']])sliders(g,el)}
+const EVS={PERFECT:()=>{combo++;feel('perfect')},GOOD:()=>{combo++;feel('good')},BAD:()=>{combo=0;feel('bad')},MISS:()=>{combo=0;fever=0;feel('miss')},'HOLD 성공':()=>{combo++;feel('hold')},
+ '콤보 5':()=>{combo=4;EVS.PERFECT()},'FEVER(10)':()=>{combo=9;EVS.PERFECT()},'SUPER(20)':()=>{combo=19;EVS.PERFECT()},'결과 S':()=>{reps=6;rankCard('S')},'결과 C':()=>{reps=6;rankCard('C')}};
+const evb=$('evs');for(const [k,f] of Object.entries(EVS)){const b=document.createElement('button');b.textContent=k;b.onclick=()=>{AC();ac.resume();$('sheet').classList.remove('on');setTimeout(f,250)};evb.appendChild(b)}
+$('bSheet').onclick=()=>{$('sheet').classList.toggle('on');sheetUI()};
+$('bCopy').onclick=()=>{const s=JSON.stringify({V,profiles:PROF,cur:prof,skin,pat},null,0);const o=$('out');o.style.display='block';o.value=s;o.select();try{navigator.clipboard.writeText(s)}catch(e){}};
+$('bReset').onclick=()=>{V=Object.fromEntries(Object.entries(SPEC).map(([k,s])=>[k,s[0]]));PROF=JSON.parse(JSON.stringify(PROF_DEF));save();setFake();mkBand();sheetUI()};
+// ── 진단: 장치 바뀜 감지(안드로이드 Chrome 에서 오는지 실기기 확인용) · 지연 수치
+const devLog=[];try{navigator.mediaDevices&&navigator.mediaDevices.addEventListener('devicechange',()=>{devLog.unshift(new Date().toLocaleTimeString()+' devicechange');devLog.length=Math.min(devLog.length,4);
+ if(ac)devLog.unshift('outputLatency='+Math.round((ac.outputLatency||0)*1000)+'ms');banner('🎧 장치 바뀜?')})}catch(e){}
+let dbgT=0;function dbg(now){if(now-dbgT<500||!$('sheet').classList.contains('on'))return;dbgT=now;const avg=inLat.length?Math.round(inLat.reduce((a,b)=>a+b,0)/inLat.length):'-';
+ $('dbg').textContent=`입력→다음 그림 평균 ${avg}ms (≤17 목표)\noutputLatency ${ac?Math.round((ac.outputLatency||0)*1000):'-'}ms · baseLatency ${ac?Math.round((ac.baseLatency||0)*1000):'-'}ms\n진동 API ${'vibrate' in navigator?'있음':'없음'} · devicechange ${navigator.mediaDevices&&'ondevicechange' in navigator.mediaDevices?'있음':'없음'}\n${devLog.join('\n')}`}
+mkBand();requestAnimationFrame(frame);
+</script></body></html>
