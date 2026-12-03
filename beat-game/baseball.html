@@ -51,8 +51,8 @@ kbd{font-family:inherit;display:inline-block;min-width:22px;padding:0 5px;margin
 #top button{width:44px;height:44px;padding:0;font-size:18px}
 #reps{font-size:28px;color:var(--gold);line-height:1;display:inline-block;transform-origin:left center}#reps small{font-size:13px;color:var(--sub)}
 /* [12-03 v9 · BASEBALL_SPEC v1.4 §12 E18] 점수 칸 = 남는 폭 전부 · 숫자 22px 흰 고정폭 + 아래 ⚾ 홈런 수 12px(옛 「⚾ 홈런 N」 자리) */
-#sc{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;border-radius:8px;padding:2px 0;transform-origin:center}
-#scN{font-size:22px;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:1px;white-space:nowrap}#scS{font-size:12px;color:var(--sub);margin-top:3px;white-space:nowrap}
+#sc{flex:1;min-width:0;height:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;border-radius:8px;background:rgba(255,255,255,.07);transform-origin:center}   /* [R9 · G22-b] 옅은 판 · 높이 40 · 아래 줄 「점 · ⚾ N」 */
+#scN{font-size:22px;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:0;white-space:nowrap}#scS{font-size:12px;color:var(--sub);margin-top:2px;white-space:nowrap}
 .spt{position:absolute;z-index:7;pointer-events:none;white-space:nowrap;text-shadow:2px 2px 0 #2b1d2e,-1px -1px 0 #2b1d2e;transform:translate(-50%,-50%);left:0;top:0}
 .ssp{position:absolute;z-index:7;width:8px;height:8px;margin:-4px 0 0 -4px;pointer-events:none}
 #combo{font-size:18px;color:#fff;min-width:64px;text-align:right}#combo small{font-size:12px;color:var(--sub)}
@@ -139,7 +139,7 @@ details summary{cursor:pointer;font-size:15px;padding:8px 0;color:var(--sub)}
 </style></head>
 <body>
 <section class="screen" id="pick">
- <div style="display:flex;gap:14px;font-size:13px;margin:0 0 6px"><a href="../index.html" style="color:inherit;opacity:.8">⌂ 메인</a><a href="index.html?v=9" style="color:inherit;opacity:.8">🥁 비트 모드</a><a href="brush.html?v=1" style="color:inherit;opacity:.8">🖌 먹의 박자</a><a href="lab/feel_lab.html?from=baseball.html" style="color:inherit;opacity:.8">🧪 손맛 실험실</a></div>
+ <div style="display:flex;gap:14px;font-size:13px;margin:0 0 6px"><a href="../index.html" style="color:inherit;opacity:.8">⌂ 메인</a><a href="index.html?v=9a" style="color:inherit;opacity:.8">🥁 비트 모드</a><a href="brush.html?v=1" style="color:inherit;opacity:.8">🖌 먹의 박자</a><a href="lab/feel_lab.html?from=baseball.html" style="color:inherit;opacity:.8">🧪 손맛 실험실</a></div>
  <div class="ttl"><b>⚾ 말의 타석</b><span>오늘 <i id="todayAll">×0</i> 반복</span></div>
  <button id="devchip">⏱ … · 장치 · 다시 ›</button>
  <div id="cats"><button data-c="situation">상황</button><button data-c="story">스토리</button><button data-c="grammar">문법 틀</button><button data-c="topic">주제</button></div>
@@ -148,7 +148,7 @@ details summary{cursor:pointer;font-size:15px;padding:8px 0;color:var(--sub)}
  <div id="pickbar"><button id="art" aria-label="테마">🎨</button><button id="startb" class="go">▶ 시작</button></div>
 </section>
 <section class="screen" id="playv" hidden>
- <div id="top"><button id="menu" aria-label="멈춤">⏸</button><span id="reps">×0 <small>반복</small></span><div id="sc"><span id="scN">0</span><span id="scS">⚾ <b id="hrN" style="font-weight:normal">0</b></span></div><button id="bRefit" aria-label="다시 맞추기">↺</button><span id="combo">0 <small>COMBO</small></span></div>
+ <div id="top"><button id="menu" aria-label="멈춤">⏸</button><span id="reps">×0 <small>반복</small></span><div id="sc"><span id="scN">0</span><span id="scS">점 · ⚾ <b id="hrN" style="font-weight:normal">0</b></span></div><button id="bRefit" aria-label="다시 맞추기">↺</button><span id="combo">0 <small>COMBO</small></span></div>
  <div id="board"><div id="bmean"></div><div id="cells"></div><div id="lamps"></div></div>
  <div id="stagew"><canvas id="dotc" width="130" height="135"></canvas></div>
  <div id="pad" class="call"><div id="pop"></div><div id="popc"></div><div id="say"></div><div id="sayjp"></div><div id="hint"></div><button id="go" class="go">▶ 시작</button></div>
@@ -224,7 +224,7 @@ const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)
 const BBDEF=()=>Object.fromEntries(Object.entries(BBFEEL).map(([k,s])=>[k,s[0]]));
 let BV=Object.assign(BBDEF(),LS.get('dkbeat.bb.feel',{}));const saveBB=()=>LS.set('dkbeat.bb.feel',BV);
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;
-const QS=new URLSearchParams(location.search),DEV=QS.get('dev')==='1',DEVCYC=DEV?+QS.get('cyc')||0:0,VER='bb10';
+const QS=new URLSearchParams(location.search),DEV=QS.get('dev')==='1',DEVCYC=DEV?+QS.get('cyc')||0:0,VER='bb10a';
 // ════════ 곡(표현) ════════
 const SONGS=[];let PH={};const S=()=>SONGS[si];let si=0;
 const getJ=u=>fetch(u+'?v='+VER,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
@@ -238,7 +238,7 @@ let actx=null,master,delayN,sfxBus,schedBus,bufs={},srcNode=null,t0=0,noiseBuf=n
 function AC(){if(actx)return actx;actx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
  master=actx.createGain();delayN=actx.createDelay(1);sfxBus=actx.createGain();sfxBus.connect(master);/* [12-03 리드] 출력 리미터: 효과음 키운 뒤 반주 피크와 겹칠 때 클리핑 방지 · 음악·효과음 같은 경로라 동기 변화 없음 */const lim=actx.createDynamicsCompressor();lim.threshold.value=-3;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.001;lim.release.value=.06;master.connect(delayN).connect(lim).connect(actx.destination);setFake();newSched();
  noiseBuf=actx.createBuffer(1,actx.sampleRate*.6,actx.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
- try{navigator.mediaDevices&&navigator.mediaDevices.addEventListener('devicechange',()=>{dlog('devicechange · outputLatency='+olMs()+'ms');askDevice('🎧 장치가 바뀌었나요? 다시 맞추기 ›')})}catch(e){}
+ try{navigator.mediaDevices&&navigator.mediaDevices.addEventListener('devicechange',()=>{dlog('devicechange · outputLatency='+olMs()+'ms');askDevice('🔊 소리 장치가 바뀌었나요? 다시 맞추기 ›')})}catch(e){}
  return actx}
 // 예약한 소리(휙·박 딱)는 schedBus 로: 멈추면 버스째 끊어 남은 예약이 울리지 않게
 function newSched(){if(schedBus)try{schedBus.disconnect()}catch(e){}schedBus=actx.createGain();schedBus.connect(sfxBus)}
@@ -317,7 +317,7 @@ function sCrack(at,v,bus){const x=bbS('crack',at,v,bus);if(x)onCrack(at);return 
 function sHR(at,b){const x=bbS('hr',at,1,null,V.l2Crack?0:.03);   /* 관문①: 블루투스는 탕(T 예약)과 공명(판정 순간)이 갈라져 두 번째 탕처럼 들림 → 공명 어택 30ms */if(!x)return;const own=b?t0+b.T:-9;x.own=own;hrRing.push(x);const nx=crackAts.filter(c=>c>at+1e-4&&c<x.end&&Math.abs(c-own)>1e-3).sort((a,b)=>a-b)[0];if(nx!=null)cutRing(x,nx)}
 function sCheer(at,v,b){const x=bbS('cheer',at,v);if(!x||!b)return;const s=S(),cs=t0+(s.intro+(b.c+1)*2*s.P)*s.B;
  if(x.end>cs){const a=Math.max(actx.currentTime,cs-.05);x.g.gain.setValueAtTime(1,a);x.g.gain.linearRampToValueAtTime(.25,a+.03);x.duck=cs;SFXLOG.push({name:'duck',at:a,v:.25,end:a+.03,fq:[],ct:actx.currentTime,of:at})}}
-// 판정 묶음(§7-1): 홈런 = 탕(crack) + 공명(hr) + 관중 1 · 안타 = 탕 0.8 + good + 관중 0.4 · 파울 = 틱 · 헛스윙 = 휙 · 안 침 = 미트 · 블루투스는 탕을 T 에 예약(E9 · 예약판 v 0.8)
+// 판정 묶음(§7-1): 홈런 = 탕(crack) + 공명(hr) + 관중 1 · 안타 = 탕 0.8 + good + 관중 0.4 · 파울 = 틱 · 헛스윙 = 휙 · 안 침 = 미트 · 블루투스는 탕을 T 에 예약(E9 · 예약판 v 0.5)
 const sndOK=()=>!!(SFXD&&SFXD.sfx&&SFXD.sfx[SFX_SET]);
 // ════════ 상태 ════════
 let theme=LS.get('dkbeat.bb.theme','day');
@@ -365,7 +365,10 @@ function mkSongs(){const sb=$('songs');sb.innerHTML='';pickTabs();const x=S(),ok
   const op=openG.has(k);h.className='sgrp';h.setAttribute('aria-expanded',op);h.innerHTML='<span class="ar">'+(op?'▼':'▶')+'</span><span class="t">'+esc(x0.title_ko||'일상 중급')+(x0.set_type==='story'&&op?' <small>· 순서대로 이어지는 이야기</small>':'')+'</span><small>'+L.length+'곡</small>';h.onclick=()=>{op?openG.delete(k):openG.add(k);const y=sb.scrollTop;mkSongs.kept=1;mkSongs();sb.scrollTop=y;mkSongs.kept=0};sb.appendChild(h);
   if(op)for(const i of L)sb.appendChild(card(SONGS[i],i))}
  const on=sb.querySelector('.scard.on');if(on&&!mkSongs.kept)on.scrollIntoView({block:'nearest'})}
-function startLbl(){if(!S())return;if($('startb').disabled){$('startb').textContent='고를 곡이 없어요';return}$('startb').textContent='▶ 시작 · '+[...info(S()).ko].slice(0,6).join('')}
+function startLbl(){if(!S())return;const b=$('startb');if(b.disabled){b.textContent='고를 곡이 없어요';return}fitLbl(b,'▶ 시작',info(S()).ko)}
+// [R9 · G23] 곡 뜻을 어절 단위로 버튼 폭만큼 · 잘렸으면 「…」 · 첫 어절도 안 들어가면 「▶ 시작」만
+function fitLbl(b,head,ko){const w=String(ko||'').trim().split(/\s+/).filter(Boolean);b.textContent=head+(w.length?' · '+w.join(' '):'');if(!b.clientWidth||b.scrollWidth<=b.clientWidth)return;
+ for(let k=w.length-1;k>=1;k--){const t=w.slice(0,k).join(' ');b.textContent=head+' · '+t+(/(…|\.\.\.)$/.test(t)?'':'…');if(b.scrollWidth<=b.clientWidth)return}b.textContent=head}
 const sgn=v=>(v<0?'−':'+')+Math.abs(v);
 function devChip(){$('devchip').textContent=`⏱ ${V.autoFit?'🎯 ':''}${sgn(V.A)}ms · ${PROF_DEF[prof].short} 모드 · 다시 ›`}
 function pickUI(){$('todayAll').textContent='×'+today();devChip();mkSongs();startLbl()}
@@ -389,7 +392,7 @@ async function start(){if(cal)return;
  if(!LS.has('dkbeat.feel.'+prof)&&!askedCal){openCal('A',true);return}   // 이 장치를 처음 쓰면 🔊 맞추기
  const s=S();stopSong();AC();let buf;try{await actx.resume();buf=await getBuf(s)}catch(err){banner('음원을 못 불러왔어요');return}
  build();ciTaps=[];freeTs=[];ciDone=false;ciWeak=false;hadA=!!V.Asrc;missWatchEnd();$('result').classList.remove('on');curChunk=-1;
- setTimeout(()=>{if(!playing)return;const ol=olMs();if(ol<10)return;if(V.lastOL!=null&&V.lastOL>=10&&Math.abs(ol-V.lastOL)>50)askDevice('🎧 이어폰이 바뀌었나요? 다시 맞추기 ›');V.lastOL=ol;saveFeel()},1000);
+ setTimeout(()=>{if(!playing)return;const ol=olMs();if(ol<10)return;if(V.lastOL!=null&&V.lastOL>=10&&Math.abs(ol-V.lastOL)>50)askDevice('🔊 소리 장치가 바뀌었나요? 다시 맞추기 ›');V.lastOL=ol;saveFeel()},1000);
  srcNode=actx.createBufferSource();srcNode.buffer=buf;srcNode.connect(songGain());latP=lat();t0=actx.currentTime+.08;srcNode.start(t0);
  srcNode.onended=()=>{if(!paused)finish()};playing=true;paused=false;self.dkWake&&dkWake(1)}
 function pauseSong(){if(!playing||paused)return;pauseAt=sNow();paused=true;self.dkWake&&dkWake(0);if(srcNode){srcNode.onended=null;try{srcNode.stop()}catch(e){}srcNode=null}
@@ -492,6 +495,8 @@ function pop(kind,word,sub){const e=$('pop'),c=$('popc');e.textContent=word;e.st
  e.animate([{transform:`scale(${big}) rotate(${rot}deg)`,opacity:1},{transform:`scale(${big}) rotate(${rot}deg)`,opacity:1,offset:hs/tot},{transform:'scale(.82)',opacity:1,offset:(hs+80)/tot},{transform:'scale(1)',opacity:1,offset:(hs+140)/tot},{transform:'scale(1)',opacity:1,offset:(hs+400)/tot},{transform:'translateY(-12px)',opacity:0}],{duration:tot,fill:'forwards'});
  c.textContent=sub;c.getAnimations().forEach(a=>a.cancel());if(sub)c.animate([{opacity:1},{opacity:1,offset:.7},{opacity:0}],{duration:tot,fill:'forwards'})}
 let banT=null;function banner(txt,fn){const b=$('banner');b.textContent=txt;b.style.display='block';b.onclick=()=>{b.style.display='none';fn&&fn()};clearTimeout(banT);banT=setTimeout(()=>b.style.display='none',6000)}
+// [R9 · G24] 소리 맞추기 안내는 지금 장치 프로필로
+const CALD={speaker:'폰 스피커 소리를 들으며 · 화면은 안 봐도 돼요',wired:'유선 이어폰을 낀 채로 · 화면은 안 봐도 돼요',bt:'블루투스 이어폰을 낀 채로 · 화면은 안 봐도 돼요'};
 let calAfter=false;function askDevice(txt){banner(txt,()=>{if(playing&&!paused){calAfter=true;banner('판이 끝나면 맞추기를 열게요')}else openCal('A',false)})}
 // 입력 연결: 무대 + 패드(탭 영역 76%) · 키 A·S·D·F·스페이스 · 자동 반복 무시
 function downOn(e){if(e.target.closest('button'))return;e.preventDefault();press('p'+e.pointerId)}
@@ -508,7 +513,7 @@ $('toPick').onclick=()=>showPick();
 let cal=null,askedCal=false,calDone=null;
 function openCal(kind,thenStart){AC();actx.resume().then(()=>{if(playing)pauseSong();$('sheet').classList.remove('on');$('cal').classList.add('on');
  $('calT').textContent=kind==='A'?'🔊 딸깍 소리에 맞춰 탭':'👁 번쩍임에 맞춰 탭';
- $('calD').textContent=kind==='A'?'지금 쓰는 이어폰을 낀 채로 · 화면은 안 봐도 돼요':'소리 없음 · 화면이 번쩍일 때';
+ $('calD').textContent=kind==='A'?CALD[prof]||CALD.bt:'소리 없음 · 화면이 번쩍일 때';
  $('calRes').innerHTML=prof==='bt'&&kind==='A'?'<span class="sub">블루투스는 150~250ms 늦게 들리는 게 보통이에요</span>':'';
  $('calDots').innerHTML='<i></i>'.repeat(12);$('calSay').textContent='여기를 탭';
  const n=12,iv=.6,st=actx.currentTime+.8;cal={kind,n,iv,st,taps:[],then:thenStart,lat:lat()};
@@ -520,7 +525,7 @@ function calTick(){if(!cal)return;const h=actx.currentTime-cal.st,k=Math.floor(h
  if(cal.kind==='V'){const ph=h-k*cal.iv;$('calPad').style.background=k>=0&&k<cal.n&&ph<.06?'#fff':''}
  if(h>cal.n*cal.iv+.3){const a=cal.taps.slice(-8).sort((x,y)=>x-y),c=cal;cal=null;$('calPad').style.background='';
    if(a.length>=4){const m=Math.round(med(a)*1000);if(c.kind==='A'){V.A=Math.max(FIT.lo,Math.min(FIT.hi,m));V.Asrc='cal'}else V.Vv=m;saveFeel();askedCal=true;
-     $('calRes').innerHTML=c.kind==='A'?`<b>이 ${prof==='speaker'?'스피커는':'이어폰은'} ${m>=0?(m/1000).toFixed(2)+'초 늦게 들려요':'시계보다 '+(-m/1000).toFixed(2)+'초 빨리 들려요(브라우저 보고 보정)'}</b>`:`<b>눈 지연 ${m}ms</b>`;
+     $('calRes').innerHTML=c.kind==='A'?`<b>이 ${prof==='speaker'?'스피커는':'이어폰은'} ${m>=0?(m/1000).toFixed(2)+'초 늦게 들려요':'시계보다 '+(-m/1000).toFixed(2)+'초 빨리 들려요(브라우저 보고 보정)'}</b>${prof==='bt'&&m>=0?'<br><span class="sub">블루투스는 150~250ms가 보통</span>':''}`:`<b>눈 지연 ${m}ms</b>`;
      $('calSay').textContent=c.then?'▶ 탭하면 시작':'✓ 저장했어요 · 탭하면 닫기';calDone=c}
    else{$('calRes').innerHTML='<b style="color:#e7a0b4">탭이 적어요 · 다시 맞춰 주세요</b>';$('calSay').textContent='탭하면 다시';calDone={retry:c}}
    devChip()}}
@@ -552,33 +557,48 @@ let dbgT=0;function dbg(now){if(now-dbgT<500||!$('sheet').classList.contains('on
 // ════════ [12-03 v9 · BASEBALL_SPEC v1.4 §12 E19·E20·E23] 점수 팝 → 불씨 → 점수 칸 도착 · 롤업(score_lab.html hit()·arrive() 와 같은 식) ════════
 // 점수 그림은 사건(판정) 시각에 묶인 움직임: 시작 = 판정 프레임 · 흐름 = 실제 시각(performance.now) · 박 들썩임 없음
 const RED=matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]reduce=1/.test(location.search);
-const SCV={hold:80,fly:300,roll:300,popIn:60,size:{perfect:30,good:24,bad:18},col:{perfect:'#f2c94c',good:'#9be7ff',bad:'#c9a0dc'},punch:1.18,punchMs:120,glowMs:240};
+const SCV={hold:80,fly:300,roll:300,popIn:60,size:{perfect:30,good:24,bad:18},col:{perfect:'#f2c94c',good:'#9be7ff',bad:'#c9a0dc'},punch:1.18,punchMs:120,glowMs:240,merge:400,reIn:80,reFrom:1.25,flyFast:200};
 const fmtN=n=>Math.round(n).toLocaleString('en-US');
 const eOut=t=>1-Math.pow(1-t,3),eIn=t=>t*t*t,eBack=t=>{const c=1.70158*1.5;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
-let scPops=[];const SCLOG=[];   // SCLOG: 시험용 {k,p,t(판정 now),arr}
-function scoreReset(){scArr=scShown=scHr=hrRun=0;scRoll=null;cancelAnimationFrame(rollRaf);rollRaf=0;scPops.forEach(e=>{e.remove();(e.sp||[]).forEach(d=>d.remove())});scPops=[];$('scN').textContent='0';$('hrN').textContent='0';$('sc').getAnimations().forEach(a=>a.cancel())}
-function scorePop(j,p){if(!p)return;const pv=$('playv'),t0p=performance.now(),hs=Math.max(0,hsUntil-t0p),hold=hs+SCV.hold,run=hrRun,glow=j==='perfect'||combo%10===0,isHR=j==='perfect';
+let scPops=[];const SCLOG=[];   // SCLOG: 시험용 {k,p(보인 값),add(도착 때 더함),n(합친 수),t(판정 now),arr}
+const SCRK=['bad','good','perfect'],SCB='rgba(255,255,255,.07)';
+function scoreReset(){scArr=scShown=scHr=hrRun=0;scRoll=null;cancelAnimationFrame(rollRaf);rollRaf=0;scPops.forEach(e=>{e.remove();(e.sp||[]).forEach(d=>d.remove())});scPops=[];scFit.k=-1;setScN(0);$('hrN').textContent='0';$('sc').getAnimations().forEach(a=>a.cancel())}
+// [R9 · G22-a] 팝 합치기(비트 모드와 같은 함수): 앞 팝이 출발 전 + 사슬 첫 판정 400ms 안이면 합침 · 넘으면 앞 팝 바로 출발(200ms ease-out) · 공 간격 ≥ 950ms 라 야구에선 저절로 동작하지 않음
+function scorePop(j,p){if(!p)return;const pv=$('playv'),t0p=performance.now(),hs=Math.max(0,hsUntil-t0p),hold=hs+SCV.hold,run=hrRun;let glow=j==='perfect'||(j==='good'&&combo%10===0);
+ let disp=p,add=p,rk=SCRK.indexOf(j),n=1,hr=j==='perfect'?1:0,chain0=t0p,re=false;const pq=scPops[scPops.length-1];
+ if(pq&&!RED&&!pq.fast&&t0p>=pq.flyAt&&(t0p-pq.flyAt)/pq.flyMs<.5){pq.flyAt=t0p-1000/60;pq.flyMs=SCV.flyFast;pq.fast=1}   /* 막 출발한 앞 팝(t³ 라 아직 제자리 근처)도 바로 출발로 바꿈 */
+ if(pq&&RED&&pq.isConnected&&t0p-pq.chain0>SCV.merge){pq.remove();((pq.sp)||[]).forEach(d=>d.remove());scPops=scPops.filter(x=>x!==pq)}   /* 줄이기: 사슬이 끝난 앞 팝(이미 도착 · 사라지는 중)은 새 팝 자리에서 바로 치움 */
+ if(pq&&pq.isConnected&&(RED?t0p-pq.t0p<450:t0p<pq.flyAt)){
+  if(t0p-pq.chain0<=SCV.merge){re=true;disp+=pq.disp;if(!RED){add+=pq.add;hr+=pq.hr}rk=Math.max(rk,pq.rk);n+=pq.n;chain0=pq.chain0;glow=glow||pq.glow;pq.L.merged=1;pq.remove();(pq.sp||[]).forEach(d=>d.remove());scPops=scPops.filter(x=>x!==pq)}
+  else if(!RED){pq.flyAt=t0p-1000/60;pq.flyMs=SCV.flyFast;pq.fast=1}}   /* 한 프레임 앞선 출발(비트 모드와 같음) */
  const C=toScr(CP()),sx=C.x+40,sy=C.y-80,pr=pv.getBoundingClientRect(),scR=$('sc').getBoundingClientRect(),tx=scR.left-pr.left+scR.width/2,ty=scR.top-pr.top+12;
- const e=document.createElement('div');e.className='spt';e.textContent='+'+fmtN(p);e.style.color=SCV.col[j];e.style.fontSize=SCV.size[j]+'px';e.style.left=sx+'px';e.style.top=sy+'px';
- e.style.transform='translate(-50%,-50%) scale(.4)';pv.appendChild(e);scPops.push(e);const L={k:j,p,t:t0p,arr:null};SCLOG.push(L);let trail=[];
+ const e=document.createElement('div');e.className='spt';e.textContent='+'+fmtN(disp);e.style.color=SCV.col[j];e.style.fontSize=SCV.size[SCRK[rk]]+'px';e.style.left=sx+'px';e.style.top=sy+'px';
+ const inMs=re?SCV.reIn:SCV.popIn,isHR=rk===2;Object.assign(e,{t0p,chain0,disp,add,hr,rk,n,glow,flyAt:t0p+inMs+hold,flyMs:SCV.fly,fast:0});
+ e.style.transform=`translate(-50%,-50%) scale(${re&&!RED?SCV.reFrom:RED?1:.4})`;pv.appendChild(e);scPops.push(e);const L={k:j,p:disp,add,n,t:t0p,arr:null};e.L=L;SCLOG.push(L);if(SCLOG.length>200)SCLOG.shift();let trail=[];
  const done=()=>{e.remove();(e.sp||[]).forEach(d=>d.remove());scPops=scPops.filter(x=>x!==e)};
- const arrive=()=>{L.arr=performance.now();scArr+=p;if(isHR)scHr++;scRoll={from:scShown,to:scArr,t0:performance.now(),R:RED?120:SCV.roll};
+ const arrive=()=>{L.arr=performance.now();scArr+=e.add;scHr+=RED?(j==='perfect'?1:0):e.hr;scRoll={from:scShown,to:scArr,t0:performance.now(),R:RED?120:SCV.roll};
   if(!RED){const sc=$('sc');sc.animate([{transform:`scale(${SCV.punch})`},{transform:'scale(1)'}],{duration:SCV.punchMs,easing:'ease-out'});
-   if(glow)sc.animate([{boxShadow:'0 0 0 0 rgba(242,201,76,0)',background:'transparent'},{boxShadow:`0 0 ${run>=3?18:12}px 2px rgba(242,201,76,.9)`,background:'rgba(242,201,76,.25)',offset:.3},{boxShadow:'0 0 0 0 rgba(242,201,76,0)',background:'transparent'}],{duration:SCV.glowMs})}
+   if(e.glow)sc.animate([{boxShadow:'0 0 0 0 rgba(242,201,76,0)',background:SCB},{boxShadow:`0 0 ${run>=3?18:12}px 2px rgba(242,201,76,.9)`,background:'rgba(242,201,76,.25)',offset:.3},{boxShadow:'0 0 0 0 rgba(242,201,76,0)',background:SCB}],{duration:SCV.glowMs})}
   rollTick()};
  const step=now=>{if(!e.isConnected)return;const t=now-t0p;
   if(RED){if(t>=0&&!e.arr){e.arr=1;e.style.transform='translate(-50%,-50%)';arrive()}if(t<300){requestAnimationFrame(step);return}if(t<450){e.style.opacity=1-(t-300)/150;requestAnimationFrame(step);return}done();return}
-  if(t<SCV.popIn)e.style.transform=`translate(-50%,-50%) scale(${.4+.6*eBack(t/SCV.popIn)})`;
-  else if(t<SCV.popIn+hold)e.style.transform='translate(-50%,-50%) scale(1)';
-  else if(t<SCV.popIn+hold+SCV.fly){const u=eIn((t-SCV.popIn-hold)/SCV.fly),cx=sx,cy=ty+60,x=(1-u)*(1-u)*sx+2*(1-u)*u*cx+u*u*tx,y=(1-u)*(1-u)*sy+2*(1-u)*u*cy+u*u*ty;
+  const pn=performance.now();if(pn<e.flyAt){if(t<inMs)e.style.transform=`translate(-50%,-50%) scale(${re?SCV.reFrom+(1-SCV.reFrom)*eOut(Math.max(0,t)/inMs):.4+.6*eBack(t/inMs)})`;else e.style.transform='translate(-50%,-50%) scale(1)'}
+  else{const v=(pn-e.flyAt)/e.flyMs;   /* 출발·날아감은 실제 시각 pn(rAF 시각은 판정 이벤트보다 앞이라 바로 출발한 팝이 한 프레임 제자리에 남음) */if(v>=1){arrive();done();return}
+   const u=e.fast?eOut(v):eIn(v),cx=sx,cy=e.fast?(sy+ty)/2:ty+60,x=(1-u)*(1-u)*sx+2*(1-u)*u*cx+u*u*tx,y=(1-u)*(1-u)*sy+2*(1-u)*u*cy+u*u*ty;
    if(y<ST){e.style.opacity=0;let s=e.sp;if(!s){s=e.sp=[0,1,2].concat(isHR&&run>=3?[3,4,5]:[]).map(i=>{const d=document.createElement('div');d.className='ssp';d.style.background=SCV.col[j];d.style.boxShadow='0 0 6px '+SCV.col[j];d.style.opacity=1-i*.15;pv.appendChild(d);return d})}
     trail.unshift([x,y]);trail=trail.slice(0,s.length*2);s.forEach((d,i)=>{const q=trail[Math.min(i*2,trail.length-1)];d.style.left=q[0]+'px';d.style.top=q[1]+'px'})}
    else{e.style.left=x+'px';e.style.top=y+'px';e.style.transform=`translate(-50%,-50%) scale(${1-.4*u})`}}
-  else{arrive();done();return}
   requestAnimationFrame(step)};
  requestAnimationFrame(step)}
 let rollRaf=0;   // 롤업 rAF 하나: 새 점수가 오면 scRoll 만 바꾸고(from = 지금 보이는 값) 같은 고리가 이어 읽는다
-function rollTick(){if(rollRaf)return;const f=now=>{const r=scRoll;if(!r){rollRaf=0;return}const u=r.R?Math.min(1,(now-r.t0)/r.R):1;scShown=Math.max(scShown,r.from+(r.to-r.from)*eOut(u));$('scN').textContent=fmtN(scShown);rollRaf=u<1?requestAnimationFrame(f):0};rollRaf=requestAnimationFrame(f)}
+// [R4 · G22 v1.3] 위 막대 숫자 맞춤(비트 모드와 같음): 글자 사이 0 · 안 들어가면 ① 쉼표 뺌 ② max(18, 22·칸/글)px · 자릿수가 바뀔 때만 잼
+const scFit={k:-1,comma:true,fs:''};
+function setScN(v){const n=$('scN'),r=Math.round(v),k=String(r).length;
+ if(k!==scFit.k){scFit.k=k;n.style.fontSize='';const w=$('sc').getBoundingClientRect().width;n.textContent=fmtN(r);scFit.comma=true;scFit.fs='';
+  if(w>0&&n.getBoundingClientRect().width>w){n.textContent=String(r);scFit.comma=false;const nw=n.getBoundingClientRect().width;if(nw>w){scFit.fs=Math.max(18,Math.floor(22*w/nw))+'px';n.style.fontSize=scFit.fs}}}
+ const t=scFit.comma?fmtN(r):String(r);if(n.textContent!==t)n.textContent=t}
+try{new ResizeObserver(()=>{scFit.k=-1;setScN(scShown)}).observe($('sc'))}catch(e){}
+function rollTick(){if(rollRaf)return;const f=now=>{const r=scRoll;if(!r){rollRaf=0;return}const u=r.R?Math.min(1,(now-r.t0)/r.R):1;scShown=Math.max(scShown,r.from+(r.to-r.from)*eOut(u));setScN(scShown);rollRaf=u<1?requestAnimationFrame(f):0};rollRaf=requestAnimationFrame(f)}
 // ════════ 결과 ════════
 function showResult(){const s=S(),f=info(s),tot=balls.length||1,acc=(cnt.perfect+cnt.good*.7+cnt.bad*.3)/tot,rk=acc>=.95?'S':acc>=.85?'A':acc>=.7?'B':'C';
  const h=balls.filter(b=>b.st&&b.st!=='miss'),bb=balls.filter(b=>b.st==='bad'),late=bb.filter(b=>b.d>0).length,side=bb.length?Math.max(late,bb.length-late)/bb.length:0,
@@ -589,15 +609,15 @@ function showResult(){const s=S(),f=info(s),tot=balls.length||1,acc=(cnt.perfect
  const trend=a2>a1+.1?'점점 좋아졌어요':a2<a1-.1?'뒤로 갈수록 흔들렸어요':'꾸준했어요';
  const colOf=x=>x>=.95?COL.perfect:x>=.7?COL.good:x>=.3?COL.bad:COL.miss;
  /* [12-03 v9 · §12-4·12-5 E21·E22] 곡별 최고: 점수가 더 높을 때만 갈아 씀 · 최고 콤보는 따로 최댓값 · 헛스윙/안 침 = hitFX.kind */
- const bk='dkbeat.bb.best.'+s.id,prev=LS.get(bk,null),first=!prev||typeof prev.score!=='number',isNew=!first&&score>prev.score,nWhiff=balls.filter(b=>b.st==='miss'&&b.hitFX&&b.hitFX.kind==='whiff').length;
+ const bk='dkbeat.bb.best.'+s.id,prev=LS.get(bk,null),first=!prev||typeof prev.score!=='number',isNew=!first&&score>prev.score,same=!first&&score===prev.score,nWhiff=balls.filter(b=>b.st==='miss'&&b.hitFX&&b.hitFX.kind==='whiff').length;
  if(first||isNew)LS.set(bk,{v:1,score,maxCombo:Math.max(maxCombo,first?0:prev.maxCombo||0),hr:cnt.perfect,at:Date.now()});else if(maxCombo>(prev.maxCombo||0))LS.set(bk,Object.assign({},prev,{maxCombo}));
  $('rwrap').innerHTML=`<div id="rstamp">${rk}</div><div><span id="rbig">×${cycOf(s)*2}</span></div><div style="font-size:16px">이번 판 듣고 쳤어요 · 오늘 <b style="color:var(--gold);font-weight:normal">×${today()}</b></div>
  <div class="rsc"><span id="rsN">0</span><span id="rsB">점</span><span id="rnew" class="${first?'first':''}">${first?'첫 기록':'새 기록!'}</span></div>
- <div class="sub" id="rbest" style="margin-top:-6px">${first?'':isNew?`지난 최고 ${fmtN(prev.score)} → +${fmtN(score-prev.score)} · `:`최고 ${fmtN(prev.score)}까지 ${fmtN(prev.score-score)} · `}최고 콤보 ${maxCombo}</div>
+ <div class="sub" id="rbest" style="margin-top:-6px">${first?'':isNew?`지난 최고 ${fmtN(prev.score)} → +${fmtN(score-prev.score)} · `:same?'최고 기록과 같아요 · ':`최고 ${fmtN(prev.score)}까지 ${fmtN(prev.score-score)} · `}최고 콤보 ${maxCombo}</div>
  <div class="rcard"><div class="k">${esc(f.ko)}</div><div class="j">${f.chunks.map(jpHTML).join(' ')}</div>${f.chunks.some(c=>c.ko_sound)?`<div class="s">${esc(f.chunks.map(c=>c.ko_sound||'').join(' '))}</div>`:''}</div>
  <div id="rcnt">${[['perfect','홈런',SCV.col.perfect,cnt.perfect],['good','안타',SCV.col.good,cnt.good],['bad','파울',SCV.col.bad,cnt.bad],['whiff','헛스윙','#8a7f90',nWhiff],['look','안 침','#8a7f90',cnt.miss-nWhiff]].map(([k,n,c,v])=>`<div><b style="color:${c}">${v}</b><span style="color:${c}">${n}</span></div>`).join('')}</div>
  <div id="rdrift"><div class="sub">평균 어긋남 ${m>=0?'+':''}${m}ms(${m>=0?'늦게':'일찍'})</div><div class="bar"><i class="nd" style="left:${50+Math.max(-48,Math.min(48,m/200*50))}%"></i></div><div class="lb"><span>일찍</span><span>딱</span><span>늦게</span></div>
-  ${skew?`<div style="margin-top:6px">${lastResDrift.length===2&&lastResDrift.every(Boolean)?'<span style="color:#e7a0b4">이어폰이 바뀌었나요?</span> ':''}<button id="rcal" style="min-height:36px">🔊 다시 맞추기</button></div>`:''}</div>
+  ${skew?`<div style="margin-top:6px">${lastResDrift.length===2&&lastResDrift.every(Boolean)?'<span style="color:#e7a0b4">소리 장치가 바뀌었나요?</span> ':''}<button id="rcal" style="min-height:36px">🔊 다시 맞추기</button></div>`:''}</div>
  <div><div class="sub" style="margin-bottom:4px">반복마다 · ${trend}</div><div id="rreps" style="--n:${cycOf(s)*2}">${pr.map(x=>`<i style="background:var(--sky);opacity:.45" title="들음"></i><i style="background:${colOf(x)}"></i>`).join('')}</div><div class="sub">흐린 칸 = 들음 · 진한 칸 = 친 판정</div></div>`;
  $('result').classList.add('on');if($('rcal'))$('rcal').onclick=()=>{$('result').classList.remove('on');openCal('A',false)};
  /* 연출: 반복 수(지금) → 600ms 뒤 점수 0 → 총점 롤업 600ms(줄이기 120) → 새 기록이면 금색 + 칩 0→1.2→1 + 진동 + 뾰로롱 · 첫 판은 칩만 → 도장은 롤업 150ms 뒤 */
@@ -759,7 +779,7 @@ function frame(now){const real=Math.min(50,now-prevT);prevT=now;if(real>0&&real<
      if(b.st==='miss'&&!b.mw&&tj>b.T+B/2){b.mw=1;missWatch('miss',pressTs.some(x=>Math.abs(x-b.T)<=B/2))}
      const ct=actx.currentTime,LA=.35;   // 12-03 관문①: 예약 여유 = 오디오 시계 기준(출력 지연과 무관하게 ≥ 50ms 남김)
      if(!b.cued&&(t0+b.R)-ct<LA&&(t0+b.R)>ct){b.cued=1;b.cueAt=t0+b.R;b.cueMargin=t0+b.R-ct;sndOK()?(BV.cue>0&&bbS('cue',t0+b.R,1,schedBus)):SND.cue(t0+b.R)}   // 「휙」= 손 떠남 R(곡 시각 그대로 예약 · 0ms 차)
-     if(!b.baked&&V.l1On&&(t0+b.T)-ct<LA&&(t0+b.T)>ct){b.baked=1;b.bakeAt=t0+b.T;b.bakeMargin=t0+b.T-ct;sndOK()?sCrack(t0+b.T,.5,schedBus):SND.crack(t0+b.T,.8,schedBus)}}   // 블루투스: 박에 박은 「딱」= T
+     if(!b.baked&&V.l1On&&(t0+b.T)-ct<LA&&(t0+b.T)>ct){b.baked=1;b.bakeAt=t0+b.T;b.bakeMargin=t0+b.T-ct;sndOK()?sCrack(t0+b.T,.5,schedBus):SND.crack(t0+b.T,.5,schedBus)}}   // 블루투스: 박에 박은 「딱」= T
    const r=Math.max(0,Math.min(cycOf(s)*2,Math.floor((sn-s.intro*B)/(s.P*B))));if(r>reps){reps=r;$('reps').animate([{transform:'scale(1.35)',color:'#fff'},{transform:'scale(1)'}],{duration:180,easing:'ease-out'})}
    if(balls.length&&tj>balls[balls.length-1].T+2*B)finish()}
  if(!$('playv').hidden&&window.BB){const tv=live||paused?tVis():0;drawDot(tv);drawOverlay(tv);padText(tv);lamps(tv);
@@ -775,4 +795,5 @@ Promise.all([getJ(CHARTS),getJ(PHRASES),getJ(BB_CHARTS),...SET_LISTS.map(getJ),g
 addEventListener('pageshow',e=>{if(!e.persisted)return;const p=LS.get('dkbeat.feel.cur',prof);if(PROF_DEF[p])prof=p;V=loadFeel(prof);fitBuf=[];setFake();devChip();if($('sheet').classList.contains('on'))sheetUI()});   // 12-03 v9 · STAGE_SPEC S12: 손맛 실험실에서 뒤로 오면(bfcache) 실험실이 저장한 값을 새로 읽음
 addEventListener('beforeunload',()=>{if(S())LS.set('dkbeat.bb.last',S().id)});
 pickUI();requestAnimationFrame(frame);
+try{document.fonts.ready.then(()=>{startLbl();scFit.k=-1;setScN(scShown)})}catch(e){}   // 글꼴이 늦게 읽히면 폭을 다시 잼(G22·G23)
 </script></body></html>
