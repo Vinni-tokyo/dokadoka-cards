@@ -52,21 +52,22 @@ kbd{font-family:inherit;display:inline-block;min-width:22px;padding:0 5px;margin
 .rsc{display:flex;align-items:baseline;gap:10px}#rsN{font-size:36px;color:#fff;font-variant-numeric:tabular-nums}#rsB{font-size:15px;color:var(--sub)}
 #rnew{display:inline-block;font-size:18px;color:var(--ink);background:var(--gold);padding:2px 8px;border-radius:6px;opacity:0}#rnew.first{background:var(--sky)}
 #combo{font-size:18px;color:#fff;min-width:64px;text-align:right}#combo small{font-size:12px;color:var(--sub)}#combo.fev{color:var(--gold)}
+#sky,#gnd{flex:none;height:0;touch-action:none;user-select:none;-webkit-user-select:none}
 #stage{position:relative;flex:none;margin:0 auto;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 canvas#cv{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:crisp-edges}
 .bub{position:absolute;background:#fff4e0;color:var(--ink);border:3px solid var(--ink);border-radius:6px;padding:1px 6px;font-size:16px;white-space:nowrap;transform:translateX(-50%);display:none}
 .bub small{display:block;font-size:12px;color:#3f5f8f;text-align:center;line-height:1.1}
-.bub:after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-6px;border:6px solid transparent;border-top-color:var(--ink)}
+.bub:after{content:"";position:absolute;left:calc(50% + var(--tx,0px));bottom:-9px;margin-left:-6px;border:6px solid transparent;border-top-color:var(--ink)}
 #bubN{left:72%;top:30%}
 #sflash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
-#shint{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:max-content;max-width:94%;font-size:13px;line-height:1.3;padding:3px 8px;border-radius:6px;background:#2b1d2ecc;color:var(--txt);word-break:keep-all;text-align:center;pointer-events:none;opacity:0;transition:opacity .25s}#shint.on{opacity:1}
+#shint{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:max-content;max-width:min(94%,calc(100vw - 16px));font-size:13px;line-height:1.3;padding:3px 8px;border-radius:6px;background:#2b1d2ecc;color:var(--txt);word-break:keep-all;text-align:center;pointer-events:none;opacity:0;transition:opacity .25s}#shint.on{opacity:1}
 #bRefit.blink{animation:rfblink 1.2s ease-in-out infinite alternate}@keyframes rfblink{from{color:var(--txt);box-shadow:none}to{color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 0 10px var(--gold)}}
 #slow{position:absolute;left:27.7%;top:38%;transform:translate(-50%,-100%);font-size:18px;line-height:1;padding:4px 7px;background:#2b1d2ee6;border:2px solid #fff4e0;color:#fff4e0;white-space:nowrap;pointer-events:none;opacity:0}#slow.on{animation:slowA .9s ease-out forwards}@keyframes slowA{0%{opacity:0;transform:translate(-50%,-100%)}15%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(-50%,calc(-100% - 6px))}}
 #spop{position:absolute;left:28%;top:22%;transform:translateX(-50%);font-size:16px;white-space:nowrap;text-shadow:1px 1px 0 var(--ink),-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink);opacity:0;pointer-events:none}
 #fev{position:absolute;left:50%;top:32%;font-size:44px;color:#ffe066;opacity:0;pointer-events:none;white-space:nowrap;text-shadow:3px 3px 0 #d9473b,-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink);transform-origin:center}
-#mean{flex:none;min-height:32px;line-height:1.15;text-align:center;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mean{flex:none;min-height:28px;line-height:1.15;text-align:center;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #lchunks,#lcells{display:grid;grid-template-columns:repeat(var(--C,8),1fr);gap:3px;margin:0 12px}
-#lchunks{flex:none;min-height:96px;max-height:132px}   /* 긴 표현(4덩어리)은 글자를 줄인 뒤에도 넘치면 띠만 조금 높아진다(패드가 줄어듦) */
+#lchunks{flex:none;min-height:76px;max-height:132px}   /* [12-03] 96→76: 세 줄(일본어+후리가나·발음·뜻)이 들어가는 최소 */   /* 긴 표현(4덩어리)은 글자를 줄인 뒤에도 넘치면 띠만 조금 높아진다(패드가 줄어듦) */
 #lchunks .ch{text-align:center;opacity:.62;border:2px solid #fff2;border-radius:8px;padding:2px 1px;min-width:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
 #lchunks .ch.lit{opacity:1;border-color:var(--gold);background:#f2c94c1a}
 #lchunks .cj{font-size:20px;line-height:1.55;color:var(--gold);word-break:keep-all;white-space:nowrap}
@@ -75,8 +76,8 @@ canvas#cv{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;i
 #lchunks .cj rt{font-size:11px;color:#fff}
 #lchunks .cs{font-size:17px;color:var(--sky);line-height:1.2}
 #lchunks .ck{font-size:14px;color:#fff;line-height:1.2}
-#lcells{flex:none;position:relative;height:44px;margin-top:4px}
-.cell{position:relative;height:40px;background:#0003;border:1px solid #2b1d2e88;border-radius:6px;display:flex;align-items:center;justify-content:center}
+#lcells{flex:none;position:relative;height:32px;margin-top:3px}
+.cell{position:relative;height:28px;background:#0003;border:1px solid #2b1d2e88;border-radius:6px;display:flex;align-items:center;justify-content:center}
 .cell.beat{border-width:3px;border-color:var(--ink)}
 .cell .dot{width:18px;height:18px;border-radius:50%;background:#fff2;border:3px solid var(--ink);z-index:2}
 .cell .ring{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:3px solid var(--gold);opacity:0;pointer-events:none}
@@ -87,8 +88,8 @@ canvas#cv{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;i
 .hbar.on{background:#ffe066;box-shadow:0 0 10px #ffe066}.hbar.ok{background:#9bffb0}.hbar.bad{background:#c9b6d9}
 #lhead{z-index:3;position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 6px #fff;opacity:.85;display:none}
 #lcells.off{visibility:hidden}
-/* 패드(≥40%) · 누른 순간: 밝기 ×1.25 · 내용 3px 내려감 · 물결 · 판정 색 테두리 */
-#pad{flex:1 1 auto;min-height:40%;margin:8px 12px calc(8px + env(safe-area-inset-bottom));border:3px solid var(--ink);border-radius:16px;background:#3a2e42;position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;filter:brightness(var(--pb,1))}
+/* 패드(탭 영역 160px 이상 · 12-03 사용자 「게임 화면이 너무 작다 · 대폭 키워봐」 → 무대 먼저 · 나머지가 패드) · 누른 순간: 밝기 ×1.25 · 내용 3px 내려감 · 물결 · 판정 색 테두리 */
+#pad{flex:1 1 auto;min-height:160px;margin:8px 12px calc(8px + env(safe-area-inset-bottom));border:3px solid var(--ink);border-radius:16px;background:#3a2e42;position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;filter:brightness(var(--pb,1))}
 #pad.live{border-color:var(--gold);box-shadow:inset 0 0 18px #f2c94c44}
 #pad.down{--pb:1.25!important}
 #pad .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;pointer-events:none;transition:transform 40ms}
@@ -97,9 +98,10 @@ canvas#cv{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;i
 #padJp{font-size:18px;color:var(--gold)}
 #padHint{font-size:14px;color:var(--sub);text-align:center}
 #padSay.dim{font-size:28px;color:#ffffff99}
-/* [12-03 레이아웃] 패드가 모자라면 fitPad() 가 한 단계씩: ① 글 묶음을 판정 팝 자리 아래로 ② 안내 숨김 ③ 틈 2px · 발음 28 */
-#pad[data-fit="2"] #padHint,#pad[data-fit="3"] #padHint{display:none}
-#pad[data-fit="3"] .in{gap:2px}
+/* [12-03 레이아웃] 패드가 모자라면 fitPad() 가 한 단계씩: ① 글 묶음을 판정 팝 자리 아래로 ② 안내 숨김 ③ 틈 2px · 발음 28 ④ 일본어 줄 숨김 */
+#pad[data-fit="2"] #padHint,#pad[data-fit="3"] #padHint,#pad[data-fit="4"] #padHint{display:none}
+#pad[data-fit="3"] .in,#pad[data-fit="4"] .in{gap:2px}
+#pad[data-fit="4"] #padJp{display:none}   /* ④ 패드 160px 에 팝+콤보+발음이 꽉 차면 일본어 줄 숨김(위 덩어리 칸에 있음) */
 #pop{position:absolute;left:50%;top:10px;transform-origin:50% 0;transform:translateX(-50%);white-space:nowrap;pointer-events:none;opacity:0;text-align:center;text-shadow:2px 2px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink);z-index:4}
 #popc{position:absolute;left:0;right:0;text-align:center;font-size:20px;color:#fff;pointer-events:none;opacity:0;z-index:4;text-shadow:2px 2px 0 var(--ink)}
 #padEdge{position:absolute;inset:0;border-radius:13px;pointer-events:none;opacity:0;z-index:3}
@@ -165,8 +167,8 @@ details summary{cursor:pointer;font-size:15px;padding:8px 0;color:var(--sub)}
 <section class="screen" id="playv" hidden>
  <div id="top"><button id="menu" aria-label="멈춤">⏸</button><span id="reps">×0 <small>반복</small></span><div id="sc"><span id="scN">0</span><span id="scU">점</span></div>
   <button id="bFit" title="누르면 자동 맞춤 켬/끔">🎯</button><button id="bRefit" aria-label="다시 맞추기">↺</button><span id="combo">0 <small>COMBO</small></span></div>
- <div id="stage"><canvas id="cv" width="256" height="144"></canvas><div id="sflash"></div><div class="bub" id="bubN"></div><div id="spop"></div><div id="slow">천천히!</div><div id="shint"></div><div id="fev">FEVER!</div></div>
- <div id="mean"></div>
+ <div id="sky"></div><div id="stage"><canvas id="cv" width="256" height="144"></canvas><div id="sflash"></div><div class="bub" id="bubN"></div><div id="spop"></div><div id="slow">천천히!</div><div id="shint"></div><div id="fev">FEVER!</div></div>
+ <div id="gnd"></div><div id="mean"></div>
  <div id="lchunks"></div>
  <div id="lcells"><div id="lhead"></div></div>
  <div id="pad"><div id="padEdge"></div><div id="pop"></div><div id="popc"></div>
@@ -538,15 +540,29 @@ function fitLane(){const m=$('mean');m.style.whiteSpace='nowrap';m.style.justify
    let k=0;while(ch.scrollHeight>132&&k<10){k++;parts.forEach(([e])=>{const f=parseFloat(e.style.fontSize);if(f>12)e.style.fontSize=(f-1)+'px'})}
    if(ch.scrollHeight>ch.clientHeight+1)ch.style.justifyContent='flex-start'}}
 function fitSay(){const e=$('padSay');if(e.className==='dim')return;e.style.whiteSpace='nowrap';if(shrink(e,34,20)<=20&&e.scrollWidth>e.clientWidth+1)e.style.whiteSpace='normal'}
-// [12-03 레이아웃] 무대(16:9)는 남는 높이에 맞춰 비율 그대로 줄인다 — 패드 ≥ 40%(G8)는 그대로 · 보이는 창 높이 상한 · 바뀌면 한 프레임 뒤 다시
-function fitStage(){const pv=$('playv');if(pv.hidden)return;const st=$('stage'),W=pv.clientWidth,H=pv.clientHeight;let other=Math.ceil(H*.4);
- for(const e of pv.children){if(e===st)continue;const c=getComputedStyle(e);other+=(e.id==='pad'?0:e.offsetHeight)+parseFloat(c.marginTop)+parseFloat(c.marginBottom)}
- const h=Math.max(0,Math.min(W*9/16,H-other));st.style.height=h+'px';st.style.width=(h*16/9)+'px';fitPad()}
+// [12-03 대폭 키움 · 사용자 「게임 화면이 너무 작다 · 대폭 키워봐」] 패드는 탭 영역 160px 만 남기고 나머지 높이는 모두 게임 화면.
+//  ① 그림: 높이에 맞춰 키우되 안 보이면 안 되는 범위(도트 x 40~256: 주인공 x59(기울면 더 왼쪽) · 돌이 날아오는 길 · 오른쪽 끝 수레/상대역)는 늘 화면 안 → 넓으면 왼쪽 빈 들판만 잘림(오른쪽 맞춤)
+//  ② 그래도 남는 높이: 그림 위(하늘)·아래(땅)를 그림 맨 윗줄·아랫줄 색으로 이어 칠한 띠(#sky·#gnd · 2:1) — 탭도 받는다
+//  무대 상자 = 캔버스 크기 그대로라 무대 위 말풍선·팝(% 자리)은 그림과 같이 움직인다. 화면 밖 부분은 #playv 가 잘라 낸다.
+const STAGE_X0=40,PAD_MIN=160;
+function fitStage(){const pv=$('playv');if(pv.hidden)return;const st=$('stage'),sky=$('sky'),gnd=$('gnd'),W=pv.clientWidth,H=pv.clientHeight;let other=PAD_MIN;
+ for(const e of pv.children){if(e===st||e===sky||e===gnd)continue;const c=getComputedStyle(e);other+=(e.id==='pad'?0:e.offsetHeight)+parseFloat(c.marginTop)+parseFloat(c.marginBottom)}
+ const G=Math.max(0,H-other),k=Math.min(W/(256-STAGE_X0),G/144),h=144*k,w=256*k,ext=G-h;
+ st.style.height=h+'px';st.style.width=w+'px';st.style.margin='0 0 0 '+(w<=W?(W-w)/2:W-w)+'px';
+ sky.style.height=Math.round(ext*2/3)+'px';gnd.style.height=(ext-Math.round(ext*2/3))+'px';
+ const vc=(w<=W?w/2:w-W/2)+'px';$('shint').style.left=vc;$('fev').style.left=vc;$('slow').style.left=Math.max(.277*w,(w<=W?0:w-W)+44)+'px';   // 가운데 글(안내·FEVER)은 보이는 부분의 가운데
+ bandTint();clampBub();fitPad()}
+// 띠 색 = 그림 맨 윗줄·아랫줄 평균(테마·달리기 배경이 바뀌어도 따라감 · 2초마다 윗줄·아랫줄 한 번씩만 읽음)
+function bandTint(){const sky=$('sky');if($('playv').hidden||!sky.offsetHeight&&!$('gnd').offsetHeight)return;try{const avg=y=>{const d=g.getImageData(0,y,cv.width,1).data;let r=0,gg=0,b=0,n=0;for(let i=0;i<d.length;i+=16){r+=d[i];gg+=d[i+1];b+=d[i+2];n++}return `rgb(${r/n|0},${gg/n|0},${b/n|0})`};
+ sky.style.background=avg(0);$('gnd').style.background=avg(cv.height-1)}catch(e){}}
+setInterval(bandTint,2000);
+// 상대역 말풍선: 무대 양옆이 잘려도 화면 안에(꼬리는 상대역 머리 72% 를 그대로 가리킴)
+function clampBub(){const b=$('bubN'),st=$('stage'),w=st.offsetWidth,W=$('playv').clientWidth,L=-parseFloat(st.style.marginLeft||0),x=.72*w;if(!b.offsetWidth){b.style.left='';return}const hw=b.offsetWidth/2,c=Math.max(L+hw+4,Math.min(x,L+W-hw-4));b.style.left=c+'px';b.style.setProperty('--tx',(x-c)+'px')}
 let padH0='';function fitPad(){const pd=$('pad'),inn=pd.querySelector('.in');pd.removeAttribute('data-fit');inn.style.top='';const H=pd.clientHeight;
- const pr=document.createElement('div');pr.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font-size:'+POPPX.perfect+'px';pr.textContent=WORD.perfect;pd.appendChild(pr);const ph=pr.offsetHeight;pr.remove();
- const zone=Math.ceil(10+Math.max(Math.min(V.popScale*ph,H*.32),Math.min(ph,H*.32)+2+26));   // 판정 팝(가장 클 때·머무를 때+콤보 줄)이 차지하는 패드 위쪽
+ const pr=document.createElement('div');pr.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font-size:'+POPPX.perfect+'px';pr.textContent=WORD.perfect;pd.appendChild(pr);const ph=pr.offsetHeight;pr.style.fontSize=getComputedStyle($('popc')).fontSize;pr.textContent='12 COMBO';const pch=pr.offsetHeight;pr.remove();   // 콤보 줄 높이도 실제로 잼
+ const zone=Math.ceil(10+Math.max(Math.min(V.popScale*ph,H*.32),Math.min(ph,H*.32)+2+pch+2));   // 판정 팝(가장 클 때·머무를 때+콤보 줄)이 차지하는 패드 위쪽
  const span=()=>{let t=1e9,b=0;for(const e of inn.children){if(!e.offsetHeight)continue;t=Math.min(t,e.offsetTop);b=Math.max(b,e.offsetTop+e.offsetHeight)}return {t:t+inn.offsetTop,b:b+inn.offsetTop}};
- let f=0;for(;;){const r=span();if(r.t>=zone&&r.b<=H+.5||f>=3)break;f++;pd.dataset.fit=f;inn.style.top=zone+'px'}
+ let f=0;for(;;){const r=span();if(r.t>=zone&&r.b<=H+.5||f>=4)break;if(f===2)shrink($('padSay'),28,20);f++;pd.dataset.fit=f;inn.style.top=zone+'px'}
  if(f>=3)shrink($('padSay'),28,20);return f}
 function onVP(){document.documentElement.style.setProperty('--appH',innerHeight+'px');if(onVP.q)return;onVP.q=requestAnimationFrame(()=>{onVP.q=0;if(!$('playv').hidden){fitLane();fitStage()}})}
 onVP();addEventListener('resize',onVP);if(window.visualViewport)visualViewport.addEventListener('resize',onVP);
@@ -720,7 +736,7 @@ const CALD={speaker:'폰 스피커 소리를 들으며 · 화면은 안 봐도 �
 let calAfter=false;function askDevice(txt){banner(txt,()=>{if(playing&&!paused){calAfter=true;banner('판이 끝나면 맞추기를 열게요')}else openCal('A',false)})}
 // 입력 연결: 패드·무대(놓친 엄지 보호) · 키(A·S·D·F·스페이스) · 자동 반복 무시
 function padDown(e){if(e.target.closest('button'))return;e.preventDefault();const r=$('pad').getBoundingClientRect();press('p'+e.pointerId,e.clientX-r.left,e.clientY-r.top)}
-$('pad').addEventListener('pointerdown',padDown);$('stage').addEventListener('pointerdown',e=>{e.preventDefault();const r=$('pad').getBoundingClientRect();press('p'+e.pointerId,r.width/2,r.height*.6)});
+$('pad').addEventListener('pointerdown',padDown);['stage','sky','gnd'].forEach(id=>$(id).addEventListener('pointerdown',e=>{e.preventDefault();const r=$('pad').getBoundingClientRect();press('p'+e.pointerId,r.width/2,r.height*.6)}));   // [12-03] 무대 위·아래 띠도 같은 입력
 addEventListener('pointerup',e=>release('p'+e.pointerId));addEventListener('pointercancel',e=>release('p'+e.pointerId));
 const KEYS=new Set(['KeyF','KeyD','KeyS','KeyA','Space']);
 const playVisible=()=>!$('playv').hidden&&!$('sheet').classList.contains('on')&&!$('pause').classList.contains('on')&&!$('result').classList.contains('on');
@@ -920,7 +936,7 @@ function frame(now){const real=Math.min(.1,(now-prev)/1000);prev=now;if(real>0&&
  if(bannerS){const e=$('fev'),u=(fxT-bannerS.t)*1000,sc=u<120?2.4-1.4*u/120:1;e.style.opacity=u<700?1:Math.max(0,1-(u-700)/300);e.style.transform=`translateX(-50%) scale(${sc}) rotate(${u<120?-8+11*u/120:3}deg)`;if(u>1000)bannerS=null}
  // HUD(그림 시계 tVis)
  if(!$('playv').hidden){const f=info(s),cur=call?chunkOf(k):resp?chunkOf(k):-1,ci=live&&sNow()<s.intro*B?Math.max(1,Math.min(s.intro,Math.ceil(s.intro-sNow()/B))):0;
-   $('bubN').style.display=call?'block':'none';if(call&&$('bubN').dataset.c!==String(cur)){const c=f.chunks[cur]||{};$('bubN').innerHTML=esc(c.text)+(c.ko_sound?'<small>'+esc(c.ko_sound)+'</small>':'');$('bubN').dataset.c=cur}if(!call)$('bubN').dataset.c='';
+   $('bubN').style.display=call?'block':'none';if(call&&$('bubN').dataset.c!==String(cur)){const c=f.chunks[cur]||{};$('bubN').innerHTML=esc(c.text)+(c.ko_sound?'<small>'+esc(c.ko_sound)+'</small>':'');$('bubN').dataset.c=cur;clampBub()}if(!call)$('bubN').dataset.c='';
    [...$('lchunks').children].forEach((e,i)=>e.classList.toggle('lit',i===cur));
    const C=2*s.P,e8=inPlay?(call?w:w-s.P)*2:0;$('lhead').style.display=inPlay&&V.showBand?'block':'none';$('lhead').style.left=((e8+.5)/C*100)+'%';
    const cyc=Math.floor(nb/(2*s.P)),cn=notes.filter(n=>n.c===cyc),ei=Math.floor(e8),NN=songNotes(s);

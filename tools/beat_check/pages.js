@@ -6,11 +6,12 @@
 // song       = 시험 곡(뜻 한국어에 들어 있는 낱말 · 없으면 첫 곡) — 4덩어리 긴 곡이 가장 빡빡하다
 // hold       = 길게→떼기 음표 시험(?dev=1 의 test-offbeat 곡)
 // sw         = 서비스 워커가 붙어야 하는 페이지
+// popVisual  = 판정 팝이 패드 크기에 맞춰 줄어 그려지는 페이지(겹침을 그려진 상자로 잼 · 아니면 레이아웃 상자)
 module.exports = [
   { name: 'beat',     file: 'beat-game/index.html',    game: true, sw: true, hold: true,
     pad: ['#pop', '#popc', '#padSay', '#padJp', '#padHint', '#go'],
     board: ['#mean', '#lchunks .cj', '#lchunks .cs', '#lchunks .ck'],
-    pop: ['perfect', 'PERFECT', '12 COMBO'], song: '반납구' },
+    pop: ['perfect', 'PERFECT', '12 COMBO'], popVisual: true, song: '반납구' },   // 팝을 패드 높이 32% 로 눌러 그림 → 그려진 상자로 잼
   { name: 'baseball', file: 'beat-game/baseball.html', game: true, sw: true,
     pad: ['#pop', '#popc', '#say', '#sayjp', '#hint', '#go'],
     board: ['#bmean', '.cell .jp', '.cell .ks', '.cell .ko'],
