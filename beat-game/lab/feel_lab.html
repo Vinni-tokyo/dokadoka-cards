@@ -17,6 +17,12 @@ button.on{background:#7a5a2a;box-shadow:inset 0 -3px 0 #5a3f1a,0 0 0 2px var(--g
 #reps{font-size:28px;color:var(--gold);white-space:nowrap}#reps small{font-size:13px;color:var(--mut)}
 #combo{margin-left:auto;font-size:18px;text-align:right}#combo small{font-size:12px;color:var(--mut)}
 #top button{height:40px}
+/* [12-03] 게임으로 돌아가는 길(위 · 시트 아래 · 결과) */
+#top{gap:4px;padding:0 6px}   /* 390 폭에 ← 를 넣어도 한 줄 */
+#back{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:40px;font-size:20px;color:var(--txt);text-decoration:none;background:var(--panel);border:3px solid var(--ink);border-radius:8px;box-shadow:inset 0 -3px 0 var(--panel2)}
+#sheetBar{position:sticky;bottom:-40px;margin:16px -12px -40px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#1d1624;border-top:3px solid var(--panel);display:flex;gap:8px}
+#sheetBar button{min-height:52px;font-size:17px}#bSaveGo{flex:1;background:#3f7a4a;box-shadow:inset 0 -3px 0 #2c5a35}
+.goGame{margin-top:18px;min-height:52px;font-size:18px;padding:8px 22px;background:#3f7a4a}
 #stageW{flex:none;position:relative;overflow:hidden;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
 #stage{will-change:transform}
 canvas#cv{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:crisp-edges}
@@ -57,7 +63,7 @@ canvas#cv{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;i
 #res.on{display:flex}#res .big{font-size:64px;color:var(--gold)}#res .rk{font-size:96px;color:var(--gold);width:140px;height:140px;border:6px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;transform:rotate(-12deg);margin:10px}
 </style></head><body>
 <div id="app">
- <div id="top"><button id="bSheet" aria-label="손맛 미세 조정">⚙</button><span id="reps">×0 <small>반복</small></span><button id="bFit" style="font-size:12px;padding:2px 6px;height:30px;white-space:nowrap">🎯 자동 +0</button><button id="bAB" style="font-size:12px;padding:2px 6px;height:30px;white-space:nowrap">손맛 v2</button><button id="bRefit" style="font-size:12px;padding:2px 6px;height:30px">↺</button><span id="combo">0 <small>COMBO</small></span></div>
+ <div id="top"><a id="back" href="../index.html" aria-label="게임으로 돌아가기">←</a><button id="bSheet" aria-label="손맛 미세 조정">⚙</button><span id="reps">×0 <small>반복</small></span><button id="bFit" style="font-size:12px;padding:2px 6px;height:30px;white-space:nowrap">🎯 자동 +0</button><button id="bAB" style="font-size:12px;padding:2px 6px;height:30px;white-space:nowrap">손맛 v2</button><button id="bRefit" style="font-size:12px;padding:2px 6px;height:30px">↺</button><span id="combo">0 <small>COMBO</small></span></div>
  <div id="stageW"><div id="stage"><canvas id="cv" width="256" height="144"></canvas></div><div id="flash" style="position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none"></div><div id="banner"></div></div>
  <div id="band"></div>
  <div id="state">▶ 시작을 누르세요</div>
@@ -88,6 +94,7 @@ canvas#cv{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;i
   <textarea id="out" style="width:100%;height:70px;display:none;font-size:11px"></textarea>
   </details>
   <h3>🔎 진단</h3><div id="dbg"></div>
+  <div id="sheetBar"><button id="bSheetX">닫기</button><button id="bSaveGo">저장하고 게임으로 ▶</button></div>
  </div>
  <div id="cal"><div id="calT" style="font-size:20px;color:var(--gold)"></div><div id="calD" class="note" style="font-size:14px"></div><div id="calPad"><div id="calFlash"></div><span id="calN">탭</span></div><button id="calX" style="margin-top:10px">닫기</button></div>
  <div id="res"></div>
@@ -100,7 +107,7 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.pa
 const SPEC={
  fakeBT:[0,0,300,10,'ms','가짜 블루투스 지연','dev'],
  autoFit:[1,0,1,1,'','자동 맞춤(탭 기준)','basic'],
- A:[200,0,400,5,'ms','지연(자동이 고침)','basic'],
+ A:[200,-300,400,5,'ms','지연(자동이 고침)','basic'],
  vibScale:[1,0,2,0.1,'×','진동 세기','basic'],
  shScale:[1,0,2,0.1,'×','흔들림 세기','basic'],
  visAuto:[1,0,1,1,'','그림 늦추기 자동(A−V)','dev'],
@@ -108,8 +115,8 @@ const SPEC={
  bpm:[100,70,150,1,'BPM','템포','play'],
  winP:[60,30,90,5,'ms','PERFECT 창 ±','play'],winG:[120,80,160,5,'ms','GOOD 창 ±','play'],winB:[200,140,260,10,'ms','BAD 창 ±','play'],
  showBand:[1,0,1,1,'','박 칸 보이기','basic'],
- hsPerfect:[55,0,120,5,'ms','PERFECT','hs'],hsGood:[16,0,60,4,'ms','GOOD','hs'],hsHold:[70,0,140,5,'ms','HOLD 성공','hs'],hsFever:[90,0,200,10,'ms','FEVER 진입','hs'],hsRank:[120,0,250,10,'ms','결과 도장','hs'],
- shPerfect:[3,0,8,1,'px','PERFECT 흔들림','sh'],shGood:[1,0,4,1,'px','GOOD 흔들림','sh'],shMiss:[0,0,6,1,'px','MISS 흔들림','sh'],shFever:[5,0,10,1,'px','FEVER 흔들림','sh'],
+ hsPerfect:[55,0,160,5,'ms','PERFECT','hs'],hsGood:[16,0,80,4,'ms','GOOD','hs'],hsHold:[70,0,180,5,'ms','HOLD 성공','hs'],hsFever:[90,0,240,10,'ms','FEVER 진입','hs'],hsRank:[120,0,300,10,'ms','결과 도장','hs'],
+ shPerfect:[3,0,10,1,'px','PERFECT 흔들림','sh'],shGood:[1,0,6,1,'px','GOOD 흔들림','sh'],shMiss:[0,0,6,1,'px','MISS 흔들림','sh'],shFever:[5,0,12,1,'px','FEVER 흔들림','sh'],
  shDecay:[160,60,400,10,'ms','흔들림 감쇠(1/e)','sh'],shHz:[28,10,50,1,'Hz','흔들림 빠르기','sh'],
  sq:[0.22,0,0.4,0.02,'','스쿼시 세기','sh'],sqMs:[45,20,100,5,'ms','눌림 시간','sh'],
  popScale:[1.7,1,2.5,0.05,'×','팝 시작 크기','pop'],popIn:[90,30,200,10,'ms','팝 줄어듦','pop'],popHold:[260,100,600,20,'ms','팝 머무름','pop'],popOut:[180,80,400,20,'ms','팝 사라짐','pop'],
@@ -387,7 +394,7 @@ function frame(now){const real=Math.min(.1,(now-prev)/1000);prev=now;
 function repTick(){const e=$('reps');e.animate([{transform:'scale(1.35)',color:'#fff'},{transform:'scale(1)'}],{duration:180,easing:'ease-out'})}
 function showRes(){const tot=cnt.perfect+cnt.good+cnt.bad+cnt.miss||1,acc=(cnt.perfect+cnt.good*.7+cnt.bad*.3)/tot,rk=acc>=.95?'S':acc>=.85?'A':acc>=.7?'B':'C';rankCard(rk)}
 function rankCard(rk){const r=$('res');r.innerHTML=`<div class="big">×${reps||6}</div><div class="note" style="font-size:15px">이번 판 듣고 쳤어요</div><div class="rk" id="rk">${rk}</div>
- <div class="note" style="font-size:15px">PERFECT ${cnt.perfect} · GOOD ${cnt.good} · BAD ${cnt.bad} · MISS ${cnt.miss} · 최대 ${maxCombo}</div><button id="again" style="margin-top:14px;font-size:20px;background:#3f7a4a">▶ 한 번 더</button>`;
+ <div class="note" style="font-size:15px">PERFECT ${cnt.perfect} · GOOD ${cnt.good} · BAD ${cnt.bad} · MISS ${cnt.miss} · 최대 ${maxCombo}</div><div class="row" style="justify-content:center"><button id="again" style="margin-top:14px;font-size:20px;background:#3f7a4a">▶ 한 번 더</button><button class="goGame" id="resGo">저장하고 게임으로 ▶</button></div>`;$('resGo').onclick=goGame;
  r.classList.add('on');const k=$('rk');k.style.opacity=0;
  setTimeout(()=>{k.style.opacity=1;k.animate([{transform:'rotate(-12deg) scale(3)',opacity:.3},{transform:'rotate(-12deg) scale(.9)',opacity:1,offset:.7},{transform:'rotate(-12deg) scale(1)'}],{duration:220,easing:'ease-in'})
    .onfinish=()=>{hitstop(V.hsRank);doShake(rk==='S'?6:4);vib(rk==='C'?10:[25,30,40]);if(ac)hitSound('rank')}},400);
@@ -423,6 +430,12 @@ const EVS={PERFECT:()=>{combo++;feel('perfect')},GOOD:()=>{combo++;feel('good')}
  '콤보 5':()=>{combo=4;EVS.PERFECT()},'FEVER(10)':()=>{combo=9;EVS.PERFECT()},'SUPER(20)':()=>{combo=19;EVS.PERFECT()},'결과 S':()=>{reps=6;rankCard('S')},'결과 C':()=>{reps=6;rankCard('C')}};
 const evb=$('evs');for(const [k,f] of Object.entries(EVS)){const b=document.createElement('button');b.textContent=k;b.onclick=()=>{AC();ac.resume();$('sheet').classList.remove('on');setTimeout(f,250)};evb.appendChild(b)}
 $('bSheet').onclick=()=>{$('sheet').classList.toggle('on');sheetUI()};
+// [12-03] 게임으로 돌아가는 길: ?from=index.html|game.html|baseball.html(검색어 포함 가능) → 같은 곳 · 없으면 같은 사이트 이전 페이지(실험실 밖) · 그것도 없으면 ../index.html
+const BACK=(()=>{const f=new URLSearchParams(location.search).get('from')||'';if(['index.html','game.html','baseball.html'].includes(f.split('?')[0]))return '../'+f;
+ try{const r=new URL(document.referrer);if(r.origin===location.origin&&!r.pathname.includes('/lab/'))return r.pathname+r.search}catch(e){}return '../index.html'})();
+function goGame(){save();try{stop()}catch(e){}location.href=BACK}   // 링크 이동 = 게임 새로 읽기 → 저장한 값이 그대로 들어감
+$('back').href=BACK;$('back').onclick=e=>{e.preventDefault();goGame()};
+$('bSaveGo').onclick=goGame;$('bSheetX').onclick=()=>$('sheet').classList.remove('on');
 $('bCopy').onclick=()=>{const s=JSON.stringify({profile:prof,V,skin,pat},null,0);const o=$('out');o.style.display='block';o.value=s;o.select();try{navigator.clipboard.writeText(s)}catch(e){}};
 $('bReset').onclick=()=>{V=base(prof);Object.assign(V,FEEL_V2);V.feelVer=2;fitBuf=[];fitLog.unshift('기본값으로');save();setFake();mkBand();sheetUI()};
 // ── 진단: 장치 바뀜 감지(안드로이드 Chrome 에서 오는지 실기기 확인용) · 지연 수치
