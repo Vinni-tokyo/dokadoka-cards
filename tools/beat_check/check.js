@@ -93,42 +93,59 @@ async function layout(br, pg) {
   await ctx.close();
 }
 // ── quick ③ 장면 고정(?shot=) × 9개 크기: 겹침 화면 안 글끼리 겹침 · 글 넘침 · 버튼이 화면 밖 · 가로 넘침
-//   pages.js 의 shots: [{ q, root }] · shotSets: ['', '<세트 id>'] (세트별 다른 곡 수·글 길이)
-function measureShot(p, root) {
-  return p.evaluate(root => {
+//   pages.js 의 shots: [{ q, root, play?, qs? }] · shotQs: ['', 'set=…', 'song=…'] (덧붙일 주소 · 장면별 qs 가 있으면 그것) · shotReady: SHOT_READY===1 기다림
+function measureShot(p, root, skip) {
+  return p.evaluate(({ root, skip }) => {
     const W = innerWidth, H = innerHeight, out = [], R = document.querySelector(root);
     if (!R || getComputedStyle(R).display === 'none') return ['장면이 안 뜸 ' + root];
     const shown = e => { const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0 || e.closest('[hidden]')) return false; const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0; };
     const own = e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
     const scroller = e => { for (let a = e.parentElement; a && a !== R.parentElement; a = a.parentElement) { const oy = getComputedStyle(a).overflowY; if (oy === 'auto' || oy === 'scroll') return a; } return null; };
-    const L = [...R.querySelectorAll('*')].filter(e => (own(e) || e.tagName === 'BUTTON') && shown(e) && !e.closest('button:not(:scope)') || e.tagName === 'BUTTON' && shown(e));
-    // 기울인 도장 같은 transform 은 빼고 제자리 상자로 잼(돌린 상자의 모서리는 실제 그림이 아님)
-    const box = e => { const tf = []; for (let a = e; a && a !== R; a = a.parentElement) if (getComputedStyle(a).transform !== 'none') { tf.push([a, a.style.transform]); a.style.transform = 'none'; } const b = e.getBoundingClientRect(); tf.forEach(([a, t]) => a.style.transform = t); return { top: b.top, bottom: b.bottom, left: b.left, right: b.right }; };
+    const SK = skip && document.querySelector(skip);
+    const L = [...R.querySelectorAll('*')].filter(e => ((own(e) || e.tagName === 'BUTTON') && shown(e) && !e.closest('button:not(:scope)') || e.tagName === 'BUTTON' && shown(e)) && !e.closest('rt') && !(SK && SK.contains(e)));   // 후리가나(rt)는 글자 위에 얹는 것 · skip(패드)은 measure() 가 잼
+    // 기울인 도장·커졌다 작아지는 팝 같은 transform 은 돌림·크기만 빼고 잼(돌린 상자의 모서리는 실제 그림이 아님) · 자리 옮김(가운데 맞춤 translate)은 둠
+    const box = e => { const tf = []; for (let a = e; a && a !== R; a = a.parentElement) { const t = getComputedStyle(a).transform; if (t !== 'none') { const m = new DOMMatrix(t); tf.push([a, a.style.transform]); a.style.transform = `translate(${m.e}px,${m.f}px)`; } } const b = e.getBoundingClientRect(); tf.forEach(([a, t]) => a.style.transform = t); return { top: b.top, bottom: b.bottom, left: b.left, right: b.right }; };
     // 스크롤 칸 안 글은 칸이 보여 주는 부분만(칸 밖으로 스크롤된 줄은 가려져 있음)
     const clip = (b, sc) => { if (!sc) return b; const s = sc.getBoundingClientRect(); return { top: Math.max(b.top, s.top), bottom: Math.min(b.bottom, s.bottom), left: b.left, right: b.right }; };
     const it = [...new Set(L)].map(e => { const sc = scroller(e); return { e, n: e.id ? '#' + e.id : e.className ? '.' + String(e.className).split(' ')[0] : e.tagName.toLowerCase(), b: clip(box(e), sc), sc }; }).filter(a => a.b.bottom - a.b.top > 0);
     // 큰 글씨 안의 글 조각(inline)은 글자 상자가 줄 높이보다 커서 이웃 줄과 거짓으로 겹침 → 부모 줄을 이미 재면 뺌
     for (let k = it.length - 1; k >= 0; k--) { const e = it[k].e; if (getComputedStyle(e).display === 'inline' && it.some(o => o.e === e.parentElement)) it.splice(k, 1); }
+    const fixedOf = e => { for (let a = e; a && a !== document.body; a = a.parentElement) if (getComputedStyle(a).position === 'fixed' && a !== R) return a; return null; };
+    it.forEach(a => a.fx = fixedOf(a.e));
     for (let i = 0; i < it.length; i++) for (let j = i + 1; j < it.length; j++) { const a = it[i], c = it[j]; if (a.e.contains(c.e) || c.e.contains(a.e)) continue;
-      const dy = Math.min(a.b.bottom, c.b.bottom) - Math.max(a.b.top, c.b.top), dx = Math.min(a.b.right, c.b.right) - Math.max(a.b.left, c.b.left); if (dy > 2 && dx > 2) out.push(`겹침 ${a.n}×${c.n} ${dy.toFixed(0)}×${dx.toFixed(0)}px`); }
+      if ((a.sc && c.fx && !c.fx.contains(a.sc)) || (c.sc && a.fx && !a.fx.contains(c.sc))) continue;   // 스크롤 줄이 고정 막대 밑으로 지나감 → 아래 「끝까지 내려도 가려짐」으로 봄
+      const dy = Math.min(a.b.bottom, c.b.bottom) - Math.max(a.b.top, c.b.top), dx = Math.min(a.b.right, c.b.right) - Math.max(a.b.left, c.b.left);
+      const hmin = Math.min(a.b.bottom - a.b.top, c.b.bottom - c.b.top);   // 아주 큰 글씨는 글자 상자가 줄 높이를 몇 px 넘음 → 3px 넘게 · 작은 상자 높이의 8% 넘게 겹칠 때만
+      if (dy > Math.max(3, hmin * .08) && dx > 2) out.push(`겹침 ${a.n}×${c.n} ${dy.toFixed(0)}×${dx.toFixed(0)}px`); }
+    // 고정 막대(버튼 줄) 밑으로 지나가는 스크롤 칸: 끝까지 내렸을 때 마지막 줄이 막대 위로 올라오는지
+    new Set(it.filter(a => a.sc).map(a => a.sc)).forEach(sc => { const bars = it.filter(a => a.fx && !a.fx.contains(sc)).map(a => a.fx); if (!bars.length) return;
+      const top = Math.min(...bars.map(b => b.getBoundingClientRect().top)), y0 = sc.scrollTop; sc.scrollTop = sc.scrollHeight;
+      const bot = Math.max(...it.filter(a => a.sc === sc && !a.fx).map(a => a.e.getBoundingClientRect().bottom)); sc.scrollTop = y0;
+      if (bot > top + 2) out.push(`끝까지 내려도 버튼 줄에 가려짐 ${sc.id ? '#' + sc.id : sc.className} ${Math.round(bot - top)}px`); });
     it.forEach(a => { const e = a.e, cs = getComputedStyle(e); if (e.scrollWidth > e.clientWidth + 1 && cs.overflowX !== 'visible' && cs.textOverflow !== 'ellipsis') out.push(`글 넘침 ${a.n} 「${(e.textContent || '').trim().slice(0, 10)}」`);
       if (a.b.left < -.5 || a.b.right > W + .5) out.push(`화면 밖(가로) ${a.n}`);
       if (!a.sc && (a.b.top < -.5 || a.b.bottom > H + .5)) out.push(`화면 밖(세로) ${a.n} ${Math.round(a.b.top)}~${Math.round(a.b.bottom)}/${H}`);
       if (a.sc) { const sb = a.sc.getBoundingClientRect(); if (sb.bottom > H + .5) out.push(`스크롤 칸이 화면 밖 ${a.sc.id ? '#' + a.sc.id : a.sc.className}`); } });
     if (document.documentElement.scrollWidth > W + .5) out.push(`화면 가로 넘침 ${document.documentElement.scrollWidth}>${W}`);
     return [...new Set(out)];
-  }, root);
+  }, { root, skip: skip || null });
 }
 async function shots(br, pg) {
-  const f = []; let n = 0;
-  for (const set of pg.shotSets || ['']) for (const s of pg.shots) {
-    const [w0, h0] = SIZES[0]; const { ctx, p, errs } = await openGame(br, pg, w0, h0, `?shot=${s.q}${set ? '&set=' + set : ''}`);
-    await p.waitForTimeout(400);
+  const f = []; let n = 0; const qsAll = pg.shotQs || [''];
+  for (const s of pg.shots) for (const qx of s.qs || qsAll) {
+    const tag = `${s.q}${qx ? '(' + qx + ')' : ''}`;
+    const [w0, h0] = SIZES[0]; const { ctx, p, errs } = await openGame(br, pg, w0, h0, `?shot=${s.q}${qx ? '&' + qx : ''}`);
+    if (pg.shotReady) { const ok = await p.waitForFunction(() => window.SHOT_READY === 1, null, { timeout: 15000 }).then(() => 1, () => 0); if (!ok) { f.push(`${tag} 준비 신호(SHOT_READY) 안 옴`); await ctx.close(); continue; } }
+    else await p.waitForTimeout(400);
     for (const [w, h] of SIZES) { await p.setViewportSize({ width: w, height: h }); await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))); await p.waitForTimeout(60); n++;
-      const m = await measureShot(p, s.root); if (m.length) { const sh = await shot(p, `shot_${pg.name}_${s.q}_${set || 'def'}_${w}x${h}`); m.forEach(x => f.push(`${s.q}${set ? '(' + set + ')' : ''} ${w}x${h} ${x}${sh ? ' → ' + sh : ''}`)); } }
-    errs.forEach(e => f.push(`${s.q} ${e}`)); await ctx.close();
+      const m = await measureShot(p, s.root, s.play ? '#pad' : null); if (s.play) m.push(...(await measure(p, pg)).out);   // 판 화면 장면: 패드 글·표현 칸 점검도 함께
+      const mm = [...new Set(m)];
+      if (mm.length) { const sh = await shot(p, `shot_${pg.name}_${s.q}_${(qx || 'def').replace(/\W+/g, '_')}_${w}x${h}`); mm.forEach(x => f.push(`${tag} ${w}x${h} ${x}${sh ? ' → ' + sh : ''}`)); } }
+    errs.forEach(e => f.push(`${tag} ${e}`)); await ctx.close();
   }
-  add('shots', pg.name, f, `${pg.shots.map(s => s.q).join('·')} × 세트 ${(pg.shotSets || ['']).map(x => x || '기본').join('·')} × 9크기 = ${n}화면`);
+  const info = `${pg.shots.map(s => s.q).join('·')} × ${qsAll.map(x => x || '기본').join('·')} × 9크기 = ${n}화면`;
+  if (pg.shotWarn && f.length) { add('shots', pg.name, f.filter(x => /pageerror|console|준비 신호/.test(x)), `${info} · 경고 ${f.length}개(시험판 · 막지 않음)`); R[R.length - 1].warns = f.filter(x => !/pageerror|console|준비 신호/.test(x)); }   // 시험판 장면 문제는 알리기만(오류·장면 안 뜸은 막음)
+  else add('shots', pg.name, f, info);
 }
 // ── full ① 판정 오차: 지연 보정 0 · 음표 시각에 합성 탭 → (엔진 판정 오차 − 실제로 쏜 늦음)
 async function timing(br, pg) {
@@ -237,7 +254,7 @@ async function longpress(br, pg) {
   await br.close();
   if (SKIP.length) console.log(`생략   파일 없음: ${SKIP.join(' · ')}`);
   const sec = ((Date.now() - t0) / 1000).toFixed(0), bad = R.filter(r => !r.ok), nf = R.reduce((a, r) => a + r.fails.length, 0);
-  for (const r of R) { console.log(`${r.ok ? 'ok  ' : 'FAIL'} ${r.check.padEnd(9)} ${r.page.padEnd(9)} ${r.info}`); r.fails.slice(0, 8).forEach(x => console.log('       - ' + x)); if (r.fails.length > 8) console.log(`       … 외 ${r.fails.length - 8}개`); if (r.shot) console.log('       스크린샷 ' + r.shot); }
+  for (const r of R) { console.log(`${r.ok ? 'ok  ' : 'FAIL'} ${r.check.padEnd(9)} ${r.page.padEnd(9)} ${r.info}`); r.fails.slice(0, +(process.env.SHOW || 8)).forEach(x => console.log('       - ' + x)); (r.warns || []).slice(0, +(process.env.SHOW || 8)).forEach(x => console.log('       ! ' + x)); if (r.fails.length > +(process.env.SHOW || 8)) console.log(`       … 외 ${r.fails.length - +(process.env.SHOW || 8)}개`); if (r.shot) console.log('       스크린샷 ' + r.shot); }
   const cnt = re => R.reduce((a, r) => a + r.fails.filter(x => re.test(x)).length, 0);
   console.log(`${bad.length ? 'FAIL' : 'PASS'} ${MODE} · 시험 ${R.length - bad.length}/${R.length} 통과 · 겹침 ${cnt(/겹침/)} · 넘침 ${cnt(/넘침|화면 밖|잘림/)} · 오류 ${cnt(/^(pageerror|console)|pageerror:|console:/)}${jmax !== null ? ` · 판정 오차 최대 ${jmax.toFixed(1)}ms` : ''} · ${sec}초${bad.length ? ` · 스크린샷 ${OUT}` : ''}`);
   process.exit(bad.length ? 1 : 0);

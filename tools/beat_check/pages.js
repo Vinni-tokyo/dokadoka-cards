@@ -7,7 +7,8 @@
 // hold       = 길게→떼기 음표 시험(?dev=1 의 test-offbeat 곡)
 // sw         = 서비스 워커가 붙어야 하는 페이지
 // popVisual  = 판정 팝이 패드 크기에 맞춰 줄어 그려지는 페이지(겹침을 그려진 상자로 잼 · 아니면 레이아웃 상자)
-// shots      = ?shot= 장면 고정 주소로 띄워 잴 겹침 화면 [{ q: 주소 값, root: 화면 상자 }] · shotSets = &set= 로 바꿔 볼 세트(빈 값 = 기본)
+// shots      = ?shot= 장면 고정 주소로 띄워 잴 화면 [{ q: 주소 값, root: 화면 상자, play: 판 화면이면 패드·표현 칸도, qs: 이 장면만 쓸 덧붙일 주소 }]
+// shotQs     = 장면마다 바꿔 볼 덧붙일 주소(빈 값 = 기본 · 'set=…' · 'song=…') · shotReady = window.SHOT_READY===1 을 기다린 뒤 잼 · shotWarn = 장면 문제를 경고로만(시험판)
 module.exports = [
   { name: 'beat',     file: 'beat-game/index.html',    game: true, sw: true, hold: true,
     pad: ['#pop', '#popc', '#padSay', '#padJp', '#padHint', '#go'],
@@ -26,11 +27,17 @@ module.exports = [
     board: ['#mean', '#lchunks .cj', '#lchunks .cs', '#lchunks .ck'],
     pop: ['perfect', 'PERFECT', '12 COMBO'], popVisual: true, song: '반납구',
     shots: [{ q: 'inter', root: '#inter' }, { q: 'inter2', root: '#inter' }, { q: 'stageend', root: '#sres' }],   // 막간(결과 1.15초·예고 0.9초) · 스테이지 결과
-    shotSets: ['', 'n4-gr-inyou'] },   // 기본(유키와 보낸 토요일) · 10곡 세트
+    shotQs: ['', 'set=n4-gr-inyou'] },   // 기본(유키와 보낸 토요일) · 10곡 세트
   { name: 'v10',      file: 'beat-game/v10.html',      game: true, sw: true, hold: true,   // 새 판 시험(웹 세션 · 4막) — 상자 id 는 본편과 같음 · 4막 장면 고정 주소는 아직 없음
     pad: ['#pop', '#popc', '#padSay', '#padJp', '#padHint', '#go'],
     board: ['#mean', '#lchunks .cj', '#lchunks .cs', '#lchunks .ck'],
-    pop: ['perfect', 'PERFECT', '12 COMBO'], popVisual: true, song: '반납구' },
+    pop: ['perfect', 'PERFECT', '12 COMBO'], popVisual: true, song: '반납구',
+    shotReady: true, shotWarn: true,   // 시험판이라 장면 겹침은 경고만 · ?shot= 장면은 가짜 시계 · window.SHOT_READY===1 뒤 잼 · 판정 팝은 글자 말고 상자 자리로
+    shots: [{ q: 'act2', root: '#playv', play: true, qs: ['', 'song=ja-n5-sit-shokudou-02', 'song=ja-n5-top-mainichi-06', 'song=ja-n5-sit-hajimete-05', 'run=0'] },
+            { q: 'act3', root: '#playv', play: true }, { q: 'act4', root: '#playv', play: true },
+            { q: 'actchg', root: '#playv', play: true }, { q: 'star', root: '#playv', play: true },
+            { q: 'v10end', root: '#result' }],   // 막 2·3·파이널 첫 치기 마디 · 막 바뀜 · ★ 팝 · 결과
+    shotQs: ['', 'song=ja-n5-sit-shokudou-02', 'song=ja-n5-top-mainichi-06', 'song=ja-n5-sit-hajimete-05'] },   // 기본(토요일 영화) · 160BPM 막 4 · 가장 긴 일본어 막 3 · 합치기 막 3
   { name: 'v10_4막',  file: 'beat-game/v10.html',      game: true, hold: false,   // 같은 판 · 4막 음원이 있는 곡(act_audio/) — 막마다 음표가 달라지는 판
     pad: ['#pop', '#popc', '#padSay', '#padJp', '#padHint', '#go'],
     board: ['#mean', '#lchunks .cj', '#lchunks .cs', '#lchunks .ck'],
