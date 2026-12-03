@@ -29,7 +29,7 @@ button:disabled{opacity:.45}
 .pc{display:none}@media (hover:hover) and (pointer:fine){.pc{display:inline}.mo{display:none}}
 .jpf{font-family:"Noto Serif JP","Noto Serif CJK JP","Yu Mincho","Hiragino Mincho ProN",serif}
 /* ── 고르기 */
-#pick{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:0 16px}
+#pick{height:100vh;height:100dvh;max-height:var(--appH,none);display:flex;flex-direction:column;padding:0 16px}
 #pick .ttl{flex:none;height:48px;display:flex;align-items:center;justify-content:space-between}
 #pick .ttl b{font-size:22px;color:var(--gold);font-weight:normal}
 #pick .ttl span{font-size:14px}#pick .ttl span i{font-style:normal;color:var(--gold)}
@@ -45,7 +45,7 @@ button:disabled{opacity:.45}
 #pickbar{flex:none;display:flex;gap:8px;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
 #startb{flex:1;min-height:64px;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* ── 플레이(KANJI_BRUSH_SPEC §4 · 390×844: 위 막대 48 · 뜻 줄 48 · 화선지 504 · 패드 244) */
-#playv{position:relative;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#playv{position:relative;height:100vh;height:100dvh;max-height:var(--appH,none);display:flex;flex-direction:column;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 #top{flex:none;height:48px;display:flex;align-items:center;gap:6px;padding:0 6px;background:#160f1b;position:relative;z-index:6}
 #top button{width:44px;height:40px;padding:0;font-size:18px;flex:none}
 #reps{font-size:28px;color:var(--gold);line-height:1;flex:none;display:inline-block;transform-origin:left center}#reps small{font-size:13px;color:var(--sub)}
@@ -57,13 +57,15 @@ button:disabled{opacity:.45}
 #paperw{flex:1 1 auto;min-height:0;position:relative;background:var(--paper);overflow:hidden}
 #paper{position:absolute;left:0;top:0;display:block}
 #shint{position:absolute;left:50%;top:6px;transform:translateX(-50%);z-index:3;font-size:13px;background:#2b1d2ecc;color:#fff4e0;padding:3px 8px;border-radius:6px;white-space:nowrap;pointer-events:none;display:none}
-#pad{flex:none;height:28.9%;position:relative;background:#2a1f30;border-top:4px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow:hidden}
+/* [12-03 레이아웃] 패드 = 28.9% 이상 · 글이 다 들어가게 늘어남(화선지가 내줌) · 위 54px 는 판정 팝 자리(8 + 40px×1.1)(글과 안 겹침) · 아래 안전 영역 · ▶ 단추는 「F · 탭」 자리에 끼움 */
+#pad{flex:none;min-height:28.9%;position:relative;background:#2a1f30;border-top:4px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow:hidden;padding:54px 0 calc(12px + env(safe-area-inset-bottom))}
+#lamps{order:1}#padk{order:2}#padh{order:3}#pad.idle #padk{display:none}
 #pad.down{filter:brightness(1.25)}
 #lamps{display:flex;gap:18px}#lamps i{width:18px;height:18px;border-radius:50%;background:#4a3b52;display:block}
 #padk{font-size:30px}#padh{font-size:15px;color:var(--sub);text-align:center;padding:0 8px}
 #pad.listen #padk{opacity:.45}
 #pop{position:absolute;left:0;right:0;top:8px;text-align:center;font-size:30px;line-height:1.1;white-space:nowrap;text-shadow:3px 3px 0 #2b1d2e;opacity:0;pointer-events:none}
-#go{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-height:64px;font-size:22px;padding:8px 28px;z-index:3;white-space:nowrap}
+#go{order:2;flex:none;min-height:64px;font-size:22px;padding:8px 28px;z-index:3;white-space:nowrap}
 .pt{position:absolute;z-index:7;pointer-events:none;white-space:nowrap;text-shadow:2px 2px 0 #2b1d2e;transform:translate(-50%,-50%);font-variant-numeric:tabular-nums}
 /* 겹치는 화면들(야구와 같음) */
 .ov{position:fixed;inset:0;background:#1d1624f5;display:none;z-index:20}
@@ -491,7 +493,9 @@ const cv=$('paper');let cx=cv.getContext('2d');let PS={k:1,ox:0,oy:0,dpr:1,W:390
 function fitLayout(){const pv=$('playv');if(pv.hidden)return;const w=$('paperw'),W=w.clientWidth,H=w.clientHeight,dpr=Math.min(3,window.devicePixelRatio||1);
  const k=Math.min(W/390,H/504);PS={k,ox:(W-390*k)/2,oy:(H-504*k)/2,dpr,W,H};cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.width=W+'px';cv.style.height=H+'px';
  const m=$('mean');m.style.whiteSpace='';m.style.lineHeight='';m.style.fontSize='18px';if(m.scrollWidth>m.clientWidth+1)m.style.fontSize=Math.max(15,Math.floor(18*m.clientWidth/m.scrollWidth))+'px';if(m.scrollWidth>m.clientWidth+1){m.style.whiteSpace='normal';m.style.wordBreak='keep-all';m.style.lineHeight='20px';m.style.fontSize='16px'}}   // 15px 에서도 넘치면 두 줄(야구 전광판과 같은 생각)
-addEventListener('resize',fitLayout);
+// [12-03] 보이는 창 높이 상한 · 툴바·회전으로 바뀌면 한 프레임 뒤 다시 맞춤
+let fitQ=0;function onVP(){document.documentElement.style.setProperty('--appH',innerHeight+'px');if(fitQ)return;fitQ=requestAnimationFrame(()=>{fitQ=0;fitLayout()})}
+onVP();addEventListener('resize',onVP);if(window.visualViewport)visualViewport.addEventListener('resize',onVP);if(window.ResizeObserver)new ResizeObserver(onVP).observe($('paperw'));   // 패드 글이 늘어 화선지가 줄 때도
 function paperToScr(x,y){const pv=$('playv').getBoundingClientRect(),r=$('paperw').getBoundingClientRect();return {x:r.left-pv.left+PS.ox+x*PS.k,y:r.top-pv.top+PS.oy+y*PS.k}}
 // ════════ 그리기(K3·K4·K5·K9 · 실험 페이지 glyph()·drawStroke() 를 「한 글자 = 한 번 채우기」로 · 반투명 겹침 진해짐 없음) ════════
 const frac=v=>v-Math.floor(v);
@@ -594,7 +598,7 @@ function frame(now){const real=Math.min(50,now-prevT);prevT=now;if(real>0&&real<
    $('reps').innerHTML='×'+(playing?reps:notes.some(b=>b.st)?cycOf(s)*2:0)+' <small>반복</small>';$('combo').innerHTML=combo+' <small>COMBO</small>';
    const sh=$('shint'),on=shint.txt&&now-shint.t<3000;if(ciWeak&&playing&&tVis()<(s.intro+2*s.P)*B&&!on){ciWeak=false;sayHint('🥁 다음 판엔 카운트 4번 따라 탭')}
    sh.style.display=on?'block':'none';if(on&&sh.textContent!==shint.txt)sh.textContent=shint.txt;
-   $('go').style.display=playing||SHOTV?'none':'block';$('go').textContent=notes.some(b=>b.st)?'▶ 다시':'▶ 붓 들기';
+   $('go').style.display=playing||SHOTV?'none':'block';$('pad').classList.toggle('idle',!(playing||SHOTV));$('go').textContent=notes.some(b=>b.st)?'▶ 다시':'▶ 붓 들기';
    const nS=cnt.perfect+cnt.good+cnt.bad;if($('scS').dataset.n!=nS){$('scS').dataset.n=nS;$('scS').textContent='획 '+nS}}
  dbg(now);requestAnimationFrame(frame)}
 // ════════ 결과(§9 · G22) ════════

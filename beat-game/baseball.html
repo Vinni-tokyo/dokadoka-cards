@@ -28,7 +28,7 @@ kbd{font-family:inherit;display:inline-block;min-width:22px;padding:0 5px;margin
 .sub{color:var(--sub);font-size:13px}
 .pc{display:none}@media (hover:hover) and (pointer:fine){.pc{display:inline}.mo{display:none}}
 /* ── 고르기 */
-#pick{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:0 16px}
+#pick{height:100vh;height:100dvh;max-height:var(--appH,none);display:flex;flex-direction:column;padding:0 16px}
 #pick .ttl{flex:none;height:48px;display:flex;align-items:center;justify-content:space-between}
 #pick .ttl b{font-size:22px;color:var(--gold);font-weight:normal}
 #pick .ttl span{font-size:14px}#pick .ttl span i{font-style:normal;color:var(--gold)}
@@ -46,7 +46,7 @@ kbd{font-family:inherit;display:inline-block;min-width:22px;padding:0 5px;margin
 #pickbar #art{width:64px;min-height:64px;font-size:24px}
 #startb{flex:1;min-height:64px;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* ── 플레이(BASEBALL_SPEC §4 · 390×844: 윗줄 48 · 전광판 152 · 무대 405 · 패드 239) */
-#playv{position:relative;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#playv{position:relative;height:100vh;height:100dvh;max-height:var(--appH,none);display:flex;flex-direction:column;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 #top{flex:none;height:48px;display:flex;align-items:center;gap:8px;padding:0 6px;background:#160f1b;position:relative;z-index:6}
 #top button{width:44px;height:44px;padding:0;font-size:18px}
 #reps{font-size:28px;color:var(--gold);line-height:1;display:inline-block;transform-origin:left center}#reps small{font-size:13px;color:var(--sub)}
@@ -75,14 +75,24 @@ kbd{font-family:inherit;display:inline-block;min-width:22px;padding:0 5px;margin
 #stagew{flex:none;position:relative;overflow:hidden;background:#86c96a}
 #dotc{display:block;margin:0 auto;image-rendering:pixelated;image-rendering:crisp-edges}
 #bflash{position:absolute;left:0;right:0;height:64px;z-index:5;display:flex;align-items:center;justify-content:center;font-size:44px;color:var(--gold);text-shadow:0 0 8px #000,3px 3px 0 #2b1d2e;opacity:0;pointer-events:none}
-#pad{flex:1 1 auto;min-height:28%;position:relative;background:#2a2033;border-top:3px solid var(--gold);text-align:center;overflow:hidden}
+/* [12-03 레이아웃] 패드 글은 절대 위치 대신 세로 흐름(390×844 에서 옛 자리 그대로: 팝 12 · 콤보 60 · 발음 92 · 일본어 140 · 안내 바닥).
+   패드가 모자라면 fitPad() 가 data-fit 1→4 로 한 단계씩: ① 안내 숨김 ② 틈 줄임 ③ 콤보 줄 숨김(위 막대에 있음) ④ 발음 28 · 일본어 15. 판정 팝 40 칸은 늘 그대로. */
+#pad{flex:1 1 auto;min-height:28%;position:relative;background:#2a2033;border-top:3px solid var(--gold);text-align:center;overflow:hidden;display:flex;flex-direction:column;padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
 #pad.call{border-top-color:#4a3b52}#pad.down{filter:brightness(1.25)}
-#pop{position:absolute;left:0;right:0;top:12px;font-size:40px;line-height:1.1;height:46px;white-space:nowrap;text-shadow:3px 3px 0 #2b1d2e;opacity:0;pointer-events:none}
-#popc{position:absolute;left:0;right:0;top:60px;font-size:18px;color:var(--gold);opacity:0;pointer-events:none}
-#say{position:absolute;left:8px;right:8px;top:92px;font-size:34px;line-height:1.2;white-space:nowrap;overflow:hidden;color:#fff}
+#pad>div{flex:none}
+#pop{font-size:40px;line-height:1.1;height:46px;white-space:nowrap;text-shadow:3px 3px 0 #2b1d2e;opacity:0;pointer-events:none}
+#popc{margin-top:2px;height:22px;line-height:22px;font-size:18px;color:var(--gold);white-space:nowrap;opacity:0;pointer-events:none}
+#say{margin:10px 8px 0;height:41px;line-height:41px;font-size:34px;white-space:nowrap;overflow:hidden;color:#fff}
 #say.dim{color:#ffffff99}
-#sayjp{position:absolute;left:0;right:0;top:140px;font-size:18px;color:var(--gold);white-space:nowrap;overflow:hidden}#sayjp rt{font-size:11px;color:#fff}
-#hint{position:absolute;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));font-size:13px;color:var(--sub)}
+#sayjp{margin:7px 8px 0;height:36px;padding-top:8px;line-height:28px;font-size:18px;color:var(--gold);white-space:nowrap;overflow:hidden}#sayjp rt{font-size:11px;color:#fff}
+#sayjp:empty{display:none}
+#hint{margin:auto 8px 0;padding-top:6px;height:23px;font-size:13px;line-height:17px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pad[data-fit] #hint{display:none}
+#pad[data-fit="2"],#pad[data-fit="3"],#pad[data-fit="4"]{padding-top:4px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+#pad[data-fit="2"] #say,#pad[data-fit="3"] #say,#pad[data-fit="4"] #say{margin-top:2px}
+#pad[data-fit="2"] #sayjp,#pad[data-fit="3"] #sayjp,#pad[data-fit="4"] #sayjp{margin-top:0}
+#pad[data-fit="3"] #popc,#pad[data-fit="4"] #popc{display:none}
+#pad[data-fit="4"] #say{height:34px;line-height:34px;font-size:28px}#pad[data-fit="4"] #sayjp{height:30px;padding-top:6px;line-height:24px;font-size:15px}
 #go{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-height:64px;font-size:22px;padding:8px 32px;z-index:3}
 #ovl{position:absolute;left:0;top:0;pointer-events:none;z-index:4}
 /* 겹치는 화면들(game.html 과 같음) */
@@ -602,16 +612,25 @@ $('again').onclick=()=>{$('result').classList.remove('on');start()};$('other').o
 // 높이가 모자라면(패드 < 28%) ① 덩어리 칸 100 → 84 ② 무대 위 자르기 25 → 35행 ③ 그래도 모자라면 무대를 줄여 가운데
 const DOT_W=130,FULL_H=160;let SC=3,ST=200,SL=0,CROP=25,ROWS=135;
 const dc=$('dotc'),dg=dc.getContext('2d'),oc=$('ovl'),o=oc.getContext('2d');
-function fitLayout(){const pv=$('playv');if(pv.hidden)return;const Wd=pv.clientWidth,Hd=pv.clientHeight,scW=Wd/DOT_W,padMin=Math.ceil(Hd*.28);
- const bd=$('board');bd.classList.remove('short');let avail=Hd-48-152-padMin;
- if(avail<135*scW){bd.classList.add('short');avail=Hd-48-136-padMin}
+// [12-03 레이아웃] 패드 = max(28%, 패드 글이 다 들어가는 높이) · 무대는 STAGE_MIN 까지만 내준다 → 그 아래는 fitPad 단계
+const STAGE_MIN=200;
+function padNeed(){const p=$('pad');p.removeAttribute('data-fit');const cs=getComputedStyle(p);let h=parseFloat(cs.borderTopWidth)+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);
+ for(const e of p.children){if(e.id==='go')continue;const c=getComputedStyle(e);h+=e.id==='sayjp'?parseFloat(c.height)+parseFloat(c.marginTop):e.id==='hint'?e.getBoundingClientRect().height:(e.id==='say'?e.getBoundingClientRect().height:e.offsetHeight)+parseFloat(c.marginTop)+parseFloat(c.marginBottom)}return Math.ceil(h)}
+function padOver(p){const pr=p.getBoundingClientRect();let b=0;for(const e of p.children){if(e.id==='go'||!e.offsetHeight)continue;b=Math.max(b,e.id==='pop'||e.id==='popc'?pr.top+p.clientTop+e.offsetTop+e.offsetHeight:e.getBoundingClientRect().bottom)}if(b+parseFloat(getComputedStyle(p).paddingBottom)>pr.bottom+.5)return true;   // 팝은 애니메이션 크기 말고 제 칸 · 나머지는 실제 그려진 상자
+ const g=$('go'),h=$('hint');if(g.style.display==='none'||!h.offsetHeight)return false;return g.getBoundingClientRect().bottom>h.getBoundingClientRect().top+.5}   // ▶ 시작 단추(가운데)와 안내 줄도 겹치면 안 됨
+function fitPad(){const p=$('pad');p.removeAttribute('data-fit');let f=0;while(f<4&&padOver(p)){f++;p.dataset.fit=f}return f}
+function fitLayout(){const pv=$('playv');if(pv.hidden)return;const Wd=pv.clientWidth,Hd=pv.clientHeight,scW=Wd/DOT_W,pad28=Math.ceil(Hd*.28),need=Math.max(pad28,padNeed());
+ const bd=$('board');bd.classList.remove('short');let padMin=Math.max(pad28,Math.min(need,Hd-48-152-STAGE_MIN)),avail=Hd-48-152-padMin;
+ if(avail<135*scW){bd.classList.add('short');padMin=Math.max(pad28,Math.min(need,Hd-48-136-STAGE_MIN));avail=Hd-48-136-padMin}
  ROWS=Math.max(125,Math.min(135,Math.floor(avail/scW+1e-6)));let sc=scW;if(ROWS*sc>avail+1e-6)sc=Math.max(1,avail/ROWS);
  CROP=FULL_H-ROWS;SC=sc;if(dc.height!==ROWS)dc.height=ROWS;dc.style.width=(DOT_W*sc)+'px';dc.style.height=(ROWS*sc)+'px';$('stagew').style.height=(ROWS*sc)+'px';
  const pr=pv.getBoundingClientRect(),sr=dc.getBoundingClientRect();ST=sr.top-pr.top;SL=sr.left-pr.left;
  $('bflash').style.top=(ST+6)+'px';
  const dpr=window.devicePixelRatio||1;oc.width=Math.round(Wd*dpr);oc.height=Math.round(Hd*dpr);oc.style.width=Wd+'px';oc.style.height=Hd+'px';o.setTransform(dpr,0,0,dpr,0,0);dg.imageSmoothingEnabled=false;
- shrinkMean();curChunk=-1}
-addEventListener('resize',fitLayout);
+ shrinkMean();fitPad();curChunk=-1}
+// [12-03] 화면 높이 = 보이는 창(innerHeight) 상한 · dvh 를 모르는 옛 브라우저·툴바가 오갈 때도 아래가 잘리지 않게 · 바뀔 때 한 프레임 뒤 다시 맞춤
+let fitQ=0;function onVP(){document.documentElement.style.setProperty('--appH',innerHeight+'px');if(fitQ)return;fitQ=requestAnimationFrame(()=>{fitQ=0;fitLayout()})}
+onVP();addEventListener('resize',onVP);if(window.visualViewport)visualViewport.addEventListener('resize',onVP);
 // ════════ 전광판 · 패드 글 ════════
 function buildBoard(){const s=S();if(!s)return;const f=info(s);$('bmean').textContent=f.ko;const c=$('cells');c.innerHTML='';
  for(let i=0;i<Math.min(2,f.chunks.length);i++){const d=document.createElement('div');d.className='cell';d.innerHTML='<div class="jp"></div><div class="ks"></div><div class="ko"></div>';c.appendChild(d)}
@@ -627,13 +646,15 @@ function chunkNow(tv){const s=S(),B=s.B,rel=tv/B-s.intro;if(rel<0)return {ph:'in
  if(w<s.P){let k=0;s.chunks.forEach((ch,i)=>{if(w>=startBeatOf(s,i))k=i});return {ph:'call',k}}
  const ww=w-s.P;let k=0;s.chunks.forEach((ch,i)=>{if(ww>=startBeatOf(s,i)-.5)k=i});return {ph:'resp',k}}
 function fitFs(e,max,min){e.style.fontSize=max+'px';const sw=e.scrollWidth,cw=e.clientWidth;if(sw<=cw+1)return max;let fs=Math.max(min,Math.min(max-1,Math.floor(max*cw/sw)));e.style.fontSize=fs+'px';if(fs>min&&e.scrollWidth>e.clientWidth+1){fs--;e.style.fontSize=fs+'px'}return fs}   // 12-03 관문②: 1px 씩 줄이며 매번 다시 배치하던 것(덩어리 바뀔 때 75~289ms 멈춤) → 한 번 재고 비율로(글자 폭 ∝ 크기) · 재기 1~3회
-function fitSay(){fitFs($('say'),34,22)}
+function fitSay(){const f=fitPad(),sj=$('sayjp');fitFs($('say'),f>=4?28:34,22);if(sj.firstChild)fitFs(sj,f>=4?15:18,12)}   // [12-03] 패드 단계 먼저 정하고 글 폭 맞춤
+// [12-03] 전광판 덩어리 칸 글이 칸 폭을 넘으면 한 줄 그대로 줄임(일본어 18→12 · 발음 16→12 · 뜻 18→13) · 글이 바뀐 칸만
+function fitCell(c){const k=c.textContent+'|'+c.clientWidth;if(c.dataset.fk===k)return;c.dataset.fk=k;fitFs(c.querySelector('.jp'),18,12);fitFs(c.querySelector('.ks'),16,12);fitFs(c.querySelector('.ko'),18,13)}
 function padText(tv){const s=S(),f=info(s),{ph,k}=playing||paused?chunkNow(tv):{ph:'idle',k:0};
  $('go').style.display=playing?'none':'block';$('go').textContent=balls.some(b=>b.st)?'▶ 다시':'▶ 시작';
  if(k===curChunk&&ph===curPhase)return;curChunk=k;curPhase=ph;
- const half=Math.floor(k/2)*2;[...$('cells').children].forEach((c,i)=>{const ch=f.chunks[half+i];c.style.visibility=ch?'visible':'hidden';if(!ch)return;c.querySelector('.jp').innerHTML=jpHTML(ch);c.querySelector('.ks').textContent=ch.ko_sound||'';c.querySelector('.ko').textContent=ch.ko||'';c.classList.toggle('on',i===k-half&&(ph==='call'||ph==='resp'))});
+ const half=Math.floor(k/2)*2;[...$('cells').children].forEach((c,i)=>{const ch=f.chunks[half+i];c.style.visibility=ch?'visible':'hidden';if(!ch)return;c.querySelector('.jp').innerHTML=jpHTML(ch);c.querySelector('.ks').textContent=ch.ko_sound||'';c.querySelector('.ko').textContent=ch.ko||'';fitCell(c);c.classList.toggle('on',i===k-half&&(ph==='call'||ph==='resp'))});
  const ch=f.chunks[k]||{},say=$('say'),sj=$('sayjp'),hint=$('hint');$('pad').classList.toggle('call',ph!=='resp');say.style.fontSize='';
- if(ph==='idle'||ph==='end'){say.className='dim';say.textContent='';sj.innerHTML='';hint.innerHTML='<span class="mo">아무 데나 탭 = 스윙</span><span class="pc">왼손 <kbd>F</kbd> = 스윙 · 화면 탭도 돼요</span>';return}
+ if(ph==='idle'||ph==='end'){say.className='dim';say.textContent='';sj.innerHTML='';hint.innerHTML='<span class="mo">아무 데나 탭 = 스윙</span><span class="pc">왼손 <kbd>F</kbd> = 스윙 · 화면 탭도 돼요</span>';fitPad();return}
  if(ph==='intro'){say.className='';say.textContent='🥁 카운트에 맞춰 스윙';sj.innerHTML='';hint.textContent='4번 따라 치면 지연을 맞춰요';fitSay();return}
  if(ph==='call'){say.className='dim';say.textContent='👂 '+(ch.ko_sound||ch.text||'');sj.innerHTML=jpHTML(ch);hint.textContent='투수가 외쳐요 · 다음 마디에 공이 와요';fitSay();return}
  say.className='';if(ch.ko_sound)say.textContent=ch.ko_sound;else say.innerHTML='<span style="font-size:13px">발음 준비 중</span>';sj.innerHTML=jpHTML(ch);hint.textContent='치면서 소리 내어 말하기';fitSay()}

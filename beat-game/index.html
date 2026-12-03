@@ -22,7 +22,7 @@ kbd{font-family:inherit;display:inline-block;min-width:22px;padding:0 5px;margin
 .sub{color:var(--sub);font-size:13px}
 .pc{display:none}@media (hover:hover) and (pointer:fine){.pc{display:inline}.mo{display:none}}
 /* ── 3-1 고르기 */
-#pick{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:0 16px}
+#pick{height:100vh;height:100dvh;max-height:var(--appH,none);display:flex;flex-direction:column;padding:0 16px}
 #pick .ttl{flex:none;height:48px;display:flex;align-items:center;justify-content:space-between}
 #pick .ttl b{font-size:22px;color:var(--gold);font-weight:normal}
 #pick .ttl span{font-size:14px}#pick .ttl span i{font-style:normal;color:var(--gold)}
@@ -40,7 +40,7 @@ kbd{font-family:inherit;display:inline-block;min-width:22px;padding:0 5px;margin
 #pickbar #art{width:64px;min-height:64px;font-size:24px}
 #startb{flex:1;min-height:64px;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* ── 3-3 플레이: 한 화면 100dvh */
-#playv{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+#playv{height:100vh;height:100dvh;max-height:var(--appH,none);display:flex;flex-direction:column;overflow:hidden}
 #top{flex:none;height:48px;display:flex;align-items:center;gap:6px;padding:0 6px}
 #top button{width:44px;height:44px;padding:0;font-size:18px}
 #reps{font-size:28px;color:var(--gold);line-height:1;display:inline-block;transform-origin:left center}#reps small{font-size:13px;color:var(--sub)}
@@ -52,14 +52,14 @@ kbd{font-family:inherit;display:inline-block;min-width:22px;padding:0 5px;margin
 .rsc{display:flex;align-items:baseline;gap:10px}#rsN{font-size:36px;color:#fff;font-variant-numeric:tabular-nums}#rsB{font-size:15px;color:var(--sub)}
 #rnew{display:inline-block;font-size:18px;color:var(--ink);background:var(--gold);padding:2px 8px;border-radius:6px;opacity:0}#rnew.first{background:var(--sky)}
 #combo{font-size:18px;color:#fff;min-width:64px;text-align:right}#combo small{font-size:12px;color:var(--sub)}#combo.fev{color:var(--gold)}
-#stage{position:relative;flex:none;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage{position:relative;flex:none;margin:0 auto;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 canvas#cv{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:crisp-edges}
 .bub{position:absolute;background:#fff4e0;color:var(--ink);border:3px solid var(--ink);border-radius:6px;padding:1px 6px;font-size:16px;white-space:nowrap;transform:translateX(-50%);display:none}
 .bub small{display:block;font-size:12px;color:#3f5f8f;text-align:center;line-height:1.1}
 .bub:after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-6px;border:6px solid transparent;border-top-color:var(--ink)}
 #bubN{left:72%;top:30%}
 #sflash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
-#shint{position:absolute;left:50%;top:6px;transform:translateX(-50%);max-width:94%;font-size:13px;line-height:1.3;padding:3px 8px;border-radius:6px;background:#2b1d2ecc;color:var(--txt);white-space:nowrap;word-break:keep-all;pointer-events:none;opacity:0;transition:opacity .25s}#shint.on{opacity:1}
+#shint{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:max-content;max-width:94%;font-size:13px;line-height:1.3;padding:3px 8px;border-radius:6px;background:#2b1d2ecc;color:var(--txt);word-break:keep-all;text-align:center;pointer-events:none;opacity:0;transition:opacity .25s}#shint.on{opacity:1}
 #bRefit.blink{animation:rfblink 1.2s ease-in-out infinite alternate}@keyframes rfblink{from{color:var(--txt);box-shadow:none}to{color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 0 10px var(--gold)}}
 #slow{position:absolute;left:27.7%;top:38%;transform:translate(-50%,-100%);font-size:18px;line-height:1;padding:4px 7px;background:#2b1d2ee6;border:2px solid #fff4e0;color:#fff4e0;white-space:nowrap;pointer-events:none;opacity:0}#slow.on{animation:slowA .9s ease-out forwards}@keyframes slowA{0%{opacity:0;transform:translate(-50%,-100%)}15%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(-50%,calc(-100% - 6px))}}
 #spop{position:absolute;left:28%;top:22%;transform:translateX(-50%);font-size:16px;white-space:nowrap;text-shadow:1px 1px 0 var(--ink),-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink);opacity:0;pointer-events:none}
@@ -97,6 +97,9 @@ canvas#cv{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;i
 #padJp{font-size:18px;color:var(--gold)}
 #padHint{font-size:14px;color:var(--sub);text-align:center}
 #padSay.dim{font-size:28px;color:#ffffff99}
+/* [12-03 레이아웃] 패드가 모자라면 fitPad() 가 한 단계씩: ① 글 묶음을 판정 팝 자리 아래로 ② 안내 숨김 ③ 틈 2px · 발음 28 */
+#pad[data-fit="2"] #padHint,#pad[data-fit="3"] #padHint{display:none}
+#pad[data-fit="3"] .in{gap:2px}
 #pop{position:absolute;left:50%;top:10px;transform-origin:50% 0;transform:translateX(-50%);white-space:nowrap;pointer-events:none;opacity:0;text-align:center;text-shadow:2px 2px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink);z-index:4}
 #popc{position:absolute;left:0;right:0;text-align:center;font-size:20px;color:#fff;pointer-events:none;opacity:0;z-index:4;text-shadow:2px 2px 0 var(--ink)}
 #padEdge{position:absolute;inset:0;border-radius:13px;pointer-events:none;opacity:0;z-index:3}
@@ -521,18 +524,29 @@ function buildLane(){const s=S(),C=2*s.P,lc=$('lchunks'),ce=$('lcells'),NN=songN
  ce.querySelectorAll('.cell,.hbar').forEach(c=>c.remove());
  for(let i=0;i<C;i++){const nt=NN.find(x=>x.pos===i),c=document.createElement('div');c.className='cell'+(i%2?'':' beat')+(nt?'':' empty');c.innerHTML='<i class="ring"></i><i class="dot"></i>';ce.insertBefore(c,$('lhead'))}
  NN.forEach(nt=>{if(nt.type!=='hold')return;const h=document.createElement('div');h.className='hbar';h.dataset.pos=nt.pos;h.style.left=((nt.pos+.5)/C*100)+'%';h.style.width=(nt.len/C*100)+'%';ce.insertBefore(h,$('lhead'))});
- ce.classList.toggle('off',!V.showBand);$('mean').textContent=f.ko;fitLane()}
+ ce.classList.toggle('off',!V.showBand);$('mean').textContent=f.ko;fitLane();fitStage()}
 // 잘림 0(P6): 글자가 칸을 넘으면 줄인다(최소 12px · 뜻 줄은 15px) → 그래도 넘으면 줄바꿈 허용
 const over=e=>e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+1;
 function fitFs(e,max,min){e.style.fontSize=max+'px';const sw=e.scrollWidth,cw=e.clientWidth;if(sw<=cw+1)return max;let fs=Math.max(min,Math.min(max-1,Math.floor(max*cw/sw)));e.style.fontSize=fs+'px';if(fs>min&&e.scrollWidth>e.clientWidth+1){fs--;e.style.fontSize=fs+'px'}return fs}   // 12-03 관문②: 1px 씩 줄이며 매번 다시 배치하던 것(덩어리 바뀔 때 75~289ms 멈춤) → 한 번 재고 비율로(글자 폭 ∝ 크기) · 재기 1~3회
 function shrink(e,max,min){e.classList.remove('wrap');e.style.whiteSpace='';return fitFs(e,max,min)}
-function fitLane(){const m=$('mean');m.style.whiteSpace='nowrap';if(shrink(m,22,15)<=15&&m.scrollWidth>m.clientWidth+1)m.style.whiteSpace='normal';
+function fitLane(){const m=$('mean');m.style.whiteSpace='nowrap';m.style.justifyContent='flex-start';if(shrink(m,22,15)<=15&&m.scrollWidth>m.clientWidth+1)m.style.whiteSpace='normal';m.style.justifyContent='';   /* [12-03] 가운데 정렬은 왼쪽 넘침을 scrollWidth 에 안 세서 줄임이 모자랐다 → 잴 때만 왼쪽 정렬 */
  for(const ch of $('lchunks').children){const parts=[['.cj',20],['.cs',17],['.ck',14]].map(([q,mx])=>[ch.querySelector(q),mx]).filter(x=>x[0]);
    parts.forEach(([e,mx])=>{shrink(e,mx,12);if(e.scrollWidth>e.clientWidth+1)e.classList.add('wrap')});
    let k=0;while(ch.scrollHeight>132&&k<10){k++;parts.forEach(([e])=>{const f=parseFloat(e.style.fontSize);if(f>12)e.style.fontSize=(f-1)+'px'})}
    if(ch.scrollHeight>ch.clientHeight+1)ch.style.justifyContent='flex-start'}}
 function fitSay(){const e=$('padSay');if(e.className==='dim')return;e.style.whiteSpace='nowrap';if(shrink(e,34,20)<=20&&e.scrollWidth>e.clientWidth+1)e.style.whiteSpace='normal'}
-addEventListener('resize',()=>{if(!$('playv').hidden)fitLane()});
+// [12-03 레이아웃] 무대(16:9)는 남는 높이에 맞춰 비율 그대로 줄인다 — 패드 ≥ 40%(G8)는 그대로 · 보이는 창 높이 상한 · 바뀌면 한 프레임 뒤 다시
+function fitStage(){const pv=$('playv');if(pv.hidden)return;const st=$('stage'),W=pv.clientWidth,H=pv.clientHeight;let other=Math.ceil(H*.4);
+ for(const e of pv.children){if(e===st)continue;const c=getComputedStyle(e);other+=(e.id==='pad'?0:e.offsetHeight)+parseFloat(c.marginTop)+parseFloat(c.marginBottom)}
+ const h=Math.max(0,Math.min(W*9/16,H-other));st.style.height=h+'px';st.style.width=(h*16/9)+'px';fitPad()}
+let padH0='';function fitPad(){const pd=$('pad'),inn=pd.querySelector('.in');pd.removeAttribute('data-fit');inn.style.top='';const H=pd.clientHeight;
+ const pr=document.createElement('div');pr.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font-size:'+POPPX.perfect+'px';pr.textContent=WORD.perfect;pd.appendChild(pr);const ph=pr.offsetHeight;pr.remove();
+ const zone=Math.ceil(10+Math.max(Math.min(V.popScale*ph,H*.32),Math.min(ph,H*.32)+2+26));   // 판정 팝(가장 클 때·머무를 때+콤보 줄)이 차지하는 패드 위쪽
+ const span=()=>{let t=1e9,b=0;for(const e of inn.children){if(!e.offsetHeight)continue;t=Math.min(t,e.offsetTop);b=Math.max(b,e.offsetTop+e.offsetHeight)}return {t:t+inn.offsetTop,b:b+inn.offsetTop}};
+ let f=0;for(;;){const r=span();if(r.t>=zone&&r.b<=H+.5||f>=3)break;f++;pd.dataset.fit=f;inn.style.top=zone+'px'}
+ if(f>=3)shrink($('padSay'),28,20);return f}
+function onVP(){document.documentElement.style.setProperty('--appH',innerHeight+'px');if(onVP.q)return;onVP.q=requestAnimationFrame(()=>{onVP.q=0;if(!$('playv').hidden){fitLane();fitStage()}})}
+onVP();addEventListener('resize',onVP);if(window.visualViewport)visualViewport.addEventListener('resize',onVP);
 function chunkOf(k){let b=0;for(let i=0;i<S().chunks.length;i++){b+=S().chunks[i][1];if(k<b)return i}return 0}
 // ════════ 판 시작·끝 ════════
 function stopSong(){self.dkWake&&dkWake(0);missWatchEnd();if(srcNode){srcNode.onended=null;try{srcNode.stop()}catch(e){}srcNode=null}playing=false;paused=false;holdPulse(false)}
@@ -905,6 +919,7 @@ function frame(now){const real=Math.min(.1,(now-prev)/1000);prev=now;if(real>0&&
    else if(resp){const c=f.chunks[cur]||{};if(say.dataset.c!==String(cur)){say.className='';if(c.ko_sound)say.textContent=c.ko_sound;else say.innerHTML='<span style="font-size:13px">발음 준비 중</span>';say.dataset.c=cur;fitSay()}if(jpe.dataset.c!==String(cur)){jpe.innerHTML=c.ko_sound?jpHTML(c):'';jpe.dataset.c=cur}
      const nx=cn.find(n=>!n.st);hint.textContent=nx&&nx.type==='hold'?'누르고 있다가 막대 끝에서 떼기':'소리 내어 따라 말하며 탭'}
    else{say.dataset.c='';say.style.fontSize='';say.style.whiteSpace='';say.className='dim';say.textContent='👂 듣기';jpe.textContent='';jpe.dataset.c='';hint.textContent=inPlay?'다음 마디에 같은 리듬으로':'준비…'}
+   {const k=say.textContent+'|'+jpe.innerHTML.length+'|'+hint.textContent+'|'+$('go').style.display;if(k!==padH0){padH0=k;fitPad()}}   // [12-03] 패드 글이 바뀔 때만 단계 다시
    $('reps').innerHTML='×'+(playing?reps:notes.length?s.cyc*2:0)+' <small>반복</small>';
    $('combo').innerHTML=combo+' <small>COMBO</small>';$('combo').classList.toggle('fev',fever>0);
    {const h=V.autoFit?'🎯<small>'+sgn(V.A)+'ms</small>':'🎯<small>끔</small>',e=$('bFit');if(e.innerHTML!==h)e.innerHTML=h}}
