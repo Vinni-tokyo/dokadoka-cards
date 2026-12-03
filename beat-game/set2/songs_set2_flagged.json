@@ -1,0 +1,192 @@
+{
+ "ja-n5-story-doyoubi-03": {
+  "src": "set2/ja-n5-story-doyoubi-03_B_93bpm.mp3",
+  "B": 0.64726,
+  "P": 4,
+  "intro": 4,
+  "cyc": 12,
+  "chunks": [
+   [
+    "ごめんなさい",
+    2
+   ],
+   [
+    "寝坊したんです",
+    2
+   ]
+  ],
+  "jp": "ごめんなさい、寝坊したんです",
+  "ko": "미안해요, 늦잠 잤어요 (갈등: 늦게 와서 사과한다)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "ご",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "め",
+    "err_ms": 36.3
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "ね",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "う",
+    "err_ms": 16.0
+   }
+  ],
+  "set_id": "n5-story-doyoubi",
+  "set_type": "story",
+  "level": "N5",
+  "title_ko": "유키와 보낸 토요일",
+  "order": 3
+ },
+ "ja-n5-story-doyoubi-04": {
+  "src": "set2/ja-n5-story-doyoubi-04_B_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "お昼",
+    2
+   ],
+   [
+    "パスタはどうですか",
+    2
+   ]
+  ],
+  "jp": "お昼、パスタはどうですか",
+  "ko": "점심 파스타 어때요? (중간: 점심을 고른다)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "お",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "る",
+    "err_ms": 3.5
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "ぱ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "は",
+    "err_ms": 19.7
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "う",
+    "err_ms": 1.2
+   }
+  ],
+  "set_id": "n5-story-doyoubi",
+  "set_type": "story",
+  "level": "N5",
+  "title_ko": "유키와 보낸 토요일",
+  "order": 4
+ },
+ "ja-n4-story-shinnyuu-03": {
+  "src": "set2/ja-n4-story-shinnyuu-03_A_72bpm.mp3",
+  "B": 0.82892,
+  "P": 4,
+  "intro": 4,
+  "cyc": 9,
+  "chunks": [
+   [
+    "すみません",
+    1
+   ],
+   [
+    "資料を",
+    1
+   ],
+   [
+    "間違えてしまいました",
+    2
+   ]
+  ],
+  "jp": "すみません、資料を間違えてしまいました",
+  "ko": "죄송해요, 자료를 잘못 준비해 버렸어요 (갈등: 실수를 털어놓는다)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "し",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "う",
+    "err_ms": 3.5
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 12.8
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "た",
+    "err_ms": 39.5
+   }
+  ],
+  "set_id": "n4-story-shinnyuu",
+  "set_type": "story",
+  "level": "N4",
+  "title_ko": "새 직장 첫 주",
+  "order": 3
+ }
+}

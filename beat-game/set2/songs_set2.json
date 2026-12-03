@@ -1,0 +1,7731 @@
+{
+ "ja-n5-sit-hajimete-01": {
+  "src": "set2/ja-n5-sit-hajimete-01_B_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "はじめまして",
+    2
+   ],
+   [
+    "韓国のキムです",
+    2
+   ]
+  ],
+  "jp": "はじめまして、韓国のキムです",
+  "ko": "처음 뵙겠습니다, 한국에서 온 김이에요 (첫인사)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "は",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "し",
+    "err_ms": 47.6
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "か",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "く",
+    "err_ms": 48.8
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "き",
+    "err_ms": 10.5
+   }
+  ],
+  "set_id": "n5-sit-hajimete",
+  "set_type": "situation",
+  "level": "N5",
+  "title_ko": "처음 만난 자리",
+  "order": 1
+ },
+ "ja-n5-sit-hajimete-02": {
+  "src": "set2/ja-n5-sit-hajimete-02_B_107bpm.mp3",
+  "B": 0.56301,
+  "P": 4,
+  "intro": 4,
+  "cyc": 14,
+  "chunks": [
+   [
+    "仕事は",
+    2
+   ],
+   [
+    "エンジニアです",
+    2
+   ]
+  ],
+  "jp": "仕事はエンジニアです",
+  "ko": "일은 엔지니어예요 (직업 소개)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "し",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "は",
+    "err_ms": 34.9
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "え",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "じ",
+    "err_ms": 8.7
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "で",
+    "err_ms": 40.7
+   }
+  ],
+  "set_id": "n5-sit-hajimete",
+  "set_type": "situation",
+  "level": "N5",
+  "title_ko": "처음 만난 자리",
+  "order": 2
+ },
+ "ja-n5-sit-hajimete-03": {
+  "src": "set2/ja-n5-sit-hajimete-03_B_85bpm.mp3",
+  "B": 0.70821,
+  "P": 4,
+  "intro": 4,
+  "cyc": 11,
+  "chunks": [
+   [
+    "学生じゃなくて",
+    2
+   ],
+   [
+    "会社員です",
+    2
+   ]
+  ],
+  "jp": "学生じゃなくて会社員です",
+  "ko": "학생이 아니라 회사원이에요 (오해 바로잡기)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "が",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "せ",
+    "err_ms": 34.8
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "じゃ",
+    "err_ms": 46.4
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "か",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 34.8
+   }
+  ],
+  "set_id": "n5-sit-hajimete",
+  "set_type": "situation",
+  "level": "N5",
+  "title_ko": "처음 만난 자리",
+  "order": 3
+ },
+ "ja-n5-sit-hajimete-04": {
+  "src": "set2/ja-n5-sit-hajimete-04_B_80bpm.mp3",
+  "B": 0.74884,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "私も",
+    2
+   ],
+   [
+    "コーヒーが好きです",
+    2
+   ]
+  ],
+  "jp": "私もコーヒーが好きです",
+  "ko": "저도 커피 좋아해요 (맞장구)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "わ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "し",
+    "err_ms": 14.5
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "こ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "き",
+    "err_ms": 5.8
+   }
+  ],
+  "set_id": "n5-sit-hajimete",
+  "set_type": "situation",
+  "level": "N5",
+  "title_ko": "처음 만난 자리",
+  "order": 4
+ },
+ "ja-n5-sit-hajimete-05": {
+  "src": "set2/ja-n5-sit-hajimete-05_B_91bpm.mp3",
+  "B": 0.66065,
+  "P": 4,
+  "intro": 4,
+  "cyc": 11,
+  "chunks": [
+   [
+    "日本は",
+    2
+   ],
+   [
+    "初めてですか",
+    2
+   ]
+  ],
+  "jp": "日本は初めてですか",
+  "ko": "일본은 처음이세요? (상대에게 묻기)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "に",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "は",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "め",
+    "err_ms": 16.9
+   }
+  ],
+  "set_id": "n5-sit-hajimete",
+  "set_type": "situation",
+  "level": "N5",
+  "title_ko": "처음 만난 자리",
+  "order": 5
+ },
+ "ja-n5-sit-hajimete-06": {
+  "src": "set2/ja-n5-sit-hajimete-06_B_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "お名前",
+    2
+   ],
+   [
+    "聞いてもいいですか",
+    2
+   ]
+  ],
+  "jp": "お名前、聞いてもいいですか",
+  "ko": "이름 물어봐도 될까요? (이름 묻기)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "お",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "き",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "も",
+    "err_ms": 8.1
+   }
+  ],
+  "set_id": "n5-sit-hajimete",
+  "set_type": "situation",
+  "level": "N5",
+  "title_ko": "처음 만난 자리",
+  "order": 6
+ },
+ "ja-n5-sit-hajimete-07": {
+  "src": "set2/ja-n5-sit-hajimete-07_A_68bpm.mp3",
+  "B": 0.88697,
+  "P": 4,
+  "intro": 4,
+  "cyc": 8,
+  "chunks": [
+   [
+    "こちらは",
+    2
+   ],
+   [
+    "友達のユナさんです",
+    2
+   ]
+  ],
+  "jp": "こちらは友達のユナさんです",
+  "ko": "이쪽은 제 친구 유나 씨예요 (남 소개)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "こ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "は",
+    "err_ms": 32.5
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "と",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "だ",
+    "err_ms": 48.7
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "な",
+    "err_ms": 10.4
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "で",
+    "err_ms": 53.4
+   }
+  ],
+  "set_id": "n5-sit-hajimete",
+  "set_type": "situation",
+  "level": "N5",
+  "title_ko": "처음 만난 자리",
+  "order": 7
+ },
+ "ja-n5-sit-hajimete-08": {
+  "src": "set2/ja-n5-sit-hajimete-08_A_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "今、東京に",
+    2
+   ],
+   [
+    "住んでいます",
+    2
+   ]
+  ],
+  "jp": "今、東京に住んでいます",
+  "ko": "지금 도쿄에 살고 있어요 (사는 곳)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "に",
+    "err_ms": 24.4
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "で",
+    "err_ms": 49.9
+   }
+  ],
+  "set_id": "n5-sit-hajimete",
+  "set_type": "situation",
+  "level": "N5",
+  "title_ko": "처음 만난 자리",
+  "order": 8
+ },
+ "ja-n5-sit-konbini-01": {
+  "src": "set2/ja-n5-sit-konbini-01_A_92bpm.mp3",
+  "B": 0.65306,
+  "P": 4,
+  "intro": 4,
+  "cyc": 12,
+  "chunks": [
+   [
+    "この水を",
+    2
+   ],
+   [
+    "二つください",
+    2
+   ]
+  ],
+  "jp": "この水を二つください",
+  "ko": "이 물 두 개 주세요 (개수 말하기)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "こ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "み",
+    "err_ms": 7.3
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "を",
+    "err_ms": 8.7
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "ふ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "つ",
+    "err_ms": 36.3
+   }
+  ],
+  "set_id": "n5-sit-konbini",
+  "set_type": "situation",
+  "level": "N5",
+  "title_ko": "편의점·가게에서",
+  "order": 1
+ },
+ "ja-n5-sit-konbini-02": {
+  "src": "set2/ja-n5-sit-konbini-02_A_85bpm.mp3",
+  "B": 0.7024,
+  "P": 4,
+  "intro": 4,
+  "cyc": 11,
+  "chunks": [
+   [
+    "温かいお茶",
+    2
+   ],
+   [
+    "ありますか",
+    2
+   ]
+  ],
+  "jp": "温かいお茶ありますか",
+  "ko": "따뜻한 차 있어요? (물건 찾기)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "あ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "た",
+    "err_ms": 31.9
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "ちゃ",
+    "err_ms": 55.1
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "あ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 20.3
+   }
+  ],
+  "set_id": "n5-sit-konbini",
+  "set_type": "situation",
+  "level": "N5",
+  "title_ko": "편의점·가게에서",
+  "order": 2
+ },
+ "ja-n5-sit-konbini-03": {
+  "src": "set2/ja-n5-sit-konbini-03_A_145bpm.mp3",
+  "B": 0.41506,
+  "P": 4,
+  "intro": 4,
+  "cyc": 19,
+  "chunks": [
+   [
+    "カードで",
+    2
+   ],
+   [
+    "払います",
+    2
+   ]
+  ],
+  "jp": "カードで払います",
+  "ko": "카드로 낼게요 (결제 수단)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "か",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "ど",
+    "err_ms": 2.9
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "は",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "ら",
+    "err_ms": 13.1
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 26.1
+   }
+  ],
+  "set_id": "n5-sit-konbini",
+  "set_type": "situation",
+  "level": "N5",
+  "title_ko": "편의점·가게에서",
+  "order": 3
+ },
+ "ja-n5-sit-konbini-04": {
+  "src": "set2/ja-n5-sit-konbini-04_A_126bpm.mp3",
+  "B": 0.47794,
+  "P": 4,
+  "intro": 4,
+  "cyc": 16,
+  "chunks": [
+   [
+    "これだけで",
+    2
+   ],
+   [
+    "いいです",
+    2
+   ]
+  ],
+  "jp": "これだけでいいです",
+  "ko": "이거면 돼요 (계산 마무리 · 이것만 살게요)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "こ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "れ",
+    "err_ms": 33.9
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "だ",
+    "err_ms": 48.4
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 28.1
+   }
+  ],
+  "set_id": "n5-sit-konbini",
+  "set_type": "situation",
+  "level": "N5",
+  "title_ko": "편의점·가게에서",
+  "order": 4
+ },
+ "ja-n5-sit-konbini-05": {
+  "src": "set2/ja-n5-sit-konbini-05_A_92bpm.mp3",
+  "B": 0.655,
+  "P": 4,
+  "intro": 4,
+  "cyc": 11,
+  "chunks": [
+   [
+    "おにぎりと",
+    2
+   ],
+   [
+    "お茶をください",
+    2
+   ]
+  ],
+  "jp": "おにぎりとお茶をください",
+  "ko": "주먹밥이랑 차 주세요 (두 개 주문)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "お",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "ぎ",
+    "err_ms": 25.6
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "お",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 53.7
+   }
+  ],
+  "set_id": "n5-sit-konbini",
+  "set_type": "situation",
+  "level": "N5",
+  "title_ko": "편의점·가게에서",
+  "order": 5
+ },
+ "ja-n5-sit-konbini-06": {
+  "src": "set2/ja-n5-sit-konbini-06_B_86bpm.mp3",
+  "B": 0.69466,
+  "P": 4,
+  "intro": 4,
+  "cyc": 11,
+  "chunks": [
+   [
+    "パンや飲み物は",
+    2
+   ],
+   [
+    "どこですか",
+    2
+   ]
+  ],
+  "jp": "パンや飲み物はどこですか",
+  "ko": "빵이나 음료는 어디 있어요? (매대 묻기)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "ぱ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "も",
+    "err_ms": 9.7
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "ど",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "で",
+    "err_ms": 35.8
+   }
+  ],
+  "set_id": "n5-sit-konbini",
+  "set_type": "situation",
+  "level": "N5",
+  "title_ko": "편의점·가게에서",
+  "order": 6
+ },
+ "ja-n5-sit-konbini-07": {
+  "src": "set2/ja-n5-sit-konbini-07_A_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "明日か明後日に",
+    2
+   ],
+   [
+    "また来ます",
+    2
+   ]
+  ],
+  "jp": "明日か明後日にまた来ます",
+  "ko": "내일이나 모레 다시 올게요 (다음에 오기)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "あ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "か",
+    "err_ms": 31.3
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "さ",
+    "err_ms": 59.2
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "に",
+    "err_ms": 39.5
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "き",
+    "err_ms": 9.3
+   }
+  ],
+  "set_id": "n5-sit-konbini",
+  "set_type": "situation",
+  "level": "N5",
+  "title_ko": "편의점·가게에서",
+  "order": 7
+ },
+ "ja-n5-sit-konbini-08": {
+  "src": "set2/ja-n5-sit-konbini-08_B_100bpm.mp3",
+  "B": 0.59791,
+  "P": 4,
+  "intro": 4,
+  "cyc": 13,
+  "chunks": [
+   [
+    "お箸",
+    2
+   ],
+   [
+    "一つください",
+    2
+   ]
+  ],
+  "jp": "お箸、一つください",
+  "ko": "젓가락 하나 주세요 (도시락 살 때)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "お",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "は",
+    "err_ms": 31.9
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "ひ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "つ",
+    "err_ms": 14.5
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 49.3
+   }
+  ],
+  "set_id": "n5-sit-konbini",
+  "set_type": "situation",
+  "level": "N5",
+  "title_ko": "편의점·가게에서",
+  "order": 8
+ },
+ "ja-n5-top-mainichi-01": {
+  "src": "set2/ja-n5-top-mainichi-01_A_86bpm.mp3",
+  "B": 0.70144,
+  "P": 4,
+  "intro": 4,
+  "cyc": 11,
+  "chunks": [
+   [
+    "いつも七時に",
+    2
+   ],
+   [
+    "起きます",
+    2
+   ]
+  ],
+  "jp": "いつも七時に起きます",
+  "ko": "늘 7시에 일어나요 (기상)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "も",
+    "err_ms": 8.2
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "ち",
+    "err_ms": 35.8
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "お",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 15.0
+   }
+  ],
+  "set_id": "n5-top-mainichi",
+  "set_type": "topic",
+  "level": "N5",
+  "title_ko": "나의 하루",
+  "order": 1
+ },
+ "ja-n5-top-mainichi-02": {
+  "src": "set2/ja-n5-top-mainichi-02_A_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "シャワーを浴びてから",
+    2
+   ],
+   [
+    "出かけます",
+    2
+   ]
+  ],
+  "jp": "シャワーを浴びてから出かけます",
+  "ko": "샤워하고 나서 나가요 (순서)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "しゃ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "び",
+    "err_ms": 16.3
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "で",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "け",
+    "err_ms": 2.3
+   }
+  ],
+  "set_id": "n5-top-mainichi",
+  "set_type": "topic",
+  "level": "N5",
+  "title_ko": "나의 하루",
+  "order": 2
+ },
+ "ja-n5-top-mainichi-03": {
+  "src": "set2/ja-n5-top-mainichi-03_B_96bpm.mp3",
+  "B": 0.62481,
+  "P": 4,
+  "intro": 4,
+  "cyc": 12,
+  "chunks": [
+   [
+    "寝る前に",
+    2
+   ],
+   [
+    "本を読みます",
+    2
+   ]
+  ],
+  "jp": "寝る前に本を読みます",
+  "ko": "자기 전에 책을 읽어요 (습관)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "ね",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 18.5
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "え",
+    "err_ms": 38.5
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "ほ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "を",
+    "err_ms": 12.7
+   }
+  ],
+  "set_id": "n5-top-mainichi",
+  "set_type": "topic",
+  "level": "N5",
+  "title_ko": "나의 하루",
+  "order": 3
+ },
+ "ja-n5-top-mainichi-04": {
+  "src": "set2/ja-n5-top-mainichi-04_B_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "九時から五時まで",
+    2
+   ],
+   [
+    "仕事です",
+    2
+   ]
+  ],
+  "jp": "九時から五時まで仕事です",
+  "ko": "9시부터 5시까지 일해요 (근무 시간)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "く",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "か",
+    "err_ms": 49.9
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "じ",
+    "err_ms": 45.3
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "し",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "で",
+    "err_ms": 31.3
+   }
+  ],
+  "set_id": "n5-top-mainichi",
+  "set_type": "topic",
+  "level": "N5",
+  "title_ko": "나의 하루",
+  "order": 4
+ },
+ "ja-n5-top-mainichi-05": {
+  "src": "set2/ja-n5-top-mainichi-05_A_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "それから",
+    2
+   ],
+   [
+    "駅まで歩きます",
+    2
+   ]
+  ],
+  "jp": "それから、駅まで歩きます",
+  "ko": "그러고 나서 역까지 걸어가요 (다음 순서)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "そ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "か",
+    "err_ms": 20.9
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "え",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "き",
+    "err_ms": 39.5
+   }
+  ],
+  "set_id": "n5-top-mainichi",
+  "set_type": "topic",
+  "level": "N5",
+  "title_ko": "나의 하루",
+  "order": 5
+ },
+ "ja-n5-top-mainichi-06": {
+  "src": "set2/ja-n5-top-mainichi-06_A_80bpm.mp3",
+  "B": 0.75,
+  "P": 8,
+  "intro": 4,
+  "cyc": 5,
+  "chunks": [
+   [
+    "洗濯をして",
+    2
+   ],
+   [
+    "掃除をして",
+    2
+   ],
+   [
+    "そして夕ご飯を",
+    2
+   ],
+   [
+    "作ります",
+    2
+   ]
+  ],
+  "jp": "洗濯をして、掃除をして、そして夕ご飯を作ります",
+  "ko": "빨래하고 청소하고, 그리고 저녁을 만들어요 (집안일 나열)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "せ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "し",
+    "err_ms": 18.6
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "そ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "じ",
+    "err_ms": 15.1
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "て",
+    "err_ms": 47.6
+   },
+   {
+    "pos": 8,
+    "type": "tap",
+    "len": 1,
+    "syl": "そ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 9,
+    "type": "tap",
+    "len": 1,
+    "syl": "て",
+    "err_ms": 38.3
+   },
+   {
+    "pos": 10,
+    "type": "tap",
+    "len": 1,
+    "syl": "ご",
+    "err_ms": 24.4
+   },
+   {
+    "pos": 11,
+    "type": "tap",
+    "len": 1,
+    "syl": "を",
+    "err_ms": 12.8
+   },
+   {
+    "pos": 12,
+    "type": "tap",
+    "len": 1,
+    "syl": "つ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 13,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 37.2
+   }
+  ],
+  "set_id": "n5-top-mainichi",
+  "set_type": "topic",
+  "level": "N5",
+  "title_ko": "나의 하루",
+  "order": 6
+ },
+ "ja-n5-top-mainichi-07": {
+  "src": "set2/ja-n5-top-mainichi-07_B_104bpm.mp3",
+  "B": 0.57441,
+  "P": 4,
+  "intro": 4,
+  "cyc": 13,
+  "chunks": [
+   [
+    "暇なときは",
+    2
+   ],
+   [
+    "映画を見ます",
+    2
+   ]
+  ],
+  "jp": "暇なときは映画を見ます",
+  "ko": "한가할 때는 영화를 봐요 (여가)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "ひ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "な",
+    "err_ms": 26.3
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "き",
+    "err_ms": 5.5
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "え",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 49.2
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 46.7
+   }
+  ],
+  "set_id": "n5-top-mainichi",
+  "set_type": "topic",
+  "level": "N5",
+  "title_ko": "나의 하루",
+  "order": 7
+ },
+ "ja-n5-top-mainichi-08": {
+  "src": "set2/ja-n5-top-mainichi-08_B_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "毎日日本語を",
+    2
+   ],
+   [
+    "勉強しています",
+    2
+   ]
+  ],
+  "jp": "毎日日本語を勉強しています",
+  "ko": "매일 일본어를 공부하고 있어요 (지금 하는 일)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "に",
+    "err_ms": 9.3
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "ほ",
+    "err_ms": 45.3
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "を",
+    "err_ms": 1.2
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "べ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "う",
+    "err_ms": 54.6
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 27.9
+   }
+  ],
+  "set_id": "n5-top-mainichi",
+  "set_type": "topic",
+  "level": "N5",
+  "title_ko": "나의 하루",
+  "order": 8
+ },
+ "ja-n5-top-mainichi-09": {
+  "src": "set2/ja-n5-top-mainichi-09_A_81bpm.mp3",
+  "B": 0.74497,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "やった",
+    2
+   ],
+   [
+    "明日は休みだ",
+    2
+   ]
+  ],
+  "jp": "やった、明日は休みだ",
+  "ko": "앗싸, 내일은 쉬는 날이다 (혼잣말 · だ 반말)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "や",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "た",
+    "err_ms": 12.6
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "あ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "は",
+    "err_ms": 51.3
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 15.5
+   }
+  ],
+  "set_id": "n5-top-mainichi",
+  "set_type": "topic",
+  "level": "N5",
+  "title_ko": "나의 하루",
+  "order": 9
+ },
+ "ja-n5-gr-tai-01": {
+  "src": "set2/ja-n5-gr-tai-01_B_118bpm.mp3",
+  "B": 0.5089,
+  "P": 4,
+  "intro": 4,
+  "cyc": 15,
+  "chunks": [
+   [
+    "ラーメンが",
+    2
+   ],
+   [
+    "食べたいです",
+    2
+   ]
+  ],
+  "jp": "ラーメンが食べたいです",
+  "ko": "라멘 먹고 싶어요 (바람)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "ら",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "ら",
+    "err_ms": 28.1
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "が",
+    "err_ms": 27.1
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "た",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "た",
+    "err_ms": 35.8
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "で",
+    "err_ms": 1.9
+   }
+  ],
+  "set_id": "n5-gr-tai",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "〜하고 싶다 · 〜갖고 싶다",
+  "order": 1
+ },
+ "ja-n5-gr-tai-02": {
+  "src": "set2/ja-n5-gr-tai-02_A_95bpm.mp3",
+  "B": 0.62984,
+  "P": 4,
+  "intro": 4,
+  "cyc": 12,
+  "chunks": [
+   [
+    "ちょっと",
+    2
+   ],
+   [
+    "休みたいです",
+    2
+   ]
+  ],
+  "jp": "ちょっと休みたいです",
+  "ko": "좀 쉬고 싶어요 (피곤할 때)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "ちょ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "と",
+    "err_ms": 7.3
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "や",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "み",
+    "err_ms": 27.6
+   }
+  ],
+  "set_id": "n5-gr-tai",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "〜하고 싶다 · 〜갖고 싶다",
+  "order": 2
+ },
+ "ja-n5-gr-tai-03": {
+  "src": "set2/ja-n5-gr-tai-03_B_83bpm.mp3",
+  "B": 0.72532,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "新しい靴が",
+    2
+   ],
+   [
+    "ほしいです",
+    2
+   ]
+  ],
+  "jp": "新しい靴がほしいです",
+  "ko": "새 신발 갖고 싶어요 (물건 바람)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "あ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "く",
+    "err_ms": 28.7
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "ほ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 20.2
+   }
+  ],
+  "set_id": "n5-gr-tai",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "〜하고 싶다 · 〜갖고 싶다",
+  "order": 3
+ },
+ "ja-n5-gr-tai-04": {
+  "src": "set2/ja-n5-gr-tai-04_B_84bpm.mp3",
+  "B": 0.71692,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "もう少し",
+    2
+   ],
+   [
+    "時間がほしいです",
+    2
+   ]
+  ],
+  "jp": "もう少し時間がほしいです",
+  "ko": "조금 더 시간이 있었으면 해요 (여유 부탁)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "も",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 18.9
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "し",
+    "err_ms": 31.9
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "じ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "か",
+    "err_ms": 33.4
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "し",
+    "err_ms": 43.5
+   }
+  ],
+  "set_id": "n5-gr-tai",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "〜하고 싶다 · 〜갖고 싶다",
+  "order": 4
+ },
+ "ja-n5-gr-tai-06": {
+  "src": "set2/ja-n5-gr-tai-06_A_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "週末は海に",
+    2
+   ],
+   [
+    "泳ぎに行きます",
+    2
+   ]
+  ],
+  "jp": "週末は海に泳ぎに行きます",
+  "ko": "주말엔 바다에 수영하러 가요 (목적)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "しゅ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 26.7
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "う",
+    "err_ms": 45.3
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "お",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "ぎ",
+    "err_ms": 19.7
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "き",
+    "err_ms": 18.6
+   }
+  ],
+  "set_id": "n5-gr-tai",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "〜하고 싶다 · 〜갖고 싶다",
+  "order": 6
+ },
+ "ja-n5-gr-tai-07": {
+  "src": "set2/ja-n5-gr-tai-07_B_94bpm.mp3",
+  "B": 0.63952,
+  "P": 4,
+  "intro": 4,
+  "cyc": 12,
+  "chunks": [
+   [
+    "いつか京都に",
+    2
+   ],
+   [
+    "行きたいです",
+    2
+   ]
+  ],
+  "jp": "いつか京都に行きたいです",
+  "ko": "언젠가 교토에 가 보고 싶어요 (꿈)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "か",
+    "err_ms": 46.9
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "た",
+    "err_ms": 57.6
+   }
+  ],
+  "set_id": "n5-gr-tai",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "〜하고 싶다 · 〜갖고 싶다",
+  "order": 7
+ },
+ "ja-n5-gr-tekudasai-01": {
+  "src": "set2/ja-n5-gr-tekudasai-01_A_97bpm.mp3",
+  "B": 0.6163,
+  "P": 4,
+  "intro": 4,
+  "cyc": 12,
+  "chunks": [
+   [
+    "ちょっと",
+    2
+   ],
+   [
+    "待ってください",
+    2
+   ]
+  ],
+  "jp": "ちょっと待ってください",
+  "ko": "잠깐 기다려 주세요 (부탁)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "ちょ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "と",
+    "err_ms": 0.5
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "て",
+    "err_ms": 0.5
+   }
+  ],
+  "set_id": "n5-gr-tekudasai",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "해 주세요 · 해도 돼요 · 하면 안 돼요",
+  "order": 1
+ },
+ "ja-n5-gr-tekudasai-02": {
+  "src": "set2/ja-n5-gr-tekudasai-02_A_66bpm.mp3",
+  "B": 0.90831,
+  "P": 4,
+  "intro": 4,
+  "cyc": 8,
+  "chunks": [
+   [
+    "もう少し",
+    2
+   ],
+   [
+    "ゆっくり話してください",
+    2
+   ]
+  ],
+  "jp": "もう少しゆっくり話してください",
+  "ko": "조금 더 천천히 말해 주세요 (못 알아들을 때)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "も",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 24.6
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "ゆ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "て",
+    "err_ms": 55.3
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "さ",
+    "err_ms": 15.7
+   }
+  ],
+  "set_id": "n5-gr-tekudasai",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "해 주세요 · 해도 돼요 · 하면 안 돼요",
+  "order": 2
+ },
+ "ja-n5-gr-tekudasai-03": {
+  "src": "set2/ja-n5-gr-tekudasai-03_A_81bpm.mp3",
+  "B": 0.7382,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "お名前をここに",
+    2
+   ],
+   [
+    "書いてください",
+    2
+   ]
+  ],
+  "jp": "お名前をここに書いてください",
+  "ko": "성함을 여기에 적어 주세요 (접수 창구)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "お",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "を",
+    "err_ms": 59.0
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "に",
+    "err_ms": 45.0
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "か",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "く",
+    "err_ms": 19.8
+   }
+  ],
+  "set_id": "n5-gr-tekudasai",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "해 주세요 · 해도 돼요 · 하면 안 돼요",
+  "order": 3
+ },
+ "ja-n5-gr-tekudasai-04": {
+  "src": "set2/ja-n5-gr-tekudasai-04_B_87bpm.mp3",
+  "B": 0.68865,
+  "P": 4,
+  "intro": 4,
+  "cyc": 11,
+  "chunks": [
+   [
+    "ここに車を",
+    2
+   ],
+   [
+    "止めないでください",
+    2
+   ]
+  ],
+  "jp": "ここに車を止めないでください",
+  "ko": "여기에 차 세우지 마세요 (금지 부탁)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "こ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "に",
+    "err_ms": 25.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 37.0
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "と",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "く",
+    "err_ms": 15.3
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 40.3
+   }
+  ],
+  "set_id": "n5-gr-tekudasai",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "해 주세요 · 해도 돼요 · 하면 안 돼요",
+  "order": 4
+ },
+ "ja-n5-gr-tekudasai-05": {
+  "src": "set2/ja-n5-gr-tekudasai-05_B_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "大丈夫です",
+    2
+   ],
+   [
+    "気にしないでください",
+    2
+   ]
+  ],
+  "jp": "大丈夫です、気にしないでください",
+  "ko": "괜찮아요, 신경 쓰지 마세요 (사과 받을 때)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "だ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 22.1
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "き",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "く",
+    "err_ms": 51.1
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "さ",
+    "err_ms": 56.9
+   }
+  ],
+  "set_id": "n5-gr-tekudasai",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "해 주세요 · 해도 돼요 · 하면 안 돼요",
+  "order": 5
+ },
+ "ja-n5-gr-tekudasai-06": {
+  "src": "set2/ja-n5-gr-tekudasai-06_A_84bpm.mp3",
+  "B": 0.71111,
+  "P": 4,
+  "intro": 4,
+  "cyc": 11,
+  "chunks": [
+   [
+    "ここに座っても",
+    2
+   ],
+   [
+    "いいですか",
+    2
+   ]
+  ],
+  "jp": "ここに座ってもいいですか",
+  "ko": "여기 앉아도 될까요? (허락 구하기)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "こ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "に",
+    "err_ms": 1.5
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "も",
+    "err_ms": 56.6
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "で",
+    "err_ms": 1.5
+   }
+  ],
+  "set_id": "n5-gr-tekudasai",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "해 주세요 · 해도 돼요 · 하면 안 돼요",
+  "order": 6
+ },
+ "ja-n5-gr-tekudasai-07": {
+  "src": "set2/ja-n5-gr-tekudasai-07_A_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "写真を撮っても",
+    2
+   ],
+   [
+    "いいですか",
+    2
+   ]
+  ],
+  "jp": "写真を撮ってもいいですか",
+  "ko": "사진 찍어도 될까요? (관광지)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "しゃ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "も",
+    "err_ms": 18.6
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "で",
+    "err_ms": 20.9
+   }
+  ],
+  "set_id": "n5-gr-tekudasai",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "해 주세요 · 해도 돼요 · 하면 안 돼요",
+  "order": 7
+ },
+ "ja-n5-gr-tekudasai-08": {
+  "src": "set2/ja-n5-gr-tekudasai-08_B_86bpm.mp3",
+  "B": 0.70139,
+  "P": 4,
+  "intro": 4,
+  "cyc": 11,
+  "chunks": [
+   [
+    "ここで写真は",
+    2
+   ],
+   [
+    "撮ってはいけません",
+    2
+   ]
+  ],
+  "jp": "ここで写真は撮ってはいけません",
+  "ko": "여기서 사진은 찍으면 안 돼요 (금지 안내)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "こ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "で",
+    "err_ms": 14.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "し",
+    "err_ms": 18.4
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "と",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "は",
+    "err_ms": 15.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 18.4
+   }
+  ],
+  "set_id": "n5-gr-tekudasai",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "해 주세요 · 해도 돼요 · 하면 안 돼요",
+  "order": 8
+ },
+ "ja-n5-gr-tekudasai-09": {
+  "src": "set2/ja-n5-gr-tekudasai-09_B_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "ここでボールで",
+    2
+   ],
+   [
+    "遊んじゃいけないよ",
+    2
+   ]
+  ],
+  "jp": "ここでボールで遊んじゃいけないよ",
+  "ko": "여기서 공놀이 하면 안 돼 (아이에게 · 반말)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "こ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "ぼ",
+    "err_ms": 43.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "る",
+    "err_ms": 7.0
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "あ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "そ",
+    "err_ms": 20.9
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "な",
+    "err_ms": 27.9
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "よ",
+    "err_ms": 45.3
+   }
+  ],
+  "set_id": "n5-gr-tekudasai",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "해 주세요 · 해도 돼요 · 하면 안 돼요",
+  "order": 9
+ },
+ "ja-n5-gr-must-01": {
+  "src": "set2/ja-n5-gr-must-01_A_75bpm.mp3",
+  "B": 0.79904,
+  "P": 4,
+  "intro": 4,
+  "cyc": 9,
+  "chunks": [
+   [
+    "明日は早く",
+    2
+   ],
+   [
+    "起きなくてはいけません",
+    2
+   ]
+  ],
+  "jp": "明日は早く起きなくてはいけません",
+  "ko": "내일은 일찍 일어나야 해요 (의무)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "あ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "た",
+    "err_ms": 47.5
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "や",
+    "err_ms": 2.0
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "お",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "く",
+    "err_ms": 24.2
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "せ",
+    "err_ms": 26.0
+   }
+  ],
+  "set_id": "n5-gr-must",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "해야 해요 · 안 해도 돼요",
+  "order": 1
+ },
+ "ja-n5-gr-must-03": {
+  "src": "set2/ja-n5-gr-must-03_B_80bpm.mp3",
+  "B": 0.75294,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "もう遅いので",
+    2
+   ],
+   [
+    "帰らないといけません",
+    2
+   ]
+  ],
+  "jp": "もう遅いので、帰らないといけません",
+  "ko": "늦었으니 가 봐야 해요 (자리 뜰 때)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "も",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "お",
+    "err_ms": 10.8
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 27.3
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "か",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "な",
+    "err_ms": 6.7
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 59.8
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "せ",
+    "err_ms": 26.5
+   }
+  ],
+  "set_id": "n5-gr-must",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "해야 해요 · 안 해도 돼요",
+  "order": 3
+ },
+ "ja-n5-gr-must-04": {
+  "src": "set2/ja-n5-gr-must-04_A_86bpm.mp3",
+  "B": 0.6937,
+  "P": 4,
+  "intro": 4,
+  "cyc": 11,
+  "chunks": [
+   [
+    "あ、薬を",
+    2
+   ],
+   [
+    "飲まなくちゃ",
+    2
+   ]
+  ],
+  "jp": "あ、薬を飲まなくちゃ",
+  "ko": "아, 약 먹어야지 (혼잣말 · 반말)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "あ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "り",
+    "err_ms": 26.1
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "の",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "な",
+    "err_ms": 10.2
+   }
+  ],
+  "set_id": "n5-gr-must",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "해야 해요 · 안 해도 돼요",
+  "order": 4
+ },
+ "ja-n5-gr-must-05": {
+  "src": "set2/ja-n5-gr-must-05_B_92bpm.mp3",
+  "B": 0.65202,
+  "P": 4,
+  "intro": 4,
+  "cyc": 12,
+  "chunks": [
+   [
+    "急がなくちゃ",
+    2
+   ],
+   [
+    "間に合わないよ",
+    2
+   ]
+  ],
+  "jp": "急がなくちゃ、間に合わないよ",
+  "ko": "서둘러야 해, 늦겠어 (반말)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "が",
+    "err_ms": 35.8
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "く",
+    "err_ms": 15.6
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "に",
+    "err_ms": 59.0
+   }
+  ],
+  "set_id": "n5-gr-must",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "해야 해요 · 안 해도 돼요",
+  "order": 5
+ },
+ "ja-n5-gr-must-06": {
+  "src": "set2/ja-n5-gr-must-06_A_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "明日は来なくても",
+    2
+   ],
+   [
+    "いいですよ",
+    2
+   ]
+  ],
+  "jp": "明日は来なくてもいいですよ",
+  "ko": "내일은 안 와도 돼요 (면제)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "あ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "た",
+    "err_ms": 37.2
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "な",
+    "err_ms": 18.6
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "も",
+    "err_ms": 12.8
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 31.3
+   }
+  ],
+  "set_id": "n5-gr-must",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "해야 해요 · 안 해도 돼요",
+  "order": 6
+ },
+ "ja-n5-gr-must-07": {
+  "src": "set2/ja-n5-gr-must-07_A_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "全部食べなくても",
+    2
+   ],
+   [
+    "いいです",
+    2
+   ]
+  ],
+  "jp": "全部食べなくてもいいです",
+  "ko": "다 안 먹어도 돼요 (배려)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "ぜ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "ぶ",
+    "err_ms": 49.9
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "な",
+    "err_ms": 7.0
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "も",
+    "err_ms": 16.2
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "で",
+    "err_ms": 2.3
+   }
+  ],
+  "set_id": "n5-gr-must",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "해야 해요 · 안 해도 돼요",
+  "order": 7
+ },
+ "ja-n5-gr-sasou-02": {
+  "src": "set2/ja-n5-gr-sasou-02_B_103bpm.mp3",
+  "B": 0.58466,
+  "P": 4,
+  "intro": 4,
+  "cyc": 13,
+  "chunks": [
+   [
+    "じゃあ、駅で",
+    2
+   ],
+   [
+    "会いましょう",
+    2
+   ]
+  ],
+  "jp": "じゃあ、駅で会いましょう",
+  "ko": "그럼 역에서 만나요 (약속 정하기)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "じゃ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "き",
+    "err_ms": 7.5
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "あ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "しょ",
+    "err_ms": 56.4
+   }
+  ],
+  "set_id": "n5-gr-sasou",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "같이 할래요? · 해요 · 해 드릴까요?",
+  "order": 2
+ },
+ "ja-n5-gr-sasou-03": {
+  "src": "set2/ja-n5-gr-sasou-03_A_102bpm.mp3",
+  "B": 0.58727,
+  "P": 4,
+  "intro": 4,
+  "cyc": 13,
+  "chunks": [
+   [
+    "ちょっと",
+    2
+   ],
+   [
+    "休みましょう",
+    2
+   ]
+  ],
+  "jp": "ちょっと休みましょう",
+  "ko": "잠깐 쉬어요 (제안)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "ちょ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "と",
+    "err_ms": 14.0
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "や",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 49.8
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "う",
+    "err_ms": 56.6
+   }
+  ],
+  "set_id": "n5-gr-sasou",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "같이 할래요? · 해요 · 해 드릴까요?",
+  "order": 3
+ },
+ "ja-n5-gr-sasou-04": {
+  "src": "set2/ja-n5-gr-sasou-04_B_103bpm.mp3",
+  "B": 0.58227,
+  "P": 4,
+  "intro": 4,
+  "cyc": 13,
+  "chunks": [
+   [
+    "荷物",
+    2
+   ],
+   [
+    "持ちましょうか",
+    2
+   ]
+  ],
+  "jp": "荷物、持ちましょうか",
+  "ko": "짐 들어 드릴까요? (도움 제안)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "に",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "も",
+    "err_ms": 35.7
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "も",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 33.9
+   }
+  ],
+  "set_id": "n5-gr-sasou",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "같이 할래요? · 해요 · 해 드릴까요?",
+  "order": 4
+ },
+ "ja-n5-gr-sasou-05": {
+  "src": "set2/ja-n5-gr-sasou-05_A_108bpm.mp3",
+  "B": 0.55534,
+  "P": 4,
+  "intro": 4,
+  "cyc": 14,
+  "chunks": [
+   [
+    "窓を",
+    2
+   ],
+   [
+    "開けましょうか",
+    2
+   ]
+  ],
+  "jp": "窓を開けましょうか",
+  "ko": "창문 열까요? (도움 제안)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "あ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 30.0
+   }
+  ],
+  "set_id": "n5-gr-sasou",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "같이 할래요? · 해요 · 해 드릴까요?",
+  "order": 5
+ },
+ "ja-n5-gr-sasou-06": {
+  "src": "set2/ja-n5-gr-sasou-06_A_70bpm.mp3",
+  "B": 0.86221,
+  "P": 4,
+  "intro": 4,
+  "cyc": 8,
+  "chunks": [
+   [
+    "来週の金曜日は",
+    2
+   ],
+   [
+    "どうですか",
+    2
+   ]
+  ],
+  "jp": "来週の金曜日はどうですか",
+  "ko": "다음 주 금요일 어때요? (날짜 제안)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "ら",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "は",
+    "err_ms": 47.6
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "ど",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 21.7
+   }
+  ],
+  "set_id": "n5-gr-sasou",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "같이 할래요? · 해요 · 해 드릴까요?",
+  "order": 6
+ },
+ "ja-n5-gr-sasou-07": {
+  "src": "set2/ja-n5-gr-sasou-07_B_135bpm.mp3",
+  "B": 0.44333,
+  "P": 4,
+  "intro": 4,
+  "cyc": 17,
+  "chunks": [
+   [
+    "この色は",
+    2
+   ],
+   [
+    "どうですか",
+    2
+   ]
+  ],
+  "jp": "この色はどうですか",
+  "ko": "이 색 어때요? (가게에서 권하기)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "こ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "の",
+    "err_ms": 10.5
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "ど",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "う",
+    "err_ms": 1.1
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 15.3
+   }
+  ],
+  "set_id": "n5-gr-sasou",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "같이 할래요? · 해요 · 해 드릴까요?",
+  "order": 7
+ },
+ "ja-n5-gr-sasou-08": {
+  "src": "set2/ja-n5-gr-sasou-08_A_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "一緒に写真を",
+    2
+   ],
+   [
+    "撮りませんか",
+    2
+   ]
+  ],
+  "jp": "一緒に写真を撮りませんか",
+  "ko": "같이 사진 안 찍을래요? (권유)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "しょ",
+    "err_ms": 37.2
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "し",
+    "err_ms": 12.8
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "を",
+    "err_ms": 51.1
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "と",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 37.2
+   }
+  ],
+  "set_id": "n5-gr-sasou",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "같이 할래요? · 해요 · 해 드릴까요?",
+  "order": 8
+ },
+ "ja-n5-top-suki-01": {
+  "src": "set2/ja-n5-top-suki-01_B_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "料理を作るのが",
+    2
+   ],
+   [
+    "好きです",
+    2
+   ]
+  ],
+  "jp": "料理を作るのが好きです",
+  "ko": "요리하는 걸 좋아해요 (취미)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "りょ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "り",
+    "err_ms": 15.1
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "で",
+    "err_ms": 20.9
+   }
+  ],
+  "set_id": "n5-top-suki",
+  "set_type": "topic",
+  "level": "N5",
+  "title_ko": "좋아하는 것·잘하는 것",
+  "order": 1
+ },
+ "ja-n5-top-suki-02": {
+  "src": "set2/ja-n5-top-suki-02_B_90bpm.mp3",
+  "B": 0.66951,
+  "P": 4,
+  "intro": 4,
+  "cyc": 11,
+  "chunks": [
+   [
+    "兄は絵を描くのが",
+    2
+   ],
+   [
+    "上手です",
+    2
+   ]
+  ],
+  "jp": "兄は絵を描くのが上手です",
+  "ko": "형(오빠)은 그림을 잘 그려요 (가족 자랑)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "あ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "は",
+    "err_ms": 50.3
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "じょ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "う",
+    "err_ms": 54.2
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "で",
+    "err_ms": 36.8
+   }
+  ],
+  "set_id": "n5-top-suki",
+  "set_type": "topic",
+  "level": "N5",
+  "title_ko": "좋아하는 것·잘하는 것",
+  "order": 2
+ },
+ "ja-n5-top-suki-03": {
+  "src": "set2/ja-n5-top-suki-03_B_99bpm.mp3",
+  "B": 0.6085,
+  "P": 4,
+  "intro": 4,
+  "cyc": 12,
+  "chunks": [
+   [
+    "話すのが",
+    2
+   ],
+   [
+    "下手なんです",
+    2
+   ]
+  ],
+  "jp": "話すのが下手なんです",
+  "ko": "말하는 게 서툴러서요 (겸손)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "は",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "の",
+    "err_ms": 44.1
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "へ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "な",
+    "err_ms": 3.4
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "で",
+    "err_ms": 53.3
+   }
+  ],
+  "set_id": "n5-top-suki",
+  "set_type": "topic",
+  "level": "N5",
+  "title_ko": "좋아하는 것·잘하는 것",
+  "order": 3
+ },
+ "ja-n5-top-suki-04": {
+  "src": "set2/ja-n5-top-suki-04_A_90bpm.mp3",
+  "B": 0.66564,
+  "P": 4,
+  "intro": 4,
+  "cyc": 11,
+  "chunks": [
+   [
+    "夏が一番",
+    2
+   ],
+   [
+    "好きです",
+    2
+   ]
+  ],
+  "jp": "夏が一番好きです",
+  "ko": "여름이 제일 좋아요 (계절)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "な",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "が",
+    "err_ms": 15.5
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "ち",
+    "err_ms": 38.7
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "ば",
+    "err_ms": 34.8
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "で",
+    "err_ms": 1.9
+   }
+  ],
+  "set_id": "n5-top-suki",
+  "set_type": "topic",
+  "level": "N5",
+  "title_ko": "좋아하는 것·잘하는 것",
+  "order": 4
+ },
+ "ja-n5-top-suki-05": {
+  "src": "set2/ja-n5-top-suki-05_B_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "果物の中で",
+    2
+   ],
+   [
+    "何が一番好き？",
+    2
+   ]
+  ],
+  "jp": "果物の中で何が一番好き？",
+  "ko": "과일 중에서 뭐가 제일 좋아? (반말 질문)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "く",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "も",
+    "err_ms": 15.1
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "な",
+    "err_ms": 22.1
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "な",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "が",
+    "err_ms": 55.7
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "ば",
+    "err_ms": 47.6
+   }
+  ],
+  "set_id": "n5-top-suki",
+  "set_type": "topic",
+  "level": "N5",
+  "title_ko": "좋아하는 것·잘하는 것",
+  "order": 5
+ },
+ "ja-n5-top-suki-06": {
+  "src": "set2/ja-n5-top-suki-06_B_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "今日は昨日より",
+    2
+   ],
+   [
+    "暑いですね",
+    2
+   ]
+  ],
+  "jp": "今日は昨日より暑いですね",
+  "ko": "오늘은 어제보다 덥네요 (비교)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "きょ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "う",
+    "err_ms": 45.3
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "り",
+    "err_ms": 33.7
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "あ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 3.5
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "ね",
+    "err_ms": 30.2
+   }
+  ],
+  "set_id": "n5-top-suki",
+  "set_type": "topic",
+  "level": "N5",
+  "title_ko": "좋아하는 것·잘하는 것",
+  "order": 6
+ },
+ "ja-n5-top-suki-07": {
+  "src": "set2/ja-n5-top-suki-07_A_65bpm.mp3",
+  "B": 0.91855,
+  "P": 4,
+  "intro": 4,
+  "cyc": 8,
+  "chunks": [
+   [
+    "肉より魚のほうが",
+    2
+   ],
+   [
+    "好きです",
+    2
+   ]
+  ],
+  "jp": "肉より魚のほうが好きです",
+  "ko": "고기보다 생선이 좋아요 (비교)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "に",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "り",
+    "err_ms": 10.9
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "な",
+    "err_ms": 1.4
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "が",
+    "err_ms": 50.2
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 5.1
+   }
+  ],
+  "set_id": "n5-top-suki",
+  "set_type": "topic",
+  "level": "N5",
+  "title_ko": "좋아하는 것·잘하는 것",
+  "order": 7
+ },
+ "ja-n5-top-suki-08": {
+  "src": "set2/ja-n5-top-suki-08_B_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "この店",
+    2
+   ],
+   [
+    "とてもおいしいですよ",
+    2
+   ]
+  ],
+  "jp": "この店、とてもおいしいですよ",
+  "ko": "이 가게 정말 맛있어요 (추천)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "こ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "み",
+    "err_ms": 9.3
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "と",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 56.9
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "よ",
+    "err_ms": 24.4
+   }
+  ],
+  "set_id": "n5-top-suki",
+  "set_type": "topic",
+  "level": "N5",
+  "title_ko": "좋아하는 것·잘하는 것",
+  "order": 8
+ },
+ "ja-n5-top-suki-09": {
+  "src": "set2/ja-n5-top-suki-09_B_81bpm.mp3",
+  "B": 0.73732,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "静かな所が",
+    2
+   ],
+   [
+    "好きです",
+    2
+   ]
+  ],
+  "jp": "静かな所が好きです",
+  "ko": "조용한 곳이 좋아요 (な형용사)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "し",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "か",
+    "err_ms": 14.6
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "こ",
+    "err_ms": 23.1
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "で",
+    "err_ms": 14.6
+   }
+  ],
+  "set_id": "n5-top-suki",
+  "set_type": "topic",
+  "level": "N5",
+  "title_ko": "좋아하는 것·잘하는 것",
+  "order": 9
+ },
+ "ja-n5-top-suki-10": {
+  "src": "set2/ja-n5-top-suki-10_B_90bpm.mp3",
+  "B": 0.66661,
+  "P": 4,
+  "intro": 4,
+  "cyc": 11,
+  "chunks": [
+   [
+    "辛いものは",
+    2
+   ],
+   [
+    "好きじゃないです",
+    2
+   ]
+  ],
+  "jp": "辛いものは好きじゃないです",
+  "ko": "매운 건 안 좋아해요 (부정)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "か",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "の",
+    "err_ms": 22.3
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "じゃ",
+    "err_ms": 20.8
+   }
+  ],
+  "set_id": "n5-top-suki",
+  "set_type": "topic",
+  "level": "N5",
+  "title_ko": "좋아하는 것·잘하는 것",
+  "order": 10
+ },
+ "ja-n5-gr-riyuu-01": {
+  "src": "set2/ja-n5-gr-riyuu-01_B_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "雨ですから",
+    2
+   ],
+   [
+    "タクシーで行きましょう",
+    2
+   ]
+  ],
+  "jp": "雨ですから、タクシーで行きましょう",
+  "ko": "비가 오니까 택시로 가요 (이유+제안)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "あ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "ら",
+    "err_ms": 30.2
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "た",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 59.2
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "う",
+    "err_ms": 12.8
+   }
+  ],
+  "set_id": "n5-gr-riyuu",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "왜냐하면 · 그렇지만",
+  "order": 1
+ },
+ "ja-n5-gr-riyuu-02": {
+  "src": "set2/ja-n5-gr-riyuu-02_B_86bpm.mp3",
+  "B": 0.69563,
+  "P": 4,
+  "intro": 4,
+  "cyc": 11,
+  "chunks": [
+   [
+    "熱があるので",
+    2
+   ],
+   [
+    "今日は休みます",
+    2
+   ]
+  ],
+  "jp": "熱があるので、今日は休みます",
+  "ko": "열이 있어서 오늘은 쉴게요 (결근 연락)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "ね",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "が",
+    "err_ms": 22.7
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "る",
+    "err_ms": 22.3
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "きょ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "み",
+    "err_ms": 12.6
+   }
+  ],
+  "set_id": "n5-gr-riyuu",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "왜냐하면 · 그렇지만",
+  "order": 2
+ },
+ "ja-n5-gr-riyuu-03": {
+  "src": "set2/ja-n5-gr-riyuu-03_B_93bpm.mp3",
+  "B": 0.64532,
+  "P": 4,
+  "intro": 4,
+  "cyc": 12,
+  "chunks": [
+   [
+    "ちょっと頭が",
+    2
+   ],
+   [
+    "痛いんです",
+    2
+   ]
+  ],
+  "jp": "ちょっと頭が痛いんです",
+  "ko": "머리가 좀 아파서요 (사정 설명)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "ちょ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "と",
+    "err_ms": 20.8
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "た",
+    "err_ms": 44.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "で",
+    "err_ms": 24.2
+   }
+  ],
+  "set_id": "n5-gr-riyuu",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "왜냐하면 · 그렇지만",
+  "order": 3
+ },
+ "ja-n5-gr-riyuu-04": {
+  "src": "set2/ja-n5-gr-riyuu-04_B_81bpm.mp3",
+  "B": 0.74304,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "昨日、どうして",
+    2
+   ],
+   [
+    "来なかったんですか",
+    2
+   ]
+  ],
+  "jp": "昨日、どうして来なかったんですか",
+  "ko": "어제 왜 안 왔어요? (이유 묻기)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "き",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "う",
+    "err_ms": 34.8
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "う",
+    "err_ms": 11.6
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "こ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "た",
+    "err_ms": 40.6
+   }
+  ],
+  "set_id": "n5-gr-riyuu",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "왜냐하면 · 그렇지만",
+  "order": 4
+ },
+ "ja-n5-gr-riyuu-05": {
+  "src": "set2/ja-n5-gr-riyuu-05_A_73bpm.mp3",
+  "B": 0.82209,
+  "P": 4,
+  "intro": 4,
+  "cyc": 9,
+  "chunks": [
+   [
+    "遅れてすみません",
+    2
+   ],
+   [
+    "電車が止まったんです",
+    2
+   ]
+  ],
+  "jp": "遅れてすみません、電車が止まったんです",
+  "ko": "늦어서 죄송합니다, 전철이 멈췄거든요 (정중한 해명)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "お",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "て",
+    "err_ms": 1.1
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 13.8
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "で",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "が",
+    "err_ms": 4.7
+   }
+  ],
+  "set_id": "n5-gr-riyuu",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "왜냐하면 · 그렇지만",
+  "order": 5
+ },
+ "ja-n5-gr-riyuu-06": {
+  "src": "set2/ja-n5-gr-riyuu-06_B_119bpm.mp3",
+  "B": 0.50503,
+  "P": 4,
+  "intro": 4,
+  "cyc": 15,
+  "chunks": [
+   [
+    "高いけど",
+    2
+   ],
+   [
+    "おいしいです",
+    2
+   ]
+  ],
+  "jp": "高いけど、おいしいです",
+  "ko": "비싸지만 맛있어요 (역접)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "た",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "け",
+    "err_ms": 52.2
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "お",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 49.3
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 5.8
+   }
+  ],
+  "set_id": "n5-gr-riyuu",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "왜냐하면 · 그렇지만",
+  "order": 6
+ },
+ "ja-n5-gr-riyuu-07": {
+  "src": "set2/ja-n5-gr-riyuu-07_B_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "行きたいけれども",
+    2
+   ],
+   [
+    "時間がありません",
+    2
+   ]
+  ],
+  "jp": "行きたいけれども、時間がありません",
+  "ko": "가고 싶지만 시간이 없어요 (정중한 역접)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "れ",
+    "err_ms": 39.5
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "も",
+    "err_ms": 1.2
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "じ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 10.5
+   }
+  ],
+  "set_id": "n5-gr-riyuu",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "왜냐하면 · 그렇지만",
+  "order": 7
+ },
+ "ja-n5-gr-riyuu-10": {
+  "src": "set2/ja-n5-gr-riyuu-10_B_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "すみませんが",
+    2
+   ],
+   [
+    "駅はどこですか",
+    2
+   ]
+  ],
+  "jp": "すみませんが、駅はどこですか",
+  "ko": "죄송하지만 역이 어디예요? (말 꺼내기)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 32.5
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "せ",
+    "err_ms": 36.0
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "え",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "は",
+    "err_ms": 55.7
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "こ",
+    "err_ms": 30.2
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "か",
+    "err_ms": 22.1
+   }
+  ],
+  "set_id": "n5-gr-riyuu",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "왜냐하면 · 그렇지만",
+  "order": 10
+ },
+ "ja-n5-sit-michi-02": {
+  "src": "set2/ja-n5-sit-michi-02_A_72bpm.mp3",
+  "B": 0.83489,
+  "P": 4,
+  "intro": 4,
+  "cyc": 9,
+  "chunks": [
+   [
+    "この電車は",
+    2
+   ],
+   [
+    "新宿へ行きますか",
+    2
+   ]
+  ],
+  "jp": "この電車は新宿へ行きますか",
+  "ko": "이 전철 신주쿠 가나요? (확인)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "こ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "で",
+    "err_ms": 52.8
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "は",
+    "err_ms": 51.2
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "し",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "く",
+    "err_ms": 58.6
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 1.0
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 44.9
+   }
+  ],
+  "set_id": "n5-sit-michi",
+  "set_type": "situation",
+  "level": "N5",
+  "title_ko": "길 찾기·교통",
+  "order": 2
+ },
+ "ja-n5-sit-michi-03": {
+  "src": "set2/ja-n5-sit-michi-03_A_73bpm.mp3",
+  "B": 0.82294,
+  "P": 4,
+  "intro": 4,
+  "cyc": 9,
+  "chunks": [
+   [
+    "あそこに",
+    2
+   ],
+   [
+    "駅員さんがいますよ",
+    2
+   ]
+  ],
+  "jp": "あそこに駅員さんがいますよ",
+  "ko": "저기 역무원 있어요 (알려 주기)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "あ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "え",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 6.5
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 7.9
+   }
+  ],
+  "set_id": "n5-sit-michi",
+  "set_type": "situation",
+  "level": "N5",
+  "title_ko": "길 찾기·교통",
+  "order": 3
+ },
+ "ja-n5-sit-michi-04": {
+  "src": "set2/ja-n5-sit-michi-04_B_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "この近くに",
+    2
+   ],
+   [
+    "コンビニはありますか",
+    2
+   ]
+  ],
+  "jp": "この近くにコンビニはありますか",
+  "ko": "이 근처에 편의점 있어요? (장소 묻기)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "こ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "か",
+    "err_ms": 48.8
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "に",
+    "err_ms": 53.4
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "こ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "に",
+    "err_ms": 3.5
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "あ",
+    "err_ms": 47.6
+   }
+  ],
+  "set_id": "n5-sit-michi",
+  "set_type": "situation",
+  "level": "N5",
+  "title_ko": "길 찾기·교통",
+  "order": 4
+ },
+ "ja-n5-sit-michi-05": {
+  "src": "set2/ja-n5-sit-michi-05_A_73bpm.mp3",
+  "B": 0.8238,
+  "P": 4,
+  "intro": 4,
+  "cyc": 9,
+  "chunks": [
+   [
+    "次の角を",
+    2
+   ],
+   [
+    "右に曲がってください",
+    2
+   ]
+  ],
+  "jp": "次の角を右に曲がってください",
+  "ko": "다음 모퉁이에서 오른쪽으로 돌아 주세요 (택시·길 안내)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "つ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "を",
+    "err_ms": 6.3
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "み",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 6.1
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "て",
+    "err_ms": 5.3
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "さ",
+    "err_ms": 45.7
+   }
+  ],
+  "set_id": "n5-sit-michi",
+  "set_type": "situation",
+  "level": "N5",
+  "title_ko": "길 찾기·교통",
+  "order": 5
+ },
+ "ja-n5-sit-michi-06": {
+  "src": "set2/ja-n5-sit-michi-06_A_92bpm.mp3",
+  "B": 0.65306,
+  "P": 4,
+  "intro": 4,
+  "cyc": 12,
+  "chunks": [
+   [
+    "どんな",
+    2
+   ],
+   [
+    "建物ですか",
+    2
+   ]
+  ],
+  "jp": "どんな建物ですか",
+  "ko": "어떤 건물이에요? (목표물 묻기)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "ど",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "な",
+    "err_ms": 21.8
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "た",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "も",
+    "err_ms": 24.7
+   }
+  ],
+  "set_id": "n5-sit-michi",
+  "set_type": "situation",
+  "level": "N5",
+  "title_ko": "길 찾기·교통",
+  "order": 6
+ },
+ "ja-n5-sit-michi-07": {
+  "src": "set2/ja-n5-sit-michi-07_B_84bpm.mp3",
+  "B": 0.71788,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "二つ目の駅で",
+    2
+   ],
+   [
+    "電車を降ります",
+    2
+   ]
+  ],
+  "jp": "二つ目の駅で電車を降ります",
+  "ko": "두 번째 역에서 내려요 (내릴 곳 말하기)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "ふ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "で",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "り",
+    "err_ms": 32.9
+   }
+  ],
+  "set_id": "n5-sit-michi",
+  "set_type": "situation",
+  "level": "N5",
+  "title_ko": "길 찾기·교통",
+  "order": 7
+ },
+ "ja-n5-sit-shokudou-01": {
+  "src": "set2/ja-n5-sit-shokudou-01_A_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "じゃあ",
+    1
+   ],
+   [
+    "私は",
+    1
+   ],
+   [
+    "カレーにします",
+    2
+   ]
+  ],
+  "jp": "じゃあ、私はカレーにします",
+  "ko": "그럼 저는 카레로 할게요 (메뉴 고르기)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "じゃ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "あ",
+    "err_ms": 38.3
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "わ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "し",
+    "err_ms": 19.7
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "か",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "れ",
+    "err_ms": 2.3
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 18.6
+   }
+  ],
+  "set_id": "n5-sit-shokudou",
+  "set_type": "situation",
+  "level": "N5",
+  "title_ko": "식당에서",
+  "order": 1
+ },
+ "ja-n5-sit-shokudou-02": {
+  "src": "set2/ja-n5-sit-shokudou-02_A_160bpm.mp3",
+  "B": 0.37539,
+  "P": 4,
+  "intro": 4,
+  "cyc": 21,
+  "chunks": [
+   [
+    "お水を",
+    2
+   ],
+   [
+    "ください",
+    2
+   ]
+  ],
+  "jp": "お水をください",
+  "ko": "물 주세요 (요청)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "お",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "み",
+    "err_ms": 3.9
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "ず",
+    "err_ms": 36.8
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "を",
+    "err_ms": 58.0
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "く",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "く",
+    "err_ms": 60.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "さ",
+    "err_ms": 56.1
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 52.2
+   }
+  ],
+  "set_id": "n5-sit-shokudou",
+  "set_type": "situation",
+  "level": "N5",
+  "title_ko": "식당에서",
+  "order": 2
+ },
+ "ja-n5-sit-shokudou-03": {
+  "src": "set2/ja-n5-sit-shokudou-03_B_91bpm.mp3",
+  "B": 0.662,
+  "P": 4,
+  "intro": 4,
+  "cyc": 11,
+  "chunks": [
+   [
+    "英語のメニューは",
+    2
+   ],
+   [
+    "ありますか",
+    2
+   ]
+  ],
+  "jp": "英語のメニューはありますか",
+  "ko": "영어 메뉴 있나요? (묻기)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "え",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "の",
+    "err_ms": 46.3
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "にゅ",
+    "err_ms": 6.0
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "あ",
+    "err_ms": 0.0
+   }
+  ],
+  "set_id": "n5-sit-shokudou",
+  "set_type": "situation",
+  "level": "N5",
+  "title_ko": "식당에서",
+  "order": 3
+ },
+ "ja-n5-sit-shokudou-04": {
+  "src": "set2/ja-n5-sit-shokudou-04_A_97bpm.mp3",
+  "B": 0.62113,
+  "P": 4,
+  "intro": 4,
+  "cyc": 12,
+  "chunks": [
+   [
+    "これ、ちょっと",
+    2
+   ],
+   [
+    "辛すぎます",
+    2
+   ]
+  ],
+  "jp": "これ、ちょっと辛すぎます",
+  "ko": "이거 좀 너무 매워요 (맛)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "こ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "れ",
+    "err_ms": 8.7
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "か",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 37.7
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 34.8
+   }
+  ],
+  "set_id": "n5-sit-shokudou",
+  "set_type": "situation",
+  "level": "N5",
+  "title_ko": "식당에서",
+  "order": 4
+ },
+ "ja-n5-sit-shokudou-08": {
+  "src": "set2/ja-n5-sit-shokudou-08_A_91bpm.mp3",
+  "B": 0.65887,
+  "P": 4,
+  "intro": 4,
+  "cyc": 11,
+  "chunks": [
+   [
+    "本当に",
+    2
+   ],
+   [
+    "おいしかったなあ",
+    2
+   ]
+  ],
+  "jp": "本当においしかったなあ",
+  "ko": "정말 맛있었다 (혼잣말 감탄)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "ほ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "と",
+    "err_ms": 16.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "に",
+    "err_ms": 8.7
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "お",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "し",
+    "err_ms": 18.9
+   }
+  ],
+  "set_id": "n5-sit-shokudou",
+  "set_type": "situation",
+  "level": "N5",
+  "title_ko": "식당에서",
+  "order": 8
+ },
+ "ja-n5-sit-shokudou-09": {
+  "src": "set2/ja-n5-sit-shokudou-09_B_101bpm.mp3",
+  "B": 0.59695,
+  "P": 4,
+  "intro": 4,
+  "cyc": 13,
+  "chunks": [
+   [
+    "ここのラーメン",
+    2
+   ],
+   [
+    "安いですよ",
+    2
+   ]
+  ],
+  "jp": "ここのラーメン、安いですよ",
+  "ko": "여기 라멘 싸요 (알려 주기)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "こ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "の",
+    "err_ms": 26.6
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "や",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 54.7
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 18.4
+   }
+  ],
+  "set_id": "n5-sit-shokudou",
+  "set_type": "situation",
+  "level": "N5",
+  "title_ko": "식당에서",
+  "order": 9
+ },
+ "ja-n5-gr-keiken-01": {
+  "src": "set2/ja-n5-gr-keiken-01_A_75bpm.mp3",
+  "B": 0.79989,
+  "P": 4,
+  "intro": 4,
+  "cyc": 9,
+  "chunks": [
+   [
+    "富士山に",
+    2
+   ],
+   [
+    "登ったことがあります",
+    2
+   ]
+  ],
+  "jp": "富士山に登ったことがあります",
+  "ko": "후지산에 올라간 적이 있어요 (경험)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "ふ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "さ",
+    "err_ms": 51.6
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "の",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "た",
+    "err_ms": 12.2
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "が",
+    "err_ms": 16.2
+   }
+  ],
+  "set_id": "n5-gr-keiken",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "해 본 적 · 아직 · 벌써 · 할 생각",
+  "order": 1
+ },
+ "ja-n5-gr-keiken-02": {
+  "src": "set2/ja-n5-gr-keiken-02_B_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "納豆はまだ",
+    2
+   ],
+   [
+    "食べたことがないです",
+    2
+   ]
+  ],
+  "jp": "納豆はまだ食べたことがないです",
+  "ko": "낫토는 아직 먹어 본 적이 없어요 (경험 없음)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "な",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "と",
+    "err_ms": 44.1
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 36.0
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "た",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "こ",
+    "err_ms": 43.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "な",
+    "err_ms": 45.3
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "で",
+    "err_ms": 1.2
+   }
+  ],
+  "set_id": "n5-gr-keiken",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "해 본 적 · 아직 · 벌써 · 할 생각",
+  "order": 2
+ },
+ "ja-n5-gr-keiken-03": {
+  "src": "set2/ja-n5-gr-keiken-03_B_103bpm.mp3",
+  "B": 0.58437,
+  "P": 8,
+  "intro": 4,
+  "cyc": 7,
+  "chunks": [
+   [
+    "休みの日は",
+    2
+   ],
+   [
+    "映画を見たり",
+    2
+   ],
+   [
+    "本を読んだり",
+    2
+   ],
+   [
+    "しています",
+    2
+   ]
+  ],
+  "jp": "休みの日は映画を見たり本を読んだりしています",
+  "ko": "쉬는 날엔 영화를 보거나 책을 읽거나 해요 (나열)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "や",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "み",
+    "err_ms": 50.3
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "ひ",
+    "err_ms": 48.4
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "は",
+    "err_ms": 46.4
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "え",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "が",
+    "err_ms": 31.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "た",
+    "err_ms": 54.2
+   },
+   {
+    "pos": 8,
+    "type": "tap",
+    "len": 1,
+    "syl": "ほ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 9,
+    "type": "tap",
+    "len": 1,
+    "syl": "を",
+    "err_ms": 44.5
+   },
+   {
+    "pos": 10,
+    "type": "tap",
+    "len": 1,
+    "syl": "だ",
+    "err_ms": 36.8
+   },
+   {
+    "pos": 12,
+    "type": "tap",
+    "len": 1,
+    "syl": "し",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 13,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 15.5
+   }
+  ],
+  "set_id": "n5-gr-keiken",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "해 본 적 · 아직 · 벌써 · 할 생각",
+  "order": 3
+ },
+ "ja-n5-gr-keiken-05": {
+  "src": "set2/ja-n5-gr-keiken-05_B_114bpm.mp3",
+  "B": 0.52729,
+  "P": 4,
+  "intro": 4,
+  "cyc": 15,
+  "chunks": [
+   [
+    "もうお昼",
+    2
+   ],
+   [
+    "食べましたか",
+    2
+   ]
+  ],
+  "jp": "もうお昼、食べましたか",
+  "ko": "점심 벌써 먹었어요? (안부)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "も",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "う",
+    "err_ms": 2.4
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "ひ",
+    "err_ms": 6.8
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "た",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 9.2
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "し",
+    "err_ms": 33.9
+   }
+  ],
+  "set_id": "n5-gr-keiken",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "해 본 적 · 아직 · 벌써 · 할 생각",
+  "order": 5
+ },
+ "ja-n5-gr-keiken-06": {
+  "src": "set2/ja-n5-gr-keiken-06_A_87bpm.mp3",
+  "B": 0.68983,
+  "P": 4,
+  "intro": 4,
+  "cyc": 11,
+  "chunks": [
+   [
+    "いいえ、まだ",
+    2
+   ],
+   [
+    "食べていません",
+    2
+   ]
+  ],
+  "jp": "いいえ、まだ食べていません",
+  "ko": "아뇨, 아직 안 먹었어요 (대답)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 59.0
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "た",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "せ",
+    "err_ms": 4.8
+   }
+  ],
+  "set_id": "n5-gr-keiken",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "해 본 적 · 아직 · 벌써 · 할 생각",
+  "order": 6
+ },
+ "ja-n5-gr-keiken-07": {
+  "src": "set2/ja-n5-gr-keiken-07_A_94bpm.mp3",
+  "B": 0.63661,
+  "P": 4,
+  "intro": 4,
+  "cyc": 12,
+  "chunks": [
+   [
+    "まだ雨が",
+    2
+   ],
+   [
+    "降っていますね",
+    2
+   ]
+  ],
+  "jp": "まだ雨が降っていますね",
+  "ko": "아직 비가 오고 있네요 (상태)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "あ",
+    "err_ms": 59.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "が",
+    "err_ms": 15.5
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "ふ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "て",
+    "err_ms": 4.8
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "ね",
+    "err_ms": 37.7
+   }
+  ],
+  "set_id": "n5-gr-keiken",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "해 본 적 · 아직 · 벌써 · 할 생각",
+  "order": 7
+ },
+ "ja-n5-top-tenki-01": {
+  "src": "set2/ja-n5-top-tenki-01_B_138bpm.mp3",
+  "B": 0.43537,
+  "P": 4,
+  "intro": 4,
+  "cyc": 18,
+  "chunks": [
+   [
+    "午後から",
+    2
+   ],
+   [
+    "雨でしょう",
+    2
+   ]
+  ],
+  "jp": "午後から雨でしょう",
+  "ko": "오후부터 비가 오겠죠 (짐작)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "ご",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "ご",
+    "err_ms": 20.3
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "ら",
+    "err_ms": 34.8
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "あ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "め",
+    "err_ms": 55.1
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "しょ",
+    "err_ms": 5.8
+   }
+  ],
+  "set_id": "n5-top-tenki",
+  "set_type": "topic",
+  "level": "N5",
+  "title_ko": "날씨와 몸 상태",
+  "order": 1
+ },
+ "ja-n5-top-tenki-02": {
+  "src": "set2/ja-n5-top-tenki-02_A_91bpm.mp3",
+  "B": 0.66274,
+  "P": 4,
+  "intro": 4,
+  "cyc": 11,
+  "chunks": [
+   [
+    "明日も",
+    2
+   ],
+   [
+    "暑いだろうなあ",
+    2
+   ]
+  ],
+  "jp": "明日も暑いだろうなあ",
+  "ko": "내일도 덥겠지 (혼잣말 짐작)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "あ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "た",
+    "err_ms": 35.3
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "あ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "う",
+    "err_ms": 28.1
+   }
+  ],
+  "set_id": "n5-top-tenki",
+  "set_type": "topic",
+  "level": "N5",
+  "title_ko": "날씨와 몸 상태",
+  "order": 2
+ },
+ "ja-n5-top-tenki-03": {
+  "src": "set2/ja-n5-top-tenki-03_B_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "朝と夜は",
+    2
+   ],
+   [
+    "寒くなりましたね",
+    2
+   ]
+  ],
+  "jp": "朝と夜は寒くなりましたね",
+  "ko": "아침저녁으로 추워졌네요 (계절 인사)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "あ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "と",
+    "err_ms": 49.9
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "る",
+    "err_ms": 30.2
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "さ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "く",
+    "err_ms": 49.9
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 16.3
+   }
+  ],
+  "set_id": "n5-top-tenki",
+  "set_type": "topic",
+  "level": "N5",
+  "title_ko": "날씨와 몸 상태",
+  "order": 3
+ },
+ "ja-n5-top-tenki-04": {
+  "src": "set2/ja-n5-top-tenki-04_A_73bpm.mp3",
+  "B": 0.81782,
+  "P": 4,
+  "intro": 4,
+  "cyc": 9,
+  "chunks": [
+   [
+    "雨がやんで",
+    2
+   ],
+   [
+    "いい天気になりました",
+    2
+   ]
+  ],
+  "jp": "雨がやんで、いい天気になりました",
+  "ko": "비가 그치고 날이 개었어요 (변화)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "あ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "や",
+    "err_ms": 55.5
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "な",
+    "err_ms": 5.1
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "た",
+    "err_ms": 44.6
+   }
+  ],
+  "set_id": "n5-top-tenki",
+  "set_type": "topic",
+  "level": "N5",
+  "title_ko": "날씨와 몸 상태",
+  "order": 4
+ },
+ "ja-n5-top-tenki-05": {
+  "src": "set2/ja-n5-top-tenki-05_A_83bpm.mp3",
+  "B": 0.72562,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "暑すぎて",
+    2
+   ],
+   [
+    "何もしたくない",
+    2
+   ]
+  ],
+  "jp": "暑すぎて何もしたくない",
+  "ko": "너무 더워서 아무것도 하기 싫어 (반말 푸념)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "あ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 31.9
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "な",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "も",
+    "err_ms": 14.5
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "く",
+    "err_ms": 23.2
+   }
+  ],
+  "set_id": "n5-top-tenki",
+  "set_type": "topic",
+  "level": "N5",
+  "title_ko": "날씨와 몸 상태",
+  "order": 5
+ },
+ "ja-n5-top-tenki-06": {
+  "src": "set2/ja-n5-top-tenki-06_A_81bpm.mp3",
+  "B": 0.73723,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "今日は本当に",
+    2
+   ],
+   [
+    "いい天気ですね",
+    2
+   ]
+  ],
+  "jp": "今日は本当にいい天気ですね",
+  "ko": "오늘 정말 날씨 좋네요 (날씨 인사)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "きょ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "と",
+    "err_ms": 17.4
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "に",
+    "err_ms": 43.5
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "で",
+    "err_ms": 23.2
+   }
+  ],
+  "set_id": "n5-top-tenki",
+  "set_type": "topic",
+  "level": "N5",
+  "title_ko": "날씨와 몸 상태",
+  "order": 6
+ },
+ "ja-n5-top-tenki-08": {
+  "src": "set2/ja-n5-top-tenki-08_B_109bpm.mp3",
+  "B": 0.55244,
+  "P": 4,
+  "intro": 4,
+  "cyc": 14,
+  "chunks": [
+   [
+    "風が強くて",
+    2
+   ],
+   [
+    "寒いです",
+    2
+   ]
+  ],
+  "jp": "風が強くて寒いです",
+  "ko": "바람이 세서 추워요 (い형용사 て형)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "か",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "が",
+    "err_ms": 37.2
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "て",
+    "err_ms": 56.6
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "さ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "む",
+    "err_ms": 38.2
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "で",
+    "err_ms": 33.9
+   }
+  ],
+  "set_id": "n5-top-tenki",
+  "set_type": "topic",
+  "level": "N5",
+  "title_ko": "날씨와 몸 상태",
+  "order": 8
+ },
+ "ja-n5-gr-kata-01": {
+  "src": "set2/ja-n5-gr-kata-01_B_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "切符の買い方を",
+    2
+   ],
+   [
+    "教えてください",
+    2
+   ]
+  ],
+  "jp": "切符の買い方を教えてください",
+  "ko": "표 사는 법 좀 알려 주세요 (방법 묻기)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "き",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "の",
+    "err_ms": 37.2
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 33.7
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "を",
+    "err_ms": 7.0
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "お",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "て",
+    "err_ms": 3.5
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "さ",
+    "err_ms": 1.2
+   }
+  ],
+  "set_id": "n5-gr-kata",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "하는 법 · 하지 않고 · 이나",
+  "order": 1
+ },
+ "ja-n5-gr-kata-02": {
+  "src": "set2/ja-n5-gr-kata-02_B_84bpm.mp3",
+  "B": 0.71466,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "傘を持たないで",
+    2
+   ],
+   [
+    "出かけました",
+    2
+   ]
+  ],
+  "jp": "傘を持たないで出かけました",
+  "ko": "우산 없이 나갔어요 (〜하지 않고)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "か",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "な",
+    "err_ms": 51.6
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "で",
+    "err_ms": 0.0
+   }
+  ],
+  "set_id": "n5-gr-kata",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "하는 법 · 하지 않고 · 이나",
+  "order": 2
+ },
+ "ja-n5-gr-kata-03": {
+  "src": "set2/ja-n5-gr-kata-03_A_67bpm.mp3",
+  "B": 0.90063,
+  "P": 4,
+  "intro": 4,
+  "cyc": 8,
+  "chunks": [
+   [
+    "朝ご飯を食べないで",
+    2
+   ],
+   [
+    "会社に来ました",
+    2
+   ]
+  ],
+  "jp": "朝ご飯を食べないで会社に来ました",
+  "ko": "아침 안 먹고 회사에 왔어요 (〜하지 않고)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "あ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "た",
+    "err_ms": 18.3
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 19.0
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "か",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "に",
+    "err_ms": 26.5
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "た",
+    "err_ms": 39.8
+   }
+  ],
+  "set_id": "n5-gr-kata",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "하는 법 · 하지 않고 · 이나",
+  "order": 3
+ },
+ "ja-n5-gr-kata-04": {
+  "src": "set2/ja-n5-gr-kata-04_A_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "一つだけ聞いても",
+    2
+   ],
+   [
+    "いいですか",
+    2
+   ]
+  ],
+  "jp": "一つだけ聞いてもいいですか",
+  "ko": "하나만 물어봐도 될까요? (질문)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "ひ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "だ",
+    "err_ms": 25.5
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "き",
+    "err_ms": 53.4
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "も",
+    "err_ms": 12.8
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "で",
+    "err_ms": 20.9
+   }
+  ],
+  "set_id": "n5-gr-kata",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "하는 법 · 하지 않고 · 이나",
+  "order": 4
+ },
+ "ja-n5-gr-kata-05": {
+  "src": "set2/ja-n5-gr-kata-05_B_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "コーヒーか紅茶",
+    2
+   ],
+   [
+    "どちらがいいですか",
+    2
+   ]
+  ],
+  "jp": "コーヒーか紅茶、どちらがいいですか",
+  "ko": "커피랑 홍차 중 어느 쪽이 좋아요? (고르기)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "こ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "こ",
+    "err_ms": 12.8
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "ど",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 16.3
+   }
+  ],
+  "set_id": "n5-gr-kata",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "하는 법 · 하지 않고 · 이나",
+  "order": 5
+ },
+ "ja-n5-gr-kata-06": {
+  "src": "set2/ja-n5-gr-kata-06_B_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "机や本棚を",
+    2
+   ],
+   [
+    "買いました",
+    2
+   ]
+  ],
+  "jp": "机や本棚を買いました",
+  "ko": "책상이랑 책장 같은 걸 샀어요 (예 들기)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "つ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "ほ",
+    "err_ms": 41.8
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "か",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 26.7
+   }
+  ],
+  "set_id": "n5-gr-kata",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "하는 법 · 하지 않고 · 이나",
+  "order": 6
+ },
+ "ja-n5-gr-kata-07": {
+  "src": "set2/ja-n5-gr-kata-07_A_64bpm.mp3",
+  "B": 0.93477,
+  "P": 4,
+  "intro": 4,
+  "cyc": 8,
+  "chunks": [
+   [
+    "週末、家族と",
+    2
+   ],
+   [
+    "出かけました",
+    2
+   ]
+  ],
+  "jp": "週末、家族と出かけました",
+  "ko": "주말에 가족이랑 나들이했어요 (함께)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "しゅ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 31.8
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "で",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 8.8
+   }
+  ],
+  "set_id": "n5-gr-kata",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "하는 법 · 하지 않고 · 이나",
+  "order": 7
+ },
+ "ja-n5-story-doyoubi-01": {
+  "src": "set2/ja-n5-story-doyoubi-01_A_79bpm.mp3",
+  "B": 0.75892,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "土曜日、一緒に",
+    2
+   ],
+   [
+    "映画を見ませんか",
+    2
+   ]
+  ],
+  "jp": "土曜日、一緒に映画を見ませんか",
+  "ko": "토요일에 같이 영화 안 볼래요? (처음: 유키에게 권한다)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "ど",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "う",
+    "err_ms": 38.5
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 15.9
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "に",
+    "err_ms": 22.6
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "え",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "を",
+    "err_ms": 55.9
+   }
+  ],
+  "set_id": "n5-story-doyoubi",
+  "set_type": "story",
+  "level": "N5",
+  "title_ko": "유키와 보낸 토요일",
+  "order": 1
+ },
+ "ja-n5-story-doyoubi-02": {
+  "src": "set2/ja-n5-story-doyoubi-02_A_73bpm.mp3",
+  "B": 0.8255,
+  "P": 4,
+  "intro": 4,
+  "cyc": 9,
+  "chunks": [
+   [
+    "じゃあ、駅の前で",
+    2
+   ],
+   [
+    "十時に会いましょう",
+    2
+   ]
+  ],
+  "jp": "じゃあ、駅の前で十時に会いましょう",
+  "ko": "그럼 역 앞에서 10시에 만나요 (처음: 약속을 정한다)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "じゃ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "の",
+    "err_ms": 16.2
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "え",
+    "err_ms": 13.4
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "じゅ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 1.2
+   }
+  ],
+  "set_id": "n5-story-doyoubi",
+  "set_type": "story",
+  "level": "N5",
+  "title_ko": "유키와 보낸 토요일",
+  "order": 2
+ },
+ "ja-n5-story-doyoubi-05": {
+  "src": "set2/ja-n5-story-doyoubi-05_A_95bpm.mp3",
+  "B": 0.62887,
+  "P": 4,
+  "intro": 4,
+  "cyc": 12,
+  "chunks": [
+   [
+    "どんな映画が",
+    2
+   ],
+   [
+    "好きですか",
+    2
+   ]
+  ],
+  "jp": "どんな映画が好きですか",
+  "ko": "어떤 영화 좋아해요? (중간: 취향을 묻는다)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "ど",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "な",
+    "err_ms": 1.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 21.3
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "で",
+    "err_ms": 18.4
+   }
+  ],
+  "set_id": "n5-story-doyoubi",
+  "set_type": "story",
+  "level": "N5",
+  "title_ko": "유키와 보낸 토요일",
+  "order": 5
+ },
+ "ja-n5-story-doyoubi-06": {
+  "src": "set2/ja-n5-story-doyoubi-06_B_83bpm.mp3",
+  "B": 0.72175,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "今日は本当に",
+    2
+   ],
+   [
+    "楽しかったです",
+    2
+   ]
+  ],
+  "jp": "今日は本当に楽しかったです",
+  "ko": "오늘 정말 즐거웠어요 (끝: 헤어지며 인사)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "きょ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "と",
+    "err_ms": 44.5
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "に",
+    "err_ms": 31.9
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "た",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "か",
+    "err_ms": 10.6
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "た",
+    "err_ms": 31.0
+   }
+  ],
+  "set_id": "n5-story-doyoubi",
+  "set_type": "story",
+  "level": "N5",
+  "title_ko": "유키와 보낸 토요일",
+  "order": 6
+ },
+ "ja-n5-story-doyoubi-07": {
+  "src": "set2/ja-n5-story-doyoubi-07_B_94bpm.mp3",
+  "B": 0.63565,
+  "P": 4,
+  "intro": 4,
+  "cyc": 12,
+  "chunks": [
+   [
+    "また一緒に",
+    2
+   ],
+   [
+    "遊びましょう",
+    2
+   ]
+  ],
+  "jp": "また一緒に遊びましょう",
+  "ko": "또 같이 놀아요 (끝: 다음을 약속)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "あ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "そ",
+    "err_ms": 16.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "しょ",
+    "err_ms": 20.3
+   }
+  ],
+  "set_id": "n5-story-doyoubi",
+  "set_type": "story",
+  "level": "N5",
+  "title_ko": "유키와 보낸 토요일",
+  "order": 7
+ },
+ "ja-n4-story-shinnyuu-01": {
+  "src": "set2/ja-n4-story-shinnyuu-01_A_68bpm.mp3",
+  "B": 0.88441,
+  "P": 4,
+  "intro": 4,
+  "cyc": 8,
+  "chunks": [
+   [
+    "今日からここで",
+    2
+   ],
+   [
+    "働くことになりました",
+    2
+   ]
+  ],
+  "jp": "今日からここで働くことになりました",
+  "ko": "오늘부터 여기서 일하게 됐어요 (처음: 첫 출근 인사)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "きょ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "か",
+    "err_ms": 30.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "で",
+    "err_ms": 13.7
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "は",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "く",
+    "err_ms": 24.2
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "な",
+    "err_ms": 27.0
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "し",
+    "err_ms": 49.2
+   }
+  ],
+  "set_id": "n4-story-shinnyuu",
+  "set_type": "story",
+  "level": "N4",
+  "title_ko": "새 직장 첫 주",
+  "order": 1
+ },
+ "ja-n4-story-shinnyuu-02": {
+  "src": "set2/ja-n4-story-shinnyuu-02_B_100bpm.mp3",
+  "B": 0.60275,
+  "P": 4,
+  "intro": 4,
+  "cyc": 13,
+  "chunks": [
+   [
+    "何かあったら",
+    2
+   ],
+   [
+    "聞いてください",
+    2
+   ]
+  ],
+  "jp": "何かあったら聞いてください",
+  "ko": "무슨 일 있으면 물어보세요 (처음: 선배의 한마디(상대역 대사))",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "な",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "か",
+    "err_ms": 12.1
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "た",
+    "err_ms": 59.0
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "き",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "て",
+    "err_ms": 34.3
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "さ",
+    "err_ms": 35.8
+   }
+  ],
+  "set_id": "n4-story-shinnyuu",
+  "set_type": "story",
+  "level": "N4",
+  "title_ko": "새 직장 첫 주",
+  "order": 2
+ },
+ "ja-n4-story-shinnyuu-04": {
+  "src": "set2/ja-n4-story-shinnyuu-04_B_93bpm.mp3",
+  "B": 0.64435,
+  "P": 4,
+  "intro": 4,
+  "cyc": 12,
+  "chunks": [
+   [
+    "大丈夫",
+    2
+   ],
+   [
+    "直せばいいよ",
+    2
+   ]
+  ],
+  "jp": "大丈夫、直せばいいよ",
+  "ko": "괜찮아, 고치면 돼 (중간: 선배가 달랜다(상대역 대사))",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "だ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "じょ",
+    "err_ms": 26.1
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "な",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "せ",
+    "err_ms": 8.7
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 0.0
+   }
+  ],
+  "set_id": "n4-story-shinnyuu",
+  "set_type": "story",
+  "level": "N4",
+  "title_ko": "새 직장 첫 주",
+  "order": 4
+ },
+ "ja-n4-story-shinnyuu-05": {
+  "src": "set2/ja-n4-story-shinnyuu-05_B_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "手伝っていただいて",
+    2
+   ],
+   [
+    "ありがとうございます",
+    2
+   ]
+  ],
+  "jp": "手伝っていただいてありがとうございます",
+  "ko": "도와주셔서 감사합니다 (해결: 감사)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "て",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 59.2
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "あ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "と",
+    "err_ms": 9.3
+   }
+  ],
+  "set_id": "n4-story-shinnyuu",
+  "set_type": "story",
+  "level": "N4",
+  "title_ko": "새 직장 첫 주",
+  "order": 5
+ },
+ "ja-n4-story-shinnyuu-06": {
+  "src": "set2/ja-n4-story-shinnyuu-06_A_75bpm.mp3",
+  "B": 0.80416,
+  "P": 4,
+  "intro": 4,
+  "cyc": 9,
+  "chunks": [
+   [
+    "次から",
+    2
+   ],
+   [
+    "気をつけるようにします",
+    2
+   ]
+  ],
+  "jp": "次から気をつけるようにします",
+  "ko": "다음부터 조심하도록 할게요 (해결: 약속)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "つ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "き",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "け",
+    "err_ms": 33.3
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 4.6
+   }
+  ],
+  "set_id": "n4-story-shinnyuu",
+  "set_type": "story",
+  "level": "N4",
+  "title_ko": "새 직장 첫 주",
+  "order": 6
+ },
+ "ja-n4-story-shinnyuu-07": {
+  "src": "set2/ja-n4-story-shinnyuu-07_A_76bpm.mp3",
+  "B": 0.7888,
+  "P": 4,
+  "intro": 4,
+  "cyc": 9,
+  "chunks": [
+   [
+    "この会社に入って",
+    2
+   ],
+   [
+    "よかったです",
+    2
+   ]
+  ],
+  "jp": "この会社に入ってよかったです",
+  "ko": "이 회사에 들어오길 잘했어요 (끝: 금요일 퇴근길)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "こ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "に",
+    "err_ms": 16.7
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "て",
+    "err_ms": 12.6
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "よ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "た",
+    "err_ms": 29.4
+   }
+  ],
+  "set_id": "n4-story-shinnyuu",
+  "set_type": "story",
+  "level": "N4",
+  "title_ko": "새 직장 첫 주",
+  "order": 7
+ },
+ "ja-n3-story-dousoukai-01": {
+  "src": "set2/ja-n3-story-dousoukai-01_B_101bpm.mp3",
+  "B": 0.59598,
+  "P": 4,
+  "intro": 4,
+  "cyc": 13,
+  "chunks": [
+   [
+    "十年ぶりに",
+    2
+   ],
+   [
+    "帰ってきました",
+    2
+   ]
+  ],
+  "jp": "十年ぶりに帰ってきました",
+  "ko": "10년 만에 돌아왔어요 (처음: 고향에 도착)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "じゅ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "ね",
+    "err_ms": 9.7
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "ぶ",
+    "err_ms": 13.5
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "に",
+    "err_ms": 40.6
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "か",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "て",
+    "err_ms": 21.3
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 38.7
+   }
+  ],
+  "set_id": "n3-story-dousoukai",
+  "set_type": "story",
+  "level": "N3",
+  "title_ko": "10년 만의 동창회",
+  "order": 1
+ },
+ "ja-n3-story-dousoukai-02": {
+  "src": "set2/ja-n3-story-dousoukai-02_A_90bpm.mp3",
+  "B": 0.66951,
+  "P": 4,
+  "intro": 4,
+  "cyc": 11,
+  "chunks": [
+   [
+    "ええと",
+    1
+   ],
+   [
+    "名前",
+    1
+   ],
+   [
+    "何だったっけ？",
+    2
+   ]
+  ],
+  "jp": "ええと、名前何だったっけ？",
+  "ko": "음, 이름이 뭐였더라? (처음: 낯익은 얼굴)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "え",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "と",
+    "err_ms": 3.9
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "な",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "え",
+    "err_ms": 54.2
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "な",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "だ",
+    "err_ms": 56.1
+   }
+  ],
+  "set_id": "n3-story-dousoukai",
+  "set_type": "story",
+  "level": "N3",
+  "title_ko": "10년 만의 동창회",
+  "order": 2
+ },
+ "ja-n3-story-dousoukai-03": {
+  "src": "set2/ja-n3-story-dousoukai-03_A_62bpm.mp3",
+  "B": 0.96038,
+  "P": 4,
+  "intro": 4,
+  "cyc": 8,
+  "chunks": [
+   [
+    "川といえば",
+    2
+   ],
+   [
+    "よく一緒に泳いだよね",
+    2
+   ]
+  ],
+  "jp": "川といえば、よく一緒に泳いだよね",
+  "ko": "강 하면 자주 같이 수영했잖아 (중간: 옛날 이야기)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "か",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 42.3
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "よ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "しょ",
+    "err_ms": 39.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "よ",
+    "err_ms": 14.9
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "よ",
+    "err_ms": 22.3
+   }
+  ],
+  "set_id": "n3-story-dousoukai",
+  "set_type": "story",
+  "level": "N3",
+  "title_ko": "10년 만의 동창회",
+  "order": 3
+ },
+ "ja-n3-story-dousoukai-04": {
+  "src": "set2/ja-n3-story-dousoukai-04_B_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "ちょっと二人きりで",
+    2
+   ],
+   [
+    "話したいんだけど",
+    2
+   ]
+  ],
+  "jp": "ちょっと二人きりで話したいんだけど",
+  "ko": "잠깐 둘이서만 얘기하고 싶은데 (갈등: 하루카의 부탁(상대역 대사))",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "ちょ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "ふ",
+    "err_ms": 31.3
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "り",
+    "err_ms": 45.3
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "は",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "し",
+    "err_ms": 2.3
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "だ",
+    "err_ms": 45.3
+   }
+  ],
+  "set_id": "n3-story-dousoukai",
+  "set_type": "story",
+  "level": "N3",
+  "title_ko": "10년 만의 동창회",
+  "order": 4
+ },
+ "ja-n3-story-dousoukai-05": {
+  "src": "set2/ja-n3-story-dousoukai-05_A_71bpm.mp3",
+  "B": 0.84514,
+  "P": 4,
+  "intro": 4,
+  "cyc": 9,
+  "chunks": [
+   [
+    "実は、来年",
+    2
+   ],
+   [
+    "海外へ引っ越すんだ",
+    2
+   ]
+  ],
+  "jp": "実は、来年海外へ引っ越すんだ",
+  "ko": "실은 내년에 해외로 이사 가 (갈등: 털어놓기(상대역 대사))",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "じ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "ね",
+    "err_ms": 20.8
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "か",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 15.2
+   }
+  ],
+  "set_id": "n3-story-dousoukai",
+  "set_type": "story",
+  "level": "N3",
+  "title_ko": "10년 만의 동창회",
+  "order": 5
+ },
+ "ja-n3-story-dousoukai-06": {
+  "src": "set2/ja-n3-story-dousoukai-06_A_55bpm.mp3",
+  "B": 1.09526,
+  "P": 4,
+  "intro": 4,
+  "cyc": 6,
+  "chunks": [
+   [
+    "寂しいことは寂しいけど",
+    2
+   ],
+   [
+    "応援するよ",
+    2
+   ]
+  ],
+  "jp": "寂しいことは寂しいけど、応援するよ",
+  "ko": "섭섭하긴 하지만 응원할게 (해결: 내 대답)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "さ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 7.8
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "さ",
+    "err_ms": 50.4
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "け",
+    "err_ms": 52.3
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "お",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "え",
+    "err_ms": 19.4
+   }
+  ],
+  "set_id": "n3-story-dousoukai",
+  "set_type": "story",
+  "level": "N3",
+  "title_ko": "10년 만의 동창회",
+  "order": 6
+ },
+ "ja-n3-story-dousoukai-07": {
+  "src": "set2/ja-n3-story-dousoukai-07_B_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "日本にいるうちに",
+    2
+   ],
+   [
+    "また会おうね",
+    2
+   ]
+  ],
+  "jp": "日本にいるうちに、また会おうね",
+  "ko": "일본에 있는 동안 또 만나자 (끝: 약속)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "に",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "に",
+    "err_ms": 54.6
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "あ",
+    "err_ms": 15.1
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "ね",
+    "err_ms": 39.5
+   }
+  ],
+  "set_id": "n3-story-dousoukai",
+  "set_type": "story",
+  "level": "N3",
+  "title_ko": "10년 만의 동창회",
+  "order": 7
+ }
+}
