@@ -3,7 +3,7 @@
 // pad        = 패드 안 글 상자(서로 겹치면 안 되고 패드 밖으로 잘리면 안 됨)
 // board      = 위 표현 칸 글(칸 너비를 넘으면 안 됨)
 // pop        = 판정 팝을 띄울 때 pop() 에 넘길 값(가장 큰 팝)
-// song       = 시험 곡(뜻 한국어에 들어 있는 낱말 · 없으면 첫 곡) — 4덩어리 긴 곡이 가장 빡빡하다
+// song       = 시험 곡(곡 id 또는 뜻 한국어에 들어 있는 낱말 · 없으면 첫 곡) — 4덩어리 긴 곡이 가장 빡빡하다
 // hold       = 길게→떼기 음표 시험(?dev=1 의 test-offbeat 곡)
 // sw         = 서비스 워커가 붙어야 하는 페이지
 // popVisual  = 판정 팝이 패드 크기에 맞춰 줄어 그려지는 페이지(겹침을 그려진 상자로 잼 · 아니면 레이아웃 상자)
@@ -27,6 +27,14 @@ module.exports = [
     pop: ['perfect', 'PERFECT', '12 COMBO'], popVisual: true, song: '반납구',
     shots: [{ q: 'inter', root: '#inter' }, { q: 'inter2', root: '#inter' }, { q: 'stageend', root: '#sres' }],   // 막간(결과 1.15초·예고 0.9초) · 스테이지 결과
     shotSets: ['', 'n4-gr-inyou'] },   // 기본(유키와 보낸 토요일) · 10곡 세트
+  { name: 'v10',      file: 'beat-game/v10.html',      game: true, sw: true, hold: true,   // 새 판 시험(웹 세션 · 4막) — 상자 id 는 본편과 같음 · 4막 장면 고정 주소는 아직 없음
+    pad: ['#pop', '#popc', '#padSay', '#padJp', '#padHint', '#go'],
+    board: ['#mean', '#lchunks .cj', '#lchunks .cs', '#lchunks .ck'],
+    pop: ['perfect', 'PERFECT', '12 COMBO'], popVisual: true, song: '반납구' },
+  { name: 'v10_4막',  file: 'beat-game/v10.html',      game: true, hold: false,   // 같은 판 · 4막 음원이 있는 곡(act_audio/) — 막마다 음표가 달라지는 판
+    pad: ['#pop', '#popc', '#padSay', '#padJp', '#padHint', '#go'],
+    board: ['#mean', '#lchunks .cj', '#lchunks .cs', '#lchunks .ck'],
+    pop: ['perfect', 'PERFECT', '12 COMBO'], popVisual: true, song: 'ja-n5-story-doyoubi-01' },
   { name: 'feel_lab', file: 'beat-game/lab/feel_lab.html', game: false, sw: true },
 ];
 // 폰 화면 크기(CSS px · 주소창·시스템 바를 뺀 높이). 앞의 것이 처음 여는 크기.

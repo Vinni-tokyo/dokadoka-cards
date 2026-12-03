@@ -35,7 +35,7 @@ async function openGame(br, pg, w, h, q = '') {
   await p.waitForTimeout(300);
   return { ctx, p, errs };
 }
-const pickSong = (p, q) => p.evaluate(q => { const i = q ? SONGS.findIndex(s => (info(s).ko || '').includes(q)) : -1; if (i >= 0) si = i; if (typeof pickUI === 'function') pickUI(); return S().id; }, q || '');
+const pickSong = (p, q) => p.evaluate(q => { const i = q ? SONGS.findIndex(s => s.id === q || (info(s).ko || '').includes(q)) : -1; if (i >= 0) si = i; if (typeof pickUI === 'function') pickUI(); return S().id; }, q || '');
 const startPlay = async p => { await p.evaluate(() => { askedCal = true; showPlay(); start(); }); await p.waitForFunction(() => playing, null, { timeout: 20000 }); };
 const waitBeat = (p, b) => p.evaluate(async b => { const s = S(); while (playing && sNow() < b * s.B) await new Promise(r => setTimeout(r, 5)); }, b);
 const songT = p => p.evaluate(() => { const s = S(); return { intro: s.intro, P: s.P, B: s.B }; });
