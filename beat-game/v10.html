@@ -382,7 +382,7 @@ let prof=LS.get('dkbeat.feel.cur','bt');if(!PROF_DEF[prof])prof='bt';
 let V=loadFeel(prof);
 const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)};
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;   // ms · 자동 맞춤이면 그림도 A 만큼(§4-5)
-const DEV=/[?&]dev=1/.test(location.search),VER='10t';
+const DEV=/[?&]dev=1/.test(location.search),VER='10u';
 // ════════ 곡(표현) ════════
 const SONGS=[
  ...(DEV?[{id:'arigato-114',jp:'ありがとうございます',ko:'고맙습니다',src:'chant_chip_114bpm.mp3',B:0.526914,P:4,intro:4,cyc:6,chunks:[['ありがとう',2],['ございます',2]]},
@@ -911,7 +911,7 @@ function scorePop(j,p){if(!p)return;const t0p=performance.now(),hold=Math.max(0,
   if(!RED){const sc=$('sc');sc.animate([{transform:`scale(${SCV.punch})`},{transform:'scale(1)'}],{duration:SCV.punchMs,easing:'ease-out'});
    if(e.glow)sc.animate([{boxShadow:'0 0 0 0 rgba(242,201,76,0)',background:SCB},{boxShadow:`0 0 ${run>=3?18:12}px 2px rgba(242,201,76,.9)`,background:'rgba(242,201,76,.25)',offset:.3},{boxShadow:'0 0 0 0 rgba(242,201,76,0)',background:SCB}],{duration:SCV.glowMs})}
   rollTick()};
- const step=now=>{if(!e.isConnected)return;const t=now-t0p;
+ const step=now=>{if(!e.isConnected)return;if(SHOT&&SHOT.frz){requestAnimationFrame(step);return}   /* ?shot= 고정 때 날아가는 점수도 멈춤 */const t=now-t0p;
   if(RED){if(!e.arr){e.arr=1;e.style.transform='translate(-50%,-50%)';arrive()}if(t<300){requestAnimationFrame(step);return}if(t<450){e.style.opacity=1-(t-300)/150;requestAnimationFrame(step);return}done();return}
   const pn=performance.now();if(pn<e.flyAt){if(t<inMs)e.style.transform=`translate(-50%,-50%) scale(${re?SCV.reFrom+(1-SCV.reFrom)*eOut(Math.max(0,t)/inMs):.4+.6*eBack(t/inMs)})`;else e.style.transform='translate(-50%,-50%) scale(1)'}
   else{const v=(pn-e.flyAt)/e.flyMs;   /* 출발·날아감은 실제 시각 pn(rAF 시각은 판정 이벤트보다 앞이라 바로 출발한 팝이 한 프레임 제자리에 남음) */if(v>=1){arrive();done();return}
@@ -966,7 +966,8 @@ $('again').onclick=()=>{$('result').classList.remove('on');startAgain=1;start()}
 const BCOL=['#f29a4a','#5ac8c8','#b98ae0','#7cd67c'];
 function block(x,y,c){P('#2b1d2e',x-5,y-10,10,10);P(c,x-4,y-9,8,8);P('#fff6',x-4,y-9,8,2);P('#0002',x-4,y-3,8,2)}
 let prev=performance.now(),lastBeat=-1;
-function frame(now){const real=Math.min(.1,(now-prev)/1000);prev=now;if(real>0&&real<.05)frDt+=(real-frDt)*.1;smTick();runBudget(real);
+function frame(now){if(SHOT&&SHOT.frz){prev=now;requestAnimationFrame(frame);return}   // [v10 ?shot=] 장면 고정: 그리기 멈춤
+ const real=Math.min(.1,(now-prev)/1000);prev=now;if(real>0&&real<.05)frDt+=(real-frDt)*.1;smTick();runBudget(real);
  if(!S()){requestAnimationFrame(frame);return}   // 악보를 아직 못 읽음
  if(pendIn!=null){inLat.push(now-pendIn);if(inLat.length>20)inLat.shift();pendIn=null}
  const stopped=now<hsUntil,dt=stopped?0:real;fxT+=dt;T+=dt;
@@ -984,7 +985,7 @@ function frame(now){const real=Math.min(.1,(now-prev)/1000);prev=now;if(real>0&&
      if(n.hold==='on'&&tj>n.te+V.winB/1000)endHold(n,tj);   // 끝을 BAD 창 넘게 지나도 쥐고 있으면 늦게
      if(!n.baked&&V.l1On&&n.t-sn<.25&&n.t>sn){n.baked=1;SFX2.crack(t0+n.t,V.l1Vol,n.pos===0);if(n.type==='hold')SFX2.crack(t0+n.te,V.l1Vol,true)}}   // ① 박 타격음: 곡 시각 그대로 예약(0ms 차)}
    const r=Math.max(0,Math.min(s.cyc*2,Math.floor((sn-s.intro*B)/(s.P*B))));if(r>reps){reps=r;$('reps').animate([{transform:'scale(1.35)',color:'#fff'},{transform:'scale(1)'}],{duration:180,easing:'ease-out'})}
-   actTick(sn,tv);tensTick(tv);tensSched(sn);   // [v10] 막·노 미스 · 긴장(오디오 시계 예약)
+   actTick(sn,tv);tensTick(tv);tensSched(sn);if(SHOT)shotTick();   // [v10] 막·노 미스 · 긴장(오디오 시계 예약)
    if(notes.length&&tj>Math.max(...notes.map(n=>n.te))+2*B)finish()}
  g.setTransform(1,0,0,1,0,0);g.fillStyle='#1d1624';g.fillRect(0,0,cv.width,cv.height);g.save();
  const cdx=0,cdy=0;   // DYN.camera 는 부르지 않는다: 흔들림 값의 정본은 FEEL 표 하나(무대 요소를 CSS 로 흔듦)
@@ -1068,9 +1069,35 @@ Promise.all([getJ('set1/charts.json'),getJ('phrases.json'),...SET_LISTS.map(getJ
  const ok=e=>Array.isArray(e.notes);addSongs(J,ok,k=>({order:k+1}));JS.forEach(j=>addSongs(j,ok));
  // 첫 곡은 악보 곡 중 첫째(있으면)
  const first=SONGS.findIndex(x=>PH[x.id]);if(first>=0&&si===0&&!LS.get('dkbeat.last',null))si=first;
- const last=LS.get('dkbeat.last',null),li=SONGS.findIndex(x=>x.id===last);if(li>=0){si=li;followSong()}pickUI()});
+ const last=LS.get('dkbeat.last',null),li=SONGS.findIndex(x=>x.id===last);if(li>=0){si=li;followSong()}pickUI();if(SHOTQ)shotGo(SHOTQ)});
 addEventListener('pageshow',e=>{if(!e.persisted)return;const p=LS.get('dkbeat.feel.cur',prof);if(PROF_DEF[p])prof=p;V=loadFeel(prof);fitBuf=[];setFake();devChip();if($('sheet').classList.contains('on'))sheetUI()});   // 12-03 v9 · STAGE_SPEC S12: 손맛 실험실에서 뒤로 오면(bfcache) 실험실이 저장한 값을 새로 읽음
 addEventListener('beforeunload',()=>{if(S())LS.set('dkbeat.last',S().id)});
 pickUI();requestAnimationFrame(frame);
+// ════════ [v10 · 자동 점검용] ?shot= 장면 고정(wip 전용 · stage.html ?shot= 와 같은 방식) ════════
+//  act2·act3·act4 = 그 막 첫 치기 마디 첫 음표 판정 팝이 뜬 채 멈춤 · actchg = 둘째 막 바뀜(막 띠·막 이름 팝) · star = ★ PERFECT 순간 · v10end = 결과(딱!·★·노 미스 칩)
+//  곡: ?song=<id> · ?set=<set_id>(그 세트 order 첫 곡) · 없으면 ja-n5-story-doyoubi-01. 소리 0 · 저장 0 · 오디오 시계는 가짜(사람 입력 없이도 감) · 앞부분은 전부 PERFECT 로 채우고 목표 2초 전부터 자동 탭
+//  준비되면 window.SHOT_READY = 1
+const SHOTQ=new URLSearchParams(location.search).get('shot');let SHOT=null;
+async function shotGo(name){const q=new URLSearchParams(location.search),set=q.get('set');let id=q.get('song')||'ja-n5-story-doyoubi-01';
+ if(set){const L=SONGS.filter(x=>x.set_id===set).sort((a,b)=>(a.order??0)-(b.order??0));if(L.length)id=L[0].id}
+ const i=SONGS.findIndex(x=>x.id===id);if(i<0||!['act2','act3','act4','actchg','star','v10end'].includes(name))return;si=i;
+ LS.set=()=>{};askedCal=true;AC();master.gain.value=0;actx.resume=()=>Promise.resolve();
+ const C={base:0,p0:performance.now()/1000,frz:0,fz:0};SHOT={name,C,fz:1e9,frz:0,up:0};
+ Object.defineProperty(actx,'currentTime',{configurable:true,get(){return C.frz?C.fz:C.base+performance.now()/1000-C.p0}});
+ showPlay();await start();const s=S(),B=s.B;
+ const ai=k=>ACTS.findIndex(a=>a.k===k),actT=a=>(s.intro+a.c0*2*s.P)*B;let T;
+ if(/^act[234]$/.test(name)){const a=ACTS[ai(+name[3]-1)]||ACTS[Math.min(ACTS.length-1,+name[3]-1)],n=notes.find(x=>x.act===ACTS.indexOf(a));T=n.t+.14}
+ else if(name==='actchg')T=actT(ACTS[1])+.36;
+ else if(name==='star')T=notes.find(x=>x.star).t+.38;   // ★ 히트스톱 190ms 뒤 ★ 팝이 가장 클 때
+ else T=null;
+ const to=(T==null?notes[notes.length-1].t:T)-2;   // 2초 전으로 건너뜀(판정 시계 tJ 기준)
+ C.base+=to-tJ();SM.v=null;
+ let c=0;for(const n of notes){if(n.t>=to-.25)break;n.st='perfect';n.jt=n.t;n.dd=1;n.baked=n.thrown=n.ns=n.mw=1;cnt.perfect++;ddN++;c++;score+=Math.round(360*(1+Math.min(c,40)/40))*((ACTS[n.act]||{}).mul||1)}
+ combo=maxCombo=c;ACTS.forEach((a,k)=>{const st=actSt[k];if(actT(a)<to-.5){st.snd=st.ann=1;const L=notes.filter(n=>n.act===k);if(L.length&&L[L.length-1].t<to-1.5){st.done=1;st.clean=true;score+=a.nomiss}}});
+ scArr=scShown=score;setScN(score);reps=Math.max(0,Math.min(s.cyc*2,Math.floor((to-s.intro*B)/(s.P*B))));
+ SHOT.fz=T==null?1e9:T}
+function shotTick(){const S0=SHOT;if(S0.up){release('shot');S0.up=0}const t=tJ();for(const n of notes){if(n.st)continue;if(t>=n.t-.004&&t<n.t+.1){press('shot',null,null);S0.up=1}break}
+ if(tJ()>=S0.fz){S0.C.fz=actx.currentTime;S0.C.frz=1;S0.frz=1;window.SHOT_READY=1}}
+setInterval(()=>{if(SHOT&&SHOT.name==='v10end'&&$('result').classList.contains('on')&&!SHOT.endT)SHOT.endT=setTimeout(()=>{window.SHOT_READY=1},1800)},100);
 try{document.fonts.ready.then(()=>{startLbl();scFit.k=-1;setScN(scShown)})}catch(e){}   // 글꼴이 늦게 읽히면 폭을 다시 잼(G22·G23)
 </script></body></html>
