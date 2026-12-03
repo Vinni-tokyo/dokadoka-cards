@@ -207,7 +207,7 @@ const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)
 const BBDEF=()=>Object.fromEntries(Object.entries(BBFEEL).map(([k,s])=>[k,s[0]]));
 let BV=Object.assign(BBDEF(),LS.get('dkbeat.bb.feel',{}));const saveBB=()=>LS.set('dkbeat.bb.feel',BV);
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;
-const QS=new URLSearchParams(location.search),DEV=QS.get('dev')==='1',DEVCYC=DEV?+QS.get('cyc')||0:0,VER='bb9';
+const QS=new URLSearchParams(location.search),DEV=QS.get('dev')==='1',DEVCYC=DEV?+QS.get('cyc')||0:0,VER='bb9b';
 // ════════ 곡(표현) ════════
 const SONGS=[];let PH={};const S=()=>SONGS[si];let si=0;
 const getJ=u=>fetch(u+'?v='+VER,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
@@ -219,7 +219,7 @@ const cycOf=s=>DEVCYC||s.cyc;
 // ════════ 오디오: AudioContext 하나 · 곡·효과음 → master → (가짜 BT 지연) → 출력 ════════
 let actx=null,master,delayN,sfxBus,schedBus,bufs={},srcNode=null,t0=0,noiseBuf=null;
 function AC(){if(actx)return actx;actx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
- master=actx.createGain();delayN=actx.createDelay(1);sfxBus=actx.createGain();sfxBus.connect(master);master.connect(delayN).connect(actx.destination);setFake();newSched();
+ master=actx.createGain();delayN=actx.createDelay(1);sfxBus=actx.createGain();sfxBus.connect(master);/* [12-03 리드] 출력 리미터: 효과음 키운 뒤 반주 피크와 겹칠 때 클리핑 방지 · 음악·효과음 같은 경로라 동기 변화 없음 */const lim=actx.createDynamicsCompressor();lim.threshold.value=-3;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.001;lim.release.value=.06;master.connect(delayN).connect(lim).connect(actx.destination);setFake();newSched();
  noiseBuf=actx.createBuffer(1,actx.sampleRate*.6,actx.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
  try{navigator.mediaDevices&&navigator.mediaDevices.addEventListener('devicechange',()=>{dlog('devicechange · outputLatency='+olMs()+'ms');askDevice('🎧 장치가 바뀌었나요? 다시 맞추기 ›')})}catch(e){}
  return actx}
