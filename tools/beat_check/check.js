@@ -1,6 +1,6 @@
 // 도카도카 비트 자동 점검 — run.sh 가 부른다(PORT · OUT 환경 변수). 사용: node check.js quick|full
 // quick: 4쪽 오류·가로 넘침·서비스 워커 + 9개 크기 × 장면(고르기·듣기·치기+판정 팝·결과) 겹침·잘림·칸 넘침
-// full : quick + 판정 오차(합성 탭) + 판 도중 높이 바꾸기 + 길게 누르기(뗌 판정·경계·진짜 터치)
+// full : quick + 판정 오차(합성 탭) + 판 도중 높이 바꾸기 + 길게 누르기(뗌 판정·경계·진짜 터치) + ⚡ power.js(power_check.js)
 'use strict';
 const fs = require('fs'), path = require('path');
 const PAGES = require('./pages.js'), SIZES = PAGES.SIZES;
@@ -40,7 +40,7 @@ const songT = p => p.evaluate(() => { const s = S(); return { intro: s.intro, P:
 
 // 한 장면 재기: 패드 글 겹침 · 패드 밖 잘림 · 글 가로 넘침 · 표현 칸 넘침 · 화면 가로 넘침 · 패드가 화면 밖
 function measure(p, pg) {
-  return p.evaluate(({ PS, BS }) => {
+  return p.evaluate(({ PS, BS, PV }) => {
     const $ = q => document.querySelector(q), W = innerWidth, H = innerHeight, out = [];
     const pv = $('#playv'), playOn = pv && !pv.hidden;
     const pad = $('#pad'), pr = playOn && pad ? pad.getBoundingClientRect() : null;
@@ -48,7 +48,7 @@ function measure(p, pg) {
     // 판정 팝은 애니메이션 크기 말고 제 칸(레이아웃 상자)으로
     const lbox = e => { const op = e.offsetParent; const ob = op.getBoundingClientRect(); const top = ob.top + op.clientTop + e.offsetTop; return { top, bottom: top + e.offsetHeight, left: pr.left, right: pr.right }; };
     if (pr && pr.height) {
-      const it = PS.map(q => [q, $(q)]).filter(([q, e]) => vis(e)).map(([q, e]) => { const b = /pop/.test(q) ? lbox(e) : e.getBoundingClientRect(); return { q, top: b.top, bot: b.bottom, l: b.left, r: b.right, sw: e.scrollWidth > e.clientWidth + 1 }; });
+      const it = PS.map(q => [q, $(q)]).filter(([q, e]) => vis(e)).map(([q, e]) => { const b = /pop/.test(q) && !(PV && q === '#pop') ? lbox(e) : e.getBoundingClientRect(); return { q, top: b.top, bot: b.bottom, l: b.left, r: b.right, sw: e.scrollWidth > e.clientWidth + 1 }; });
       for (let i = 0; i < it.length; i++) for (let j = i + 1; j < it.length; j++) { const a = it[i], c = it[j]; const dy = Math.min(a.bot, c.bot) - Math.max(a.top, c.top), dx = Math.min(a.r, c.r) - Math.max(a.l, c.l); if (dy > .5 && dx > .5) out.push(`겹침 ${a.q}×${c.q} ${dy.toFixed(1)}px`); }
       it.forEach(a => { if (a.top < pr.top - .5 || a.bot > pr.bottom + .5) out.push(`패드 밖 잘림 ${a.q}`); if (a.sw) out.push(`글 넘침 ${a.q}`); });
       if (pr.bottom > H + .5) out.push(`패드가 화면 밖 ${Math.round(pr.bottom)}>${H}`);
@@ -58,7 +58,7 @@ function measure(p, pg) {
     const hx = new Set(); document.querySelectorAll('body *').forEach(e => { if (e.closest('[hidden]')) return; if (e.closest('.ov') && !e.closest('.ov.on')) return; const cs = getComputedStyle(e); if (cs.display === 'none' || cs.position === 'fixed' && cs.visibility === 'hidden') return; const b = e.getBoundingClientRect(); if (!b.width || !b.height) return; if (b.right <= W + .5 && b.left >= -.5) return; for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) { const ox = getComputedStyle(a).overflowX; if (ox !== 'visible') { const ab = a.getBoundingClientRect(); if (ab.right <= W + .5 && ab.left >= -.5) return; } } hx.add(e.id || e.className || e.tagName); });   // 잘라 내는 부모(overflow) 안이면 화면 밖으로 안 나감
     [...hx].slice(0, 4).forEach(x => out.push(`가로 넘침 ${x}`));
     return { out, padH: pr && pr.height ? Math.round(pr.height) : null };
-  }, { PS: pg.pad || [], BS: pg.board || [] });
+  }, { PS: pg.pad || [], BS: pg.board || [], PV: !!pg.popVisual });
 }
 
 // ── quick ① 4쪽 연기 시험(오류 · 가로 넘침 · 서비스 워커)
@@ -192,6 +192,7 @@ async function longpress(br, pg) {
     for (const pg of games) { const m = await timing(br, pg); jmax = Math.max(jmax || 0, m); }
     for (const pg of games.filter(g => g.hold)) { await hold(br, pg); await holdEdge(br, pg); }
     await Promise.all([...games.map(pg => resizePlay(br, pg)), ...games.map(pg => longpress(br, pg))]);
+    await require('./power_check.js')(br, { BASE, add, watchErrors, ctxOpt, LIM });   // ⚡ power.js(게임 파일과 떼어 시험대로)
   }
   await br.close();
   const sec = ((Date.now() - t0) / 1000).toFixed(0), bad = R.filter(r => !r.ok), nf = R.reduce((a, r) => a + r.fails.length, 0);

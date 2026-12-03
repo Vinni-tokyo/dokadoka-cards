@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>power.js 시험대</title>
+<!-- 자동 점검(check.js power) 전용 시험대 · 게임 파일과 떨어져 beat-game/power.js 만 불러 쓴다(보통 스크립트 · file:// 로 열어도 돈다)
+     시계 = AudioContext 하나(tJ = currentTime − t0 − 출력 지연 − A · A=0). 그림·소리 없음. -->
+<style>
+html,body{margin:0;height:100%;background:#1d1624;color:#fff4e0;font-family:system-ui,sans-serif}
+#top{height:50%;display:flex;align-items:center;justify-content:center;font-size:14px}
+#pad{position:absolute;left:12px;right:12px;bottom:12px;top:50%;border:3px solid #2b1d2e;border-radius:16px;background:#3a2e42;display:flex;align-items:center;justify-content:center;font-size:22px}
+#btn{position:absolute;right:8px;top:8px;min-height:44px}
+</style></head><body>
+<div id="top">power.js 시험대 · <span id="st">준비</span></div>
+<div id="pad">꾹 · 뗌 <button id="btn">⏸</button></div>
+<script src="../../beat-game/power.js"></script>
+<script>
+'use strict';
+const B=.63178,INTRO=4,CYC=18;
+let actx=null,t0=0,latP=0,playing=false,core=null;
+const tJ=()=>playing?actx.currentTime-t0-latP:-9;
+const EV=[];   // {k,j,power,d,T,i,fit,via,why,at}
+function build(){core=DKPower.makeCore({B});const L=[];
+ for(let c=0;c<CYC;c++){L.push({c,T:(INTRO+3*c)*B,power:0});L.push({c,T:(INTRO+3*c+2)*B,power:1})}
+ core.setNotes(L)}
+function drain(){for(const e of core.drain())EV.push({k:e.k,j:e.j,power:e.power,d:e.d,c:e.c,T:e.n?e.n.T:null,i:e.n?e.n.i:null,fit:e.fit,via:e.via,why:e.why,mash:e.mash,over:e.over,at:tJ()})}
+const IN=DKPower.bind({targets:[document.getElementById('pad')],active:()=>playing,
+ press:src=>{if(!playing)return;core.press(tJ(),src);drain()},
+ release:src=>{if(!playing)return;core.release(tJ(),src);drain()},
+ cancel:(src,why)=>{if(!playing)return;core.cancel(src);drain();EV.push({k:'cut',why,src,at:tJ()})}});
+async function start(){actx=new AudioContext({latencyHint:'interactive'});await actx.resume();build();EV.length=0;
+ latP=(actx.outputLatency||0)+(actx.baseLatency||0);t0=actx.currentTime+.1;playing=true;document.getElementById('st').textContent='도는 중'}
+function frame(){if(playing){core.tick(tJ());drain()}requestAnimationFrame(frame)}requestAnimationFrame(frame);
+window.H={start,get core(){return core},tJ,EV,IN,B,INTRO,CYC};
+</script></body></html>
