@@ -145,7 +145,7 @@ details summary{cursor:pointer;font-size:15px;padding:8px 0;color:var(--sub)}
  <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px;color:var(--gold);font-weight:normal">⚙ 손맛 미세 조정</b><span class="sub" style="margin-left:auto;margin-right:8px">(게임 멈춤)</span><button id="sheetX">닫기</button></div>
  <div class="chips" id="profs" style="margin-top:8px"></div><div class="sub" id="profNote" style="margin:6px 0"></div>
  <h3>기본</h3><div id="sl_basic"></div>
- <div style="margin-top:10px"><button id="bReset">이 장치 기본값으로</button></div>
+ <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button id="bReset">이 장치 기본값으로</button><a id="toLab" href="lab/feel_lab.html?from=baseball.html" style="display:inline-flex;align-items:center;min-height:44px;padding:6px 12px;border:3px solid var(--ink);border-radius:10px;background:var(--panel);color:var(--txt);text-decoration:none;font-size:15px">🧪 손맛 실험실</a></div>
  <details><summary>고급</summary>
   <div class="chips" style="margin:6px 0"><button id="calA">🔊 소리로 맞추기</button><button id="calV">👁 눈으로 맞추기</button><button id="bCopy">값 복사</button><button id="bbReset">야구 값 기본값</button></div>
   <h3>그림 늦추기 · 판정 창</h3><div id="sl_dev"></div><div id="sl_play"></div>
@@ -157,7 +157,7 @@ details summary{cursor:pointer;font-size:15px;padding:8px 0;color:var(--sub)}
 <div class="ov" id="pause"><div class="wrap"><button id="resume" class="go">▶ 계속</button><button id="toSheet">⚙ 손맛 미세 조정</button><button id="toPick">다른 표현 고르기</button></div></div>
 <div class="ov" id="artS"><div class="wrap"><b style="color:var(--gold);font-weight:normal">🎨 테마</b><div class="chips" id="themes"></div><button id="artX">닫기</button></div></div>
 <button id="banner"></button>
-<script src="baseball_art.js?v=8" onerror=""></script>
+<script src="baseball_art.js?v=9" onerror=""></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -207,7 +207,7 @@ const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)
 const BBDEF=()=>Object.fromEntries(Object.entries(BBFEEL).map(([k,s])=>[k,s[0]]));
 let BV=Object.assign(BBDEF(),LS.get('dkbeat.bb.feel',{}));const saveBB=()=>LS.set('dkbeat.bb.feel',BV);
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;
-const QS=new URLSearchParams(location.search),DEV=QS.get('dev')==='1',DEVCYC=DEV?+QS.get('cyc')||0:0,VER='bb8';
+const QS=new URLSearchParams(location.search),DEV=QS.get('dev')==='1',DEVCYC=DEV?+QS.get('cyc')||0:0,VER='bb9';
 // ════════ 곡(표현) ════════
 const SONGS=[];let PH={};const S=()=>SONGS[si];let si=0;
 const getJ=u=>fetch(u+'?v='+VER,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
@@ -266,6 +266,42 @@ const SND={
  click(at,acc){tone(at,acc?1500:1000,.04,.5,'square',0,master)},
  rank(at){const q=V.sfxVol;tone(at,523,.08,.3*q);tone(at+.08,784,.08,.3*q);tone(at+.16,1047,.2,.3*q)},
 };
+
+// ════════ 효과음 데이터 재생기(12-03 v9 · BASEBALL_SPEC v1.3.1 §9 E13~E16 · 사용자 「F로 하고 게임에 적용해죠」) ════════
+//  set_bb/sfx_bb.json(composer) 의 묶음을 그대로 재생 · 식은 실험 페이지 bb_sfx_lab.html 의 layer()·snd()·nz8Buf() 그대로
+//  묶음 = ?sfx=bb|bb_B|…|bb_F (기본 bb_F) · 파일을 못 읽으면 아래 SND(예전 값)로 돈다 · 곡 음높이 {key,st} = set_bb/keys.json(E14)
+const SFX_SET=(new URLSearchParams(location.search).get('sfx'))||'bb_F';let SFXD=null,KEYSD=null,SFXLOG=[];
+const KEY_FB={tonic_midi:72,third_midi:76,fifth_midi:79,tonic_hi_midi:96,third_hi_midi:100,fifth_hi_midi:103};   // 곡이 keys.json 에 없으면 C 장조
+let white8=null;function whiteBuf(){if(!white8){white8=actx.createBuffer(1,actx.sampleRate,actx.sampleRate);const d=white8.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return white8}
+const n8={};function nz8Buf(rate,mode){const key=rate+mode;if(n8[key])return n8[key];const n=actx.sampleRate,b=actx.createBuffer(1,n,n),d=b.getChannelData(0),tap=mode==='short'?6:1;let r=1,v=1,acc=0;
+ for(let i=0;i<n;i++){acc+=rate/n;while(acc>=1){acc-=1;const bit=(r^(r>>tap))&1;r=(r>>1)|(bit<<14);v=(r&1)?-1:1}d[i]=v}return n8[key]=b}
+function sEnv(g,at,vol,att,dur){g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+att);g.gain.exponentialRampToValueAtTime(.0005,at+Math.max(dur,att+.001))}
+function sHz(f){if(f==null)return null;if(typeof f==='number')return f;const k=(KEYSD&&S()&&KEYSD.songs&&KEYSD.songs[S().id])||KEY_FB;return 440*Math.pow(2,(k[f.key+'_midi']+f.st-69)/12)}
+const sDur=(x,v)=>typeof x==='string'?Function('v','return '+x)(v):x;
+function sLayer(L,at,mul,v,bus,fq){let end=at;
+ if(L.tone){const [dt,f,dur0,vol,type,f2,att]=L.tone,dur=sDur(dur0,v),t=at+dt,o=actx.createOscillator(),g=actx.createGain(),hz=sHz(f),hz2=sHz(f2);o.type=type||'square';o.frequency.setValueAtTime(hz,t);if(hz2)o.frequency.exponentialRampToValueAtTime(hz2,t+dur);
+  sEnv(g,t,vol*mul,att||.002,dur);o.connect(g).connect(bus);o.start(t);o.stop(t+dur+.02);fq.push(Math.round(hz));end=t+dur}
+ else{const isN8=!!L.nz8,a=L.nz8||L.nz;let dt,dur0,vol,filter,f0,f1,att,Q,rate,mode;
+  if(isN8)[dt,dur0,vol,rate,mode,filter,f0,att]=a;else [dt,dur0,vol,filter,f0,f1,att,Q]=a;
+  const dur=sDur(dur0,v),t=at+dt,sN=actx.createBufferSource(),g=actx.createGain();sN.buffer=isN8?nz8Buf(rate,mode):whiteBuf();sN.loop=true;let head=sN;
+  if(filter){const fl=actx.createBiquadFilter();fl.type=filter;fl.Q.value=Q||1;fl.frequency.setValueAtTime(f0,t);if(f1)fl.frequency.exponentialRampToValueAtTime(f1,t+dur);head.connect(fl);head=fl}
+  sEnv(g,t,vol*mul,att||.002,dur);head.connect(g).connect(bus);sN.start(t);sN.stop(t+dur+.02);end=t+dur}
+ return end}
+// 묶음 하나 재생 → {g(이 소리 전용 게인), end} · 크기 scale: sfx = 장치 효과음 크기 · v×sfx · v×crowd(야구 관중 값) · cue×sfx(투구 신호 값)
+function bbS(name,at,v=1,bus){const S0=SFXD&&SFXD.sfx&&SFXD.sfx[SFX_SET],Sx=S0&&S0[name];if(!Sx||!actx)return null;const sc=Sx.scale||'sfx',sf=V.sfxVol;
+ const mul=sc==='v×sfx'?v*sf:sc==='v×crowd'?v*BV.crowd:sc==='cue×sfx'?BV.cue*sf:sf;if(!mul)return null;
+ const g=actx.createGain();g.connect(bus||sfxBus);const fq=[];let end=at;for(const L of Sx.layers)end=Math.max(end,sLayer(L,at,mul,v,g,fq));
+ SFXLOG.push({name,at,v,end,fq,ct:actx.currentTime});if(SFXLOG.length>400)SFXLOG.shift();return {g,at,end}}
+// 홈런 공명이 다음 「탕」과 겹치면 이전 공명을 50ms 페이드로 끊는다(새 탕이 묻히지 않게) · 관중이 다음 콜 마디를 넘기면 그 50ms 전부터 30ms 동안 ×0.25(−12dB · E16)
+let hrRing=[],crackAts=[];
+function cutRing(r,at){if(r.cut!=null&&r.cut<=at)return;const s0=Math.max(actx.currentTime,at-.05);r.g.gain.cancelScheduledValues(s0);r.g.gain.setValueAtTime(1,s0);r.g.gain.linearRampToValueAtTime(0,s0+.05);r.cut=at;SFXLOG.push({name:'cut',at:s0,v:0,end:s0+.05,fq:[],ct:actx.currentTime,of:r.at})}
+function onCrack(at){crackAts.push(at);if(crackAts.length>32)crackAts.shift();for(const r of hrRing)if(r.at<at-1e-4&&r.end>at&&Math.abs(at-r.own)>1e-3)cutRing(r,at);hrRing=hrRing.filter(r=>r.end>actx.currentTime)}
+function sCrack(at,v,bus){const x=bbS('crack',at,v,bus);if(x)onCrack(at);return x}
+function sHR(at,b){const x=bbS('hr',at);if(!x)return;const own=b?t0+b.T:-9;x.own=own;hrRing.push(x);const nx=crackAts.filter(c=>c>at+1e-4&&c<x.end&&Math.abs(c-own)>1e-3).sort((a,b)=>a-b)[0];if(nx!=null)cutRing(x,nx)}
+function sCheer(at,v,b){const x=bbS('cheer',at,v);if(!x||!b)return;const s=S(),cs=t0+(s.intro+(b.c+1)*2*s.P)*s.B;
+ if(x.end>cs){const a=Math.max(actx.currentTime,cs-.05);x.g.gain.setValueAtTime(1,a);x.g.gain.linearRampToValueAtTime(.25,a+.03);x.duck=cs;SFXLOG.push({name:'duck',at:a,v:.25,end:a+.03,fq:[],ct:actx.currentTime,of:at})}}
+// 판정 묶음(§7-1): 홈런 = 탕(crack) + 공명(hr) + 관중 1 · 안타 = 탕 0.8 + good + 관중 0.4 · 파울 = 틱 · 헛스윙 = 휙 · 안 침 = 미트 · 블루투스는 탕을 T 에 예약(E9 · 예약판 v 0.8)
+const sndOK=()=>!!(SFXD&&SFXD.sfx&&SFXD.sfx[SFX_SET]);
 // ════════ 상태 ════════
 let theme=LS.get('dkbeat.bb.theme','day');
 let balls=[],score=0,combo=0,maxCombo=0,hrN=0,cnt={},reps=0,lastResDrift=[];
@@ -395,7 +431,7 @@ function press(src){pendIn=performance.now();const pad=$('pad');pad.classList.ad
  sw={t:null};   // M4: 판정 유무와 무관하게 온몸 스윙 · 시계는 다음 그림에서 시작(누른 뒤 첫 프레임 = sw2 맞는 자세)
  if(!playing||paused){vib(V.vTap);return}
  ciSample();const t=tJ();pressTs.push(t);if(pressTs.length>16)pressTs.shift();
- if(!hitAt(t))vib(V.vTap)}
+ if(!hitAt(t)){vib(V.vTap);const s=S(),nb=t/s.B-s.intro,w=((nb%(2*s.P))+2*s.P)%(2*s.P);if(actx&&V.l2On&&sndOK()&&nb>=0&&w>=s.P)bbS('whiff',actx.currentTime)}}/* 헛스윙 「휙」(E15 · 공 없이 친 스윙 · 듣기 마디·카운트인 무음) */
 // 탭 하나를 판정 시각 t 로 공에 붙인다(입력과 분리 · 시험에서 정확한 시각으로 부를 수 있게). 붙인 공 또는 null
 function hitAt(t){lastPressT=t;tapTs.push(t);if(tapTs.length>12)tapTs.shift();
  // M3: 시각순 첫 「미판정 · t ≤ T+wL」 공 → t ≥ T−wE 면 붙임, 아니면 자유 스윙(점수·소리 X · 공 소비 X)
@@ -417,16 +453,16 @@ function vib(p){if(!V.vibScale||!p)return;if(typeof p==='number')p=Math.round(p*
 const CP=()=>window.BB?BB.CONTACT:{x:50,y:120};
 function judge(b,j,d){b.st=j;b.d=d;cnt[j]++;if(j!=='miss')missWatch(j);const now=actx?actx.currentTime:0,snd=actx&&V.l2On;
  if(j==='miss'){combo=0;b.hitFX={kind:lastPressT>b.T-.5&&lastPressT<=b.T+b.wL+.02?'whiff':'look',t:FX};{const nb=balls[balls.indexOf(b)+1];b.cut=nb?nb.T-nb.wE:1e9}if(window.BB)BB.fx('mitt',CP().x-14,CP().y+2,FX/1000);pReact={k:'shrug',t:FX};
-   if(snd)SND.mitt(now);if(b.hitFX.kind==='whiff')sw={t:-1e9};pop('miss',b.hitFX.kind==='whiff'?'헛스윙~':'스트라이크~','');return}
+   if(snd&&!(sndOK()&&b.hitFX.kind==='whiff'))sndOK()?bbS('mitt',now):SND.mitt(now);if(b.hitFX.kind==='whiff')sw={t:-1e9};/* 휘둘러 빗나간 MISS = 그 스윙의 「휙」만(미트는 안 친 공) */pop('miss',b.hitFX.kind==='whiff'?'헛스윙~':'스트라이크~','');return}
  if(j!=='bad'){combo++;maxCombo=Math.max(maxCombo,combo)}score+=Math.round({perfect:300,good:150,bad:50}[j]*(1+Math.min(combo,40)/40));
  if(b.mash)b.slow=FX;
  const inst=V.l2Crack;
- if(j==='perfect'){hrN++;hitstop(BV.hsHR);slowUntil=hsUntil+BV.slowMs;const k=V.shScale;shake={a:BV.shHR*k,t:performance.now()};kickV={x:-BV.kick*k,y:-.4*BV.kick*k,t:performance.now()};cam.zt=FX;flash={a:BV.flashA,t:null};
+ if(j==='perfect'){hrN++;hitstop(BV.hsHR);slowUntil=hsUntil+BV.slowMs;const k=V.shScale;shake={a:BV.shHR*k,t:performance.now()};kickV={x:-BV.kick*k,y:-.4*BV.kick*k,t:performance.now()};cam.zt=FX;flash={a:BV.flashA,t:null,ta:inst?null:b.T};   /* E17: 스피커·유선 = 판정 프레임 · 블루투스 = T(그림 시계) */
    burst(BV.partHR,['#fff6a0','#ffe066','#fff']);b.hitFX={kind:'hr',t:FX};if(window.BB)BB.fx('whack',CP().x,CP().y,FX/1000);pReact={k:'shock',t:FX};vib(BV.vHR2?[BV.vHR,30,BV.vHR2]:BV.vHR);
-   if(snd){if(inst)SND.crack(now);SND.hr(now);SND.cheer(now,1)}pop('perfect','홈런!',combo>=5?combo+' COMBO':'')}
+   if(snd){if(sndOK()){if(inst)sCrack(now,1);sHR(now,b);sCheer(now,1,b)}else{if(inst)SND.crack(now);SND.hr(now);SND.cheer(now,1)}}pop('perfect','홈런!',combo>=5?combo+' COMBO':'')}
  else if(j==='good'){hitstop(BV.hsHit);shake={a:BV.shHit*V.shScale,t:performance.now()};burst(BV.partHit,['#9be7ff','#fff']);b.hitFX={kind:'hit',t:FX};if(window.BB)BB.fx('ding',CP().x,CP().y,FX/1000);cellGlow(b.k);vib(BV.vHit);
-   if(snd){if(inst)SND.crack(now,.8);SND.good(now);SND.cheer(now,.4)}pop('good','안타',combo>=5?combo+' COMBO':'')}
- else{b.hitFX={kind:d<0?'foulE':'foulL',t:FX};if(window.BB)BB.fx('dust',CP().x,CP().y+8,FX/1000);vib(BV.vBad);if(snd)SND.foul(now);pop('bad',d<0?'파울(빨라)':'파울(늦어)','')}}
+   if(snd){if(sndOK()){if(inst)sCrack(now,.8);bbS('good',now);sCheer(now,.4,b)}else{if(inst)SND.crack(now,.8);SND.good(now);SND.cheer(now,.4)}}pop('good','안타',combo>=5?combo+' COMBO':'')}
+ else{b.hitFX={kind:d<0?'foulE':'foulL',t:FX};if(window.BB)BB.fx('dust',CP().x,CP().y+8,FX/1000);vib(BV.vBad);if(snd)sndOK()?bbS('foul',now):SND.foul(now);pop('bad',d<0?'파울(빨라)':'파울(늦어)','')}}
 function burst(n,cols){const C=CP();for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(.6+Math.random()*2.2)*.55;parts.push({x:C.x,y:C.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-.6,life:30+Math.random()*20,c:cols[i%cols.length]})}}
 function cellGlow(k){const c=cellEl(k);if(c)c.animate([{background:'#1d4a5a'},{background:'#13281f'}],{duration:320})}
 // 판정 팝(실험실 pop 그대로: 히트스톱 동안 가장 큰 순간에 머문 뒤 0.82 → 1)
@@ -609,8 +645,8 @@ function drawDot(tv){const d=dg,s=S(),B=s.B,beat=Math.max(0,(tv+BL())/B),t=FX/10
  return drawn}
 function drawOverlay(tv){const pr=$('playv'),Wd=pr.clientWidth,Hd=pr.clientHeight,s=S(),Bm=s.B*1000,C=CP(),now=performance.now();o.clearRect(0,0,Wd,Hd);
  const BR=8*SC;
- if(flash.t===null)flash.t=now;   // 플래시 시계는 첫 그림 프레임에서 시작(첫 프레임 = flashA)
- const fa=flash.a*Math.max(0,1-(now-flash.t)/90);if(REC&&REC.length)REC[REC.length-1].flash=+fa.toFixed(3);if(fa>0){o.fillStyle=`rgba(255,255,255,${fa})`;o.fillRect(0,ST,Wd,ROWS*SC)}
+ if(flash.t===null&&(flash.ta==null||tv>=flash.ta-1e-4))flash.t=now;/* 12-03 v9: 섬광 첫 프레임 = 「탕」 어택이 들리는 프레임(그림 시계가 어택의 곡 시각에 닿을 때) */   // 플래시 시계는 첫 그림 프레임에서 시작(첫 프레임 = flashA)
+ const fa=flash.t===null?0:flash.a*Math.pow(Math.max(0,1-(now-flash.t)/250),2);/* 밝기 감쇠 = 공명 앞부분(250ms · 제곱 곡선) */if(REC&&REC.length)REC[REC.length-1].flash=+fa.toFixed(3);if(fa>0){o.fillStyle=`rgba(255,255,255,${fa})`;o.fillRect(0,ST,Wd,ROWS*SC)}
  const hb=balls.find(b=>b.hitFX&&b.hitFX.kind==='hr'&&FX-b.hitFX.t<280);if(hb){const r=(FX-hb.hitFX.t)/280,p=toScr(camPt(C));o.strokeStyle=`rgba(255,246,160,${1-r})`;o.lineWidth=3*SC*(1-r)+1;o.beginPath();o.ellipse(p.x,p.y,8+r*90,5+r*50,0,0,7);o.stroke()}
  const ball=(x,y,r)=>{o.fillStyle='#2b1d2e';o.beginPath();o.arc(x,y,r+2,0,7);o.fill();o.fillStyle='#fbf7ee';o.beginPath();o.arc(x,y,r,0,7);o.fill();o.strokeStyle='#d94b4b';o.lineWidth=Math.max(1,r*.15);o.beginPath();o.arc(x-r*.9,y,r*.7,-.9,.9);o.stroke();o.beginPath();o.arc(x+r*.9,y,r*.7,Math.PI-.9,Math.PI+.9);o.stroke()};
  for(const b of balls){
@@ -622,7 +658,7 @@ function drawOverlay(tv){const pr=$('playv'),Wd=pr.clientWidth,Hd=pr.clientHeigh
     if(r<1){for(let i=1;i<=6;i++){const ee=Math.max(0,e-i*.035),[gx,gy]=q(ee);o.fillStyle=`rgba(255,240,160,${.5-i*.07})`;o.beginPath();o.arc(gx,gy,BR*(1-.65*ee)*(1-i*.1),0,7);o.fill()}const [x,y]=q(e);ball(x,y,BR*(1-.65*e))}
     if(r>=1&&!f.arrived){f.arrived=1;crowdJ=FX;if(tgt.el){tgt.el.classList.remove('hrflash');void tgt.el.offsetWidth;tgt.el.classList.add('hrflash')}
       const bf=$('bflash');bf.getAnimations().forEach(a=>a.cancel());bf.animate([{opacity:0,transform:'scale(2)'},{opacity:1,transform:'scale(.9)',offset:.15},{opacity:1,transform:'scale(1)',offset:.8},{opacity:0}],{duration:(()=>{const nb=balls.find(x=>x.T>b.T);return nb?Math.max(250,Math.min(700,(nb.T-tJ())*1000-100)):700})()});
-      if(actx&&V.l2On)SND.board(actx.currentTime);for(let k=0;k<2;k++)fws.push({x:tgt.x+(k?70:-70),y:tgt.y+10,t:FX+k*120})}}
+      if(actx&&V.l2On)sndOK()?bbS('board',actx.currentTime):SND.board(actx.currentTime);for(let k=0;k<2;k++)fws.push({x:tgt.x+(k?70:-70),y:tgt.y+10,t:FX+k*120})}}
   else if(f.kind==='hit'){const r=t/(.8*Bm);if(r>1)continue;const tx=Wd*.96,ty=ST+40;ball(start.x+(tx-start.x)*r,start.y+(ty-start.y)*r-Math.abs(Math.sin(r*Math.PI*1.6))*40*(1-r),BR*(1-.55*r))}
   else if(f.kind==='foulE'){const r=t/(.5*Bm);if(r>1)continue;ball(start.x-r*260,start.y-r*60-Math.sin(r*3)*20,BR*(1-.3*r))}
   else if(f.kind==='foulL'){const r=t/300;if(r>1)continue;ball(start.x+r*160,start.y-r*260,BR*(1+1.6*r))}}
@@ -652,19 +688,21 @@ function frame(now){const real=Math.min(50,now-prevT);prevT=now;if(real>0&&real<
      if(b.st==='miss'&&!b.ns&&tj>b.T+FIT.nearMs/1000)nearSample(b);
      if(b.st==='miss'&&!b.mw&&tj>b.T+B/2){b.mw=1;missWatch('miss',pressTs.some(x=>Math.abs(x-b.T)<=B/2))}
      const ct=actx.currentTime,LA=.35;   // 12-03 관문①: 예약 여유 = 오디오 시계 기준(출력 지연과 무관하게 ≥ 50ms 남김)
-     if(!b.cued&&(t0+b.R)-ct<LA&&(t0+b.R)>ct){b.cued=1;b.cueAt=t0+b.R;b.cueMargin=t0+b.R-ct;SND.cue(t0+b.R)}   // 「휙」= 손 떠남 R(곡 시각 그대로 예약 · 0ms 차)
-     if(!b.baked&&V.l1On&&(t0+b.T)-ct<LA&&(t0+b.T)>ct){b.baked=1;b.bakeAt=t0+b.T;b.bakeMargin=t0+b.T-ct;SND.crack(t0+b.T,.8,schedBus)}}   // 블루투스: 박에 박은 「딱」= T
+     if(!b.cued&&(t0+b.R)-ct<LA&&(t0+b.R)>ct){b.cued=1;b.cueAt=t0+b.R;b.cueMargin=t0+b.R-ct;sndOK()?(BV.cue>0&&bbS('cue',t0+b.R,1,schedBus)):SND.cue(t0+b.R)}   // 「휙」= 손 떠남 R(곡 시각 그대로 예약 · 0ms 차)
+     if(!b.baked&&V.l1On&&(t0+b.T)-ct<LA&&(t0+b.T)>ct){b.baked=1;b.bakeAt=t0+b.T;b.bakeMargin=t0+b.T-ct;sndOK()?sCrack(t0+b.T,.8,schedBus):SND.crack(t0+b.T,.8,schedBus)}}   // 블루투스: 박에 박은 「딱」= T
    const r=Math.max(0,Math.min(cycOf(s)*2,Math.floor((sn-s.intro*B)/(s.P*B))));if(r>reps){reps=r;$('reps').animate([{transform:'scale(1.35)',color:'#fff'},{transform:'scale(1)'}],{duration:180,easing:'ease-out'})}
    if(balls.length&&tj>balls[balls.length-1].T+2*B)finish()}
  if(!$('playv').hidden&&window.BB){const tv=live||paused?tVis():0;drawDot(tv);drawOverlay(tv);padText(tv);lamps(tv);
    $('reps').innerHTML='×'+(playing?reps:balls.some(b=>b.st)?cycOf(s)*2:0)+' <small>반복</small>';$('hrN').textContent=hrN;$('combo').innerHTML=combo+' <small>COMBO</small>'}
  dbg(now);requestAnimationFrame(frame)}
 // ════════ 시작 ════════
+getJ('set_bb/sfx_bb.json').then(j=>SFXD=j);getJ('set_bb/keys.json').then(j=>KEYSD=j);
 Promise.all([getJ(CHARTS),getJ(PHRASES),getJ(BB_CHARTS),...SET_LISTS.map(getJ),getJ(PH_BANK)]).then(([J,Q,JB,...JS])=>{const QB=JS.pop();
  if(JB)for(const [id,e] of Object.entries(JB))if(e&&e.src)BBSRC[id]=e.src;
  for(const q of [Q,QB]){const L=Array.isArray(q)?q:q&&Array.isArray(q.phrases)?q.phrases:[];L.forEach(p=>{if(p&&p.id&&!PH[p.id])PH[p.id]=p})}   // set1 = phrases.json · set2·3 = 은행(곡 id 로 조인)
  const ok=e=>Array.isArray(e.chunks)&&e.chunks.length>0;addSongs(J,ok,k=>({order:k+1}));JS.forEach(j=>addSongs(j,ok));   // 야구판 반주는 set1 11곡만(BBSRC) · 나머지는 원래 mp3
  const last=LS.get('dkbeat.bb.last',null),li=SONGS.findIndex(x=>x.id===last);if(li>=0){si=li;followSong()}pickUI()});
+addEventListener('pageshow',e=>{if(!e.persisted)return;const p=LS.get('dkbeat.feel.cur',prof);if(PROF_DEF[p])prof=p;V=loadFeel(prof);fitBuf=[];setFake();devChip();if($('sheet').classList.contains('on'))sheetUI()});   // 12-03 v9 · STAGE_SPEC S12: 손맛 실험실에서 뒤로 오면(bfcache) 실험실이 저장한 값을 새로 읽음
 addEventListener('beforeunload',()=>{if(S())LS.set('dkbeat.bb.last',S().id)});
 pickUI();requestAnimationFrame(frame);
 </script></body></html>
