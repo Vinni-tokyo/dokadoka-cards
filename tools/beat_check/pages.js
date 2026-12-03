@@ -1,0 +1,25 @@
+// 점검할 페이지 목록 — 새 페이지가 생기면 여기 한 곳만 고친다.
+// game:true  = 판(고르기 → 듣기 → 치기 → 결과)을 돌려 패드 글 겹침·표현 칸 넘침까지 본다
+// pad        = 패드 안 글 상자(서로 겹치면 안 되고 패드 밖으로 잘리면 안 됨)
+// board      = 위 표현 칸 글(칸 너비를 넘으면 안 됨)
+// pop        = 판정 팝을 띄울 때 pop() 에 넘길 값(가장 큰 팝)
+// song       = 시험 곡(뜻 한국어에 들어 있는 낱말 · 없으면 첫 곡) — 4덩어리 긴 곡이 가장 빡빡하다
+// hold       = 길게→떼기 음표 시험(?dev=1 의 test-offbeat 곡)
+// sw         = 서비스 워커가 붙어야 하는 페이지
+module.exports = [
+  { name: 'beat',     file: 'beat-game/index.html',    game: true, sw: true, hold: true,
+    pad: ['#pop', '#popc', '#padSay', '#padJp', '#padHint', '#go'],
+    board: ['#mean', '#lchunks .cj', '#lchunks .cs', '#lchunks .ck'],
+    pop: ['perfect', 'PERFECT', '12 COMBO'], song: '반납구' },
+  { name: 'baseball', file: 'beat-game/baseball.html', game: true, sw: true,
+    pad: ['#pop', '#popc', '#say', '#sayjp', '#hint', '#go'],
+    board: ['#bmean', '.cell .jp', '.cell .ks', '.cell .ko'],
+    pop: ['perfect', '홈런!', '12 COMBO'], song: '반납구' },
+  { name: 'brush',    file: 'beat-game/brush.html',    game: true, sw: true,
+    pad: ['#pop', '#lamps', '#padk', '#padh', '#go'],
+    board: ['#mean'],
+    pop: ['perfect', 'PERFECT'], song: '반납구' },
+  { name: 'feel_lab', file: 'beat-game/lab/feel_lab.html', game: false, sw: true },
+];
+// 폰 화면 크기(CSS px · 주소창·시스템 바를 뺀 높이). 앞의 것이 처음 여는 크기.
+module.exports.SIZES = [[360,560],[360,640],[375,600],[390,664],[393,700],[412,732],[412,760],[412,800],[390,844]];
