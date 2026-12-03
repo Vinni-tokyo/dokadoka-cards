@@ -20,6 +20,10 @@ module.exports = [
     pad: ['#pop', '#lamps', '#padk', '#padh', '#go'],
     board: ['#mean'],
     pop: ['perfect', 'PERFECT'], song: '반납구' },
+  { name: 'stage',    file: 'beat-game/stage.html',    game: true, sw: true, hold: true,   // 스테이지 모드(웹 세션 · 본편 엔진) — 공개 전엔 파일이 없어 생략됨
+    pad: ['#pop', '#popc', '#padSay', '#padJp', '#padHint', '#go'],
+    board: ['#mean', '#lchunks .cj', '#lchunks .cs', '#lchunks .ck'],
+    pop: ['perfect', 'PERFECT', '12 COMBO'], popVisual: true, song: '반납구' },
   { name: 'feel_lab', file: 'beat-game/lab/feel_lab.html', game: false, sw: true },
 ];
 // 폰 화면 크기(CSS px · 주소창·시스템 바를 뺀 높이). 앞의 것이 처음 여는 크기.

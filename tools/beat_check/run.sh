@@ -8,6 +8,7 @@ MODE="${1:-quick}"
 case "$MODE" in quick|full) ;; *) echo "사용: $0 [quick|full]"; exit 2;; esac
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="${BEAT_ROOT:-$(cd "$HERE/../.." && pwd)}"
+export ROOT
 export OUT="${OUT:-$HERE/out/$(date +%m%d_%H%M%S)_$MODE}"
 export NODE_PATH="${NODE_PATH:-/home/kim-h/openclaw/node_modules}"
 if ! NODE_PATH="$NODE_PATH" node -e "require('playwright')" 2>/dev/null; then
@@ -17,12 +18,12 @@ fi
 # 빈 포트 찾기 → 서버(최대 10분 뒤 스스로 꺼짐)
 PORT=$(python3 -c "import socket;s=socket.socket();s.bind(('127.0.0.1',0));print(s.getsockname()[1]);s.close()")
 export PORT
-( cd "$ROOT" && exec timeout 600 python3 -m http.server "$PORT" --bind 127.0.0.1 >/dev/null 2>&1 ) &
+( cd "$ROOT" && exec timeout 900 python3 -m http.server "$PORT" --bind 127.0.0.1 >/dev/null 2>&1 ) &
 SRV=$!
 trap 'kill $SRV 2>/dev/null; wait $SRV 2>/dev/null' EXIT
 for i in $(seq 1 50); do curl -s -o /dev/null "http://127.0.0.1:$PORT/beat-game/index.html" && break; sleep 0.1; done
 echo "점검: $MODE · 폴더 $ROOT · 포트 $PORT"
-timeout 300 node "$HERE/check.js" "$MODE"
+timeout 420 node "$HERE/check.js" "$MODE"
 CODE=$?
-[ $CODE -eq 124 ] && echo "FAIL 시간 초과(5분)"
+[ $CODE -eq 124 ] && echo "FAIL 시간 초과(7분)"
 exit $CODE

@@ -3,7 +3,9 @@
 // full : quick + 판정 오차(합성 탭) + 판 도중 높이 바꾸기 + 길게 누르기(뗌 판정·경계·진짜 터치) + ⚡ power.js(power_check.js)
 'use strict';
 const fs = require('fs'), path = require('path');
-const PAGES = require('./pages.js'), SIZES = PAGES.SIZES;
+const ROOT = process.env.ROOT || path.join(__dirname, '../..');
+const ALL = require('./pages.js'), SIZES = ALL.SIZES;
+const PAGES = ALL.filter(p => fs.existsSync(path.join(ROOT, p.file))), SKIP = ALL.filter(p => !PAGES.includes(p)).map(p => p.name);   // 아직 공개 안 된 페이지는 생략
 const MODE = process.argv[2] || 'quick', PORT = process.env.PORT, OUT = process.env.OUT || path.join(__dirname, 'out');
 const BASE = `http://127.0.0.1:${PORT}/`;
 const LIM = { judgeMs: 10 };   // 판정 오차 한계(팀 규칙 §5: ≤ 10ms)
@@ -195,6 +197,7 @@ async function longpress(br, pg) {
     await require('./power_check.js')(br, { BASE, add, watchErrors, ctxOpt, LIM });   // ⚡ power.js(게임 파일과 떼어 시험대로)
   }
   await br.close();
+  if (SKIP.length) console.log(`생략   파일 없음: ${SKIP.join(' · ')}`);
   const sec = ((Date.now() - t0) / 1000).toFixed(0), bad = R.filter(r => !r.ok), nf = R.reduce((a, r) => a + r.fails.length, 0);
   for (const r of R) { console.log(`${r.ok ? 'ok  ' : 'FAIL'} ${r.check.padEnd(9)} ${r.page.padEnd(9)} ${r.info}`); r.fails.slice(0, 8).forEach(x => console.log('       - ' + x)); if (r.fails.length > 8) console.log(`       … 외 ${r.fails.length - 8}개`); if (r.shot) console.log('       스크린샷 ' + r.shot); }
   const cnt = re => R.reduce((a, r) => a + r.fails.filter(x => re.test(x)).length, 0);
