@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
 <title>손맛 실험실</title>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1d1624"><link rel="apple-touch-icon" href="../art/icons/icon-maskable-512.png"><script src="../pwa.js?v=1" defer></script>
 <!-- 도카도카 비트 손맛 실험 페이지 v1 (ux-designer · 12-02) · 게임 본 파일과 분리된 독립 페이지
      값의 정본은 FEEL_SPEC_v1.md. 여기 기본값 = 명세 기본값. 슬라이더로 바꾼 값은 「값 복사」로 내보낸다. -->
 <style>
@@ -253,8 +254,8 @@ let schedT=null;
 async function start(){AC();await ac.resume();notes=[];combo=0;maxCombo=0;reps=0;fever=0;cnt={perfect:0,good:0,bad:0,miss:0};
  const B=Bs();t0=ac.currentTime+.3+4*B;ciTaps=[];ciDone=false;   // 카운트인 4박: 「따라 쳐 보세요」 → 첫 추정
  for(let i=0;i<4;i++){const at=t0-(4-i)*B;tone(at,i===3?1760:1320,.05,.45,'square');noise(at,.03,.3,6000)}
- schedUpTo=0;playing=true;clearInterval(schedT);schedT=setInterval(scheduler,25);scheduler();$('go').style.display='none';$('res').classList.remove('on')}
-function stop(){playing=false;clearInterval(schedT);$('go').style.display='block';$('go').textContent='▶ 다시'}
+ schedUpTo=0;playing=true;clearInterval(schedT);schedT=setInterval(scheduler,25);scheduler();$('go').style.display='none';$('res').classList.remove('on');self.dkWake&&dkWake(1)}
+function stop(){playing=false;self.dkWake&&dkWake(0);clearInterval(schedT);$('go').style.display='block';$('go').textContent='▶ 다시'}
 // ── 손맛 상태(그림 시계 fxT 는 히트스톱 동안 멈춘다)
 let kick={x:0,t:-9},shocks=[],fxT=0,hsUntil=0,shake={amp:0,t:-9,ax:1,ay:1},sqT=-9,popS=null,parts=[],flights=[],bannerS=null,batter={swing:-9,kind:''};
 function hitstop(ms){if(playing){const t=tJ(),nx=notes.filter(n=>!n.st&&n.t>t).map(n=>n.t-t);if(nx.length)ms=Math.min(ms,.35*Math.min(...nx)*1000)}if(ms>0)hsUntil=Math.max(hsUntil,performance.now()+ms)}

@@ -5,6 +5,7 @@
 <title>도카도카 비트 ⚾ 말의 타석</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1d1624"><link rel="apple-touch-icon" href="art/icons/icon-maskable-512.png"><script src="pwa.js?v=1" defer></script>
 <!--
  dokabeat-game-engineer · 12-03 야구 v1 · 명세 정본 docs/beat_ux/BASEBALL_SPEC_v1.md §9 E1~E10 (E11 대안 B 는 안 함)
  엔진(박 시계 · 지연 보정 · 자동 맞춤 · 카운트인 · 반복 수 · 결과 · 설정)은 game.html v6 을 복사했고, 놀이 부분만 야구다.
@@ -373,23 +374,23 @@ function build(){const s=S();balls=[];if(!s)return;
  const wB=V.winB/1000;balls.forEach((b,i)=>{b.wE=i?Math.min(wB,(b.T-balls[i-1].T)/2):wB;b.wL=i<balls.length-1?Math.min(wB,(balls[i+1].T-b.T)/2):wB});
  score=0;combo=0;maxCombo=0;hrN=0;reps=0;cnt={perfect:0,good:0,bad:0,miss:0};scoreReset();tapTs=[];sw={t:-1e9};pReact={k:null,t:-1e9};parts=[];fws=[];if(window.BB&&BB.fxClear)BB.fxClear()}
 // ════════ 판 시작·끝 ════════
-function stopSong(){missWatchEnd();if(srcNode){srcNode.onended=null;try{srcNode.stop()}catch(e){}srcNode=null}if(actx)newSched();playing=false;paused=false}
+function stopSong(){self.dkWake&&dkWake(0);missWatchEnd();if(srcNode){srcNode.onended=null;try{srcNode.stop()}catch(e){}srcNode=null}if(actx)newSched();playing=false;paused=false}
 async function start(){if(cal)return;
  if(!LS.has('dkbeat.feel.'+prof)&&!askedCal){openCal('A',true);return}   // 이 장치를 처음 쓰면 🔊 맞추기
  const s=S();stopSong();AC();let buf;try{await actx.resume();buf=await getBuf(s)}catch(err){banner('음원을 못 불러왔어요');return}
  build();ciTaps=[];freeTs=[];ciDone=false;ciWeak=false;hadA=!!V.Asrc;missWatchEnd();$('result').classList.remove('on');curChunk=-1;
  setTimeout(()=>{if(!playing)return;const ol=olMs();if(ol<10)return;if(V.lastOL!=null&&V.lastOL>=10&&Math.abs(ol-V.lastOL)>50)askDevice('🎧 이어폰이 바뀌었나요? 다시 맞추기 ›');V.lastOL=ol;saveFeel()},1000);
  srcNode=actx.createBufferSource();srcNode.buffer=buf;srcNode.connect(songGain());latP=lat();t0=actx.currentTime+.08;srcNode.start(t0);
- srcNode.onended=()=>{if(!paused)finish()};playing=true;paused=false}
-function pauseSong(){if(!playing||paused)return;pauseAt=sNow();paused=true;if(srcNode){srcNode.onended=null;try{srcNode.stop()}catch(e){}srcNode=null}
+ srcNode.onended=()=>{if(!paused)finish()};playing=true;paused=false;self.dkWake&&dkWake(1)}
+function pauseSong(){if(!playing||paused)return;pauseAt=sNow();paused=true;self.dkWake&&dkWake(0);if(srcNode){srcNode.onended=null;try{srcNode.stop()}catch(e){}srcNode=null}
  newSched();for(const b of balls){if(b.R>pauseAt-.3)b.cued=0;if(b.T>pauseAt-.3)b.baked=0}}   // 끊긴 예약은 이어 할 때 다시
 async function resumeSong(){if(!paused)return;const buf=await getBuf(S());await actx.resume();
  srcNode=actx.createBufferSource();srcNode.buffer=buf;srcNode.connect(songGain());latP=lat();const off=pauseAt+latP,at=actx.currentTime+.08;
- t0=at-off;srcNode.start(at,Math.max(0,off));srcNode.onended=()=>{if(!paused)finish()};paused=false}
+ t0=at-off;srcNode.start(at,Math.max(0,off));srcNode.onended=()=>{if(!paused)finish()};paused=false;self.dkWake&&dkWake(1)}
 // 곡 전용 음량(결과 때 곡만 줄여 끔 · 효과음은 master 로 그대로)
 let songG=null;function songGain(){if(songG)try{songG.disconnect()}catch(e){}songG=actx.createGain();songG.connect(master);return songG}
 function fadeSong(){if(!srcNode||!songG)return;const n=srcNode,g=songG,at=actx.currentTime;n.onended=null;g.gain.setValueAtTime(1,at);g.gain.linearRampToValueAtTime(0,at+.3);try{n.stop(at+.32)}catch(e){}srcNode=null}
-function finish(){if(!playing)return;playing=false;fadeSong();missWatchEnd();paused=false;addToday(S().id,cycOf(S())*2);showResult();if(calAfter){calAfter=false;setTimeout(()=>openCal('A',false),1500)}}
+function finish(){if(!playing)return;playing=false;self.dkWake&&dkWake(0);fadeSong();missWatchEnd();paused=false;addToday(S().id,cycOf(S())*2);showResult();if(calAfter){calAfter=false;setTimeout(()=>openCal('A',false),1500)}}
 // ════════ 자동 맞춤(game.html v6 그대로 · FEEL_SPEC §4-5) ════════
 let fitBuf=[],fitIds=[],fitRun=0,fitLog=[],ciTaps=[],ciDone=false,freeTs=[];
 const med=a=>{const b=[...a].sort((x,y)=>x-y),n=b.length;return n?(n%2?b[n>>1]:(b[n/2-1]+b[n/2])/2):0};
