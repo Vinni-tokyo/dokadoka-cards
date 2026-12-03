@@ -243,7 +243,7 @@ async function longpress(br, pg) {
   const br = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--audio-buffer-size=128'] });
   const games = PAGES.filter(p => p.game);
   // 레이아웃·연기 시험은 함께(시계와 무관) · 판정 시험은 하나씩(부하가 오차를 거짓으로 키움)
-  await Promise.all([...PAGES.map(pg => smoke(br, pg)), ...games.map(pg => layout(br, pg)), ...PAGES.filter(p => p.shots).map(pg => shots(br, pg))]);
+  await Promise.all([...PAGES.map(pg => smoke(br, pg)), ...games.map(pg => layout(br, pg)), ...(process.env.NOSHOT ? [] : PAGES.filter(p => p.shots).map(pg => shots(br, pg)))]);   // noshot = 장면 고정 뺌(작업 중 빠른 확인)
   let jmax = null;
   if (MODE === 'full') {
     for (const pg of games) { const m = await timing(br, pg); jmax = Math.max(jmax || 0, m); }
@@ -253,9 +253,10 @@ async function longpress(br, pg) {
   }
   await br.close();
   if (SKIP.length) console.log(`생략   파일 없음: ${SKIP.join(' · ')}`);
+  if (process.env.NOSHOT) console.log(`생략   장면 고정(noshot): ${PAGES.filter(p => p.shots).map(p => p.name).join(' · ')} — 공개 전에는 noshot 없이 돌리세요`);
   const sec = ((Date.now() - t0) / 1000).toFixed(0), bad = R.filter(r => !r.ok), nf = R.reduce((a, r) => a + r.fails.length, 0);
   for (const r of R) { console.log(`${r.ok ? 'ok  ' : 'FAIL'} ${r.check.padEnd(9)} ${r.page.padEnd(9)} ${r.info}`); r.fails.slice(0, +(process.env.SHOW || 8)).forEach(x => console.log('       - ' + x)); (r.warns || []).slice(0, +(process.env.SHOW || 8)).forEach(x => console.log('       ! ' + x)); if (r.fails.length > +(process.env.SHOW || 8)) console.log(`       … 외 ${r.fails.length - +(process.env.SHOW || 8)}개`); if (r.shot) console.log('       스크린샷 ' + r.shot); }
   const cnt = re => R.reduce((a, r) => a + r.fails.filter(x => re.test(x)).length, 0);
-  console.log(`${bad.length ? 'FAIL' : 'PASS'} ${MODE} · 시험 ${R.length - bad.length}/${R.length} 통과 · 겹침 ${cnt(/겹침/)} · 넘침 ${cnt(/넘침|화면 밖|잘림/)} · 오류 ${cnt(/^(pageerror|console)|pageerror:|console:/)}${jmax !== null ? ` · 판정 오차 최대 ${jmax.toFixed(1)}ms` : ''} · ${sec}초${bad.length ? ` · 스크린샷 ${OUT}` : ''}`);
+  console.log(`${bad.length ? 'FAIL' : 'PASS'} ${MODE}${process.env.NOSHOT ? '(noshot)' : ''} · 시험 ${R.length - bad.length}/${R.length} 통과 · 겹침 ${cnt(/겹침/)} · 넘침 ${cnt(/넘침|화면 밖|잘림/)} · 오류 ${cnt(/^(pageerror|console)|pageerror:|console:/)}${jmax !== null ? ` · 판정 오차 최대 ${jmax.toFixed(1)}ms` : ''} · ${sec}초${bad.length ? ` · 스크린샷 ${OUT}` : ''}`);
   process.exit(bad.length ? 1 : 0);
 })().catch(e => { console.log('FAIL 점검 도구 자체 오류: ' + (e && e.stack || e)); process.exit(3); });

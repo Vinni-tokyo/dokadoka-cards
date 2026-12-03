@@ -5,6 +5,7 @@
 ```
 tools/beat_check/run.sh          # quick · 약 1분 반(장면 고정 화면 포함)
 tools/beat_check/run.sh full     # 약 6분
+tools/beat_check/run.sh quick noshot   # 약 16초 · 장면 고정 화면을 뺀 작업 중 빠른 확인(공개 전에는 noshot 없이)
 ```
 
 알아서 빈 포트에 서버를 띄우고, 다 끝나면 서버를 끕니다(멈춰 버려도 10분 뒤 저절로 꺼집니다). 마지막 줄에 `PASS` 또는 `FAIL`과 숫자가 나옵니다. 실패하면 스크린샷이 `tools/beat_check/out/<시각>/`에 남고, 그 경로를 같이 알려 줍니다. 통과면 0, 실패면 1로 끝납니다.
