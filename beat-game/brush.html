@@ -7,6 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1d1624"><link rel="apple-touch-icon" href="art/icons/icon-maskable-512.png"><script src="pwa.js?v=1" defer></script>
 <!--
+ dokabeat-game-engineer · 12-03 v1.1(KANJI_BRUSH_SPEC_v1_1 K11~K17 · 실험 페이지 lab/brush_v11_lab.html 의 /*v11*/ 블록을 옮김 · 효과음 = set_bb/sfx_brush.json · v1/v1.1 전환 칸은 없앰)
  dokabeat-game-engineer · 12-03 붓글씨 v1 · 명세 정본 docs/beat_ux/KANJI_BRUSH_SPEC_v1.md §10 K1~K10 · 시안 docs/beat_ux/lab/brush_lab.html
  엔진(박 시계 latP · 판정 tJ · 매끈한 그림 시계 SM · 장치 프로필 · 자동 맞춤 · 카운트인 · 🔊 맞추기 · ⚙ 설정 · 효과음 버스 · 리미터 · 오늘 반복)은 baseball.html(bb9b)를 그대로 옮겼고, 무대·메카닉만 붓글씨다.
  메카닉: 덩어리 박마다 탭 1개(K1) · 한 박 = 한 붓 동작(묶음 §2 · K2) · 판정 창 = 장치 공통 winP/G/B(비트 모드와 같은 값) · 연타 벌칙 = 야구와 같은 규칙(규칙 6-1)
@@ -61,7 +62,7 @@ button:disabled{opacity:.45}
 #pad{flex:none;min-height:28.9%;position:relative;background:#2a1f30;border-top:4px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow:hidden;padding:54px 0 calc(12px + env(safe-area-inset-bottom))}
 #lamps{order:1}#padk{order:2}#padh{order:3}#pad.idle #padk{display:none}
 #pad.down{filter:brightness(1.25)}
-#lamps{display:flex;gap:18px}#lamps i{width:18px;height:18px;border-radius:50%;background:#4a3b52;display:block}
+#lamps{display:flex;gap:18px}#lamps i{width:24px;height:24px;border-radius:50%;background:#4a3b52;display:block}
 #padk{font-size:30px}#padh{font-size:15px;color:var(--sub);text-align:center;padding:0 8px}
 #pad.listen #padk{opacity:.45}
 #pop{position:absolute;left:0;right:0;top:8px;text-align:center;font-size:30px;line-height:1.1;white-space:nowrap;text-shadow:3px 3px 0 #2b1d2e;opacity:0;pointer-events:none}
@@ -78,6 +79,7 @@ button:disabled{opacity:.45}
 /* 결과 표현 카드(G18 · 관문① 고칠 것 7): 뜻 20 흰 · 일본어 20(후리가나) · 발음 17 하늘 */
 .rcard{background:var(--panel);border:3px solid var(--ink);border-radius:12px;padding:8px 12px}.rcard .k{font-size:20px;color:#fff}.rcard .j{font-size:20px;color:var(--gold);line-height:1.7}.rcard .j rt{font-size:11px;color:#fff}.rcard .s{font-size:17px;color:var(--sky)}
 #rcnt{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}#rcnt b{display:block;font-size:24px;font-weight:normal}#rcnt span{font-size:13px}
+#rstamp{display:flex;flex-wrap:wrap;gap:4px}#rstamp i{width:26px;height:26px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:16px;border:2px dashed #6a5a72;color:#f4ecd8;opacity:0;animation:stpop .16s ease-out forwards}#rstamp i.s{background:#b8322a;border:2px solid #f4ecd8}#rstamp i.r{border:2px solid #b8322a;color:#e0a0a0}@keyframes stpop{from{opacity:0;transform:scale(2)}to{opacity:1;transform:scale(1)}}
 #rkan{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 #rkan div{background:var(--paper);color:#1a1418;border-radius:8px;text-align:center;padding:4px 0}
 #rkan b{display:block;font-size:44px;font-weight:normal;line-height:1.1}
@@ -168,6 +170,7 @@ const BRFEEL={
  dur:[180,80,400,10,'ms','획 긋는 시간','brush'],hs:[50,0,120,5,'ms','정타 멈춤(히트스톱)','brush'],sp:[8,0,16,1,'점','먹 튐 점 수','brush'],
  bob:[8,0,16,1,'px','붓 박 들썩','brush'],shake:[2,0,6,1,'px','정타 종이 흔들림','brush'],flash:[220,0,400,10,'ms','완성 반짝','brush'],
  mashN:[3,2,6,1,'번','연타 기준(창 안 탭 수)','brush'],
+ /*v11*/lead:[1,.5,1.5,.25,'박','예고 원 시작(박 전)','brush'],ringR:[44,24,96,4,'px','예고 원 처음 반지름 +','brush'],lift:[22,0,40,2,'px','쓰기 붓 들썩','brush'],feverN:[10,5,20,5,'콤보','금먹 FEVER 콤보','brush'],
  vP:[15,0,40,1,'ms','진동 힘찬 획','snd'],vG:[10,0,40,1,'ms','진동 고운 획','snd'],vB:[8,0,40,1,'ms','진동 번진 획','snd'],vEmpty:[5,0,30,1,'ms','진동 빈 탭','snd'],
 };
 const FIT={N:16,minN:8,minM:15,maxMad:45,z:3,persist:3,gain:.25,step:40,lo:-300,hi:400,jumpN:4,jumpM:80,jumpK:.8,nearMs:400};
@@ -231,12 +234,25 @@ const SND={
  splat(at){const q=q0();[7000,8600,6200].forEach((f,i)=>tone(at+.01+i*.017,f,.012,.06*q,'triangle'));slog('splat',at)},   /* C2 먹 「튐」 */
  bleed(at){nz(at,.18,.07*q0(),'highpass',2600,null,.04);slog('bleed',at)},   /* C3 「스—」 */
  done(at){const q=q0(),f=keyHz();tone(at,f,.35,.08*q,'sine');tone(at+.04,f*1.5,.3,.05*q,'sine');slog('done',at)},   /* C4 「띵」 으뜸음 + 5도 */
- stamp(at){const q=q0();tone(at,90,.09,.5*q,'sine',60,schedBus);nz(at,.025,.2*q,'bandpass',2500,null,.002,1,schedBus);slog('stamp',at)},   /* C5 도장 「쿵」 */
  click(at,acc){tone(at,acc?1500:1000,.04,.5,'square',0,master)},
 };
+/*v11 ─ 효과음 = set_bb/sfx_brush.json(작곡 담당 · 묶음 sfx.brush · 형식 = sfx_bb.json: tone[dt,f,dur,vol,type,f2,att] · nz[dt,dur,vol,filter,f0,f1,att,Q] · f = Hz 또는 {key,st}(keys.json 곡 키 + 반음))
+  scale: sfx = vol×효과음 크기 · v×sfx = 호출 인자 v 도 곱함 · combo:1 = {key} 층에 콤보 반음(5마다 +1 · 최대 +7)을 더함 · 파일을 못 읽으면 위 SND(v1 소리)로 */
+let SFXB=null;const S11=()=>!!SFXB;
+let comboSt=0;
+function sHz11(f,add){if(f==null)return null;if(typeof f==='number')return f;const k=(KEYSD&&S()&&KEYSD.songs&&KEYSD.songs[S().id])||{tonic_midi:81,third_midi:84,fifth_midi:88};return 440*Math.pow(2,(k[f.key+'_midi']+f.st+(add||0)-69)/12)}
+function bS(name,at,v=1,bus,attMin=0){const X=SFXB&&SFXB[name];if(!X||!actx||!V.l2On)return null;const mul=(X.scale==='v×sfx'?v:1)*V.sfxVol,add=X.combo?comboSt:0,g=actx.createGain();g.connect(bus||sfxBus);let end=at;
+ for(const L of X.layers){if(L.tone){const [dt,f,du,vol,type,f2,att]=L.tone;const t=at+dt,o=actx.createOscillator(),gg=actx.createGain();o.type=type;o.frequency.setValueAtTime(sHz11(f,add),t);if(f2)o.frequency.exponentialRampToValueAtTime(sHz11(f2,add),t+du);gg.gain.setValueAtTime(0,t);gg.gain.linearRampToValueAtTime(vol*mul,t+Math.max(att,attMin));gg.gain.exponentialRampToValueAtTime(.0005,t+du);o.connect(gg).connect(g);o.start(t);o.stop(t+du+.02);end=Math.max(end,t+du)}
+  else{const [dt,du,vol,fl,f0,f1,att,Q]=L.nz;const t=at+dt,sN=actx.createBufferSource(),f=actx.createBiquadFilter(),gg=actx.createGain();sN.buffer=noiseBuf;sN.loop=true;f.type=fl;f.Q.value=Q||1;f.frequency.setValueAtTime(f0,t);if(f1)f.frequency.exponentialRampToValueAtTime(f1,t+du);gg.gain.setValueAtTime(0,t);gg.gain.linearRampToValueAtTime(vol*mul,t+Math.max(att,attMin));gg.gain.exponentialRampToValueAtTime(.0005,t+du);sN.connect(f).connect(gg).connect(g);sN.start(t);sN.stop(t+du+.02);end=Math.max(end,t+du)}}
+ slog(name,at);
+ /*K17(작곡 담당 요청 · 야구 E16 과 같은 장치): 즉시 소리(예약 버스가 아닌 것)가 다음 듣기 마디 시작 cs 를 넘기면 cs 50ms 전부터 30ms 동안 ×0.25(−12dB) · 원어민 목소리를 덮지 않게*/
+ const s=S();if(bus!==schedBus&&s&&playing){const x=(at-t0)/s.B-s.intro,cs=t0+(s.intro+Math.max(0,Math.ceil(x/(2*s.P)-1e-6))*2*s.P)*s.B;
+  if(end>cs){const a=Math.max(actx.currentTime,cs-.05);g.gain.setValueAtTime(1,a);g.gain.linearRampToValueAtTime(.25,a+.03);SFXLOG.push({name:'duck',of:name,at:a,cs,end,ct:actx.currentTime})}}
+ return {g,end}}
 // ════════ 상태 ════════
 let notes=[],score=0,combo=0,maxCombo=0,cnt={},reps=0,lastResDrift=[],LAY=[];
 let tapTs=[],lastPressT=-9,nodT=-1e9,shakeT=-1e9,stampDone={},pendIn=null,inLat=[],prevT=performance.now();
+/*v11*/let shakeAmp=2,feverT=-1e9,feverKind=0,stampN=0,stampFly=[];const tierOf=c=>c>=2*BR.feverN?2:c>=BR.feverN?1:0;
 // ════════ 한자 · 덩어리 배치(§2·§3·§4 · 실험 페이지 layoutChunk() 를 글자 순서 그대로 놓게 고침) ════════
 const KJ=/[㐀-䶿一-鿿豈-﫿々]/;   // CJK 통합 한자(+확장 A·호환) + 々 (K2)
 const PUNCT=/[、。，．・！？!?…\s]/;
@@ -286,19 +302,19 @@ const startBeatOf=(s,k)=>{let b=0;for(let i=0;i<k;i++)b+=s.chunks[i][1];return b
 function layoutAll(){const s=S();if(!s){LAY=[];return}const f=info(s);LAY=f.chunks.map((ch,k,a)=>layoutChunk(ch,k,a.length));REST=restPoint()}
 // A(관문② 리드 결정): 다음 칸이 없을 때 붓이 쉬는 자리 = 화선지 오른쪽, 글자·후리가나·발음·뜻·낙관과 안 겹치는 곳(붓끝 좌표)
 let REST={x:382,y:500};
-function restPoint(){const bx=[[337,455,367,485]];   /* 낙관 */
+function restPoint(){const bx=[[330,448,374,492]];   /* 낙관(v11 秀 44px) */
  for(const L of LAY){L.cells.forEach(c=>bx.push([c.x,c.y,c.x+c.S,c.y+c.S]));L.kana.forEach(t=>bx.push([t.x,L.kanaY-L.KS,t.x+t.w,L.kanaY+L.KS*.25]));
   mctx.font=`${L.rubyF}px ${JPF}`;L.ruby.forEach(r=>{const w=mctx.measureText(r.rt).width;bx.push([r.x-w/2,L.rubyY-L.rubyF,r.x+w/2,L.rubyY+3])});
   for(const [t,f,y] of [[L.ch.ko_sound||'',L.sndF,L.sndY],[L.ch.ko||'',L.koF,L.koY]]){mctx.font=`${f}px "DotGothic16",system-ui,sans-serif`;const w=mctx.measureText(t).width*1.25;bx.push([195-w/2,y-f,195+w/2,y+4])}}
- const hit=(x,y)=>{const a=[x-32,y-80,x+8,y+4];return bx.some(b=>a[0]<b[2]+3&&a[2]>b[0]-3&&a[1]<b[3]+3&&a[3]>b[1]-3)};   /* 붓 그림(−0.35 기울임)이 차지하는 칸 */
- const C=[];for(let x=382;x>=300;x-=4)for(let y=88;y<=500;y+=6)C.push([x,y]);C.sort((a,b)=>b[0]-a[0]||Math.abs(a[1]-300)-Math.abs(b[1]-300));
+ const hit=(x,y)=>{const a=[x-40,y-108,x+10,y+5];   /*v11 붓 1.25배 + 들썩 8px*/return bx.some(b=>a[0]<b[2]+3&&a[2]>b[0]-3&&a[1]<b[3]+3&&a[3]>b[1]-3)};   /* 붓 그림(−0.35 기울임)이 차지하는 칸 */
+ const C=[];for(let x=382;x>=300;x-=4)for(let y=102;y<=500;y+=6)C.push([x,y]);C.sort((a,b)=>b[0]-a[0]||Math.abs(a[1]-300)-Math.abs(b[1]-300));
  const ok=C.find(([x,y])=>!hit(x,y));return ok?{x:ok[0],y:ok[1]}:{x:382,y:500}}
 function build(){const s=S();notes=[];if(!s)return;layoutAll();
  for(let c=0;c<cycOf(s);c++)s.chunks.forEach((ch,k)=>{for(let j=0;j<ch[1];j++)notes.push({c,k,j,T:(s.intro+c*2*s.P+s.P+startBeatOf(s,k)+j)*s.B,st:null,d:0,fx:0,hs:0,baked:0})});
  notes.sort((a,b)=>a.T-b.T);notes.forEach((n,i)=>n.i=i);
  // 판정 창 = min(BAD, 이웃 간격/2)(야구 E2 그대로)
  const wB=V.winB/1000;notes.forEach((b,i)=>{b.wE=i?Math.min(wB,(b.T-notes[i-1].T)/2):wB;b.wL=i<notes.length-1?Math.min(wB,(notes[i+1].T-b.T)/2):wB});
- score=0;combo=0;maxCombo=0;reps=0;cnt={perfect:0,good:0,bad:0,miss:0};tapTs=[];stampDone={};scoreReset()}
+ score=0;combo=0;maxCombo=0;reps=0;cnt={perfect:0,good:0,bad:0,miss:0};tapTs=[];stampDone={};stampN=0;stampFly.forEach(e=>e.remove());stampFly=[];feverT=-1e9;comboSt=0;scoreReset()}
 // ════════ 판 시작·끝(야구 그대로) ════════
 function stopSong(){self.dkWake&&dkWake(0);missWatchEnd();if(srcNode){srcNode.onended=null;try{srcNode.stop()}catch(e){}srcNode=null}if(actx)newSched();playing=false;paused=false}
 async function start(){if(cal)return;
@@ -373,19 +389,23 @@ function vib(p){if(!V.vibScale||!p)return;if(typeof p==='number')p=Math.round(p*
 // ════════ 판정 → 연출(§6 표) — 획 그림 시작 = 판정 프레임(performance.now) · 정타는 붓이 첫 점에서 hs 만큼 멈춘 뒤 ════════
 function nextGap(b){const nb=notes[b.i+1];return nb?nb.T-b.T:9}
 function judge(b,j,d){const now=performance.now();b.st=j;b.d=d;b.fx=now;cnt[j]++;if(j!=='miss')missWatch(j);
- if(j==='miss'){combo=0;pop('miss','놓친 획');return}   /* MISS: 소리·진동 없음 · 회색으로 저절로 써짐(그림) */
+ if(j==='miss'){combo=0;comboSt=0;if(S11()&&actx)bS('miss',actx.currentTime);pop('miss','놓친 획');return}   /*v11 MISS: 진동 없음 · 「사락」 아주 작게 · 회색으로 저절로 써짐(그림)*/
  if(j!=='bad'){combo++;maxCombo=Math.max(maxCombo,combo)}
  const pts=Math.round({perfect:300,good:150,bad:50}[j]*(1+Math.min(combo,40)/40));score+=pts;
- b.hs=j==='perfect'?Math.min(BR.hs,.35*nextGap(b)*1000):0;   // FEEL P4: 히트스톱 ≤ 다음 간격의 35%
- if(j==='perfect'){shakeT=now;vib(BR.vP)}else vib(j==='good'?BR.vG:BR.vB);
- if(actx&&V.l2On){const at=actx.currentTime;if(V.l2Crack)SND.cha(at,j);if(j==='perfect')SND.splat(at);if(j==='bad')SND.bleed(at);
+ /*v11 콤보 단계: 금먹 tier 1(콤보 ≥ feverN) · 2(≥ 2·feverN) · 단계마다 멈춤·흔들림 +15%(FEEL tierGain) · 콤보 5마다 꼬리음 +1반음(최대 +7)*/
+ const tier=j!=='bad'?tierOf(combo):0;b.tier=tier;comboSt=Math.min(7,Math.floor(combo/5));
+ if(j!=='bad'&&(combo===BR.feverN||combo===2*BR.feverN)){feverT=now;feverKind=combo===BR.feverN?1:2;if(S11()&&actx)bS(feverKind===1?'fever':'superF',actx.currentTime);vib([30,40,30])}
+ b.hs=j==='perfect'?Math.min(BR.hs*(1+.15*tier),.35*nextGap(b)*1000):0;   // FEEL P4: 히트스톱 ≤ 다음 간격의 35%
+ if(j==='perfect'){shakeT=now;shakeAmp=BR.shake+tier;vib(Math.round(BR.vP*(1+.15*tier)))}else vib(j==='good'?BR.vG:BR.vB);
+ if(S11()&&actx){const at=actx.currentTime,am=V.l2Crack?0:.008;if(V.l2Crack)bS('cha',at,1);if(j!=='bad')bS(j==='perfect'?'pingP':'pingG',at,1,null,am);if(j==='perfect')bS('splat',at,1,null,am);if(j==='bad')bS('bleed',at);
+  const L=LAY[b.k];if(b.j===L.ch.beats-1)bS(L.hasK?'done':'kana',at+(BR.dur+b.hs)/1000)}   /*v11 소리 묶음 · 블루투스는 꼬리층 어택 ≥ 8ms*/
+ else if(actx&&V.l2On){const at=actx.currentTime;if(V.l2Crack)SND.cha(at,j);if(j==='perfect')SND.splat(at);if(j==='bad')SND.bleed(at);
   const L=LAY[b.k];if(b.j===L.ch.beats-1&&L.hasK)SND.done(at+(BR.dur+b.hs)/1000)}   /* 덩어리 완성 「띵」 = 마지막 묶음이 끝나는 순간(한자 덩어리만) */
  checkStamp(b.c);
  pop(j,b.mash?'천천히!':j==='bad'?WORD.bad+(d<0?'(빨라)':'(늦어)'):WORD[j]+(j==='perfect'?'!':''));scorePop(b,pts,j)}
-// 낙관: 그 반복의 쓰기 획이 전부 힘찬 획 → 쓰기 마디 끝 120ms 전 도장 · 「쿵」은 그 곡 시각에 예약
-function stampT(c){const s=S();return (s.intro+c*2*s.P+2*s.P)*s.B-.12}
-function checkStamp(c){const L=notes.filter(x=>x.c===c);if(stampDone[c]||!L.every(x=>x.st==='perfect'))return;stampDone[c]={vib:0};
- if(actx&&V.l2On){const at=t0+stampT(c);SND.stamp(Math.max(actx.currentTime,at))}}
+function checkStamp(c){const L=notes.filter(x=>x.c===c);
+ /*v11 반복마다 낙관: 전부 힘찬 획 = 秀(크게) · 놓친 획 없음 = 良 · 그 밖 = 없음 · 마지막 획이 다 그려진 뒤 60ms 에 쾅(그림 = 사건 시계 · 소리 즉시)*/
+ if(stampDone[c]||L.some(x=>!x.st)||L.some(x=>x.st==='miss'))return;const g=L.every(x=>x.st==='perfect')?'秀':'良',nw=performance.now(),dl=Math.max(0,Math.max(...L.map(x=>x.fx+x.hs+BR.dur))-nw)+60;stampDone[c]={g,t:nw+dl,vib:0,fly:0};if(actx)bS('stamp',actx.currentTime+dl/1000,g==='秀'?1:.6)}
 // 판정 낱말(G13 · 패드 위 1/4 · BAD 는 어느 쪽인지 G12)
 function pop(kind,word){const e=$('pop');e.textContent=word;e.style.color=COL[kind];e.style.fontSize=({perfect:40,good:32,bad:26,miss:24})[kind]+'px';e.getAnimations().forEach(a=>a.cancel());
  const big=Math.min(innerWidth<=360?1.3:9,kind==='perfect'?1.6:kind==='good'?1.3:1.1),hs=kind==='perfect'?BR.hs:0,tot=hs+80+60+300+180;
@@ -473,9 +493,9 @@ const dayKey=id=>'dkbeat.reps.'+new Date().toLocaleDateString('sv')+(id?'.'+id:'
 const today=id=>+(LS.get(dayKey(id),0))||0;
 function addToday(id,n){LS.set(dayKey(),today()+n);LS.set(dayKey(id),today(id)+n)}
 const kanOf=s=>{const ks=[];info(s).chunks.forEach(c=>[...(c.text||'')].forEach(ch=>{if(KJ.test(ch)&&!ks.includes(ch))ks.push(ch)}));return ks};
-function card(x,i){const b=document.createElement('button'),f=info(x),ks=kanOf(x),bst=LS.get('dkbeat.brush.best.'+x.id,null);
+function card(x,i){const b=document.createElement('button'),f=info(x),ks=kanOf(x),bst=LS.get('dkbeat.brush.best.'+x.id,null),shu=LS.get('dkbeat.brush.best.'+x.id+'.shu',null);
  const nT=x.chunks.reduce((a,c)=>a+c[1],0)*cycOf(x);
- const meta=['획 '+nT+'번','한 판 ×'+cycOf(x)*2,Math.round(60/x.B)+'BPM'].concat(bst&&typeof bst.score==='number'?['최고 '+fmtN(bst.score)]:[]).join(' · ');
+ const meta=['획 '+nT+'번','한 판 ×'+cycOf(x)*2,Math.round(60/x.B)+'BPM'].concat(bst&&typeof bst.score==='number'?['최고 '+fmtN(bst.score)]:[]).concat(shu&&shu.n?['秀\u00a0'+shu.shu+'/'+shu.n]:[]).join(' · ');   /*v11 고르기 카드 「秀 a/n」*/
  b.className='scard'+(i===si?' on':'')+(ks.length?'':' nokan');
  b.innerHTML='<span class="n">×'+today(x.id)+'<small> 오늘</small></span><div class="k">'+esc(f.ko)+'</div>'+(ks.length?'<div class="kj jpf">'+esc(ks.join(''))+'</div>':'<span class="chip">한자 없음</span>')+
    (f.chunks.some(c=>c.ko_sound)?'<div class="s">'+esc(f.chunks.map(c=>c.ko_sound||'').join(' '))+'</div>':'')+'<div class="m">'+esc(meta)+'</div>';
@@ -519,16 +539,17 @@ function glyph(cell,prog,col,wmul,alpha,blur){if(prog<=0)return null;cx.save();c
 function kanaDraw(L,from,to,prog,alpha,col){const ks=L.kana.slice(from,to);if(!ks.length||prog<=0)return null;cx.save();cx.font=`${L.KS}px ${JPF}`;cx.globalAlpha=alpha;cx.fillStyle=col||'#1a1418';let tip=null;
  ks.forEach((it,i)=>{const q=Math.max(0,Math.min(1,prog*ks.length-i));if(q<=0)return;if(q<1){cx.save();cx.beginPath();cx.rect(it.x,L.kanaY-L.KS,it.w*q+1,L.KS*1.35);cx.clip();cx.fillText(it.c,it.x,L.kanaY);cx.restore();tip=[it.x+it.w*q,L.kanaY-L.KS*.3]}else cx.fillText(it.c,it.x,L.kanaY)});
  cx.restore();return tip}
-function splat(cell,seed,a){cx.save();cx.fillStyle='#14100e';cx.globalAlpha=a;cx.beginPath();for(let i=0;i<BR.sp;i++){const ang=rnd(seed+i)*6.28,d=cell.S*(.35+rnd(seed+i+30)*.45),r=1.5+rnd(seed+i+60)*3,x=cell.x+cell.S/2+Math.cos(ang)*d,y=cell.y+cell.S/2+Math.sin(ang)*d;cx.moveTo(x+r,y);cx.arc(x,y,r,0,7)}cx.fill();cx.restore()}
+function splat(cell,seed,a,tier=0){const n=Math.round(BR.sp*(1+.5*tier));for(const pass of tier?[0,1]:[0]){cx.save();cx.fillStyle=pass?'#d9a521':'#14100e';cx.globalAlpha=a;cx.beginPath();for(let i=pass;i<n;i+=tier?2:1){   /*v11 금먹: 점 ×1.5(tier1) ×2(tier2) · 반은 금색*/const ang=rnd(seed+i)*6.28,d=cell.S*(.35+rnd(seed+i+30)*.45),r=1.5+rnd(seed+i+60)*3,x=cell.x+cell.S/2+Math.cos(ang)*d,y=cell.y+cell.S/2+Math.sin(ang)*d;cx.moveTo(x+r,y);cx.arc(x,y,r,0,7)}cx.fill();cx.restore()}}
 // 획 묶음 하나(박 하나) — q = 0~1 진행 · old = 지난 반복의 흐려지는 먹
 function inkGroup(L,b,q,alpha,old){const grp=L.groups[b.j],[col,w]=INK[b.st],kc=b.st==='miss'?'#a59a92':'#1a1418';let tip=null;
  if(grp.cells){const n=grp.cells.length;grp.cells.forEach((ci,m)=>{let qq=Math.max(0,Math.min(1,q*n-m));if(qq<=0)return;if(grp.part)qq=grp.part[0]+(grp.part[1]-grp.part[0])*qq;const cell=L.cells[ci];
-   if(b.st==='bad')glyph(cell,qq,'#5a5250',w,.35*alpha,3);const r=glyph(cell,qq,col,w,alpha,0);if(qq<1)tip=r||tip;
-   if(b.st==='perfect'&&!old)splat(cell,b.i*7+m,alpha*Math.min(1,qq*3))});
+   if(b.st==='bad')glyph(cell,qq,'#5a5250',w,.35*alpha,3);const gl=b.tier&&!old;if(gl){cx.save();cx.shadowColor=b.tier>1?'rgba(255,205,70,.95)':'rgba(240,180,50,.85)';cx.shadowBlur=(b.tier>1?14:8)*PS.k*PS.dpr}   /*v11 금먹 테두리 빛*/
+   const r=glyph(cell,qq,gl&&b.tier>1?'#3b2a0a':col,w,alpha,0);if(gl)cx.restore();if(qq<1)tip=r||tip;
+   if(b.st==='perfect'&&!old)splat(cell,b.i*7+m,alpha*Math.min(1,qq*3),b.tier||0)});
   if(grp.withKana){const r=kanaDraw(L,0,L.kana.length,Math.max(0,(q-.5)*2),alpha,kc);if(q<1&&r&&!tip)tip=r}}   /* 고칠 것 5: 한자 획이 덜 끝났으면 붓끝은 한자에 */
  if(grp.kana){const r=kanaDraw(L,grp.kana[0],grp.kana[1],q,alpha,kc);if(q<1&&r)tip=r}
  return tip}
-function drawBrush(x,y,writing){cx.save();cx.translate(x,y);cx.rotate(-.35);cx.fillStyle='#6b4a2a';cx.fillRect(-4,-78,8,58);cx.fillStyle='#c8a070';cx.fillRect(-5,-24,10,6);cx.fillStyle='#14100e';cx.beginPath();cx.moveTo(-6,-18);cx.quadraticCurveTo(-7,-4,0,writing?2:0);cx.quadraticCurveTo(7,-4,6,-18);cx.fill();cx.restore()}
+function drawBrush(x,y,writing,rot=-.35,sc=1){cx.save();cx.translate(x,y);cx.rotate(rot);cx.scale(sc,sc);   /*v11 각도·크기 인자*/cx.fillStyle='#6b4a2a';cx.fillRect(-4,-78,8,58);cx.fillStyle='#c8a070';cx.fillRect(-5,-24,10,6);cx.fillStyle='#14100e';cx.beginPath();cx.moveTo(-6,-18);cx.quadraticCurveTo(-7,-4,0,writing?2:0);cx.quadraticCurveTo(7,-4,6,-18);cx.fill();cx.restore()}
 // 화선지 한 장(모든 덩어리) 그리기 · tv = 그림 시계 · now = performance.now(사건 그림)
 function drawPage(tv,now,st){const s=S(),B=s.B,{xb,cyc,inHit}=st;let tip=null,target=null;
  const callT=(s.intro+cyc*2*s.P)*B;
@@ -554,29 +575,71 @@ function drawPage(tv,now,st){const s=S(),B=s.B,{xb,cyc,inHit}=st;let tip=null,ta
   // 다음에 쓸 자리 = 붓이 기다리는 곳
   if(!target){const nx=notes.find(x=>x.c===cyc&&x.k===k&&!x.st);if(nx){const g=L.groups[nx.j];if(g.cells)target=L.cells[g.cells[0]];else{const it=L.kana[g.kana[0]]||L.kana[0]||{x:300,w:30};target={x:it.x,y:L.kanaY-L.KS,S:L.KS}}}}});
  return {tip,target}}
+/*v11 ── 묶음(박 하나)이 차지하는 칸 */
+function grpBox(L,j){const g=L.groups[j];let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+ if(g.cells&&g.cells.length)g.cells.forEach(ci=>{const c=L.cells[ci];x0=Math.min(x0,c.x);y0=Math.min(y0,c.y);x1=Math.max(x1,c.x+c.S);y1=Math.max(y1,c.y+c.S)});
+ else{const ks=L.kana.slice(g.kana[0],g.kana[1]);(ks.length?ks:L.kana).forEach(t=>{x0=Math.min(x0,t.x);x1=Math.max(x1,t.x+t.w)});y0=L.kanaY-L.KS*.95;y1=L.kanaY+L.KS*.15}
+ return {x:(x0+x1)/2,y:(y0+y1)/2,w:x1-x0,h:y1-y0}}
+const CUECOL={perfect:'#e0a020',good:'#3a9cc0',bad:'#9a7fb0'};
+/*v11 ── 탭 예고(박 시계 tvB · 최저점 규칙과 같은 반 프레임 앞당김)
+  듣기 점: 원어민이 그 덩어리를 말하는 박(T − P·B)에 칸 가운데 빨간 점이 톡(지름 12 → 20 → 12 · 150ms) · 판정될 때까지 남음
+  좁혀 드는 원: T − lead·B 에 칸 밖 +ringR 에서 시작 → T 에 칸 테두리(칸 반 × 1.15 + 4)로 닫힘 · 굵기 2 → 5 · 처음 25% 동안 나타남 · 닫힌 뒤 120ms 에 사라짐
+  밑그림: 원이 닫히는 동안 그 칸 밑그림 8% → 30% · 판정되면 원이 등급 색으로 +22px 퍼지며 200ms 에 사라짐 */
+function drawCue(tvB,now,s){const B=s.B,lead=BR.lead*B;
+ for(const b of notes){if(b.T-s.P*B>tvB+1e-3)break;const L=LAY[b.k];if(!L)continue;const G=grpBox(L,b.j),g=L.groups[b.j];
+  if(b.st){const k=(now-b.fx)/200;if(b.st!=='miss'&&k>=0&&k<1){cx.save();cx.globalAlpha=.9*(1-k);cx.strokeStyle=CUECOL[b.st];cx.lineWidth=5*(1-k)+1;cx.beginPath();cx.ellipse(G.x,G.y,G.w/2*1.15+4+22*k,G.h/2*1.15+4+22*k,0,0,7);cx.stroke();cx.restore()}continue}
+  if(tvB>b.T+.2)continue;
+  const tD=b.T-s.P*B;if(tvB>=tD){const pr=Math.max(0,1-(tvB-tD)/.15);cx.save();cx.fillStyle='#c8402a';cx.globalAlpha=.85;cx.beginPath();cx.arc(G.x,G.y,6*(1+.67*pr),0,7);cx.fill();cx.restore()}
+  if(tvB<b.T-lead)continue;const u=Math.min(1,(tvB-(b.T-lead))/lead),post=tvB>b.T?(tvB-b.T)/.12:0;if(post>=1)continue;
+  if(g.cells)g.cells.forEach(ci=>glyph(L.cells[ci],1,'#1a1418',1,.22*u,0));else kanaDraw(L,g.kana[0],g.kana[1],1,.22*u,'#1a1418');
+  cx.save();cx.globalAlpha=Math.min(1,u/.25)*.9*(1-post);cx.strokeStyle='#c8402a';cx.lineWidth=2+3*u;cx.beginPath();cx.ellipse(G.x,G.y,G.w/2*1.15+4+BR.ringR*(1-u),G.h/2*1.15+4+BR.ringR*(1-u),0,0,7);cx.stroke();cx.restore()}}
+/*v11 ── 반복마다 낙관(사건 시계 now): 쾅 = 2.2배 → 0.92(90ms 가속) → 1.0(60ms) · 기울기 −14° → −5° · 쾅 프레임에 흔들림 秀 5 / 良 3px · 진동 · 붉은 먹 점 8개 210ms · 600ms 뒤 위 막대 「도장 N」으로 320ms 날아감 */
+function drawStamps(now){for(const sd of Object.values(stampDone)){const k=now-sd.t;if(k<0||sd.fly)continue;
+  if(k>=600&&!SHOTV){sd.fly=1;flyStamp(sd);continue}
+  if(k>=90&&!sd.vib){sd.vib=1;vib(sd.g==='秀'?[25,30,15]:[15]);shakeT=now;shakeAmp=sd.g==='秀'?5:3}
+  const big=sd.g==='秀'?44:34,u=Math.min(1,k/90),sc=k<90?2.2-1.28*u*u:k<150?.92+.08*(k-90)/60:1,rot=k<90?-.25+.16*u:-.09,sz=big*sc;
+  cx.save();cx.globalAlpha=Math.min(1,k/40);cx.translate(352,470);cx.rotate(rot);cx.fillStyle='#b8322a';cx.fillRect(-sz/2,-sz/2,sz,sz);cx.strokeStyle='#f4ecd8';cx.lineWidth=2*sc;cx.strokeRect(-sz/2+4*sc,-sz/2+4*sc,sz-8*sc,sz-8*sc);cx.fillStyle='#f4ecd8';cx.font=`${Math.round(sz*.6)}px ${JPF}`;cx.textAlign='center';cx.fillText(sd.g,0,sz*.21);cx.restore();
+  if(k>=90&&k<300){const a=1-(k-90)/210;cx.save();cx.fillStyle='#b8322a';cx.globalAlpha=.8*a;cx.beginPath();for(let i=0;i<8;i++){const an=i/8*6.28+.3,d=big*(.75+.35*(k-90)/210),r=2.5*a+1;cx.moveTo(352+Math.cos(an)*d+r,470+Math.sin(an)*d);cx.arc(352+Math.cos(an)*d,470+Math.sin(an)*d,r,0,7)}cx.fill();cx.restore()}}}
+function flyStamp(sd){const pv=$('playv'),a=paperToScr(352,470),pr=pv.getBoundingClientRect(),r=$('scS').getBoundingClientRect(),tx=r.left-pr.left+r.width-10,ty=r.top-pr.top+6;
+ const e=document.createElement('div');e.className='pt';e.textContent=sd.g;e.style.cssText+=`left:${a.x}px;top:${a.y}px;width:30px;height:30px;line-height:30px;text-align:center;background:#b8322a;color:#f4ecd8;font-size:18px;border-radius:3px;text-shadow:none;font-family:${JPF}`;pv.appendChild(e);stampFly.push(e);
+ e.animate([{left:a.x+'px',top:a.y+'px',transform:'translate(-50%,-50%) scale(1) rotate(-5deg)'},{left:tx+'px',top:ty+'px',transform:'translate(-50%,-50%) scale(.45) rotate(0deg)'}],{duration:320,easing:'cubic-bezier(.5,0,.9,.4)',fill:'forwards'}).onfinish=()=>{e.remove();stampFly=stampFly.filter(x=>x!==e);stampN++;if(S11()&&actx)bS('tick',actx.currentTime,.8);$('sc').animate([{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:120})}}
 let REC=null;
 function render(tv,now){const s=S();if(!s||!LAY.length)return;const B=s.B,P=s.P,xb=tv/B-s.intro,c=Math.floor(xb/(2*P)),cyc=Math.max(0,Math.min(cycOf(s)-1,c)),wb=xb-cyc*2*P,inHit=xb>=0&&wb>=P,ph=frac((tv+BL())/B);   /* 고칠 것 2(규칙 0-3 · G21 · 야구와 같게): 박 위상 반 프레임 앞당김 */
  const st={xb,cyc,inHit},xbL=(tv+BL())/B-s.intro,wbL=xbL-cyc*2*P,inHitL=xbL>=0&&wbL>=P,localL=xbL<0?-1:wbL-(inHitL?P:0);
  cx.setTransform(1,0,0,1,0,0);cx.fillStyle='#f4ecd8';cx.fillRect(0,0,cv.width,cv.height);
  const k=PS.k*PS.dpr;cx.setTransform(k,0,0,k,PS.ox*PS.dpr,PS.oy*PS.dpr);
  // 정타 종이 흔들림 2px · 90ms 감쇠
- const sk=Math.max(0,1-(now-shakeT)/90)*BR.shake*V.shScale;if(sk>0)cx.translate((rnd(now)-.5)*2*sk,(rnd(now+1)-.5)*2*sk);
+ const sk=Math.max(0,1-(now-shakeT)/90)*shakeAmp*V.shScale;if(sk>0)cx.translate((rnd(now)-.5)*2*sk,(rnd(now+1)-.5)*2*sk);
  cx.fillStyle='rgba(120,90,60,.05)';for(let i=0;i<40;i++)cx.fillRect(rnd(i)*390,rnd(i+50)*504,2+rnd(i+9)*30,1);
  cx.strokeStyle='rgba(160,60,50,.18)';cx.lineWidth=1;cx.beginPath();for(const L of LAY)if(L.rowTop>0){cx.moveTo(-200,L.rowTop);cx.lineTo(590,L.rowTop)}cx.stroke();   /* 줄 사이 선 = k·R */
+ /*v11 탭 예고: 원·점은 글자·발음·뜻 아래에 그린다(배우는 글을 가리지 않게) · 쓰기 테두리는 위*/
+ const tvB=tv+BL();drawCue(tvB,now,s);
  const R=drawPage(tv,now,st);
- // 낙관(§6): 그 반복 전부 힘찬 획 → 쓰기 마디 끝 120ms 전(그림 시계) · 다음 듣기에서 첫 덩어리를 말할 때 먹과 함께 흐려짐
- const stc=stampDone[cyc]&&inHit&&tv>=stampT(cyc)?cyc:(!inHit&&stampDone[cyc-1]&&xb>=0)?cyc-1:-1;
- if(stc>=0){const sa=stc===cyc?Math.min(1,(tv-stampT(stc))/.08):1,fade=stc===cyc?1:1-Math.min(1,Math.max(0,(tv-(s.intro+cyc*2*P)*B)/.3));
-  if(stc===cyc&&!stampDone[stc].vib){stampDone[stc].vib=1;vib([20,30])}
-  if(fade>0){cx.save();cx.globalAlpha=fade*Math.max(0,sa);cx.translate(352,470);cx.rotate(-.08);const sz=30+10*(1-sa);cx.fillStyle='#b8322a';cx.fillRect(-sz/2,-sz/2,sz,sz);cx.fillStyle='#f4ecd8';cx.font=`${sz*.62}px ${JPF}`;cx.textAlign='center';cx.fillText('良',0,sz*.22);cx.restore()}}
+ const wStart=(s.intro+cyc*2*P+P)*B,fa=xb<0?0:inHit?1:tvB>=wStart-B&&tvB<wStart?(tvB-(wStart-B))/B:0,fev=tierOf(combo)>0;
+ if(fa>0){cx.save();cx.globalAlpha=(fev?.45+.35*(1-Math.pow(Math.sin(Math.PI*ph),2)):.55)*fa;cx.strokeStyle=fev?'#e0a020':'#c8402a';cx.lineWidth=6;cx.strokeRect(3,3,384,498);cx.restore()}
+ drawStamps(now);   /*v11 반복마다 낙관(K16) · v1 의 「전부 힘찬 획 = 良」 낙관은 지움*/
  // 붓(§7 박 동기): 기다리는 붓끝 = 다음 칸 위 −6 − bob·sin²(π·박 위상) → 최저점 = 박 · 빈 탭은 4px 까딱
  const T0=R.target,bob=BR.bob*Math.pow(Math.sin(Math.PI*ph),2),nod=Math.max(0,1-(now-nodT)/120)*4;
- const bt=R.tip||(T0?[T0.x+T0.S*.45,Math.max(T0.y-6,76+BR.bob)-bob+nod]:[REST.x,REST.y-bob+nod]);drawBrush(bt[0],bt[1],!!R.tip);   /* 고칠 것 3: 붓끝 y 하한 76(붓대 끝 = 붓끝 −74.6) · 들썩 꼭대기에서도 잘리지 않게 하한에 들썩 높이(8)를 더함 */
- if(window.__BOBREC&&!R.tip)__BOBREC.push([tv,bob,now,playing?sNow():null,performance.now(),BL()]);
+ let bt,rot=-.35,bq=bob;   /* bq = 그 프레임에 실제로 쓴 들썩(박 동기 기록용) · 날아드는 중 = null */
+ {const lift=BR.lift,sw=Math.pow(Math.sin(Math.PI*ph),2),tipOf=T=>[T.x+T.S*.45,Math.max(T.y-6,84+lift)],nn=notes.find(x=>!x.st);   /*v11: 듣기 = 쉼 자리 · 마지막 듣기 박 = 첫 칸으로 날아듦 · 쓰기 = 큰 들썩(최저점 = 박)*/
+  if(R.tip)bt=R.tip;
+  else if(inHit&&T0){const q=tipOf(T0);bq=lift*sw;bt=[q[0],q[1]-bq+nod];rot=-.35-.3*sw}
+  else if(T0&&nn&&nn.k===0&&nn.j===0&&tvB>=nn.T-B&&tvB<nn.T){const u=(tvB-(nn.T-B))/B,e=u*u*(3-2*u),q=tipOf(T0);bt=[REST.x+(q[0]-REST.x)*e,Math.max(80,REST.y+(q[1]-REST.y)*e-50*Math.sin(Math.PI*u))];   /* 포물선 꼭대기에서도 붓대(−0.65 rad · 1.25배 = 높이 78)가 종이 위로 잘리지 않게 y ≥ 80 */rot=-.35-.3*Math.sin(Math.PI*u);bq=null}
+  else bt=[REST.x,REST.y-bob+nod]}
+ drawBrush(bt[0],bt[1],!!R.tip,rot,1.25);   /*v11 T5: 붓 1.25배 · 붓끝 y 하한 84 + lift(1.25배 붓대 끝 = 붓끝 −93 · 들썩 꼭대기에서도 잘리지 않게)*/
+ if(window.__BOBREC&&!R.tip&&bq!=null)__BOBREC.push([tv,bq,now,playing?sNow():null,performance.now(),BL()]);
  // 박 등(§4 · 지금 박 1.25→1.0) + 패드 글
  const ls=$('lamps').children,cur=xbL>=0?Math.floor(localL)%4:(playing||paused)&&xbL>=-s.intro?(Math.floor(xbL)+s.intro)%4:-1;for(let i=0;i<4;i++){   /* C: 카운트인 박도 하나씩(하늘) */const on=i===cur,bg=on?(inHitL?'#f2c94c':'#9be7ff'):'#4a3b52',tf=on?`scale(${(1.25-.25*ph).toFixed(3)})`:'scale(1)';if(ls[i].style.background!==bg)ls[i].style.background=bg;ls[i].style.transform=tf}
  $('pad').classList.toggle('listen',!inHit);
- const h=!playing&&!paused&&!SHOT?'<span class="mo">아무 데나 탭 = 붓</span><span class="pc">왼손 F = 붓 · 화면 탭도 돼요</span>':xb<0?'카운트 4번 따라 탭 · 지연을 맞춰요':inHit?'쓰기 · 박마다 한 번':'듣기 · 밑그림을 보며 따라 말하기';
+ {const pk=$('padk'),fk=now-feverT;let t,c,sc=1;   /*v11 패드 큰 글 = 지금 할 일*/
+  if(fk<1100){t=feverKind===1?'금먹 FEVER!':'SUPER 금먹!!';c='#ffe066';sc=fk<120?2-fk/120:1}   /* §3-1: 34px · 2.0 → 1.0배 120ms · 1.1초 */
+  else if(xb<0||!playing&&!paused&&!SHOTV){t=null}
+  else if(inHit){t='🖌 쓰기';c='#f2c94c'}else if(fa>0){t='🖌 준비';c='#f2c94c'}else{t='👂 듣기';c='#9be7ff'}
+  if(t===null){if(pk.dataset.v11){delete pk.dataset.v11;pk.style.color='';pk.style.opacity='';pk.style.transform='';pk.style.fontSize='';padK()}}
+  else{if(pk.textContent!==t)pk.textContent=t;pk.dataset.v11=1;pk.style.color=c;pk.style.opacity=fa>0&&!inHit?.7+.3*fa:1;pk.style.transform=`scale(${sc.toFixed(3)})`;pk.style.fontSize=fk<1100?'34px':''}
+  for(let i=0;i<4;i++){const sh=xbL<0?'':inHitL?'inset 0 0 0 3px #f2c94c':'inset 0 0 0 3px #9be7ff';if(ls[i].style.boxShadow!==sh)ls[i].style.boxShadow=sh}
+  $('combo').style.color=fev?'#ffe066':''}
+ const h=!playing&&!paused&&!SHOT?'<span class="mo">아무 데나 탭 = 붓</span><span class="pc">왼손 F = 붓 · 화면 탭도 돼요</span>':xb<0?'카운트 4번 따라 탭 · 지연을 맞춰요':inHit?'빨간 원이 닫힐 때 탭':'들으며 따라 말하기 · 빨간 점 = 칠 자리';
  if($('padh').dataset.h!==h){$('padh').dataset.h=h;$('padh').innerHTML=h}
  if(REC)REC.push({now,tv,inHit,tip:!!R.tip,brush:bt.slice(),flash:R.flash})}
 // ════════ 한 프레임 ════════
@@ -591,7 +654,8 @@ function frame(now){const real=Math.min(50,now-prevT);prevT=now;if(real>0&&real<
      if(!b.st&&tj>b.T+b.wL)judge(b,'miss',0);   /* T+wL(≤200ms) 에 회색으로 저절로 써짐 */
      if(b.st==='miss'&&!b.ns&&tj>b.T+FIT.nearMs/1000)nearSample(b);
      if(b.st==='miss'&&!b.mw&&tj>b.T+B/2){b.mw=1;missWatch('miss',pressTs.some(x=>Math.abs(x-b.T)<=B/2))}
-     if(!b.baked&&V.l1On&&V.l2On&&(t0+b.T)-ct<LA&&(t0+b.T)>ct){b.baked=1;b.bakeAt=t0+b.T;SND.cha(t0+b.T,'good',schedBus)}}   /* 블루투스: 박에 박은 「착」= T(야구 E9 와 같은 생각) */
+     if(!b.baked&&V.l1On&&V.l2On&&(t0+b.T)-ct<LA&&(t0+b.T)>ct){b.baked=1;b.bakeAt=t0+b.T;S11()?bS('cha',t0+b.T,.7,schedBus):SND.cha(t0+b.T,'good',schedBus)}   /*v11 블루투스 박 예약 「착」 v0.7*/
+     if(S11()&&!b.cued&&b.k===0&&b.j===0){const cq=t0+b.T-s.B;if(cq-ct<LA&&cq>ct){b.cued=1;bS('cue',cq,1,schedBus)}}}   /*v11 쓰기 마디 첫 획 1박 전 「딱」 예약*/   /* 블루투스: 박에 박은 「착」= T(야구 E9 와 같은 생각) */
    const r=Math.max(0,Math.min(cycOf(s)*2,Math.floor((sn-s.intro*B)/(s.P*B))));if(r>reps){reps=r;$('reps').animate([{transform:'scale(1.35)',color:'#fff'},{transform:'scale(1)'}],{duration:180,easing:'ease-out'})}
    if(notes.length&&tj>notes[notes.length-1].T+2*B)finish()}
  if(!$('playv').hidden){const tv=live||paused?tVis():-1e3;render(tv,now);
@@ -599,7 +663,7 @@ function frame(now){const real=Math.min(50,now-prevT);prevT=now;if(real>0&&real<
    const sh=$('shint'),on=shint.txt&&now-shint.t<3000;if(ciWeak&&playing&&tVis()<(s.intro+2*s.P)*B&&!on){ciWeak=false;sayHint('🥁 다음 판엔 카운트 4번 따라 탭')}
    sh.style.display=on?'block':'none';if(on&&sh.textContent!==shint.txt)sh.textContent=shint.txt;
    $('go').style.display=playing||SHOTV?'none':'block';$('pad').classList.toggle('idle',!(playing||SHOTV));$('go').textContent=notes.some(b=>b.st)?'▶ 다시':'▶ 붓 들기';
-   const nS=cnt.perfect+cnt.good+cnt.bad;if($('scS').dataset.n!=nS){$('scS').dataset.n=nS;$('scS').textContent='획 '+nS}}
+   const nS=cnt.perfect+cnt.good+cnt.bad;const sT='획 '+nS+' · 도장 '+stampN;if($('scS').dataset.n!==sT){$('scS').dataset.n=sT;$('scS').textContent=sT}}
  dbg(now);requestAnimationFrame(frame)}
 // ════════ 결과(§9 · G22) ════════
 function showResult(){const s=S(),f=info(s);
@@ -608,6 +672,7 @@ function showResult(){const s=S(),f=info(s);
  lastResDrift.push(skew);lastResDrift=lastResDrift.slice(-2);
  const bk='dkbeat.brush.best.'+s.id,prev=LS.get(bk,null),first=!prev||typeof prev.score!=='number',isNew=!first&&score>prev.score;
  if(first||isNew)LS.set(bk,{v:1,score,maxCombo:Math.max(maxCombo,first?0:prev.maxCombo||0),at:Date.now()});else if(maxCombo>(prev.maxCombo||0))LS.set(bk,Object.assign({},prev,{maxCombo}));
+ {const n=cycOf(s),a=Object.values(stampDone).filter(x=>x.g==='秀').length,ps=LS.get(bk+'.shu',null);if(!SHOT&&(!ps||a>ps.shu||ps.n!==n))LS.set(bk+'.shu',{shu:ps&&ps.n===n?Math.max(a,ps.shu):a,n,at:Date.now()})}   /*v11 K16 곡별 최고 秀 개수*/
  // 오늘 쓴 한자: 정타·안타·번짐으로 쓴 횟수(놓친 획 제외 · §5)
  // B(관문② 리드 결정): 읽기 하나가 여러 한자에 걸치면 단어 카드 하나(返却口 = へんきゃくぐち) · 훈음 없는 한자는 그 덩어리의 한국어 뜻
  //  횟수 = 그 단어의 칸을 모두 정타·안타·번짐으로 쓴 반복 수(놓친 획 제외 · §5)
@@ -619,9 +684,11 @@ function showResult(){const s=S(),f=info(s);
  <div><span id="rsN">0</span> <span class="sub">점</span><span id="rnew">${first?'첫 기록':'새 기록!'}</span> <span class="sub">· 최고 콤보 ${maxCombo}${!first&&!isNew?' · 최고 '+fmtN(prev.score):''}</span></div>
  <div class="rcard"><div class="k">${esc(f.ko)}</div><div class="j jpf">${f.chunks.map(c=>c.ruby||esc(c.text)).join(' ')}</div>${f.chunks.some(c=>c.ko_sound)?`<div class="s">${esc(f.chunks.map(c=>c.ko_sound||'').join(' '))}</div>`:''}</div>
  <div id="rcnt">${['perfect','good','bad','miss'].map(k=>`<div><b style="color:${COL[k]}">${cnt[k]}</b><span style="color:${COL[k]}">${WORD[k]}</span></div>`).join('')}</div>
+ ${(()=>{const n=cycOf(s),G=[...Array(n)].map((_,c)=>stampDone[c]&&stampDone[c].g||''),a=G.filter(x=>x==='秀').length,b2=G.filter(x=>x==='良').length;return `<div class="sub">반복마다 낙관 · <b style="color:#e0a0a0;font-weight:normal">秀 ${a}</b> · 良 ${b2} / ${n}</div><div id="rstamp" class="jpf">${G.map((g,i)=>`<i class="${g==='秀'?'s':g==='良'?'r':''}" style="animation-delay:${(600+i*60)}ms">${g}</i>`).join('')}</div>`})()}   <!--v11 반복마다 낙관 줄(G18 반복마다 칸)-->
  ${ks.length?`<div class="sub">오늘 쓴 한자</div><div id="rkan">${ks.map(w=>{const n=[...w.t].length,wide=n>=2;return `<div${wide?' style="grid-column:span 2"':''}><b class="jpf" style="font-size:${Math.min(44,Math.floor((wide?160:78)/n))}px">${esc(w.t)}</b><small>${esc(w.sub)}</small><em class="jpf">${esc(w.rd)}${[...w.rd].length>4&&!wide?'<br>':' · '}×${w.n}</em></div>`}).join('')}</div>`:`<div class="sub">이 표현엔 한자가 없어요 · 가나를 붓으로 썼어요</div>`}
  <div id="rdrift"><div class="sub">평균 어긋남 ${m>=0?'+':''}${m}ms(${m>=0?'늦게':'일찍'})</div><div class="bar"><i class="nd" style="left:${50+Math.max(-48,Math.min(48,m/200*50))}%"></i></div><div class="lb"><span>일찍</span><span>딱</span><span>늦게</span></div>
   ${skew?`<div style="margin-top:6px">${lastResDrift.length===2&&lastResDrift.every(Boolean)?'<span style="color:#e7a0b4">이어폰이 바뀌었나요?</span> ':''}<button id="rcal" style="min-height:36px">🔊 다시 맞추기</button></div>`:''}</div>`;
+ if(S11()&&actx&&!SHOT)for(let c=0;c<cycOf(s);c++)if(stampDone[c])bS('tick',actx.currentTime+.6+c*.06,stampDone[c].g==='秀'?.8:.5);   /*v11 칸이 하나씩 찍힐 때 「톡」*/
  $('result').classList.add('on');if($('rcal'))$('rcal').onclick=()=>{$('result').classList.remove('on');openCal('A',false)};
  const rN=$('rsN'),rt0=performance.now()+(SHOT?-1e4:600);const rtick=now=>{if(!$('result').classList.contains('on'))return;const u=Math.max(0,Math.min(1,(now-rt0)/600));rN.textContent=fmtN(score*eOut(u));if(u<1){requestAnimationFrame(rtick);return}
   if(isNew||first){const c=$('rnew');if(isNew)rN.style.color='var(--gold)';c.animate([{opacity:0,transform:'scale(0)'},{opacity:1,transform:'scale(1.2)',offset:.7},{opacity:1,transform:'scale(1)'}],{duration:SHOT?1:220,fill:'forwards'});if(isNew)vib([25,30,40])}};requestAnimationFrame(rtick)}
@@ -634,17 +701,24 @@ async function autoRun(){const run=t0;for(const n of notes){if(!playing||t0!==ru
   n.fireAt=actx.currentTime;n.fireS=actx.currentTime-t0-latP-V.A/1000;press('auto')}}
 // ?shot= 장면 고정(실험 페이지 shot() 과 같은 장면 · 목업 대조용) — 소리 없음
 function shot(name){si=Math.max(0,SONGS.findIndex(x=>x.id===(QS.get('song')||'ja-decline-busy')));showPlay();const s=S(),cyc=3,now=performance.now();
- const fill=(tEnd)=>{for(const b of notes){if(b.T>tEnd)break;const g=b.c<cyc&&b.i%9===4?'bad':b.c<cyc&&b.i%11===7?'good':'perfect';b.st=g;b.d=g==='perfect'?.01:g==='good'?.08:.15;b.fx=now-5e3;b.hs=g==='perfect'?BR.hs:0;cnt[g]++;combo=g==='bad'?combo:combo+1;maxCombo=Math.max(maxCombo,combo);score+=Math.round({perfect:300,good:150,bad:50}[g]*(1+Math.min(combo,40)/40))}};
+ const allP=name==='fever'||name==='stamp';
+ const fill=(tEnd)=>{for(const b of notes){if(b.T>tEnd)break;const g=!allP&&b.c<cyc&&b.i%9===4?'bad':!allP&&b.c<cyc&&b.i%11===7?'good':'perfect';b.st=g;b.d=g==='perfect'?.01:g==='good'?.08:.15;b.fx=now-5e3;b.hs=g==='perfect'?BR.hs:0;cnt[g]++;combo=g==='bad'?combo:combo+1;maxCombo=Math.max(maxCombo,combo);b.tier=g!=='bad'?tierOf(combo):0;score+=Math.round({perfect:300,good:150,bad:50}[g]*(1+Math.min(combo,40)/40))}
+  {stampN=0;for(let c=0;c<cycOf(s);c++){const L=notes.filter(x=>x.c===c);if(L.some(x=>!x.st||x.st==='miss'))continue;stampDone[c]={g:L.every(x=>x.st==='perfect')?'秀':'良',t:now-5e3,vib:1,fly:1};stampN++}}};   /*v11 지난 반복 낙관*/
  let tv=0;
  if(name==='listen'){tv=(s.intro+cyc*2*s.P+2.6)*s.B;fill((s.intro+cyc*2*s.P)*s.B-.01)}
  if(name==='hit'){const tp=notes.find(x=>x.c===cyc&&x.k===0&&x.j===1);fill(tp.T);tp.fx=now-(BR.hs+BR.dur*.55);tv=tp.T+(BR.hs+BR.dur*.55)/1000;shakeT=now-20;const L=LAY[0],p=cellScr(L,L.groups[1]),e=document.createElement('div');e.className='pt';e.textContent='+'+fmtN(Math.round(300*(1+Math.min(combo,40)/40)));e.style.cssText=`color:${COL.perfect};font-size:26px;left:${p.x}px;top:${p.y}px`;$('playv').appendChild(e);pop('perfect','힘찬 획!');$('pop').getAnimations().forEach(a=>a.pause())}
  if(name==='done'){const tp=notes.find(x=>x.c===cyc&&x.k===1&&x.j===1);fill(tp.T);tp.fx=now-(BR.hs+BR.dur+60);tv=tp.T+(BR.hs+BR.dur+60)/1000}
  if(name==='result'){fill(1e9);tv=1e3}
+ /*v11 장면: cue = 마지막 듣기 박(첫 칸으로 붓이 날아들고 원이 60% 닫힘) · cue2 = 쓰기 둘째 획 원 50% · fever = 콤보 15 금먹 · stamp = 秀 쾅 110ms 뒤*/
+ if(name==='cue'){const tp=notes.find(x=>x.c===cyc&&x.k===0&&x.j===0);fill(tp.T-.01);tv=tp.T-.4*s.B-BL()}
+ if(name==='cue2'){const tp=notes.find(x=>x.c===cyc&&x.k===0&&x.j===1);fill(tp.T-.01);tv=tp.T-.5*s.B-BL()}
+ if(name==='fever'){const tp=notes.find(x=>x.c===cyc&&x.k===1&&x.j===0);fill(tp.T);tp.fx=now-(tp.hs+BR.dur*.6);tv=tp.T+(tp.hs+BR.dur*.6)/1000;shakeT=now-20;shakeAmp=BR.shake+tp.tier;feverT=now-300;feverKind=1;pop('perfect','힘찬 획!');$('pop').getAnimations().forEach(a=>a.pause())}
+ if(name==='stamp'){const L=notes.filter(x=>x.c===cyc),tp=L[L.length-1];fill(tp.T);for(const x of L){x.fx=now-2e3}tv=tp.T+.3;stampDone[cyc]={g:'秀',t:now-110,vib:1,fly:0};stampN--;shakeT=now-15;shakeAmp=5}
  reps=Math.max(0,Math.min(cycOf(s)*2,Math.floor((tv/s.B-s.intro)/s.P)));scShown=scArr=score;$('scN').textContent=fmtN(score);
- SHOTV={tv,now};$('go').style.display='none';$('reps').innerHTML='×'+reps+' <small>반복</small>';$('combo').innerHTML=combo+' <small>COMBO</small>';$('scS').textContent='획 '+(cnt.perfect+cnt.good+cnt.bad);
+ SHOTV={tv,now};$('go').style.display='none';$('reps').innerHTML='×'+reps+' <small>반복</small>';$('combo').innerHTML=combo+' <small>COMBO</small>';$('scS').textContent='획 '+(cnt.perfect+cnt.good+cnt.bad)+' · 도장 '+stampN;
  if(name==='result')showResult()}
 // ════════ 시작 ════════
-getJ(KEYS_J).then(j=>KEYSD=j);
+getJ(KEYS_J).then(j=>KEYSD=j);getJ('set_bb/sfx_brush.json').then(j=>{SFXB=j&&j.sfx&&j.sfx.brush||null});   /*v11 K14 효과음 묶음(못 읽으면 SND)*/
 Promise.all([getJ(BB_CHARTS),getJ(PHRASES)]).then(([JB,Q])=>{
  const L=Array.isArray(Q)?Q:Q&&Array.isArray(Q.phrases)?Q.phrases:[];L.forEach(p=>{if(p&&p.id&&!PH[p.id])PH[p.id]=p});
  if(JB)Object.entries(JB).forEach(([id,e])=>{if(e&&e.src&&e.B&&e.P&&Array.isArray(e.chunks)&&e.chunks.length)SONGS.push({...e,id,intro:e.intro??4,cyc:e.cyc??6})});
