@@ -7,6 +7,7 @@
 // hold       = 길게→떼기 음표 시험(?dev=1 의 test-offbeat 곡)
 // sw         = 서비스 워커가 붙어야 하는 페이지
 // popVisual  = 판정 팝이 패드 크기에 맞춰 줄어 그려지는 페이지(겹침을 그려진 상자로 잼 · 아니면 레이아웃 상자)
+// shots      = ?shot= 장면 고정 주소로 띄워 잴 겹침 화면 [{ q: 주소 값, root: 화면 상자 }] · shotSets = &set= 로 바꿔 볼 세트(빈 값 = 기본)
 module.exports = [
   { name: 'beat',     file: 'beat-game/index.html',    game: true, sw: true, hold: true,
     pad: ['#pop', '#popc', '#padSay', '#padJp', '#padHint', '#go'],
@@ -23,7 +24,9 @@ module.exports = [
   { name: 'stage',    file: 'beat-game/stage.html',    game: true, sw: true, hold: true,   // 스테이지 모드(웹 세션 · 본편 엔진) — 공개 전엔 파일이 없어 생략됨
     pad: ['#pop', '#popc', '#padSay', '#padJp', '#padHint', '#go'],
     board: ['#mean', '#lchunks .cj', '#lchunks .cs', '#lchunks .ck'],
-    pop: ['perfect', 'PERFECT', '12 COMBO'], popVisual: true, song: '반납구' },
+    pop: ['perfect', 'PERFECT', '12 COMBO'], popVisual: true, song: '반납구',
+    shots: [{ q: 'inter', root: '#inter' }, { q: 'inter2', root: '#inter' }, { q: 'stageend', root: '#sres' }],   // 막간(결과 1.15초·예고 0.9초) · 스테이지 결과
+    shotSets: ['', 'n4-gr-inyou'] },   // 기본(유키와 보낸 토요일) · 10곡 세트
   { name: 'feel_lab', file: 'beat-game/lab/feel_lab.html', game: false, sw: true },
 ];
 // 폰 화면 크기(CSS px · 주소창·시스템 바를 뺀 높이). 앞의 것이 처음 여는 크기.

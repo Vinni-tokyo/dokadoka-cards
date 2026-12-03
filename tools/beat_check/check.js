@@ -1,5 +1,5 @@
 // 도카도카 비트 자동 점검 — run.sh 가 부른다(PORT · OUT 환경 변수). 사용: node check.js quick|full
-// quick: 4쪽 오류·가로 넘침·서비스 워커 + 9개 크기 × 장면(고르기·듣기·치기+판정 팝·결과) 겹침·잘림·칸 넘침
+// quick: 쪽마다 오류·가로 넘침·서비스 워커 + 9개 크기 × 장면(고르기·듣기·치기+판정 팝·결과) 겹침·잘림·칸 넘침 + 장면 고정(?shot=) 겹침 화면
 // full : quick + 판정 오차(합성 탭) + 판 도중 높이 바꾸기 + 길게 누르기(뗌 판정·경계·진짜 터치) + ⚡ power.js(power_check.js)
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -91,6 +91,44 @@ async function layout(br, pg) {
   errs.forEach(e => f.push(e));
   add('layout', pg.name, f, `곡 ${song} · 패드 높이(듣기) ${Object.entries(padH).map(([k, v]) => k + ':' + v).join(' ')}`);
   await ctx.close();
+}
+// ── quick ③ 장면 고정(?shot=) × 9개 크기: 겹침 화면 안 글끼리 겹침 · 글 넘침 · 버튼이 화면 밖 · 가로 넘침
+//   pages.js 의 shots: [{ q, root }] · shotSets: ['', '<세트 id>'] (세트별 다른 곡 수·글 길이)
+function measureShot(p, root) {
+  return p.evaluate(root => {
+    const W = innerWidth, H = innerHeight, out = [], R = document.querySelector(root);
+    if (!R || getComputedStyle(R).display === 'none') return ['장면이 안 뜸 ' + root];
+    const shown = e => { const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0 || e.closest('[hidden]')) return false; const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0; };
+    const own = e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+    const scroller = e => { for (let a = e.parentElement; a && a !== R.parentElement; a = a.parentElement) { const oy = getComputedStyle(a).overflowY; if (oy === 'auto' || oy === 'scroll') return a; } return null; };
+    const L = [...R.querySelectorAll('*')].filter(e => (own(e) || e.tagName === 'BUTTON') && shown(e) && !e.closest('button:not(:scope)') || e.tagName === 'BUTTON' && shown(e));
+    // 기울인 도장 같은 transform 은 빼고 제자리 상자로 잼(돌린 상자의 모서리는 실제 그림이 아님)
+    const box = e => { const tf = []; for (let a = e; a && a !== R; a = a.parentElement) if (getComputedStyle(a).transform !== 'none') { tf.push([a, a.style.transform]); a.style.transform = 'none'; } const b = e.getBoundingClientRect(); tf.forEach(([a, t]) => a.style.transform = t); return { top: b.top, bottom: b.bottom, left: b.left, right: b.right }; };
+    // 스크롤 칸 안 글은 칸이 보여 주는 부분만(칸 밖으로 스크롤된 줄은 가려져 있음)
+    const clip = (b, sc) => { if (!sc) return b; const s = sc.getBoundingClientRect(); return { top: Math.max(b.top, s.top), bottom: Math.min(b.bottom, s.bottom), left: b.left, right: b.right }; };
+    const it = [...new Set(L)].map(e => { const sc = scroller(e); return { e, n: e.id ? '#' + e.id : e.className ? '.' + String(e.className).split(' ')[0] : e.tagName.toLowerCase(), b: clip(box(e), sc), sc }; }).filter(a => a.b.bottom - a.b.top > 0);
+    // 큰 글씨 안의 글 조각(inline)은 글자 상자가 줄 높이보다 커서 이웃 줄과 거짓으로 겹침 → 부모 줄을 이미 재면 뺌
+    for (let k = it.length - 1; k >= 0; k--) { const e = it[k].e; if (getComputedStyle(e).display === 'inline' && it.some(o => o.e === e.parentElement)) it.splice(k, 1); }
+    for (let i = 0; i < it.length; i++) for (let j = i + 1; j < it.length; j++) { const a = it[i], c = it[j]; if (a.e.contains(c.e) || c.e.contains(a.e)) continue;
+      const dy = Math.min(a.b.bottom, c.b.bottom) - Math.max(a.b.top, c.b.top), dx = Math.min(a.b.right, c.b.right) - Math.max(a.b.left, c.b.left); if (dy > 2 && dx > 2) out.push(`겹침 ${a.n}×${c.n} ${dy.toFixed(0)}×${dx.toFixed(0)}px`); }
+    it.forEach(a => { const e = a.e, cs = getComputedStyle(e); if (e.scrollWidth > e.clientWidth + 1 && cs.overflowX !== 'visible' && cs.textOverflow !== 'ellipsis') out.push(`글 넘침 ${a.n} 「${(e.textContent || '').trim().slice(0, 10)}」`);
+      if (a.b.left < -.5 || a.b.right > W + .5) out.push(`화면 밖(가로) ${a.n}`);
+      if (!a.sc && (a.b.top < -.5 || a.b.bottom > H + .5)) out.push(`화면 밖(세로) ${a.n} ${Math.round(a.b.top)}~${Math.round(a.b.bottom)}/${H}`);
+      if (a.sc) { const sb = a.sc.getBoundingClientRect(); if (sb.bottom > H + .5) out.push(`스크롤 칸이 화면 밖 ${a.sc.id ? '#' + a.sc.id : a.sc.className}`); } });
+    if (document.documentElement.scrollWidth > W + .5) out.push(`화면 가로 넘침 ${document.documentElement.scrollWidth}>${W}`);
+    return [...new Set(out)];
+  }, root);
+}
+async function shots(br, pg) {
+  const f = []; let n = 0;
+  for (const set of pg.shotSets || ['']) for (const s of pg.shots) {
+    const [w0, h0] = SIZES[0]; const { ctx, p, errs } = await openGame(br, pg, w0, h0, `?shot=${s.q}${set ? '&set=' + set : ''}`);
+    await p.waitForTimeout(400);
+    for (const [w, h] of SIZES) { await p.setViewportSize({ width: w, height: h }); await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))); await p.waitForTimeout(60); n++;
+      const m = await measureShot(p, s.root); if (m.length) { const sh = await shot(p, `shot_${pg.name}_${s.q}_${set || 'def'}_${w}x${h}`); m.forEach(x => f.push(`${s.q}${set ? '(' + set + ')' : ''} ${w}x${h} ${x}${sh ? ' → ' + sh : ''}`)); } }
+    errs.forEach(e => f.push(`${s.q} ${e}`)); await ctx.close();
+  }
+  add('shots', pg.name, f, `${pg.shots.map(s => s.q).join('·')} × 세트 ${(pg.shotSets || ['']).map(x => x || '기본').join('·')} × 9크기 = ${n}화면`);
 }
 // ── full ① 판정 오차: 지연 보정 0 · 음표 시각에 합성 탭 → (엔진 판정 오차 − 실제로 쏜 늦음)
 async function timing(br, pg) {
@@ -188,7 +226,7 @@ async function longpress(br, pg) {
   const br = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--audio-buffer-size=128'] });
   const games = PAGES.filter(p => p.game);
   // 레이아웃·연기 시험은 함께(시계와 무관) · 판정 시험은 하나씩(부하가 오차를 거짓으로 키움)
-  await Promise.all([...PAGES.map(pg => smoke(br, pg)), ...games.map(pg => layout(br, pg))]);
+  await Promise.all([...PAGES.map(pg => smoke(br, pg)), ...games.map(pg => layout(br, pg)), ...PAGES.filter(p => p.shots).map(pg => shots(br, pg))]);
   let jmax = null;
   if (MODE === 'full') {
     for (const pg of games) { const m = await timing(br, pg); jmax = Math.max(jmax || 0, m); }
