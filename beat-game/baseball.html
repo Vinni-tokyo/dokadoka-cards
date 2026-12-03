@@ -139,7 +139,7 @@ details summary{cursor:pointer;font-size:15px;padding:8px 0;color:var(--sub)}
 </style></head>
 <body>
 <section class="screen" id="pick">
- <div style="display:flex;gap:14px;font-size:13px;margin:0 0 6px"><a href="../index.html" style="color:inherit;opacity:.8">⌂ 메인</a><a href="index.html?v=9a" style="color:inherit;opacity:.8">🥁 비트 모드</a><a href="brush.html?v=1" style="color:inherit;opacity:.8">🖌 먹의 박자</a><a href="lab/feel_lab.html?from=baseball.html" style="color:inherit;opacity:.8">🧪 손맛 실험실</a></div>
+ <div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:0 0 6px"><a href="../index.html" style="color:inherit;opacity:.8">⌂ 메인</a><a href="index.html?v=9b" style="color:inherit;opacity:.8">🥁 비트 모드</a><a href="stage.html?v=st1" style="color:inherit;opacity:.8">🎬 스테이지</a><a href="brush.html?v=1" style="color:inherit;opacity:.8">🖌 먹의 박자</a><a href="lab/feel_lab.html?from=baseball.html" style="color:inherit;opacity:.8">🧪 손맛 실험실</a></div>
  <div class="ttl"><b>⚾ 말의 타석</b><span>오늘 <i id="todayAll">×0</i> 반복</span></div>
  <button id="devchip">⏱ … · 장치 · 다시 ›</button>
  <div id="cats"><button data-c="situation">상황</button><button data-c="story">스토리</button><button data-c="grammar">문법 틀</button><button data-c="topic">주제</button></div>
@@ -224,7 +224,7 @@ const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)
 const BBDEF=()=>Object.fromEntries(Object.entries(BBFEEL).map(([k,s])=>[k,s[0]]));
 let BV=Object.assign(BBDEF(),LS.get('dkbeat.bb.feel',{}));const saveBB=()=>LS.set('dkbeat.bb.feel',BV);
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;
-const QS=new URLSearchParams(location.search),DEV=QS.get('dev')==='1',DEVCYC=DEV?+QS.get('cyc')||0:0,VER='bb10a';
+const QS=new URLSearchParams(location.search),DEV=QS.get('dev')==='1',DEVCYC=DEV?+QS.get('cyc')||0:0,VER='bb10b';
 // ════════ 곡(표현) ════════
 const SONGS=[];let PH={};const S=()=>SONGS[si];let si=0;
 const getJ=u=>fetch(u+'?v='+VER,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
@@ -253,15 +253,15 @@ let playing=false,paused=false,pauseAt=0,latP=0;
 const sNow=()=>actx&&(playing||paused)?(paused?pauseAt:actx.currentTime-t0-latP):0;
 const tJ=()=>sNow()-V.A/1000;
 // 그림 시계(12-03 v8 · PC 끊김): actx.currentTime 은 오디오 콜백(≈23ms) 단위로 계단 → 그림이 0·23·23·0ms 로 끊겼다.
-//  그림만 performance.now() 로 진행하고 오디오 시계(sNow) 쪽으로 프레임마다 오차의 10% 씩 수렴 · 50ms 넘게 뒤처지면 30% 씩 · 150ms 넘으면 즉시 맞춤(헤드리스에서 오디오가 46ms 한 번에 뛰는 일이 있어 50ms 즉시 맞춤은 38ms 튐을 만들었다) · 오디오가 50ms 넘게 뒤처지면(탭 숨김 등) 멈춰 기다림 · 절대 뒤로 안 감.
+//  그림만 performance.now() 로 진행하고 오디오 시계(sNow) 쪽으로 프레임마다 오차의 10% 씩 수렴 · 50ms 넘게 뒤처지면 30% 씩 · 150ms 넘으면 즉시 맞춤(헤드리스에서 오디오가 46ms 한 번에 뛰는 일이 있어 50ms 즉시 맞춤은 38ms 튐을 만들었다) · 오디오가 뒤처지면 −150ms 까지 반 속도 · 더 뒤처지면 멈춰 기다림(G21 v1.3.1 리드) · 절대 뒤로 안 감.
 //  판정(tJ · 탭 시각)은 오디오 시계 그대로. 계단의 평균에 수렴하므로 판정과 그림의 평균 차는 0. getOutputTimestamp 는 contextTime 기준이 currentTime 과 출력 지연만큼 달라 쓰지 않음.
-const SM={v:null,d:0,p:0,k:.1,k2:.3,near:.05,snap:.15,cap:.008,last:null};   // cap: 따라잡을 때 한 프레임에 더 가는 양 ≤ 반 프레임(8ms · 12-03 리드 결정 · A −80 이 여러 프레임에 퍼짐)
+const SM={v:null,d:0,p:0,k:.1,k2:.3,near:.05,snap:.15,cap:.008,last:null};   // cap: A 가 줄어 그림을 당길 때 한 프레임 상한(8ms)
 // 12-03 관문②: 그림 시계 = 오디오 부분 SM.v − 그림 늦추기 부분 SM.d. 즉시 맞춤(snap)은 오디오 시계 자체가 튄 경우(이어 하기·탭 복귀)에만 SM.v 에 걸고,
-//  A 변화(visDelay)는 크기와 상관없이 SM.d 가 한 프레임에 cap(8ms)씩 따라감 · A 가 커지면(그림이 앞섬) 반 속도까지만 늦춤 → 360→208 같은 큰 변화도 튀지 않음 · 뒤로 안 감(SM.last)
+//  A 변화(visDelay)는 SM.d 가 실시간의 ±20% 로 따라감(G21 v1.3 · 늦출 때 0.8배 · 당길 때 1.2배 · 당김은 프레임당 cap 이하) → 큰 변화도 튀지 않음 · 뒤로 안 감(SM.last)
 const visTarget=()=>sNow()-visDelay()/1000;
 function smTick(){const a=sNow(),vd=visDelay()/1000,p=performance.now()/1000;if(!playing&&!paused){SM.v=SM.last=null;return}if(paused){SM.p=p;return}
- if(SM.v===null){SM.v=a;SM.d=vd;SM.p=p;return}const dt=p-SM.p;let v=SM.v+dt;const e=a-v;if(e>SM.snap)v=a;else if(e<-SM.near)v=SM.v+dt*.5;else v+=Math.min(SM.cap,(e>SM.near?SM.k2:SM.k)*e);SM.v=Math.max(SM.v,v);
- SM.d+=Math.max(-SM.cap,Math.min(dt*.5,vd-SM.d));SM.p=p}
+ if(SM.v===null){SM.v=a;SM.d=vd;SM.p=p;return}const dt=p-SM.p;let v=SM.v+dt;const e=a-v;if(e>SM.snap)v=a;else if(e<-SM.snap)v=SM.v;else if(e<-SM.near)v=SM.v+dt*.5;else v+=Math.min(SM.cap,(e>SM.near?SM.k2:SM.k)*e);SM.v=Math.max(SM.v,v);
+ SM.d+=Math.max(-Math.min(SM.cap,dt*.2),Math.min(dt*.2,vd-SM.d));SM.p=p}   /* [12-03 G21 공통 · 비트 모드와 같음] A 변화는 실시간의 ±20%(80ms 를 약 0.4초에) · 오디오가 −50~−150ms 뒤처지면 반 속도 · 그 너머는 멈춤 */
 // 박 위상 앞당김 BL = 프레임 간격의 절반(초): 프레임은 박 시각을 0~1프레임 지나서야 그려지므로 반 프레임 당겨 「박에 가장 가까운 프레임」이 최저점이 되게(오차 ±반 프레임 · 중앙 0)
 let frDt=1/60;const BL=()=>Math.min(frDt,1/30)/2;
 const sVis=()=>{if(!playing&&!paused||SM.v===null)return visTarget();if(paused&&SM.last!==null)return SM.last;const r=Math.max(SM.last??-1e9,SM.v+Math.min(.05,performance.now()/1000-SM.p)-SM.d);SM.last=r;return r};   // 프레임 사이(탭 이벤트)에서는 앞으로만 외삽
