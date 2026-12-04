@@ -142,6 +142,12 @@ const LEG={
  run5:{b:[[8,17],[8,18]],f:[[11,16],[11,16]],ab:[6,14],af:[11,14]},               // 지나감
  crouch:{b:[[7,16],[5,16]],f:[[11,16],[12,16]],ab:[2,10],af:[15,10]},             // 웅크림(공중 · 누른 프레임)
  land:{b:[[6,18],[4,18]],f:[[11,18],[13,18]],ab:[2,15],af:[15,15],down:1},        // 착지(몸 1칸 ↓ · 다리 벌림 · 팔 아래로)
+ // ── 통 넘기 연속 장(12-04 · opt.air/opt.lt 를 넘길 때만 씀 · 안 넘기면 예전처럼 crouch 1장) ──
+ jPush:{b:[[6,18],[4,18]],f:[[11,18],[12,18]],ab:[3,16],af:[14,16],down:1,lean:1}, // 박차기 웅크림(땅 · 누른 프레임 · 히트스톱 동안 = 도약 준비)
+ jUp:{b:[[8,17],[7,18]],f:[[9,17],[10,18]],ab:[2,8],af:[15,8]},                    // 솟음(두 다리 모아 쭉 · 팔 위로 V)
+ jTuck:{b:[[7,17],[5,17]],f:[[10,17],[12,16]],ab:[3,10],af:[16,13],lean:1},        // 정점(무릎 접어 올림 · 뒷팔 위 · 앞팔 앞으로 · 몸 앞으로)
+ jDown:{b:[[7,17],[6,18]],f:[[10,17],[13,18]],ab:[2,10],af:[15,9],lean:-1},        // 내려옴(다리 펴서 땅 찾기 · 팔 들어 균형 · 몸 살짝 뒤로)
+ landR:{b:[[6,17],[5,18]],f:[[11,17],[12,18]],ab:[3,15],af:[14,15],dy:1},          // 착지 뒤 일어섬(반 웅크림 · 1도트 내림)
  stA:{b:[[7,17],[6,18]],f:[[10,17],[13,16]],ab:[1,11],af:[16,10],lean:-1},        // 비틀 A(뒤로 · 팔 양쪽)
  stB:{b:[[7,17],[4,16]],f:[[10,17],[11,18]],ab:[1,10],af:[16,11],lean:1},         // 비틀 B(앞으로)
 };
@@ -165,23 +171,30 @@ function frameCv(ck,c,name){const key=ck+'|'+name;let f=fcache.get(key);if(f)ret
 const tints=new Map();
 function tint(src,col){const key=src.__id||(src.__id=Math.random().toString(36).slice(2)),ck=key+col;let t=tints.get(ck);if(t)return t;
   const [c,g]=cv(src.width,src.height);g.drawImage(src,0,0);g.globalCompositeOperation='source-in';g.fillStyle=col;g.fillRect(0,0,c.width,c.height);tints.set(ck,c);return c}
-function runnerFrame(state,phase){phase=frac(phase||0);
+// 통 넘기 장 고르기(12-04): opt.air = {t: 이륙 뒤 초(세계 시계) · up: 정점까지 초 · fall: 내림 시작 초 · T: 착지까지 초} · h = 지금 높이(도트)
+//   땅 가까이(h<4)·오르는 중 = jPush(히트스톱 동안 t 가 멈춰 그대로 = 도약 준비) → 오름 jUp → 정점·떠 있음 jTuck → 내림 뒤쪽 55% jDown
+//   opt.lt = 착지 뒤 초: 0~50ms land(찌그러짐) · 50~100ms landR(일어섬). air·lt 를 안 넘기면 예전 그대로(crouch 1장 · land 1장)
+const LAND1=.05,LAND2=.10;
+function airFrame(a,h){if(!a||!(a.T>0))return 'crouch';const t=a.t||0,up=a.up||0,fl=Math.max(up,a.fall!=null?a.fall:up);
+  if(t<up)return h<4?'jPush':'jUp';return t<fl+(a.T-fl)*.45?'jTuck':'jDown'}
+function runnerFrame(state,phase,opt){phase=frac(phase||0);opt=opt||{};
   switch(state){
-    case 'jump':case 'crouch':return 'crouch';
-    case 'land':return 'land';
+    case 'jump':case 'crouch':return airFrame(opt.air,opt.h||0);
+    case 'land':return opt.lt!=null&&opt.lt>=LAND1?'landR':'land';
     case 'stumble':return phase<.5?'stA':'stB';
     case 'dash':return 'dash'+Math.floor(phase*6)%6;
     default:return 'run'+Math.floor(phase*6)%6;}}
 // runner(g, state, phase, opt)
-//   state: run(6장) · jump(= 웅크림 1장) · land(착지 1장 · 60ms) · stumble(비틀 2장 · phase 0~1 = 300ms) · dash(선택 · 달리기 + 앞으로 숙임)
+//   state: run(6장) · jump(opt.air 있으면 jPush·jUp·jTuck·jDown · 없으면 웅크림 1장) · land(opt.lt 있으면 land 50ms → landR 50ms · 없으면 1장) · stumble(비틀 2장 · phase 0~1 = 300ms) · dash(선택 · 달리기 + 앞으로 숙임)
 //   phase: run·dash = 발 위상(명세 §5-1 · (G−G0)×걸음/박 의 소수부) · stumble = 진행 · 나머지는 안 씀
 //   opt: {x: 몸 가운데(기본 71) · y: 발바닥 줄(기본 131 · 점프 높이는 엔진이 뺀다) · groundY: 그림자 줄 · char: 키 또는 {top,edit,pal}
-//         band: 머리띠 색(판 대표색 · pal.a 를 바꿈) · theme · star: PERFECT 공중 별(t 와 함께) · t: 효과 시계(초) · rim(밤 기본 켬)}
+//         band: 머리띠 색(판 대표색 · pal.a 를 바꿈) · theme · star: PERFECT 공중 별(t 와 함께) · t: 효과 시계(초) · rim(밤 기본 켬)
+//         air: {t,up,fall,T} 통 넘기 시계(위 airFrame) · lt: 착지 뒤 초}
 function runner(g,state,phase,opt){opt=opt||{};const s=2;let c=typeof opt.char==='object'?opt.char:(CH[opt.char]||CH.haru);
   let ck=typeof opt.char==='string'?opt.char:'obj'+JSON.stringify(c).length;
   if(opt.band){c=Object.assign({},c,{pal:Object.assign({},c.pal,{a:opt.band})});ck+='/'+opt.band}
-  const th=TH[opt.theme]||TH.forest,name=runnerFrame(state,phase),F=LEG[name],t=opt.t||0;
   const X=opt.x!=null?opt.x:BODY_X,Y=R(opt.y!=null?opt.y:GROUND),GY=opt.groundY!=null?opt.groundY:GROUND;
+  const th=TH[opt.theme]||TH.forest,name=runnerFrame(state,phase,{air:opt.air,lt:opt.lt,h:GY-Y}),F=LEG[name],t=opt.t||0;
   const fr=frameCv(ck,c,name),x0=Math.floor((X-9*s)*2)/2,y0=Y+1-FH*s+(F.dy||0);
   g.save();g.imageSmoothingEnabled=false;
   const h=Math.max(0,GY-Y),sw=Math.max(4,R(16-h/2));g.fillStyle='rgba(0,0,0,.2)';g.fillRect(R(X-sw/2),GY,sw,2);   // 그림자 16 − h/2 · 높이 2 · 검정 20%
@@ -216,5 +229,5 @@ function cart(g,x,y,opt){opt=opt||{};const b=opt.bump?1:0,Y=y-b;g.save();g.image
 
 window.RUN={W,H,GROUND,HORIZON,BODY_X,FRONT,BACK,XDROP,SPEED,BAND,TILE,BCOL,BARREL,THEMES:Object.keys(TH),CHARS:Object.keys(CH),FRAMES:Object.keys(LEG),
   drawBg,drawLayer,drawFore,post,barrel,log,runner,dust,dashLines,cart,
-  _runnerFrame:runnerFrame,_frameCv:(ch,name)=>frameCv(ch,CH[ch]||CH.haru,name),_tile:(th,L,TW)=>tileCv(th,L,TW||TILE[L]),_strip:strip,_sky:sky};
+  _runnerFrame:runnerFrame,LAND:[LAND1,LAND2],_frameCv:(ch,name)=>frameCv(ch,CH[ch]||CH.haru,name),_tile:(th,L,TW)=>tileCv(th,L,TW||TILE[L]),_strip:strip,_sky:sky};
 })();
