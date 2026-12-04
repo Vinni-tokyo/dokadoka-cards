@@ -1,6 +1,6 @@
 // 도카도카 비트 자동 점검 — run.sh 가 부른다(PORT · OUT 환경 변수). 사용: node check.js quick|full
 // quick: 쪽마다 오류·가로 넘침·서비스 워커 + 9개 크기 × 장면(고르기·듣기·치기+판정 팝·결과) 겹침·잘림·칸 넘침 + 장면 고정(?shot=) 겹침 화면
-// full : quick + 판정 오차(합성 탭) + 판 도중 높이 바꾸기 + 길게 누르기(뗌 판정·경계·진짜 터치) + ⚡ power.js(power_check.js)
+// full : quick + 판정 오차(합성 탭) + 늦은 탭(자동 맞춤) + 판 도중 높이 바꾸기 + 길게 누르기(뗌 판정·경계·진짜 터치) + ⚡ power.js(power_check.js)
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = process.env.ROOT || path.join(__dirname, '../..');
@@ -51,8 +51,10 @@ function measure(p, pg) {
     const vis = e => { if (!e) return false; const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0 || e.closest('[hidden]')) return false; const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0 && (e.tagName === 'BUTTON' || e.id === 'lamps' || (e.textContent || '').trim() !== ''); };
     // 판정 팝은 애니메이션 크기 말고 제 칸(레이아웃 상자)으로
     const lbox = e => { const op = e.offsetParent; const ob = op.getBoundingClientRect(); const top = ob.top + op.clientTop + e.offsetTop; return { top, bottom: top + e.offsetHeight, left: pr.left, right: pr.right }; };
+    // 그려진 팝은 크기는 살리고 기울기(popRot ±6° 무작위)만 빼고 잰다 — 기울면 바깥 상자가 커져 0~4px 겹침이 들쭉날쭉(12-04)
+    const flat = e => { const t = getComputedStyle(e).transform; if (t === 'none') return e.getBoundingClientRect(); const m = new DOMMatrix(t), sc = Math.hypot(m.a, m.b), o = e.style.transform; e.style.transform = `matrix(${sc},0,0,${sc},${m.e},${m.f})`; const b = e.getBoundingClientRect(); e.style.transform = o; return b; };
     if (pr && pr.height) {
-      const it = PS.map(q => [q, $(q)]).filter(([q, e]) => vis(e)).map(([q, e]) => { const b = /pop/.test(q) && !(PV && q === '#pop') ? lbox(e) : e.getBoundingClientRect(); return { q, top: b.top, bot: b.bottom, l: b.left, r: b.right, sw: e.scrollWidth > e.clientWidth + 1 }; });
+      const it = PS.map(q => [q, $(q)]).filter(([q, e]) => vis(e)).map(([q, e]) => { const b = /pop/.test(q) && !(PV && q === '#pop') ? lbox(e) : PV && q === '#pop' ? flat(e) : e.getBoundingClientRect(); return { q, top: b.top, bot: b.bottom, l: b.left, r: b.right, sw: e.scrollWidth > e.clientWidth + 1 }; });
       for (let i = 0; i < it.length; i++) for (let j = i + 1; j < it.length; j++) { const a = it[i], c = it[j]; const dy = Math.min(a.bot, c.bot) - Math.max(a.top, c.top), dx = Math.min(a.r, c.r) - Math.max(a.l, c.l); if (dy > .5 && dx > .5) out.push(`겹침 ${a.q}×${c.q} ${dy.toFixed(1)}px`); }
       it.forEach(a => { if (a.top < pr.top - .5 || a.bot > pr.bottom + .5) out.push(`패드 밖 잘림 ${a.q}`); if (a.sw) out.push(`글 넘침 ${a.q}`); });
       if (pr.bottom > H + .5) out.push(`패드가 화면 밖 ${Math.round(pr.bottom)}>${H}`);
@@ -92,7 +94,9 @@ async function layout(br, pg) {
   if (pg.live) { const v = await p.evaluate(async ex => { const g = () => (0, eval)(ex); const a = g(); await new Promise(r => setTimeout(r, 250)); return [a, g()]; }, pg.live); if (!(v[1] > v[0])) f.push(`효과 시계가 멈춤 ${pg.live} ${v[0]}→${v[1]}(판 도중 0.25초 동안 안 감 · 히트스톱·팝·조각이 모두 멈춘 상태)`); }
   await waitBeat(p, T.intro + 1.3); await p.evaluate(() => pauseSong()); await sweep('call');
   await p.setViewportSize({ width: w0, height: h0 }); await p.evaluate(() => resumeSong()); await waitBeat(p, T.intro + T.P + .3); await p.evaluate(() => pauseSong());
-  await sweep('hit', () => p.evaluate(a => pop(...a), pg.pop));   // 크기마다 판정 팝을 새로 띄우고(보이는 동안) 잰다
+  // 크기마다 판정 팝을 새로 띄우고(보이는 동안) 잰다
+  // 팝은 처음 ~140ms 동안 크게 시작해 줄어드는 중(popScale 2.3 → 되튐) → 160ms 기다려 제 크기(머무름 구간)에서 잰다 · 바쁜 기계에서 3~4px 겹침이 들쭉날쭉하던 것(12-04)
+  await sweep('hit', () => p.evaluate(a => pop(...a), pg.pop).then(() => p.waitForTimeout(160)));
   await p.evaluate(() => finish()); await p.waitForTimeout(1500); await sweep('result');   // 판정 팝이 사라진 뒤(실제 판도 마지막 공 뒤 2박 넘어 끝남)
   errs.forEach(e => f.push(e));
   add('layout', pg.name, f, `곡 ${song} · 패드 높이(듣기) ${Object.entries(padH).map(([k, v]) => k + ':' + v).join(' ')}${Object.keys(stH).length ? ` · 무대 높이(듣기) ${Object.entries(stH).map(([k, v]) => k + ':' + v).join(' ')}` : ''}`);
@@ -175,6 +179,34 @@ async function timing(br, pg) {
   add('timing', pg.name, f, `곡 ${song} · 탭 ${r.length} · 오차 최대 ${mx.toFixed(1)} 평균 ${mean.toFixed(1)}ms · ${r.map(x => x.st || '-').join(',')}`);
   await ctx.close(); return mx;
 }
+// ── full ①-2 늦은 탭(12-04 · 웹 세션 late.cjs 방식): 사람이 「들린 박」에 일정하게 늦게 침(지연 보정 A=0 · 자동 맞춤 켬)
+//   → 두 반복 안에 A 가 늦음 근처로 옮겨지고, 그 뒤 반복은 놓친 칸 없이 · 마지막 반복은 모두 perfect 여야(늦은 탭이 다음 음표에 붙어 칸이 한 칸씩 밀리던 고장)
+async function lateTap(br, pg, LATE) {
+  const ctx = await br.newContext(ctxOpt(390, 844));
+  await ctx.addInitScript(() => { localStorage.setItem('dkbeat.feel.cur', '"bt"'); localStorage.setItem('dkbeat.feel.bt', JSON.stringify({ feelVer: 2, A: 0, autoFit: 1, Asrc: 'manual' })); });
+  const p = await ctx.newPage(); const errs = watchErrors(p); const f = [];
+  await p.goto(BASE + pg.file);
+  await p.waitForFunction(() => typeof SONGS !== 'undefined' && SONGS.length > 0 && typeof info === 'function', null, { timeout: 20000 });
+  if (pg.pre) { await p.evaluate(ex => (0, eval)(ex), pg.pre); await p.waitForFunction(() => SONGS.length > 0, null, { timeout: 20000 }); }
+  await p.waitForTimeout(300);
+  const song = await pickSong(p, pg.song);
+  const r = await p.evaluate(async ([LATE, CY]) => {
+    askedCal = true; showPlay(); start(); while (!playing) await new Promise(r => setTimeout(r, 10));
+    const tap = async tg => { while (sNow() < tg - .02) await new Promise(r => setTimeout(r, 5)); while (sNow() < tg) await new Promise(r => setTimeout(r, 0)); press('p1', 100, 100); setTimeout(() => { try { release('p1'); } catch (e) {} }, 30); };
+    const NS = notes.filter(n => n.c < CY).sort((a, b) => a.t - b.t);
+    for (const n of NS) await tap(n.t + LATE / 1000);
+    const endT = NS[NS.length - 1].te + 1.3; while (sNow() < endT) await new Promise(r => setTimeout(r, 20));
+    const cyc = []; for (let c = 0; c < CY; c++) cyc.push(notes.filter(n => n.c === c).sort((a, b) => a.t - b.t).map(n => (n.st || '-')[0]).join(''));
+    const A1 = V.A; stopSong(); return { cyc, A1 };
+  }, [LATE, 4]);
+  const tail = r.cyc.slice(2), last = r.cyc[r.cyc.length - 1];
+  if (!tail.every(c => /^[pg]+$/.test(c))) f.push(`두 반복 뒤에도 놓친 칸 ${tail.join(' ')}`);
+  if (!/^p+$/.test(last)) f.push(`마지막 반복이 모두 perfect 가 아님 ${last}`);
+  if (!(r.A1 >= LATE - 40 && r.A1 <= LATE + 40)) f.push(`지연 보정이 늦음 근처로 안 옮겨짐 A=${Math.round(r.A1)}(늦음 ${LATE})`);
+  errs.forEach(x => f.push(x));
+  add('late', pg.name, f, `곡 ${song} · 늦음 ${LATE}ms · 칸판정 ${r.cyc.join(' ')} · A 0→${Math.round(r.A1)}`);
+  await ctx.close();
+}
 // ── full ② 판 도중 높이 바꾸기(주소창이 나타났다 사라짐)
 async function resizePlay(br, pg) {
   const { ctx, p, errs } = await openGame(br, pg, 412, 800); const f = [];
@@ -253,6 +285,7 @@ async function longpress(br, pg) {
   let jmax = null;
   if (MODE === 'full') {
     for (const pg of games) { const m = await timing(br, pg); jmax = Math.max(jmax || 0, m); }
+    await Promise.all(games.filter(g => g.late).flatMap(pg => [300, 480].map(L => lateTap(br, pg, L))));   // 늦음 허용 폭이 커서(±수십 ms) 함께 돌려도 됨
     for (const pg of games.filter(g => g.hold)) { await hold(br, pg); await holdEdge(br, pg); }
     await Promise.all([...games.map(pg => resizePlay(br, pg)), ...games.map(pg => longpress(br, pg))]);
     await require('./power_check.js')(br, { BASE, add, watchErrors, ctxOpt, LIM });   // ⚡ power.js(게임 파일과 떼어 시험대로)

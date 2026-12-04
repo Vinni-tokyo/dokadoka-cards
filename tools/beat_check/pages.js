@@ -4,6 +4,7 @@
 // board      = 위 표현 칸 글(칸 너비를 넘으면 안 됨)
 // pop        = 판정 팝을 띄울 때 pop() 에 넘길 값(가장 큰 팝)
 // song       = 시험 곡(곡 id 또는 뜻 한국어에 들어 있는 낱말 · 없으면 첫 곡) — 4덩어리 긴 곡이 가장 빡빡하다
+// late       = 늦은 탭 시험(full · 본편 엔진 판 · 늦음 300/480ms 에 두 반복 뒤 모두 perfect · 지연 보정이 늦음 근처로)
 // hold       = 길게→떼기 음표 시험(?dev=1 의 test-offbeat 곡)
 // sw         = 서비스 워커가 붙어야 하는 페이지
 // live       = 판 도중 계속 커져야 하는 값(효과 시계 등 · 페이지 안 전역 식) — 멈추면 실패
@@ -13,7 +14,7 @@
 // shots      = ?shot= 장면 고정 주소로 띄워 잴 화면 [{ q: 주소 값, root: 화면 상자, play: 판 화면이면 패드·표현 칸도, qs: 이 장면만 쓸 덧붙일 주소, warn: 알리기만, ready: SHOT_READY 기다림, ignore: 뺄 겹침(정규식) }]
 // shotQs     = 장면마다 바꿔 볼 덧붙일 주소(빈 값 = 기본 · 'set=…' · 'song=…') · shotReady = window.SHOT_READY===1 을 기다린 뒤 잼 · shotWarn = 장면 문제를 경고로만(시험판)
 module.exports = [
-  { name: 'beat',     file: 'beat-game/index.html',    game: true, sw: true, hold: true,
+  { name: 'beat',     file: 'beat-game/index.html',    game: true, sw: true, hold: true, late: true,
     pad: ['#pop', '#popc', '#padSay', '#padJp', '#padHint', '#go'],
     board: ['#mean', '#lchunks .cj', '#lchunks .cs', '#lchunks .ck'],
     pop: ['perfect', 'PERFECT', '12 COMBO'], popVisual: true, song: '반납구' },   // 팝을 패드 높이 32% 로 눌러 그림 → 그려진 상자로 잼
@@ -25,7 +26,7 @@ module.exports = [
     pad: ['#pop', '#lamps', '#padk', '#padh', '#go'],
     board: ['#mean'],
     pop: ['perfect', 'PERFECT'], song: '반납구' },
-  { name: 'stage',    file: 'beat-game/stage.html',    game: true, sw: true, hold: true,   // 스테이지 모드(웹 세션 · 본편 엔진) — 공개 전엔 파일이 없어 생략됨
+  { name: 'stage',    file: 'beat-game/stage.html',    game: true, sw: true, hold: true, late: true,   // 스테이지 모드(웹 세션 · 본편 엔진) — 공개 전엔 파일이 없어 생략됨
     pad: ['#pop', '#popc', '#padSay', '#padJp', '#padHint', '#go'],
     board: ['#mean', '#lchunks .cj', '#lchunks .cs', '#lchunks .ck'],
     pop: ['perfect', 'PERFECT', '12 COMBO'], popVisual: true, song: '반납구',
@@ -34,7 +35,7 @@ module.exports = [
       ...[['map', '#map'], ['check1', '#chk'], ['check1ok', '#chk'], ['check2no', '#chk'], ['check3', '#chk'], ['checkend', '#chk'], ['bossq', '#chk'], ['boss', '#bossIn'], ['bossre', '#bossIn'], ['bossclear', '#bossEnd'], ['heart0', '#h0'], ['heart0boss', '#h0'], ['interfail', '#inter']]
         .map(([q, root]) => ({ q, root, ready: true, qs: [''], ignore: ['겹침 .*#cPop×\\.copt', '겹침 .*\\.copt×#cPop'] }))],
     shotQs: ['', 'set=n4-gr-inyou'] },   // 기본(유키와 보낸 토요일) · 10곡 세트
-  { name: 'v10',      file: 'beat-game/v10.html',      game: true, sw: true, hold: true,   // 새 판 시험(웹 세션 · 4막) — 상자 id 는 본편과 같음 · 4막 장면 고정 주소는 아직 없음
+  { name: 'v10',      file: 'beat-game/v10.html',      game: true, sw: true, hold: true, late: true,   // 새 판 시험(웹 세션 · 4막) — 상자 id 는 본편과 같음 · 4막 장면 고정 주소는 아직 없음
     pad: ['#pop', '#popc', '#padSay', '#padJp', '#padHint', '#go'],
     board: ['#mean', '#lchunks .cj', '#lchunks .cs', '#lchunks .ck'],
     pop: ['perfect', 'PERFECT', '12 COMBO'], popVisual: true, song: '반납구',
@@ -48,7 +49,7 @@ module.exports = [
     pad: ['#pop', '#popc', '#padSay', '#padJp', '#padHint', '#go'],
     board: ['#mean', '#lchunks .cj', '#lchunks .cs', '#lchunks .ck'],
     pop: ['perfect', 'PERFECT', '12 COMBO'], popVisual: true, song: 'ja-n5-story-doyoubi-01' },
-  { name: 'ml_ja',    file: 'beat-game/ml.html',       game: true, sw: true, pre: "setLang('ja')",   // 다국어 샘플(웹 세션 · 본편 엔진) — 언어마다 첫 곡
+  { name: 'ml_ja',    file: 'beat-game/ml.html',       game: true, sw: true, late: true, pre: "setLang('ja')",   // 다국어 샘플(웹 세션 · 본편 엔진) — 언어마다 첫 곡
     pad: ['#pop', '#popc', '#padSay', '#padJp', '#padHint', '#go'],
     board: ['#mean', '#lchunks .cj', '#lchunks .cs', '#lchunks .ck'],
     pop: ['perfect', 'PERFECT', '12 COMBO'], popVisual: true },
