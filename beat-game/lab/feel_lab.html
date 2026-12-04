@@ -432,7 +432,7 @@ const EVS={PERFECT:()=>{combo++;feel('perfect')},GOOD:()=>{combo++;feel('good')}
 const evb=$('evs');for(const [k,f] of Object.entries(EVS)){const b=document.createElement('button');b.textContent=k;b.onclick=()=>{AC();ac.resume();$('sheet').classList.remove('on');setTimeout(f,250)};evb.appendChild(b)}
 $('bSheet').onclick=()=>{$('sheet').classList.toggle('on');sheetUI()};
 // [12-03] 게임으로 돌아가는 길: ?from=index.html|game.html|baseball.html(검색어 포함 가능) → 같은 곳 · 없으면 같은 사이트 이전 페이지(실험실 밖) · 그것도 없으면 ../index.html
-const BACK=(()=>{const f=new URLSearchParams(location.search).get('from')||'';if(['index.html','game.html','baseball.html','stage.html'].includes(f.split('?')[0]))return '../'+f;
+const BACK=(()=>{const f=new URLSearchParams(location.search).get('from')||'';if(['index.html','game.html','baseball.html','stage.html','home.html'].includes(f.split('?')[0]))return '../'+f;
  try{const r=new URL(document.referrer);if(r.origin===location.origin&&!r.pathname.includes('/lab/'))return r.pathname+r.search}catch(e){}return '../index.html'})();
 function goGame(){save();try{stop()}catch(e){}location.href=BACK}   // 링크 이동 = 게임 새로 읽기 → 저장한 값이 그대로 들어감
 $('back').href=BACK;$('back').onclick=e=>{e.preventDefault();goGame()};

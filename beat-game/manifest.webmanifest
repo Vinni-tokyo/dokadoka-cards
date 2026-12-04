@@ -2,7 +2,7 @@
   "name": "도카도카 비트",
   "short_name": "도카비트",
   "description": "1버튼 일본어 리듬 게임 · 원어민 표현을 박에 맞춰 반복",
-  "start_url": "./index.html",
+  "start_url": "./home.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
