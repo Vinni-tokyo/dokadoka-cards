@@ -67,8 +67,9 @@ module.exports = [
     pop: ['perfect', 'PERFECT', '12 COMBO'], popVisual: true },
   { name: 'feel_lab', file: 'beat-game/lab/feel_lab.html', game: false, sw: true },
   { name: 'home',     file: 'beat-game/home.html',     game: false, sw: true,   // 타이틀 + 홈 1단계(앱 세션 · HOME_SPEC_v1) — 판 없음 · 장면 고정 ?shot= 은 가짜 기록·움직임 멈춤
-    shots: [['title', '#title'], ['empty', '#home'], ['mid', '#home'], ['done', '#home'], ['broken', '#home'], ['last', '#home'], ['set', '#set'], ['help', '#help']]
-      .map(([q, root]) => ({ q, root, ready: true })) },   // 첫날 · 진행 중 · 달성(도장) · 끊김+인터넷 없음 띠 · 여정 안 한 사람 · 설정 · 도움말
+    shots: [['title', '#title'], ['empty', '#home'], ['mid', '#home'], ['done', '#home'], ['broken', '#home'], ['last', '#home'], ['set', '#set'], ['help', '#help'],
+            ['first1', '#first'], ['first2', '#first'], ['first3', '#first'], ['say', '#home']]
+      .map(([q, root]) => ({ q, root, ready: true })) },   // 첫날 · 진행 중 · 달성(도장) · 끊김+인터넷 없음 띠 · 여정 안 한 사람 · 설정 · 도움말 · 첫 실행 세 물음(12-04 개인 여정) · 「할 수 있는 말 21」
 ];
 // 폰 화면 크기(CSS px · 주소창·시스템 바를 뺀 높이). 앞의 것이 처음 여는 크기.
 module.exports.SIZES = [[360,560],[360,640],[375,600],[390,664],[393,700],[412,732],[412,760],[412,800],[390,844]];

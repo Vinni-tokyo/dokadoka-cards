@@ -6,9 +6,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1d1624"><link rel="apple-touch-icon" href="art/icons/icon-maskable-512.png"><script src="pwa.js?v=1" defer></script>
+<script src="mem.js?v=1"></script><!-- 표현 기억 칸(「할 수 있는 말」) · 못 읽어도 홈은 돈다(window.DKMem 가드) -->
 <style>
 /* 타이틀 + 홈 1단계 (HOME_SPEC_v1 · 실험 페이지 docs/beat_ux/lab/home_lab.html 을 옮김) — 앱 세션 파일
-   장면 고정(자동 점검): ?shot=title|empty|mid|done|broken|last|set|help|wipe|wipe2|launch (가짜 기록 · 움직임 멈춤 · 저장 안 함) */
+   장면 고정(자동 점검): ?shot=title|empty|mid|done|broken|last|set|help|wipe|wipe2|launch|first1|first2|first3|say (가짜 기록 · 움직임 멈춤 · 저장 안 함)
+   12-04 개인 여정 1단계(JOURNEY_PERSONAL_v1 §6-1 A-P2): 여정 줄 둘째 줄 「할 수 있는 말 N」(mem.js) · 첫 실행 세 물음(수준·목표·하루 길이 → dkbeat.set) */
 :root{--ink:#2b1d2e;--panel:#4a3b52;--panel2:#3a2e42;--gold:#f2c94c;--txt:#fff4e0;--sub:#cbb8d6;--sky:#9be7ff;--bg:#1d1624;--go:#3f7a4a;--go2:#2f5e39;
  --topH:56px;--weekH:44px;--jH:64px;--mH:88px;--goH:96px;--gap:10px}
 *{box-sizing:border-box}
@@ -74,7 +76,9 @@ button.on{background:#7a5a2a;color:#fff;box-shadow:inset 0 -3px 0 #5a3f1a,0 0 0 
 #jrow .tx{flex:1;min-width:0}
 #jrow .t1{font-size:16px;color:#fff;white-space:nowrap;line-height:1.2}
 #jrow .t1 em{font-style:normal;color:var(--gold);margin-right:6px}
-#jrow .t2{display:flex;align-items:center;gap:8px;margin-top:5px;font-size:13px;color:var(--sub);white-space:nowrap;line-height:1}
+#jrow .t2{display:flex;align-items:center;gap:8px;margin-top:5px;font-size:13px;color:var(--sub);white-space:nowrap;line-height:1;overflow:hidden;text-overflow:ellipsis}
+#jrow .sy b{font-weight:normal;color:var(--gold)}
+#jrow .t2.f1 .pg,#jrow .t2.f2 .pg,#jrow .t2.f2 .sl{display:none}   /* 좁으면 곡 칸 → 「할 수 있는」 순서로 뺌(H13 높이 그대로) */
 #jrow .pg{display:flex;gap:2px}#jrow .pg i{width:9px;height:8px;border-radius:2px;background:#ffffff22}#jrow .pg i.d{background:var(--gold)}
 #jrow .hs{flex:none;display:flex;gap:2px;margin-left:4px}#jrow .hs svg{width:14px;height:13px;image-rendering:pixelated;shape-rendering:crispEdges}
 #jrow .ar{flex:none;font-size:18px;color:var(--sub)}
@@ -86,11 +90,11 @@ button.on{background:#7a5a2a;color:#fff;box-shadow:inset 0 -3px 0 #5a3f1a,0 0 0 
 @media (max-height:759px){#modes .ms{display:none}#modes .mi{font-size:20px}}
 @media (max-height:639px){#modes button{flex-direction:row;gap:5px}#modes .mi{font-size:18px}#modes .mn{font-size:15px}}
 #gobar{flex:none;padding:var(--gap) 0 calc(8px + env(safe-area-inset-bottom))}
-#go{width:100%;height:var(--goH);min-height:var(--goH);border-radius:14px;background:var(--go);box-shadow:inset 0 -6px 0 var(--go2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 8px 6px;transition:transform 60ms linear}
-#go b{font-weight:normal;font-size:24px;color:#fff;white-space:nowrap;line-height:1.1}
-#go small{font-size:14px;color:#e6f5e0;white-space:nowrap;line-height:1.1}
-@media (max-height:639px){#go b{font-size:22px}#go small{font-size:13px}}
-#go.dn{box-shadow:inset 0 -2px 0 var(--go2);padding-bottom:2px}
+#go,#frGo{width:100%;height:var(--goH);min-height:var(--goH);border-radius:14px;background:var(--go);box-shadow:inset 0 -6px 0 var(--go2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 8px 6px;transition:transform 60ms linear}
+#go b,#frGo b{font-weight:normal;font-size:24px;color:#fff;white-space:nowrap;line-height:1.1}
+#go small,#frGo small{font-size:14px;color:#e6f5e0;white-space:nowrap;line-height:1.1}
+@media (max-height:639px){#go b,#frGo b{font-size:22px}#go small,#frGo small{font-size:13px}}
+#go.dn,#frGo.dn{box-shadow:inset 0 -2px 0 var(--go2);padding-bottom:2px}
 #go.idle{animation:goIdle 2.4s ease-in-out infinite}
 @keyframes goIdle{0%,80%,100%{transform:scale(1)}90%{transform:scale(1.02)}}
 #go.flash{background:#fff}#go.flash b,#go.flash small{color:var(--ink)}
@@ -133,6 +137,24 @@ div.row{box-shadow:none;background:#2a2232;flex-wrap:wrap}
 .ask .btns{display:flex;gap:8px}.ask .btns button{min-height:56px;font-size:17px}
 .ask .keep{flex:2;background:var(--go);box-shadow:inset 0 -4px 0 var(--go2);color:#fff}.ask .del{flex:1;color:#e7a0b4}
 .ask .del:disabled{opacity:.45}
+
+/* ── 첫 실행 세 물음(JOURNEY_PERSONAL_v1 §3-2 · 목업 first_run 의 1단계판 — 관심 장면 칸 없음) */
+#first .frTop{flex:none;height:48px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#first .frTop span{font-size:13px;color:var(--sub);white-space:nowrap}
+#frSkip{min-height:44px;background:none;border:0;box-shadow:none;padding:0 0 0 8px;font-size:15px;color:var(--txt);white-space:nowrap}
+#frBar{flex:none;display:flex;gap:6px}#frBar i{flex:1;height:6px;border-radius:3px;background:#ffffff22}#frBar i.d{background:var(--gold)}
+#frChips{flex:none;display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;overflow:hidden;max-height:24px}#frChips span{font-size:12px;color:var(--gold);border:2px solid #f2c94c66;border-radius:8px;padding:2px 6px;white-space:nowrap;line-height:1.2}
+#frQ{flex:none;font-size:24px;line-height:1.35;margin-top:16px;word-break:keep-all}#frQ em{font-style:normal;color:var(--gold)}
+#frSub{flex:none;font-size:13px;color:var(--sub);margin-top:6px;line-height:1.4;word-break:keep-all}
+#frGrid{flex:none;display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}#frGrid.c2{grid-template-columns:1fr 1fr}
+#frGrid button{height:64px;min-height:0;display:flex;align-items:center;gap:8px;padding:0 10px;text-align:left;border-radius:12px;min-width:0}
+#frGrid .fi{flex:none;font-size:22px;line-height:1}#frGrid .fn{flex:1;min-width:0;font-size:17px;color:#fff;white-space:nowrap;line-height:1.2}#frGrid .fn small{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+#frGrid .fk{flex:none;color:var(--gold);font-size:17px;visibility:hidden}
+#frGrid button.on{border-color:var(--gold);background:#5a4630;box-shadow:inset 0 -3px 0 #3a2e20}#frGrid button.on .fk{visibility:visible}
+#frHint{flex:none;margin-top:auto;padding:8px 0 6px;font-size:12px;color:var(--sub);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#first .frFoot{flex:none;padding:0 0 calc(8px + env(safe-area-inset-bottom))}
+@media (max-height:759px){#frGrid button{height:56px}#frQ{margin-top:12px}#frGrid{margin-top:12px;gap:8px}}
+@media (max-height:639px){#frGrid button{height:48px}#frGrid .fn small{display:none}#frQ{font-size:22px;margin-top:8px}#frSub{margin-top:4px}#frGrid{margin-top:10px}#frChips{margin-top:6px}}
 
 /* ── 넘어가는 막(X2) · 알림 */
 #curtain{position:absolute;inset:0;z-index:50;display:none;pointer-events:none}
@@ -220,12 +242,23 @@ div.row{box-shadow:none;background:#2a2232;flex-wrap:wrap}
  <!-- 기록 지우기: 두 번 묻기 -->
  <div class="ov ask" id="wipe"><div class="box"><h3>기록을 모두 지울까요?</h3><p>이 폰에 쌓인 기록이 사라져요.</p><ul id="wipeL"></ul><p style="color:var(--sub);font-size:13px">이어폰 맞춤 값과 설정은 남겨 둬요.</p><div class="btns"><button class="keep" id="wipeNo">그만두기</button><button class="del" id="wipeGo">지우기</button></div></div></div>
  <div class="ov ask" id="wipe2"><div class="box"><h3>정말 지워요</h3><p>되돌릴 수 없어요. 반복 수와 여정이 처음으로 돌아가요.</p><div class="btns"><button class="keep" id="wipe2No">그만두기</button><button class="del" id="wipe2Go" disabled>지우기</button></div></div></div>
+ <!-- 첫 실행 세 물음(수준 · 목표 · 하루 길이 → dkbeat.set.lvl · why · goal · asked) -->
+ <div class="ov" id="first">
+  <div class="frTop"><span>처음 오셨네요 · 30초면 돼요</span><button id="frSkip">건너뛰기 ›</button></div>
+  <div id="frBar"><i></i><i></i><i></i></div>
+  <div id="frChips"></div>
+  <div id="frQ"></div>
+  <div id="frSub"></div>
+  <div id="frGrid"></div>
+  <div id="frHint"></div>
+  <div class="frFoot"><button id="frGo"><b id="frGoA">다음 ›</b><small id="frGoB"></small></button></div>
+ </div>
  <div id="curtain"><div id="cuMid"><canvas id="cuCv" width="96" height="132"></canvas><div id="cuTx">곡 준비 중…</div></div></div>
  <div id="toast"></div>
 </div>
 <script>
 'use strict';
-const VER = 'h1';
+const VER = 'h2';
 /* ════════ 0. 주소 값 ════════ */
 const QS = new URLSearchParams(location.search);
 const $ = id => document.getElementById(id);
@@ -319,21 +352,32 @@ function fakeStore(state, now) {
     put(4, 63); put(5, 121); put(6, 84); put(7, 105); put(8, 63); put(9, 147); put(10, 100); put(11, 42); put(12, 84); put(13, 126); put(14, 63); put(15, 105);
     m.set('dkbeat.journey', { v: 2, chapter: 1, stage: 1, heart: 2, done: { 'n5-sit-hajimete': 3, 'n5-top-suki': 2, 'n5-top-mainichi': 3 }, boss: { 0: 1 }, run: { kind: 'stage', set: 'n5-gr-keiken', i: 2, cpI: 0 } });
     m.set('dkbeat.last', 'ja-n5-gr-keiken-02'); m.set('dkbeat.feel.cur', 'speaker'); m.set('dkbeat.feel.speaker', { feelVer: 2, A: 40 });
+  } else if (state === 'say') {   /* 진행 중 + 「할 수 있는 말」 21(다른 날 다시 넘긴 곡) · 등불 6 — 표현 기억 칸 dkbeat.mem.*(mem.js) 모양 그대로 */
+    const r = fakeStore('mid', now), d = n => dayStr(addDays(now, -n)), ids = (set, a, b) => Array.from({ length: b - a + 1 }, (_, i) => 'ja-n5-' + set + '-' + String(a + i).padStart(2, '0'));
+    m.set('dkbeat.mem.mig', { v: 1, at: d(9), n: 0 });
+    [...ids('sit-hajimete', 1, 8), ...ids('top-suki', 1, 10), ...ids('top-mainichi', 1, 3)].forEach(id => m.set('dkbeat.mem.' + id, { v: 1, box: 2, due: d(-5), first: d(9), last: d(2), hist: [], weak: 0, pg: .9 }));
+    [...ids('top-mainichi', 4, 9)].forEach(id => m.set('dkbeat.mem.' + id, { v: 1, box: 1, due: d(0), first: d(1), last: d(1), hist: [], weak: 0, pg: .9 }));
+    for (const k of r.keys()) m.set(k, r.get(k));
   } else if (state === 'last') {   /* 여정은 안 하고 비트만 친 사람 */
     put(0, 21); put(1, 42); m.set('dkbeat.last', 'ja-decline-busy');
   }
   return { keys: () => [...m.keys()], get: k => m.get(k), set: (k, v) => m.set(k, v), del: k => m.delete(k), real: false };
 }
-const SHOT_STATE = { title: 'empty', empty: 'empty', mid: 'mid', done: 'done', broken: 'broken', last: 'last', set: 'mid', help: 'mid', wipe: 'mid', wipe2: 'mid', launch: 'mid' };
+const SHOT_STATE = { title: 'empty', empty: 'empty', mid: 'mid', done: 'done', broken: 'broken', last: 'last', set: 'mid', help: 'mid', wipe: 'mid', wipe2: 'mid', launch: 'mid', first1: 'empty', first2: 'empty', first3: 'empty', say: 'say' };
 let STORE, P;
 const NOW = () => new Date();
-function load() { STORE = SHOT ? fakeStore(SHOT_STATE[SHOT] || 'mid', NOW()) : realStore; P = readProfile(STORE, NOW()); }
+function load() { STORE = SHOT ? fakeStore(SHOT_STATE[SHOT] || 'mid', NOW()) : realStore; P = readProfile(STORE, NOW()); P.mem = memOf(); }
+/* 「할 수 있는 말」 = 다른 날 다시 넘긴 표현 수(mem.js · JOURNEY_PERSONAL_v1 G1) — 진짜는 DKMem(처음 부를 때 옛 여정 기록에서 옮겨 담음) · 장면 고정은 가짜 기록 위 따로 판 · mem.js 를 못 읽으면 null(줄에 안 씀) */
+function memOf() { const M = window.DKMem; if (!M) return null; return (STORE.real ? M : M.make({ store: STORE, now: NOW })).count(); }
 
-/* ════════ 3. 누르면 가는 곳(A) — 꼬리(go · tab · cal)는 받는 쪽이 아직 안 읽음(요청 W1~W4) · 지금은 무시되어 해가 없다 ════════ */
+/* ════════ 3. 누르면 가는 곳(A) — 꼬리 from=home · go=1 · tab=map · cal=1 (받는 쪽 W1~W4) ════════
+   ?v= = 각 판 파일의 메뉴 줄이 쓰는 값과 같게(예: index.html 메뉴의 baseball.html?v=10g) · 판 VER 이 바뀌면 이 한 곳만 고친다 */
+const PV = { index: '9e', stage: 'st2d', baseball: '10g', brush: '1', v10: '10y', ml: 'ml4' };
+const pageUrl = (f, q) => f + '.html?v=' + PV[f] + '&from=home' + (q ? '&' + q : '');
 const LINKS = {
-  beat: 'index.html?from=home', bb: 'baseball.html?from=home', brush: 'brush.html?from=home',
-  map: 'stage.html?from=home&tab=map', jgo: 'stage.html?from=home&go=1', lastgo: 'index.html?from=home&go=1',
-  cal: 'index.html?from=home&cal=1', feel: 'lab/feel_lab.html?from=home.html', v10: 'v10.html?from=home', ml: 'ml.html?from=home'
+  beat: pageUrl('index'), bb: pageUrl('baseball'), brush: pageUrl('brush'),
+  map: pageUrl('stage', 'tab=map'), jgo: pageUrl('stage', 'go=1'), lastgo: pageUrl('index', 'go=1'),
+  cal: pageUrl('index', 'cal=1'), feel: 'lab/feel_lab.html?from=home.html', v10: pageUrl('v10'), ml: pageUrl('ml')
 };
 /* 실험 페이지 todayPlan 그대로 */
 function todayPlan(P) {
@@ -511,9 +555,10 @@ function homeUI() {
   /* 여정 한 줄(H13 · H15) */
   const j = P.j, ch = JMAP[Math.min(j.ch, JMAP.length - 1)];
   let t1, t2;
-  if (j.done) { t1 = '<em>여정</em>N5 장 모두 통과!'; t2 = '지도에서 골라 다시 쳐요'; }
+  const say = P.mem && (P.mem.lit || P.mem.met) ? '<span class="sy">· <span class="sl">할 수 있는 </span>말 <b>' + fmtN(P.mem.lit) + '</b></span>' : '';   /* 12-04 개인 여정 A-P2: 둘째 줄 끝 · 좁으면 fitJ 가 줄임 */
+  if (j.done) { t1 = '<em>여정</em>N5 장 모두 통과!'; t2 = say ? say.replace('· ', '') : '지도에서 골라 다시 쳐요'; }
   else { t1 = '<em>여정</em>장 ' + (j.ch + 1) + ' · ' + ch.name;
-    t2 = j.kind === 'boss' ? '보스 곡 도전' : '<span class="pg">' + Array.from({ length: j.n }, (_, i) => '<i class="' + (i < j.i ? 'd' : '') + '"></i>').join('') + '</span>' + (j.has ? j.i + '/' + j.n + '곡' : '처음부터'); }
+    t2 = (j.kind === 'boss' ? '보스 곡 도전' : '<span class="pg">' + Array.from({ length: j.n }, (_, i) => '<i class="' + (i < j.i ? 'd' : '') + '"></i>').join('') + '</span>' + (j.has ? j.i + '/' + j.n + '곡' : '처음부터')) + say; }
   $('jrow').innerHTML = '<span class="ic">🗺</span><span class="tx"><div class="t1">' + t1 + '</div><div class="t2">' + t2 + '</div></span>' +
     '<span class="hs">' + Array.from({ length: JMAXH }, (_, i) => heartSVG(i < j.heart ? 'full' : 'empty')).join('') + '</span><span class="ar">›</span>';
   /* 큰 버튼(H18 · H19) */
@@ -524,6 +569,11 @@ function homeUI() {
   setRing(ANIM ? Math.min(P.seen, P.todayN) : P.todayN);
   layoutHero();
 }
+/* 여정 둘째 줄이 넘치면 곡 칸 → 「할 수 있는」 순서로 뺀다(줄 높이 H13 그대로 · 폰 글꼴마다 폭이 달라 재서 고름) */
+function fitJ() { const t = document.querySelector('#jrow .t2'); if (!t || $('home').hidden) return; t.classList.remove('f1', 'f2');
+  if (!t.querySelector('.sy')) return;
+  if (t.scrollWidth > t.clientWidth + 1) t.classList.add('f1');
+  if (t.scrollWidth > t.clientWidth + 1) { t.classList.remove('f1'); t.classList.add('f2'); } }
 function offUI() { $('hOff').hidden = !(SHOT === 'broken' || (!SHOT && navigator.onLine === false)); }
 /* 큰 그림 칸 안 자리(H5): 키 큰 칸 = 위아래(고리 위 가운데) · 낮은 칸 = 좌우(고리 오른쪽) */
 function layoutHero() {
@@ -543,6 +593,7 @@ function layoutHero() {
     const Lw = w - D - 10 - 8; cx = Math.round(8 + Lw / 2);
     b.className = ''; b.style.left = '8px'; b.style.width = (Lw - 4) + 'px'; b.style.bottom = (12 + charH + 10) + 'px'; b.style.fontSize = Lw < 124 ? '14px' : '15px';
   }
+  fitJ();
   ring.style.width = ring.style.height = D + 'px';
   ring.classList.toggle('small', D < 150);
   $('ringN').style.fontSize = Math.round(clamp(D * 0.26, 30, 58)) + 'px';
@@ -594,7 +645,46 @@ function showHome(animated) {
   scr = 'home'; $('home').hidden = false; homeUI();
   if (animated && ANIM) { $('home').classList.add('in'); setTimeout(() => $('home').classList.remove('in'), 500); }
   runRing(Math.min(P.seen, P.todayN), P.todayN);
+  if (needFirst()) openFirst(0);
 }
+
+/* ════════ 7-2. 첫 실행 세 물음(JOURNEY_PERSONAL_v1 §3-2 · 30초 · 건너뛰기 = 처음이에요 · 목표 없음 · 보통) ════════
+   기록이 하나도 없는 첫 실행에서만(이미 쳐 본 사람에게는 안 물음 · 하루 길이는 설정에 있음). 답 → dkbeat.set {lvl, why, goal, asked}
+   마지막 「▶ 첫 판 시작」 = 큰 버튼과 같은 곳(여정 첫 판 · 처음 장치면 판 쪽이 소리 맞추기 먼저) */
+const FRQ = [
+  { k: 'lvl', q: '① 일본어를<br><em>얼마나 해 봤어요?</em>', sub: '지금은 모두 여정 장 1 부터 시작해요.', col: 1, hint: '② 다음: 왜 배우세요?',
+    opts: [['new', '🌱', '처음이에요', '일본어는 처음'], ['some', '🙂', '조금 알아요', '인사 · 가나 조금'], ['n4', '😎', '꽤 알아요', 'N4 쯤']] },
+  { k: 'why', q: '② 일본어를<br><em>왜 배우세요?</em>', sub: '답은 이 폰 안에만 저장돼요.', col: 2, hint: '③ 다음: 하루 길이(3분 · 6분 · 13분)',
+    opts: [['trip', '✈️', '여행', ''], ['work', '💼', '일·회사', ''], ['talk', '💬', '일상 대화', ''], ['test', '📝', '시험', '']] },
+  { k: 'goal', q: '③ 하루에<br><em>얼마나 할까요?</em>', sub: '오늘 고리가 꽉 차는 반복 수예요. 설정에서 바꿀 수 있어요.', col: 1, hint: '답은 이 폰 안에만 저장돼요',
+    opts: [[60, '🐢', '가볍게 3분', '하루 60 반복'], [100, '🚶', '보통 6분', '하루 100 반복'], [200, '🏃', '열심히 13분', '하루 200 반복']] }
+];
+const FR = { step: 0, lvl: null, why: null, goal: 100 };
+function needFirst() { return !SHOT && P.set.asked == null && !P.total && !P.j.has && !P.last; }
+function frRender() {
+  const Q = FRQ[FR.step];
+  [...$('frBar').children].forEach((e, i) => e.className = i <= FR.step ? 'd' : '');
+  const name = (k, v) => { const o = FRQ.find(x => x.k === k).opts.find(x => x[0] === v); return o ? o[2] : ''; };
+  const ch = []; if (FR.step > 0) ch.push('① ' + name('lvl', FR.lvl || 'new')); if (FR.step > 1 && FR.why) ch.push('② ' + name('why', FR.why));
+  $('frChips').innerHTML = ch.map(x => '<span>' + x + '</span>').join(''); $('frChips').hidden = !ch.length;
+  $('frQ').innerHTML = Q.q; $('frSub').textContent = Q.sub; $('frHint').textContent = Q.hint;
+  const g = $('frGrid'); g.className = Q.col === 2 ? 'c2' : '';
+  g.innerHTML = Q.opts.map(([v, ic, n, sm]) => '<button data-v="' + v + '"' + (FR[Q.k] === v ? ' class="on"' : '') + '><span class="fi">' + ic + '</span><span class="fn">' + n + (sm ? '<small>' + sm + '</small>' : '') + '</span><span class="fk">✓</span></button>').join('');
+  for (const b of g.children) b.addEventListener('click', () => { const o = Q.opts.find(x => String(x[0]) === b.dataset.v); FR[Q.k] = o[0]; sfx('tap'); vib(V.vibTap); for (const x of g.children) x.className = x === b ? 'on' : ''; });
+  const last = FR.step === FRQ.length - 1;
+  $('frGoA').textContent = last ? '▶ 첫 판 시작' : '다음 ›'; $('frGoB').textContent = last ? '여정 장 1 · 처음 만난 자리 · 약 1분' : '30초면 끝나요';
+}
+function openFirst(step) { FR.step = step; frRender(); ov('first', true); }
+function frSave(skip) {
+  Object.assign(P.set, skip ? { lvl: 'new', why: null, goal: 100 } : { lvl: FR.lvl || 'new', why: FR.why || null, goal: FR.goal }, { asked: P.today });
+  saveSet();
+}
+$('frSkip').addEventListener('click', () => { if (SHOT) return; frSave(true); ov('first', false); });
+pressFx($('frGo'), true);
+$('frGo').addEventListener('click', () => {
+  if (FR.step < FRQ.length - 1) { FR.step++; frRender(); return; }
+  if (SHOT) return; frSave(false); launch(LINKS.jgo, true); setTimeout(() => $('first').classList.remove('on'), 600);   /* 막이 덮은 뒤 닫음(뒤로 돌아왔을 때 다시 안 보이게) */
+});
 
 /* ════════ 8. 누르기: 큰 버튼 · 모드 · 여정 줄(F2~F4 · X2) ════════ */
 function toast(s) { const e = $('toast'); e.textContent = s; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2200); }
@@ -637,7 +727,7 @@ function setUI() {
   $('tgVib').textContent = P.set.vib ? '켬' : '끔'; $('tgVib').className = 'tog' + (P.set.vib ? ' on' : '');
   $('calV').textContent = P.feel ? '지금 ' + (PROF_NAME[P.feel.prof] || P.feel.prof) + ' · ' + (P.feel.A >= 0 ? '+' : '') + Math.round(P.feel.A) + 'ms' : '아직 안 맞췄어요 · 소리가 늦으면 여기서';
 }
-function saveSet() { STORE.set('dkbeat.set', P.set); P = readProfile(STORE, NOW()); ringAnim = null; homeUI(); setRing(P.todayN); setUI(); }
+function saveSet() { STORE.set('dkbeat.set', P.set); P = readProfile(STORE, NOW()); P.mem = memOf(); ringAnim = null; homeUI(); setRing(P.todayN); setUI(); }
 $('hSet').addEventListener('click', () => { audioOn(); setUI(); ov('set', true); });
 $('setX').addEventListener('click', () => ov('set', false));
 for (const b of $('goalSeg').children) b.addEventListener('click', () => { P.set.goal = +b.dataset.g; vib(V.vibTap); sfx('tap'); saveSet(); });
@@ -658,7 +748,7 @@ $('wipeGo').addEventListener('click', wipeAsk2);
 $('wipe2No').addEventListener('click', () => { clearInterval(wipeTm); ov('wipe2', false); });
 $('wipe2Go').addEventListener('click', () => {
   const ks = wipeKeys(); ov('wipe2', false); ov('set', false);
-  ks.forEach(k => STORE.del(k)); P = readProfile(STORE, NOW()); ringAnim = null; $('stamp').classList.remove('on'); homeUI(); setRing(P.todayN); toast('기록을 지웠어요');
+  ks.forEach(k => STORE.del(k)); P = readProfile(STORE, NOW()); P.mem = memOf(); ringAnim = null; $('stamp').classList.remove('on'); homeUI(); setRing(P.todayN); toast('기록을 지웠어요');
 });
 
 /* ════════ 10. 그리기 고리 · 시작 ════════ */
@@ -679,6 +769,7 @@ function boot() {
   if (SHOT === 'wipe') wipeAsk();
   if (SHOT === 'wipe2') { wipeAsk(); wipeAsk2(); }
   if (SHOT === 'launch') launch(PLAN.href, false);
+  if (/^first[123]$/.test(SHOT)) { const n = +SHOT[5] - 1; if (n > 0) FR.lvl = 'some'; if (n > 1) FR.why = 'trip'; openFirst(n); }
   requestAnimationFrame(frame);
   const ready = () => { if (!$('home').hidden) layoutHero(); requestAnimationFrame(() => requestAnimationFrame(() => { window.SHOT_READY = 1; })); };
   try { document.fonts.ready.then(ready); document.fonts.addEventListener('loadingdone', () => { if (!$('home').hidden) layoutHero(); }); } catch (e) { ready(); }

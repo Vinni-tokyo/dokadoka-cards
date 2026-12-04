@@ -1,6 +1,6 @@
 // 도카도카 비트 자동 점검 — run.sh 가 부른다(PORT · OUT 환경 변수). 사용: node check.js quick|full
 // quick: 쪽마다 오류·가로 넘침·서비스 워커 + 9개 크기 × 장면(고르기·듣기·치기+판정 팝·결과) 겹침·잘림·칸 넘침 + 장면 고정(?shot=) 겹침 화면
-// full : quick + 판정 오차(합성 탭) + 늦은 탭(자동 맞춤) + 판 도중 높이 바꾸기 + 길게 누르기(뗌 판정·경계·진짜 터치) + ⚡ power.js(power_check.js)
+// full : quick + 판정 오차(합성 탭) + 늦은 탭(자동 맞춤) + 판 도중 높이 바꾸기 + 길게 누르기(뗌 판정·경계·진짜 터치) + ⚡ power.js(power_check.js) + 표현 기억 칸 mem.js(mem_check.js)
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = process.env.ROOT || path.join(__dirname, '../..');
@@ -289,6 +289,7 @@ async function longpress(br, pg) {
     for (const pg of games.filter(g => g.hold)) { await hold(br, pg); await holdEdge(br, pg); }
     await Promise.all([...games.map(pg => resizePlay(br, pg)), ...games.map(pg => longpress(br, pg))]);
     await require('./power_check.js')(br, { BASE, add, watchErrors, ctxOpt, LIM });   // ⚡ power.js(게임 파일과 떼어 시험대로)
+    await require('./mem_check.js')(br, { BASE, add, watchErrors, ctxOpt });   // 표현 기억 칸 mem.js(시험대 mem_test.html · 가짜 시계)
   }
   await br.close();
   if (SKIP.length) console.log(`생략   파일 없음: ${SKIP.join(' · ')}`);
