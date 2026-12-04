@@ -144,7 +144,7 @@ details summary{cursor:pointer;font-size:15px;padding:8px 0;color:var(--sub)}
 </style></head>
 <body>
 <section class="screen" id="pick">
- <div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:0 0 6px"><a href="../index.html" style="color:inherit;opacity:.8">⌂ 메인</a><a href="index.html?v=9c" style="color:inherit;opacity:.8">🥁 비트 모드</a><a href="stage.html?v=st2" style="color:inherit;opacity:.8">🗺 여정·스테이지</a><a href="brush.html?v=1" style="color:inherit;opacity:.8">🖌 먹의 박자</a><a href="lab/feel_lab.html?from=baseball.html" style="color:inherit;opacity:.8">🧪 손맛 실험실</a></div>
+ <div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:0 0 6px"><a href="../index.html" style="color:inherit;opacity:.8">⌂ 메인</a><a href="index.html?v=9c" style="color:inherit;opacity:.8">🥁 비트 모드</a><a href="stage.html?v=st2b" style="color:inherit;opacity:.8">🗺 여정·스테이지</a><a href="brush.html?v=1" style="color:inherit;opacity:.8">🖌 먹의 박자</a><a href="lab/feel_lab.html?from=baseball.html" style="color:inherit;opacity:.8">🧪 손맛 실험실</a></div>
  <div class="ttl"><b>⚾ 말의 타석</b><span>오늘 <i id="todayAll">×0</i> 반복</span></div>
  <button id="devchip">⏱ … · 장치 · 다시 ›</button>
  <div id="cats"><button data-c="situation">상황</button><button data-c="story">스토리</button><button data-c="grammar">문법 틀</button><button data-c="topic">주제</button></div>
@@ -230,7 +230,7 @@ const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)
 const BBDEF=()=>Object.fromEntries(Object.entries(BBFEEL).map(([k,s])=>[k,s[0]]));
 let BV=Object.assign(BBDEF(),LS.get('dkbeat.bb.feel',{}));const saveBB=()=>LS.set('dkbeat.bb.feel',BV);
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;
-const QS=new URLSearchParams(location.search),DEV=QS.get('dev')==='1',DEVCYC=DEV?+QS.get('cyc')||0:0,VER='bb10d';
+const QS=new URLSearchParams(location.search),DEV=QS.get('dev')==='1',DEVCYC=DEV?+QS.get('cyc')||0:0,VER='bb10e';
 // ════════ 곡(표현) ════════
 const SONGS=[];let PH={};const S=()=>SONGS[si];let si=0;
 const getJ=u=>fetch(u+'?v='+VER,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
@@ -673,8 +673,8 @@ const dc=$('dotc'),dg=dc.getContext('2d'),oc=$('ovl'),o=oc.getContext('2d');
 // [12-03 레이아웃] 패드 = max(28%, 패드 글이 다 들어가는 높이) · 무대는 STAGE_MIN 까지만 내준다 → 그 아래는 fitPad 단계
 const STAGE_MIN=200;
 function padNeed(){const p=$('pad');p.removeAttribute('data-fit');const cs=getComputedStyle(p);let h=parseFloat(cs.borderTopWidth)+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);
- for(const e of p.children){if(e.id==='go')continue;const c=getComputedStyle(e);h+=e.id==='sayjp'?parseFloat(c.height)+parseFloat(c.marginTop):e.id==='hint'?e.getBoundingClientRect().height:(e.id==='say'?e.getBoundingClientRect().height:e.offsetHeight)+parseFloat(c.marginTop)+parseFloat(c.marginBottom)}return Math.ceil(h)}
-function padOver(p){const pr=p.getBoundingClientRect();let b=0;for(const e of p.children){if(e.id==='go'||!e.offsetHeight)continue;b=Math.max(b,e.id==='pop'||e.id==='popc'?pr.top+p.clientTop+e.offsetTop+e.offsetHeight:e.getBoundingClientRect().bottom)}if(b+parseFloat(getComputedStyle(p).paddingBottom)>pr.bottom+.5)return true;   // 팝은 애니메이션 크기 말고 제 칸 · 나머지는 실제 그려진 상자
+ for(const e of p.children){if(e.id==='go'||e.id==='pwr')continue;const c=getComputedStyle(e);h+=e.id==='sayjp'?parseFloat(c.height)+parseFloat(c.marginTop):e.id==='hint'?e.getBoundingClientRect().height:(e.id==='say'?e.getBoundingClientRect().height:e.offsetHeight)+parseFloat(c.marginTop)+parseFloat(c.marginBottom)}return Math.ceil(h)}
+function padOver(p){const pr=p.getBoundingClientRect();let b=0;for(const e of p.children){if(e.id==='go'||e.id==='pwr'||!e.offsetHeight)continue;b=Math.max(b,e.id==='pop'||e.id==='popc'?pr.top+p.clientTop+e.offsetTop+e.offsetHeight:e.getBoundingClientRect().bottom)}if(b+parseFloat(getComputedStyle(p).paddingBottom)>pr.bottom+.5)return true;   // 팝은 애니메이션 크기 말고 제 칸 · 나머지는 실제 그려진 상자
  const g=$('go'),h=$('hint');if(g.style.display==='none'||!h.offsetHeight)return false;return g.getBoundingClientRect().bottom>h.getBoundingClientRect().top+.5}   // ▶ 시작 단추(가운데)와 안내 줄도 겹치면 안 됨
 function fitPad(){const p=$('pad');p.removeAttribute('data-fit');let f=0;while(f<4&&padOver(p)){f++;p.dataset.fit=f}return f}
 function fitLayout(){const pv=$('playv');if(pv.hidden)return;const Wd=pv.clientWidth,Hd=pv.clientHeight,scW=Wd/DOT_W,pad28=Math.ceil(Hd*.28),need=Math.max(pad28,padNeed());
