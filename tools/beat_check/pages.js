@@ -6,6 +6,7 @@
 // song       = 시험 곡(곡 id 또는 뜻 한국어에 들어 있는 낱말 · 없으면 첫 곡) — 4덩어리 긴 곡이 가장 빡빡하다
 // hold       = 길게→떼기 음표 시험(?dev=1 의 test-offbeat 곡)
 // sw         = 서비스 워커가 붙어야 하는 페이지
+// live       = 판 도중 계속 커져야 하는 값(효과 시계 등 · 페이지 안 전역 식) — 멈추면 실패
 // popVisual  = 판정 팝이 패드 크기에 맞춰 줄어 그려지는 페이지(겹침을 그려진 상자로 잼 · 아니면 레이아웃 상자)
 // shots      = ?shot= 장면 고정 주소로 띄워 잴 화면 [{ q: 주소 값, root: 화면 상자, play: 판 화면이면 패드·표현 칸도, qs: 이 장면만 쓸 덧붙일 주소 }]
 // shotQs     = 장면마다 바꿔 볼 덧붙일 주소(빈 값 = 기본 · 'set=…' · 'song=…') · shotReady = window.SHOT_READY===1 을 기다린 뒤 잼 · shotWarn = 장면 문제를 경고로만(시험판)
@@ -17,7 +18,7 @@ module.exports = [
   { name: 'baseball', file: 'beat-game/baseball.html', game: true, sw: true,
     pad: ['#pop', '#popc', '#say', '#sayjp', '#hint', '#go'],
     board: ['#bmean', '.cell .jp', '.cell .ks', '.cell .ko'],
-    pop: ['perfect', '홈런!', '12 COMBO'], song: '반납구' },
+    pop: ['perfect', '홈런!', '12 COMBO'], song: '반납구', live: 'FX' },   // FX = 효과 시계(히트스톱·슬로·조각)
   { name: 'brush',    file: 'beat-game/brush.html',    game: true, sw: true,
     pad: ['#pop', '#lamps', '#padk', '#padh', '#go'],
     board: ['#mean'],

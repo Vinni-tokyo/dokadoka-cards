@@ -85,6 +85,8 @@ async function layout(br, pg) {
     if (m.out.length) { const s = await shot(p, `layout_${pg.name}_${scene}_${w}x${h}`); m.out.forEach(x => f.push(`${scene} ${w}x${h} ${x}${s ? ' → ' + s : ''}`)); } } };
   await sweep('pick');
   await p.setViewportSize({ width: w0, height: h0 }); await startPlay(p); const T = await songT(p);
+  await waitBeat(p, T.intro + 1.0);
+  if (pg.live) { const v = await p.evaluate(async ex => { const g = () => (0, eval)(ex); const a = g(); await new Promise(r => setTimeout(r, 250)); return [a, g()]; }, pg.live); if (!(v[1] > v[0])) f.push(`효과 시계가 멈춤 ${pg.live} ${v[0]}→${v[1]}(판 도중 0.25초 동안 안 감 · 히트스톱·팝·조각이 모두 멈춘 상태)`); }
   await waitBeat(p, T.intro + 1.3); await p.evaluate(() => pauseSong()); await sweep('call');
   await p.setViewportSize({ width: w0, height: h0 }); await p.evaluate(() => resumeSong()); await waitBeat(p, T.intro + T.P + .3); await p.evaluate(() => pauseSong());
   await sweep('hit', () => p.evaluate(a => pop(...a), pg.pop));   // 크기마다 판정 팝을 새로 띄우고(보이는 동안) 잰다
