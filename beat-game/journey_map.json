@@ -1,0 +1,66 @@
+{
+ "v": 1,
+ "region": "N5",
+ "rboss": {
+  "title": "유키와 보낸 토요일",
+  "n": 7
+ },
+ "chapters": [
+  {
+   "name": "처음 만남",
+   "stages": [
+    "n5-sit-hajimete",
+    "n5-top-suki"
+   ],
+   "boss": "ja-n5-boss-01"
+  },
+  {
+   "name": "나의 하루",
+   "stages": [
+    "n5-top-mainichi",
+    "n5-gr-keiken"
+   ],
+   "boss": "ja-n5-boss-02"
+  },
+  {
+   "name": "가게에서",
+   "stages": [
+    "n5-sit-konbini",
+    "n5-gr-tai"
+   ],
+   "boss": "ja-n5-boss-03"
+  },
+  {
+   "name": "식당에서",
+   "stages": [
+    "n5-sit-shokudou",
+    "n5-gr-kata"
+   ],
+   "boss": "ja-n5-boss-04"
+  },
+  {
+   "name": "길·교통",
+   "stages": [
+    "n5-sit-michi",
+    "n5-gr-tekudasai"
+   ],
+   "boss": "ja-n5-boss-05"
+  },
+  {
+   "name": "날씨·몸",
+   "stages": [
+    "n5-top-tenki",
+    "n5-gr-must"
+   ],
+   "boss": "ja-n5-boss-06"
+  },
+  {
+   "name": "약속·이유",
+   "stages": [
+    "n5-gr-sasou",
+    "n5-gr-riyuu"
+   ],
+   "boss": "ja-n5-boss-07"
+  }
+ ]
+}

@@ -176,7 +176,7 @@ details summary{cursor:pointer;font-size:15px;padding:8px 0;color:var(--sub)}
 <body>
 <!-- ── 3-1 고르기 -->
 <section class="screen" id="pick">
- <div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:0 0 6px"><a href="../index.html" style="color:inherit;opacity:.8">⌂ 메인</a><a href="index.html?v=9d" style="color:inherit;opacity:.8">🥁 지금 비트 모드</a><a href="baseball.html?v=10f" style="color:inherit;opacity:.8">⚾ 야구 모드</a><a href="stage.html?v=st2c" style="color:inherit;opacity:.8">🗺 여정·스테이지</a></div>
+ <div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:0 0 6px"><a href="home.html" style="color:inherit;opacity:.8">⌂ 홈</a><a href="index.html?v=9e" style="color:inherit;opacity:.8">🥁 지금 비트 모드</a><a href="baseball.html?v=10g" style="color:inherit;opacity:.8">⚾ 야구 모드</a><a href="stage.html?v=st2d" style="color:inherit;opacity:.8">🗺 여정·스테이지</a></div>
  <div class="ttl"><b>도카도카 비트 · 새 판 시험</b><span>오늘 <i id="todayAll">×0</i> 반복</span></div>
  <div id="prog"></div>
  <button id="devchip">⏱ … · 장치 · 다시 ›</button>
@@ -393,7 +393,7 @@ let prof=LS.get('dkbeat.feel.cur','bt');if(!PROF_DEF[prof])prof='bt';
 let V=loadFeel(prof);
 const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)};
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;   // ms · 자동 맞춤이면 그림도 A 만큼(§4-5)
-const DEV=/[?&]dev=1/.test(location.search),VER='10x';
+const DEV=/[?&]dev=1/.test(location.search),VER='10y';
 // ════════ 곡(표현) ════════
 const SONGS=[
  ...(DEV?[{id:'arigato-114',jp:'ありがとうございます',ko:'고맙습니다',src:'chant_chip_114bpm.mp3',B:0.526914,P:4,intro:4,cyc:6,chunks:[['ありがとう',2],['ございます',2]]},

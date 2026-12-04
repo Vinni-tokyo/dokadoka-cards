@@ -119,6 +119,7 @@ kbd{font-family:inherit;display:inline-block;min-width:22px;padding:0 5px;margin
 #rbtns{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:#1d1624;padding:8px 16px calc(8px + env(safe-area-inset-bottom));z-index:21}
 #rbtns div{width:100%;max-width:488px;display:flex;gap:8px}
 #rbtns button{min-height:64px;font-size:19px}#again{flex:2}#other{flex:1}
+button.hHome{flex:none!important;min-height:48px;padding:0 10px;font-size:16px!important;white-space:nowrap}#rbtns #other{flex:none;white-space:nowrap}   /* [홈 W6] 결과 「⌂ 홈」 */
 #cal{flex-direction:column;background:#1d1624}
 #cal .head{flex:none;height:160px;padding:8px 16px;text-align:center;position:relative}
 #calX{position:absolute;right:8px;top:4px;width:44px;height:44px;padding:0}
@@ -144,7 +145,7 @@ details summary{cursor:pointer;font-size:15px;padding:8px 0;color:var(--sub)}
 </style></head>
 <body>
 <section class="screen" id="pick">
- <div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:0 0 6px"><a href="../index.html" style="color:inherit;opacity:.8">⌂ 메인</a><a href="index.html?v=9d" style="color:inherit;opacity:.8">🥁 비트 모드</a><a href="stage.html?v=st2c" style="color:inherit;opacity:.8">🗺 여정·스테이지</a><a href="brush.html?v=1" style="color:inherit;opacity:.8">🖌 먹의 박자</a><a href="lab/feel_lab.html?from=baseball.html" style="color:inherit;opacity:.8">🧪 손맛 실험실</a></div>
+ <div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:0 0 6px"><a href="home.html" style="color:inherit;opacity:.8">⌂ 홈</a><a href="index.html?v=9e" style="color:inherit;opacity:.8">🥁 비트 모드</a><a href="stage.html?v=st2d" style="color:inherit;opacity:.8">🗺 여정·스테이지</a><a href="brush.html?v=1" style="color:inherit;opacity:.8">🖌 먹의 박자</a><a href="lab/feel_lab.html?from=baseball.html" style="color:inherit;opacity:.8">🧪 손맛 실험실</a></div>
  <div class="ttl"><b>⚾ 말의 타석</b><span>오늘 <i id="todayAll">×0</i> 반복</span></div>
  <button id="devchip">⏱ … · 장치 · 다시 ›</button>
  <div id="cats"><button data-c="situation">상황</button><button data-c="story">스토리</button><button data-c="grammar">문법 틀</button><button data-c="topic">주제</button></div>
@@ -160,7 +161,7 @@ details summary{cursor:pointer;font-size:15px;padding:8px 0;color:var(--sub)}
  <div id="bflash">HOMERUN!</div>
  <canvas id="ovl"></canvas>
 </section>
-<div class="ov" id="result"><div class="wrap" id="rwrap"></div><div id="rbtns"><div><button id="again" class="go">▶ 한 번 더</button><button id="other">다른 표현</button></div></div></div>
+<div class="ov" id="result"><div class="wrap" id="rwrap"></div><div id="rbtns"><div><button id="again" class="go">▶ 한 번 더</button><button id="other">다른 표현</button><button id="rHome" class="hHome">⌂ 홈</button></div></div></div>
 <div class="ov" id="cal"><div class="head"><button id="calX" aria-label="건너뛰기">✕</button><div id="calT">🔊 딸깍 소리에 맞춰 탭</div><div id="calD"></div><div id="calDots"></div></div>
  <div id="calRes"></div><div id="calPad"><span id="calSay">여기를 탭</span></div></div>
 <div class="ov" id="sheet"><div class="wrap">
@@ -230,7 +231,7 @@ const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)
 const BBDEF=()=>Object.fromEntries(Object.entries(BBFEEL).map(([k,s])=>[k,s[0]]));
 let BV=Object.assign(BBDEF(),LS.get('dkbeat.bb.feel',{}));const saveBB=()=>LS.set('dkbeat.bb.feel',BV);
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;
-const QS=new URLSearchParams(location.search),DEV=QS.get('dev')==='1',DEVCYC=DEV?+QS.get('cyc')||0:0,VER='bb10f';
+const QS=new URLSearchParams(location.search),DEV=QS.get('dev')==='1',DEVCYC=DEV?+QS.get('cyc')||0:0,VER='bb10g';
 // ════════ 곡(표현) ════════
 const SONGS=[];let PH={};const S=()=>SONGS[si];let si=0;
 const getJ=u=>fetch(u+'?v='+VER,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
@@ -722,7 +723,7 @@ function showResult(){const s=S(),f=info(s),tot=balls.length||1,acc=(cnt.perfect
   if(isNew||first){const c=$('rnew');if(isNew)rN.style.color='var(--gold)';RED?c.style.opacity=1:c.animate([{opacity:0,transform:'scale(0)'},{opacity:1,transform:'scale(1.2)',offset:.7},{opacity:1,transform:'scale(1)'}],{duration:220,fill:'forwards'});
    if(isNew){vib([25,30,40]);if(actx&&V.l2On)sndOK()?bbS('board',actx.currentTime):SND.board(actx.currentTime)}}
   stamp()};requestAnimationFrame(rtick)}
-$('again').onclick=()=>{$('result').classList.remove('on');start()};$('other').onclick=()=>showPick();
+$('again').onclick=()=>{$('result').classList.remove('on');start()};$('other').onclick=()=>showPick();$('rHome').onclick=()=>{location.href='home.html'};   // [홈 W6]
 // ════════ 화면 배치(E8 · §4): 390×844 → 윗줄 48 · 전광판 152 · 무대 405(도트 25~160행 ×3) · 패드 239 ════════
 // 높이가 모자라면(패드 < 28%) ① 덩어리 칸 100 → 84 ② 무대 위 자르기 25 → 35행 ③ 그래도 모자라면 무대를 줄여 가운데
 const DOT_W=130,FULL_H=160;let SC=3,ST=200,SL=0,CROP=25,ROWS=135;
