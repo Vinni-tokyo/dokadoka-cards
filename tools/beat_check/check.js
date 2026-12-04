@@ -33,6 +33,7 @@ async function openGame(br, pg, w, h, q = '') {
   const p = await ctx.newPage(); const errs = watchErrors(p);
   await p.goto(BASE + pg.file + q);
   await p.waitForFunction(() => typeof SONGS !== 'undefined' && SONGS.length > 0 && typeof info === 'function', null, { timeout: 20000 });
+  if (pg.pre) { await p.evaluate(ex => (0, eval)(ex), pg.pre); await p.waitForFunction(() => SONGS.length > 0, null, { timeout: 20000 }); }   // 열자마자 돌릴 식(언어 고르기 등)
   await p.waitForTimeout(300);
   return { ctx, p, errs };
 }
