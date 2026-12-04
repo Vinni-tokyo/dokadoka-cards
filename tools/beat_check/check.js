@@ -19,10 +19,11 @@ const add = (check, page, fails, info, shot) => { R.push({ check, page, ok: !fai
 let shotN = 0;
 async function shot(p, name) { if (shotN >= 12) return ''; shotN++; const f = path.join(OUT, name.replace(/[^\w.-]+/g, '_') + '.png'); try { await p.screenshot({ path: f }); return f; } catch (e) { return ''; } }
 
+// 「Blocked call to navigator.vibrate」= 시험 브라우저가 탭 전 진동을 막았다는 알림(실제 판에선 탭 뒤라 안 생김) → 오류로 안 셈
 function watchErrors(p) {
   const errs = [];
   p.on('pageerror', e => errs.push('pageerror: ' + e.message));
-  p.on('console', m => { if (m.type() !== 'error') return; const u = (m.location() || {}).url || ''; if (u && !u.startsWith(BASE)) return; if (/fonts\.(googleapis|gstatic)/.test(m.text())) return; errs.push('console: ' + m.text()); });
+  p.on('console', m => { if (m.type() !== 'error') return; const u = (m.location() || {}).url || ''; if (u && !u.startsWith(BASE)) return; if (/fonts\.(googleapis|gstatic)/.test(m.text())) return; if (/Blocked call to navigator\.vibrate/.test(m.text())) return; errs.push('console: ' + m.text()); });
   return errs;
 }
 const ctxOpt = (w, h, sw) => ({ viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, ...(sw ? {} : { serviceWorkers: 'block' }) });
