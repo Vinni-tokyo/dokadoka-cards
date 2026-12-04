@@ -1,0 +1,72 @@
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #e9ecea; }
+  body { font-family: "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", "Yu Gothic", "Noto Sans CJK JP", sans-serif;
+         color: #1f2a2a; font-size: 10.4pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; margin: 8mm auto; padding: 11mm 13mm 9mm; background: #fff; position: relative; overflow: hidden;
+          box-shadow: 0 2px 14px rgba(0,0,0,.12); }
+  @media print { html, body { background: #fff; } .page { margin: 0; box-shadow: none; } }
+  .ja { font-family: "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic", "Meiryo", sans-serif; color: #5d6b6a; font-size: 8.2pt; }
+
+  header { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6mm; align-items: start; border-bottom: 2.2pt solid #1f4d45; padding-bottom: 3.2mm; }
+  .kicker { font-size: 8pt; letter-spacing: .14em; color: #1f4d45; font-weight: 700; }
+  h1 { margin: .6mm 0 1mm; font-size: 19pt; line-height: 1.2; letter-spacing: -.01em; }
+  h1 small { font-size: 10pt; font-weight: 500; color: #5d6b6a; margin-left: 2mm; }
+  .src { font-size: 8.3pt; color: #45524f; }
+  .src b { color: #1f2a2a; }
+  .qr { display: grid; grid-template-columns: auto 19mm; gap: 2.5mm; align-items: center; text-align: right; font-size: 7.6pt; color: #45524f; line-height: 1.35; }
+  .qr svg { width: 19mm; height: 19mm; display: block; }
+  .qr b { font-size: 9pt; color: #1f2a2a; }
+  .who { display: flex; gap: 6mm; margin: 2.4mm 0 0; font-size: 8.6pt; color: #45524f; }
+  .who i { border-bottom: .6pt solid #9aa7a4; min-width: 34mm; display: inline-block; height: 4.6mm; margin-left: 1.5mm; }
+
+  section { margin-top: 3mm; }
+  h2 { margin: 0 0 1.6mm; font-size: 11pt; display: flex; align-items: baseline; gap: 2mm; }
+  h2 .n { background: #1f4d45; color: #fff; border-radius: 2pt; padding: 0 1.8mm; font-size: 9.4pt; line-height: 1.55; }
+  h2 .ja { font-weight: 400; }
+  h2 .t { margin-left: auto; font-size: 8pt; font-weight: 500; color: #5d6b6a; }
+
+  ol.lines { list-style: none; margin: 0; padding: 0; counter-reset: l; }
+  ol.lines li { counter-increment: l; display: grid; grid-template-columns: 5.5mm 1fr 11mm; column-gap: 1mm; padding: .8mm 0; border-bottom: .5pt dotted #c3ccca; }
+  ol.lines li::before { content: counter(l); font-weight: 700; color: #1f4d45; font-size: 9.4pt; }
+  ol.lines .ko { font-size: 11.4pt; line-height: 1.55; }
+  ol.lines .ja { grid-column: 2; }
+  ol.lines time { font-size: 7.6pt; color: #7b8886; text-align: right; padding-top: 1mm; font-variant-numeric: tabular-nums; }
+  .gap { display: inline-block; border-bottom: .9pt solid #1f2a2a; height: 5mm; vertical-align: -1mm; margin: 0 .8mm; }
+
+  .two { display: grid; grid-template-columns: 1.18fr 1fr; gap: 6mm; }
+  table.pat { width: 100%; border-collapse: collapse; }
+  table.pat td { vertical-align: top; padding: 1.3mm 1.6mm 1.3mm 0; border-bottom: .5pt solid #d5dcda; }
+  table.pat tr:last-child td { border-bottom: 0; }
+  table.pat .p { white-space: nowrap; font-weight: 700; font-size: 11pt; color: #1f4d45; padding-right: 3mm; }
+  table.pat .ex { font-size: 9pt; color: #45524f; }
+  table.pat .ex u { text-decoration-thickness: 1pt; text-underline-offset: 2pt; color: #1f2a2a; }
+
+  .match { display: grid; grid-template-columns: 1fr 9mm 1fr; row-gap: .2mm; align-items: center; font-size: 10.4pt; }
+  .match .l { text-align: right; } .match .l b { font-size: 11pt; }
+  .match .l::after, .match .r::before { content: "●"; color: #1f4d45; font-size: 6pt; vertical-align: 1.2pt; }
+  .match .l::after { margin-left: 2mm; } .match .r::before { margin-right: 2mm; }
+  .match .r { font-family: "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 9.6pt; }
+  .tip { margin-top: 1.6mm; font-size: 8pt; color: #5d6b6a; background: #f1f5f3; border-left: 2pt solid #1f4d45; padding: 1mm 2mm; }
+
+  ol.drill { margin: 0; padding-left: 5.5mm; }
+  ol.drill li { padding: .9mm 0; font-size: 10.6pt; }
+  ol.drill li::marker { font-weight: 700; color: #1f4d45; font-size: 9.4pt; }
+  ol.drill .hint { color: #1f4d45; font-weight: 700; font-size: 9.6pt; }
+
+  .write .q { font-size: 10.6pt; font-weight: 600; }
+  .rule { border-bottom: .6pt solid #9aa7a4; height: 6.8mm; }
+
+  footer { position: absolute; left: 13mm; right: 13mm; bottom: 7mm; display: grid; grid-template-columns: 1fr auto; gap: 5mm; align-items: end;
+           border-top: .6pt solid #c3ccca; padding-top: 1.6mm; font-size: 7pt; color: #7b8886; line-height: 1.4; }
+  footer .ans { transform: rotate(180deg); text-align: left; color: #5d6b6a; }
+  .spk { display: inline-block; min-width: 9.5mm; margin-right: 1.5mm; font-size: 8pt; font-weight: 700; color: #1f4d45; border: .6pt solid #1f4d45; border-radius: 2pt; text-align: center; line-height: 1.5; vertical-align: 1pt; }
+  .lv { display: inline-block; margin-left: 2mm; padding: 0 2mm; border-radius: 2pt; background: #1f4d45; color: #fff; letter-spacing: .04em; }
+  .bank { display: flex; flex-wrap: wrap; gap: 2mm 3mm; align-items: center; margin: 0 0 1.6mm; padding: 1.4mm 2.5mm; border: .8pt dashed #1f4d45; border-radius: 3pt; font-size: 11pt; }
+  .bank small { font-size: 8pt; color: #1f4d45; font-weight: 700; margin-right: 1mm; }
+  .bank b { border: .6pt solid #9aa7a4; border-radius: 2pt; padding: 0 2.4mm; font-weight: 600; }
+  .big ol.lines .ko { font-size: 13pt; } .big ol.lines li { padding: 1.5mm 0; }
+  .pick { font-weight: 700; white-space: nowrap; }
+  .trace { font-size: 14pt; color: #b9c3c0; letter-spacing: .04em; border-bottom: .6pt solid #9aa7a4; height: 9mm; line-height: 9mm; }
+  .def { font-size: 9.6pt; }
+  .note { font-size: 8.4pt; color: #45524f; }

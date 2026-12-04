@@ -62,6 +62,16 @@ def read_transcript(path):
         r['e'] = nxt if nxt is not None else r['s'] + 5
     return rows
 
+def read_lines(path):
+    """손으로 정리한 대사 목록 `시작초|끝초|화자|본문` — 한 줄이 카드 한 장(드라마 클립: 자동 자막이 쉼 없이 이어져 분할이 안 될 때)"""
+    rows = []
+    for ln in io.open(path, encoding='utf-8'):
+        ln = ln.rstrip('\n')
+        if not ln.strip() or ln.lstrip().startswith('#'): continue
+        p = ln.split('|', 3)
+        rows.append({'s': float(p[0]), 'e': float(p[1]), 't': p[3].strip()})
+    return rows
+
 def segment_lines(cues):
     """書き起こしは1行がすでにカード大なので、そのまま1枚として扱う"""
     RATE, DEAD_MIN = 4.5, 1.2
@@ -195,6 +205,9 @@ def build_series(d):
     src = meta.get('source')
     if src == 'transcript':
         segs = segment_lines(read_transcript(os.path.join(d, 'transcript.txt')))
+    elif src == 'lines':
+        segs = segment_lines(read_lines(os.path.join(d, 'lines.txt')))
+        for _g in segs: _g.pop('pe', None)      # 끝시각이 실제 발화 끝(음성 인식)이라 글자밀도 무음 컷을 하지 않는다 — 사극은 말이 느려 잘린다
     elif src == 'manual':
         segs = segment_manual(read_cues(os.path.join(d, 'subtitles.srt')))
     else:
@@ -249,7 +262,9 @@ def build_series(d):
 
     scenes = [{'key': k, 'label': l, 'ko': ko, 'itv': bool(itv), 'at': at}
               for k, at, l, ko, itv in chapters]
-    info = {k: meta[k] for k in ('id', 'videoId', 'title', 'titleKo', 'subtitle', 'subtitleKo', 'seal') if k in meta}
+    info = {k: meta[k] for k in ('id', 'videoId', 'title', 'titleKo', 'subtitle', 'subtitleKo', 'seal', 'short', 'shortKo', 'worksheets') if k in meta}
+    for w in info.get('worksheets', []):      # 인쇄용 워크시트(worksheets/*.html) — 사이드바에 목록으로 나온다
+        assert os.path.exists(os.path.join(ROOT, w['href'])), f"{meta['id']}: 워크시트 파일 없음 {w['href']}"
     print('  %-10s カード %3d · 手直し %2d · 無音カット %3d · 学習 %3d (クリップ %d本)'
           % (meta['id'], len(data), sum(1 for x in data if 'raw' in x),
              sum(1 for x in data if 'pe' in x), len(study), sum(len(r['cids']) for r in study)))
@@ -265,7 +280,9 @@ if __name__ == '__main__':
         src = 'subtitles.srt'
         if os.path.exists(mp):
             try:
-                if json.load(io.open(mp, encoding='utf-8')).get('source') == 'transcript': src = 'transcript.txt'
+                _s = json.load(io.open(mp, encoding='utf-8')).get('source')
+                if _s == 'transcript': src = 'transcript.txt'
+                elif _s == 'lines': src = 'lines.txt'
             except Exception: pass
         need = ('meta.json', src, 'ja.txt', 'study.txt')
         miss = [f for f in need if not os.path.exists(os.path.join(d, f))]

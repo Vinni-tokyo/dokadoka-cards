@@ -1,0 +1,91 @@
+{
+  "id": "seondeok",
+  "source": "lines",
+  "videoId": "WJzuv1Dwfo8",
+  "title": "善徳女王 — 神権と統治をめぐるトンマンとミシルの対面",
+  "titleKo": "선덕여왕 — 신권·통치 문제로 독대한 덕만·미실",
+  "short": "善徳女王",
+  "shortKo": "선덕여왕",
+  "subtitle": "民が求めるのは幻想か、希望か。時代劇の丁寧語(합쇼체)で交わす6分半の論戦",
+  "subtitleKo": "백성이 원하는 것은 환상인가 희망인가. 사극 합쇼체로 주고받는 6분 반의 논쟁",
+  "seal": "史",
+  "chapters": [
+    [
+      "c01",
+      0,
+      "縦と横 — 支配する者",
+      "종과 횡 — 지배하는 자",
+      0
+    ],
+    [
+      "c02",
+      69,
+      "神権を捨てるということ",
+      "신권을 버린다는 것",
+      0
+    ],
+    [
+      "c03",
+      111,
+      "何で治めるのか — 真実",
+      "무엇으로 다스리는가 — 진실",
+      0
+    ],
+    [
+      "c04",
+      175,
+      "幻想か、希望か",
+      "환상인가 희망인가",
+      0
+    ],
+    [
+      "c05",
+      274,
+      "暦 — 知ることの苦しみ",
+      "책력 — 안다는 것의 고통",
+      0
+    ],
+    [
+      "c06",
+      327,
+      "最も残酷な幻想",
+      "가장 잔인한 환상",
+      0
+    ]
+  ],
+  "merges": [],
+  "_source": {
+    "channel": "옛드 (MBC 공식 옛 드라마 채널)",
+    "upload": "20120320",
+    "duration": 402,
+    "subs": "lines — 음원을 faster-whisper(medium)로 인식한 뒤 YouTube 자동 자막(subtitles.srt)·영어 공식 자막과 대조해 손교정",
+    "todo": [],
+    "chapters": "内容から手で区切った(動画に公式チャプター無し)"
+  },
+  "worksheets": [
+    {
+      "level": "초급",
+      "scene": "c01",
+      "titleKo": "같은 편입니다",
+      "title": "同じ側です",
+      "where": "0:20~",
+      "href": "worksheets/seondeok-c01-1-beginner.html"
+    },
+    {
+      "level": "중급",
+      "scene": "c02",
+      "titleKo": "버리는 게 아니라 돌려주는 것",
+      "title": "捨てるのではなく、返すこと",
+      "where": "1:09~",
+      "href": "worksheets/seondeok-c02-2-intermediate.html"
+    },
+    {
+      "level": "고급",
+      "scene": "c04",
+      "titleKo": "환상인가, 희망인가",
+      "title": "幻想か、希望か",
+      "where": "2:55~",
+      "href": "worksheets/seondeok-c04-3-advanced.html"
+    }
+  ]
+}

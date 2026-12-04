@@ -35,7 +35,7 @@ dokadoka-cards/
 ├─ bokuyaba-cards/            🇯🇵 僕の心のヤバイやつ 1화 · 184장 · 포트 8093 (자동자막 교정 106건·한자 풀이)
 ├─ firstlove-cards/           🇯🇵 宇多田ヒカル 「First Love」 노래 · 28줄 · 포트 8091 (노래방·마디 반복·음성 인식 타이밍)
 ├─ saranghagi-cards/          🇰🇷 유재하 「사랑하기 때문에」 cover by 지원 노래 · 33줄 · 포트 8089 (일본어 모어 학습자용, 노래방·마디 반복)
-├─ korean-cards/              🇰🇷 프로미스나인 예능·브이로그 2시리즈 · 383+306장 · 포트 8098 (일본어 모어 학습자용)
+├─ korean-cards/              🇰🇷 프로미스나인 예능·브이로그·토크 3시리즈 + 선덕여왕(사극) + 21세기 대군부인(반말 인터뷰) · 383+306+274+75+101장 · 포트 8098 (일본어 모어 학습자용)
 ├─ vitaminme-cards/           🇰🇷 fromis_9 「Vitamin ME」 노래 가사 · 84줄(가나 읽기) · 포트 8093 (일본어 모어 학습자용)
 ├─ english-cards/             🇺🇸 73 Questions With Zendaya · 248장 · 포트 8096
 ├─ social-cards/              🇺🇸 TED · 사회적 건강 · 78장 · 포트 8087 (TED 공식 자막 CC)

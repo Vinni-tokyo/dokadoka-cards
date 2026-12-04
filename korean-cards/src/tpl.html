@@ -78,6 +78,8 @@ kbd{display:inline-block;min-width:20px;padding:1px 5px;border:1px solid var(--l
 .hbody h3{margin:0;font-size:17px;font-weight:650;letter-spacing:-.015em;line-height:1.35}
 .hbody .ko{font-size:12.5px;color:var(--ink-2);margin-top:2px}
 .hbody .desc{margin:8px 0 0;font-size:11.5px;line-height:1.65;color:var(--ink-3)}
+.hws{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:11px;color:var(--ink-3)}
+.hws span{padding:2px 9px;border-radius:6px;background:var(--ink);color:#fff;font-weight:600;cursor:pointer}
 .hstats{display:flex;gap:14px;flex-wrap:wrap;margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}
 .hstat{font-size:11px;color:var(--ink-3)}.hstat b{display:block;font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
 .hprog{margin-top:12px}
@@ -99,7 +101,13 @@ kbd{display:inline-block;min-width:20px;padding:1px 5px;border:1px solid var(--l
 .main{padding:30px 42px 64px;min-width:0}
 .side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;
  padding:26px 14px 18px 20px;border-left:1px solid var(--line);background:var(--surface-2);overflow:hidden}
-.side .brand,.side .side-title,.side .panel,.side .foot{flex:none}
+.side .brand,.side .side-title,.side .panel,.side .foot,.side #wsBox{flex:none}
+.wsl{display:grid;gap:4px;margin:0 0 12px}
+.side{overflow-y:auto}.side .scenes{min-height:176px}   /* 워크시트 칸이 생겨도 장면 목록이 4줄 아래로 눌리지 않게 — 모자라면 사이드바 전체가 스크롤 */
+.wsl a{display:grid;grid-template-columns:auto 1fr;gap:0 8px;align-items:baseline;padding:5px 9px;border:1px solid var(--line);border-radius:8px;color:inherit;text-decoration:none;font-size:12.5px;line-height:1.45}
+.wsl a:hover{border-color:var(--ink-3)}
+.wsl a b{font-size:10.5px;padding:0 6px;border-radius:4px;background:var(--ink);color:var(--paper,#fff);white-space:nowrap}
+.wsl a small{display:none}
 /* 장면 목록만 안쪽에서 스크롤된다 — 페이지 전체가 밀리지 않게 */
 .scenes{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
  padding-right:6px;margin-right:-4px;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
@@ -1133,10 +1141,15 @@ kbd{display:inline-block;min-width:20px;padding:1px 5px;border:1px solid var(--l
  <aside class="side">
   <div class="brand"><div class="seal">韓</div>
    <div><strong lang="ko">도카도카 한국어 공부<span class="sub" lang="ja">ドカドカ韓国語</span></strong>
-    <small>崖っぷち · <span class="n">—</span>フレーズ<br><span lang="ko">벼랑 끝에 · <span class="n">—</span>문장</span></small></div></div>
+    <small><span id="snJa">—</span> · <span class="n">—</span>フレーズ<br><span lang="ko"><span id="snKo">—</span> · <span class="n">—</span>문장</span></small></div></div>
 
   <div class="side-title">シーン <span style="letter-spacing:0;text-transform:none;font-weight:500" lang="ko">장면</span></div>
   <div class="scenes" id="scenes"></div>
+
+  <div id="wsBox" hidden>
+   <div class="side-title">ワークシート <span style="letter-spacing:0;text-transform:none;font-weight:500" lang="ko">워크시트 · 인쇄용</span></div>
+   <div class="wsl" id="wsList"></div>
+  </div>
 
   <div class="panel">
    <div class="stat"><strong id="doneCount">0</strong>
@@ -2550,6 +2563,12 @@ function renderHome(){
     card.querySelector('.bar span').style.width = (s.data.length ? done / s.data.length * 100 : 0) + '%';
     card.querySelector('.t').textContent = 'チェック ' + done + ' / ' + s.data.length + ' · 체크 ' + done;
     card.onclick = () => openSeries(s.id);
+    if((s.worksheets || []).length){   /* 인쇄용 워크시트 — 칩을 누르면 시리즈로 들어가지 않고 시트만 새 탭으로 */
+      const row = document.createElement('div'); row.className = 'hws'; row.append('🖨 ワークシート · 워크시트');
+      s.worksheets.forEach(w => { const c = document.createElement('span'); c.textContent = w.level; c.title = w.titleKo; c.setAttribute('role', 'link');
+        c.onclick = e => { e.stopPropagation(); window.open(w.href, '_blank', 'noopener'); }; row.append(c); });
+      card.querySelector('.hbody').append(row);
+    }
     g.appendChild(card);
   });
 }
@@ -2567,7 +2586,13 @@ function openSeries(id){
   $('homeView').hidden = true; $('appView').hidden = false;
   $('vid').value = videoId;
   $('srcLink').href = 'https://www.youtube.com/watch?v=' + videoId;
+  $('snJa').textContent = s.short || s.title; $('snKo').textContent = s.shortKo || s.titleKo || '';   /* 사이드바 머리의 편 이름 — meta.json 의 short/shortKo */
   $('scenes').textContent = '';
+  /* 인쇄용 워크시트 목록 — meta.json 의 worksheets. 새 탭으로 열어 인쇄(Ctrl+P)한다 */
+  const ws = s.worksheets || []; $('wsBox').hidden = !ws.length; $('wsList').textContent = '';
+  ws.forEach(w => { const a = document.createElement('a'); a.href = w.href; a.target = '_blank'; a.rel = 'noopener';
+    const b = document.createElement('b'); b.textContent = w.level; const t = document.createElement('span'); t.lang = 'ko'; t.textContent = w.titleKo;
+    a.title = w.title + ' · ' + w.where; t.textContent = w.titleKo + ' · ' + w.where; a.append(b, t); $('wsList').append(a); });
   buildScenes(); paintProgress(); paintEditCount(); buildDeck();
   buildStudy(); buildDrill(); buildGuide(); buildDays(); renderDay(); syncQuizUI();
   setSub('D'); switchView('card');

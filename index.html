@@ -82,6 +82,8 @@ h1 .sub{display:block;font-size:13px;font-weight:400;color:var(--ink-3);margin-t
 .card h2 .src{display:block;font-size:12px;font-weight:400;color:var(--ink-3);margin-top:3px;letter-spacing:0}
 .card p{margin:0;font-size:12.5px;line-height:1.7;color:var(--ink-2);word-break:keep-all}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.meta.ws{margin-top:8px;font-size:11px;font-weight:600;color:var(--ink-2);align-items:center}
+.chip.wsc{background:#1f4d45;color:#fff;cursor:pointer}.chip.wsc:hover{background:#163a34}
 .chip{display:inline-flex;align-items:center;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:600;background:#eef0f4;color:var(--ink-2)}
 .chip.lv{background:var(--brand-soft);color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand-line)}
 .card.ko .chip.lv{background:var(--green-soft);color:var(--green);box-shadow:inset 0 0 0 1px var(--green-line)}
@@ -310,7 +312,17 @@ const APPS = [
  {vid:'gyDLyMs2glk', href:'korean-cards/Korean-Cliff389-Cards.html#hanyangkase', learn:'ko', kind:'토크 · トーク',
   title:'하냥카세 — 컴백 전, 나경이 밥 먹이면서 진솔한 대화', src:'스프 : 스튜디오 프로미스나인 (공식) · 31분',
   desc:'하영이 만들고 나경이 먹는다. 둘만의 식탁에서 나누는 옛날 얘기와 속마음. 반쎄오를 부치는 요리 장면부터 서운했던 일·컴백 마음가짐까지 15개 장면으로 나눴습니다. 일본어 뜻과 주석.',
-  cards:'274장', level:'보통', sub:'요리 · 속마음 대화', extra:'장면 15개'},
+  cards:'274장', level:'보통', sub:'요리 · 속마음 대화', extra:'장면 15개',
+  ws:[['초급','korean-cards/worksheets/hanyangkase-c12-1-beginner.html'],['중급','korean-cards/worksheets/hanyangkase-c12-2-intermediate.html'],['고급','korean-cards/worksheets/hanyangkase-c12-3-advanced.html']]},
+ {vid:'WJzuv1Dwfo8', href:'korean-cards/Korean-Cliff389-Cards.html#seondeok', learn:'ko', kind:'드라마 · 時代劇',
+  title:'선덕여왕 — 신권·통치 문제로 독대한 덕만·미실', src:'옛드 (MBC 공식) · 2012-03 · 7분',
+  desc:'사극 명장면 한 편. 「백성은 환상을 원한다」는 미실과 「희망을 원한다」는 덕만의 6분 반 논쟁. 느리고 또렷한 합쇼체(-습니다/-입니까)와 한자어가 많아 격식체 듣기에 좋습니다. 일본어 뜻·주석·화자 표시.',
+  cards:'75장', level:'어려움 · 격식체', sub:'음성 인식 + 손교정', extra:'장면 6개',
+  ws:[['초급','korean-cards/worksheets/seondeok-c01-1-beginner.html'],['중급','korean-cards/worksheets/seondeok-c02-2-intermediate.html'],['고급','korean-cards/worksheets/seondeok-c04-3-advanced.html']]},
+ {vid:'rzsUksOp-W8', href:'korean-cards/Korean-Cliff389-Cards.html#crown', learn:'ko', kind:'인터뷰 · インタビュー',
+  title:'21세기 대군부인 — 아이유×변우석, 대군부부의 반말 인터뷰', src:'MBCdrama (MBC 공식) · 2026-04 · 7분',
+  desc:'드라마 「21세기 대군부인」(Perfect Crown) 두 주연이 반말로 서로 묻고 답하는 6분 반. 첫인상·최애 캐릭터·기억에 남는 대사 등 질문 9묶음. 편한 반말과 처음·끝의 존댓말을 비교해 듣기 좋습니다. 일본어 뜻·주석·화자 표시.',
+  cards:'101장', level:'보통 · 반말', sub:'음성 인식 + 손교정', extra:'장면 9개'},
  {vid:'sLk8zWUuYTA', href:'vitaminme-cards/Korean-VitaminME84-Cards.html', learn:'ko', kind:'노래 · 歌',
   title:"fromis_9 'Vitamin ME' — 가사로 배우기", src:'fromis_9 공식 MV · 2026-07 · 4분',
   desc:'공식 MV 의 한국어·일본어 가사 자막(84줄 1:1)으로 만든 노래 학습 카드. 노래방 모드(줄 단위 색 채움·가나 읽기), BPM 117 마디 그리드로 1·2·4·8마디 DJ 식 루프, 속도 0.5×. 한글 줄에 문법 메모.',
@@ -435,6 +447,13 @@ function cardOf(a, L){
   el.querySelector('p').textContent = a.desc;
   const ch = el.querySelectorAll('.chip');
   ch[0].textContent = a.level; ch[1].textContent = a.sub; ch[2].textContent = a.cards; ch[3].textContent = a.extra;
+  if (a.ws) {   /* 인쇄용 워크시트 — 카드(링크) 안이라 칩을 눌렀을 때만 새 탭으로 연다 */
+    const row = document.createElement('div'); row.className = 'meta ws'; row.append('🖨 워크시트');
+    a.ws.forEach(w => { const c = document.createElement('span'); c.className = 'chip wsc'; c.textContent = w[0]; c.setAttribute('role', 'link'); c.tabIndex = 0;
+      const go = e => { e.preventDefault(); e.stopPropagation(); window.open(w[1], '_blank', 'noopener'); };
+      c.onclick = go; c.onkeydown = e => { if (e.key === 'Enter') go(e); }; row.append(c); });
+    el.querySelector('.body').append(row);
+  }
   return el;
 }
 </script>

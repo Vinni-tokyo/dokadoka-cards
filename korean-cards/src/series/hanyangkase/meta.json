@@ -4,6 +4,8 @@
   "videoId": "gyDLyMs2glk",
   "title": "ハニャンカセ — カムバック前、ナギョンにご飯を食べさせながら本音トーク",
   "titleKo": "컴백 전, 나경이 밥 먹이면서 진솔한 대화🍚 l 하냥카세",
+  "short": "ハニャンカセ",
+  "shortKo": "하냥카세",
   "subtitle": "ハヨンが作り、ナギョンが食べる。二人だけの食卓で交わす昔話と本音",
   "subtitleKo": "하영이 만들고 나경이 먹는다. 둘만의 식탁에서 나누는 옛날 얘기와 속마음",
   "seal": "飯",
@@ -122,5 +124,31 @@
     "subs": "manual",
     "todo": [],
     "chapters": "内容から手で区切った(動画に公式チャプター無し)"
-  }
+  },
+  "worksheets": [
+    {
+      "level": "초급",
+      "scene": "c12",
+      "titleKo": "그때 많이 감동했어",
+      "title": "あの時、すごく感動した",
+      "where": "23:54~",
+      "href": "worksheets/hanyangkase-c12-1-beginner.html"
+    },
+    {
+      "level": "중급",
+      "scene": "c12",
+      "titleKo": "컴백을 앞둔 마음",
+      "title": "カムバック前の気持ち",
+      "where": "22:54~",
+      "href": "worksheets/hanyangkase-c12-2-intermediate.html"
+    },
+    {
+      "level": "고급",
+      "scene": "c12",
+      "titleKo": "기대하지 않으면 행복할 수 있다",
+      "title": "期待しなければ幸せでいられる",
+      "where": "22:54~",
+      "href": "worksheets/hanyangkase-c12-3-advanced.html"
+    }
+  ]
 }
