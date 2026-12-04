@@ -9,10 +9,17 @@
    - skipWaiting + clients.claim: 새 워커가 판 도중 넘겨받아도 바뀌는 것은 「다음 요청을 어디서 주나」뿐이다
        (해독한 음원은 페이지 메모리에 있음 · HTML/JSON 은 어차피 네트워크 먼저) → 바로 넘겨받아 고친 워커가 곧장 적용되게.
        판을 끊지 않도록 controllerchange 로 새로고침하지 않는다. */
-const CORE = 'dkbeat-core-v1', AUDIO = 'dkbeat-audio-v1', FONT = 'dkbeat-font-v1';
+const CORE = 'dkbeat-core-v2', AUDIO = 'dkbeat-audio-v1', FONT = 'dkbeat-font-v1';
 const KEEP = [CORE, AUDIO, FONT];
+// 미리 받기(12-04 · 홈 1단계): 설치 때 홈과 그 딸린 파일을 받아 두어 처음부터 오프라인에서도 홈이 뜨게.
+//   옛 core 캐시(v1)에 있던 저장본은 v2 로 옮겨 담는다(판 번호를 올려도 오프라인 페이지가 사라지지 않게).
+const PRE = ['home.html', 'pwa.js', 'manifest.webmanifest'];
 
-self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil((async () => {
+  const c = await caches.open(CORE);
+  if (await caches.has('dkbeat-core-v1')) try { const old = await caches.open('dkbeat-core-v1'); for (const r of await old.keys()) if (!(await c.match(r))) await c.put(r, await old.match(r)); } catch (err) {}
+  await Promise.all(PRE.map(u => fetch(new Request(u, {cache: 'no-cache'})).then(r => r.ok ? c.put(u, r) : 0).catch(() => {})));   // 하나가 실패해도 설치는 막지 않음
+})()); });
 self.addEventListener('activate', e => e.waitUntil((async () => {
   // 같은 주소(github.io)의 다른 앱 캐시는 건드리지 않는다 → dkbeat- 로 시작하는 옛 캐시만 지움
   for (const k of await caches.keys()) if (k.startsWith('dkbeat-') && !KEEP.includes(k)) await caches.delete(k);
