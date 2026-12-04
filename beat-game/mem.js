@@ -10,6 +10,7 @@
    함수(모두 「오늘」 = 폰 날짜 toLocaleDateString('sv') · 반복 수 dkbeat.reps.<날> 과 같은 기준)
      DKMem.pass(id, pg, kind, mash)  판 끝 기록 — 곡 하나가 끝날 때(jSongEnd) 한 번.
          id = 곡 id · pg = 맞힘 비율 0~1((P+G)/음표) · kind = 'stage'|'boss'|'due'(다시 들를 곳 판)|'free' 등 글(기록용)
+         · 'boss' 로만 기록된 곡은 today()/due() 에 안 나옴(말 수에는 셈)
          mash = 빈 자리 탭이 음표 수의 50% 를 넘었나(st2 의 별 ★1 상한과 같은 잣대 · r.extra>.5*r.n) → 참이면 떠올림으로 안 침
          → {box, lit, up, review}  box 0~2 · lit = box≥2(할 수 있는 말) · up = 이번에 칸이 올랐나(등 켜짐 연출용) · review = 다시 들를 차례였던 곡인가
            (id 가 없으면 null)
@@ -127,7 +128,9 @@
     }
     function dueAll(t) {
       const grp = e => e.box === 0 ? 0 : e.weak ? 1 : e.pg != null && e.pg < 0.9 ? 2 : 3;
-      return all().filter(([, e]) => (e.box <= 1 || e.weak) && e.due <= t)
+      // 보스 곡(약 3분)으로만 기록된 곡은 다시 들를 곳에서 뺀다 — 「1분 복습」 유지(12-04 웹 세션 요청) · 말 수(count·chapter lit)에는 그대로 셈
+      const bossOnly = e => Array.isArray(e.hist) && e.hist.length > 0 && e.hist.every(h => h && h[3] === 'boss');
+      return all().filter(([, e]) => (e.box <= 1 || e.weak) && e.due <= t && !bossOnly(e))
         .sort((a, b) => grp(a[1]) - grp(b[1]) || (a[1].due < b[1].due ? -1 : a[1].due > b[1].due ? 1 : 0) || a[1].box - b[1].box || (a[0] < b[0] ? -1 : 1));
     }
     function todayInfo() {

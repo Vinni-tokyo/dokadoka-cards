@@ -101,6 +101,16 @@ function rules() {
     E(inst(mkStore({ 'dkbeat.mem.mig': { v: 1 }, 'dkbeat.mem.p1': { v: 1, box: 2, due: '2027-01-01', hist: [], weak: 0 }, 'dkbeat.mem.p2': { v: 1, box: 2, due: '2027-01-01', hist: [], weak: 0 }, 'dkbeat.mem.p3': { v: 1, box: 2, due: '2027-01-01', hist: [], weak: 0 } }), c).chapter(['p1', 'p2', 'p3']).open, true, '3/3 → 말문 트임');
     E([M.lamp('ja-s0'), M.lamp('ja-s7'), M.lamp('ja-f0'), M.lamp('ja-s2'), M.lamp('ja-none')], [2, 2, 1, 1, 0], 'lamp');
   }
+  // ── 보스 곡(약 3분)으로만 기록된 곡은 다시 들를 곳에서 빠짐 · 말 수에는 셈(12-04 웹 세션 요청)
+  {
+    const st = mkStore(), c = clock('2026-12-04T09:00:00'), M = inst(st, c);
+    M.pass('ja-boss', .3, 'boss'); M.pass('ja-st', .3, 'stage'); M.pass('ja-bb', .95, 'boss');
+    c.at('2026-12-05T09:00:00');
+    T(!M.due().includes('ja-boss') && !M.due().includes('ja-bb'), '보스로만 친 곡은 다시 들를 곳에 없음');
+    T(M.due().includes('ja-st'), '보통 곡은 그대로 다시 들를 곳');
+    E(M.count().met, 1, '보스 곡도 말 수에는 셈(통과한 ja-bb)');
+    M.pass('ja-bb', .3, 'stage'); c.at('2026-12-06T09:00:00'); T(M.due().includes('ja-bb'), '같은 곡을 보통 판에서 놓치면 다음 날 다시 들를 곳');
+  }
   // ── 날짜 넘김(자정 · 해 · 달)
   {
     const st = mkStore(), c = clock('2026-12-31T23:59:30'), M = inst(st, c);

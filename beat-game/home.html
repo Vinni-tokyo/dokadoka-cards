@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1d1624"><link rel="apple-touch-icon" href="art/icons/icon-maskable-512.png"><script src="pwa.js?v=1" defer></script>
-<script src="mem.js?v=1"></script><!-- 표현 기억 칸(「할 수 있는 말」) · 못 읽어도 홈은 돈다(window.DKMem 가드) -->
+<script src="mem.js?v=2"></script><!-- 표현 기억 칸(「할 수 있는 말」) · 못 읽어도 홈은 돈다(window.DKMem 가드) -->
 <style>
 /* 타이틀 + 홈 1단계 (HOME_SPEC_v1 · 실험 페이지 docs/beat_ux/lab/home_lab.html 을 옮김) — 앱 세션 파일
    장면 고정(자동 점검): ?shot=title|empty|mid|done|broken|last|set|help|wipe|wipe2|launch|first1|first2|first3|say (가짜 기록 · 움직임 멈춤 · 저장 안 함)
@@ -215,7 +215,7 @@ div.row{box-shadow:none;background:#2a2232;flex-wrap:wrap}
   <div class="ovH"><b>설정</b><button id="setX" aria-label="닫기">✕</button></div>
   <div class="ovB" id="setB">
    <div class="row"><div class="rt">하루 목표<small>오늘 고리가 꽉 차는 반복 수</small></div>
-    <div class="seg" id="goalSeg"><button data-g="60">60<small>가볍게</small><small>약 3분</small></button><button data-g="100">100<small>보통</small><small>약 6분</small></button><button data-g="200">200<small>열심히</small><small>약 11분</small></button></div></div>
+    <div class="seg" id="goalSeg"><button data-g="60">60<small>가볍게</small><small>약 3분</small></button><button data-g="100">100<small>보통</small><small>약 6분</small></button><button data-g="200">200<small>열심히</small><small>약 13분</small></button></div></div>
    <button class="row" data-go="cal"><span class="rt">이어폰 맞추기<small id="calV"></small></span><span class="ar">›</span></button>
    <button class="row" data-go="feel"><span class="rt">손맛 미세 조정<small>흔들림·진동·효과음 세기</small></span><span class="ar">›</span></button>
    <div class="row"><div class="rt">홈 효과음<small>버튼·고리 소리</small></div><button class="tog" id="tgSnd">켬</button></div>
@@ -366,17 +366,19 @@ function fakeStore(state, now) {
 const SHOT_STATE = { title: 'empty', empty: 'empty', mid: 'mid', done: 'done', broken: 'broken', last: 'last', set: 'mid', help: 'mid', wipe: 'mid', wipe2: 'mid', launch: 'mid', first1: 'empty', first2: 'empty', first3: 'empty', say: 'say' };
 let STORE, P;
 const NOW = () => new Date();
-function load() { STORE = SHOT ? fakeStore(SHOT_STATE[SHOT] || 'mid', NOW()) : realStore; P = readProfile(STORE, NOW()); P.mem = memOf(); }
+function load() { STORE = SHOT ? fakeStore(SHOT_STATE[SHOT] || 'mid', NOW()) : realStore; P = readProfile(STORE, NOW()); P.mem = memOf(); P.dueN = dueOf(); }
 /* 「할 수 있는 말」 = 다른 날 다시 넘긴 표현 수(mem.js · JOURNEY_PERSONAL_v1 G1) — 진짜는 DKMem(처음 부를 때 옛 여정 기록에서 옮겨 담음) · 장면 고정은 가짜 기록 위 따로 판 · mem.js 를 못 읽으면 null(줄에 안 씀) */
 function memOf() { const M = window.DKMem; if (!M) return null; return (STORE.real ? M : M.make({ store: STORE, now: NOW })).count(); }
+/* 오늘 다시 들를 곳 수(최대 5 · 보스 곡 빠짐) — 큰 버튼이 「다시 들를 곳부터」(stage 꼬리 due=1)로 바뀜 · mem.js 못 읽으면 0 */
+function dueOf() { const M = window.DKMem; if (!M) return 0; try { return (STORE.real ? M : M.make({ store: STORE, now: NOW })).today().ids.length; } catch (e) { return 0; } }
 
 /* ════════ 3. 누르면 가는 곳(A) — 꼬리 from=home · go=1 · tab=map · cal=1 (받는 쪽 W1~W4) ════════
    ?v= = 각 판 파일의 메뉴 줄이 쓰는 값과 같게(예: index.html 메뉴의 baseball.html?v=10g) · 판 VER 이 바뀌면 이 한 곳만 고친다 */
-const PV = { index: '9e', stage: 'st2d', baseball: '10g', brush: '1', v10: '10y', ml: 'ml4' };
+const PV = { index: '9e', stage: 'st2e', baseball: '10g', brush: '1', v10: '10y', ml: 'ml4' };
 const pageUrl = (f, q) => f + '.html?v=' + PV[f] + '&from=home' + (q ? '&' + q : '');
 const LINKS = {
   beat: pageUrl('index'), bb: pageUrl('baseball'), brush: pageUrl('brush'),
-  map: pageUrl('stage', 'tab=map'), jgo: pageUrl('stage', 'go=1'), lastgo: pageUrl('index', 'go=1'),
+  map: pageUrl('stage', 'tab=map'), jgo: pageUrl('stage', 'go=1'), jdue: pageUrl('stage', 'go=1&due=1'), lastgo: pageUrl('index', 'go=1'),
   cal: pageUrl('index', 'cal=1'), feel: 'lab/feel_lab.html?from=home.html', v10: pageUrl('v10'), ml: pageUrl('ml')
 };
 /* 실험 페이지 todayPlan 그대로 */
@@ -390,6 +392,7 @@ function todayPlan(P) {
     const where = P.j.done ? '' : '여정 장 ' + (P.j.ch + 1) + ' · ' + (P.j.kind === 'boss' ? '보스 곡' : P.j.i > 0 ? (P.j.i + 1) + '/' + P.j.n + '곡부터' : P.j.n + '곡');
     if (P.j.done) { a = '▶ 여정 지도 열기'; b = 'N5 여정 끝 · 골라서 다시 쳐요'; href = LINKS.map; }
     else if (first) { a = '▶ 첫 판 시작'; b = '여정 장 1 · 처음 만난 자리 · 약 1분'; }
+    else if (P.dueN > 0) { a = '▶ 다시 들를 곳부터'; b = P.dueN + '곡 · 약 ' + Math.ceil(P.dueN * SONG_MIN) + '분 → ' + where; href = LINKS.jdue; }
     else if (done) { a = '▶ 더 하기'; b = where; }
     else { a = '▶ 오늘 할 것'; b = where + ' · 약 ' + mins + '분'; }
   } else {
