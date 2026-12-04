@@ -186,12 +186,133 @@ details summary{cursor:pointer;font-size:15px;padding:8px 0;color:var(--sub)}
 #sbtns{flex:none;width:100%;max-width:520px;margin:0 auto;display:flex;gap:8px;padding:8px 16px calc(8px + env(safe-area-inset-bottom))}#sbtns button{min-height:64px;font-size:19px}#sNext{flex:2}#sPick{flex:1}
 #stAsk{align-items:center;justify-content:center;z-index:23}#stAsk .wrap{width:90%;max-width:360px;display:flex;flex-direction:column;gap:10px;background:var(--panel2);border:3px solid var(--ink);border-radius:12px;padding:14px}#stAsk p{margin:0;font-size:16px;line-height:1.4}#stAsk div div{display:flex;gap:8px}#stAsk button{flex:1;min-height:48px}
 #pause.stg button{min-height:48px}#pause.stg #resume{min-height:64px}
+/* ── 여정(GAME_DESIGN_v2 §10 1단계 · 화면 = SCREENS_JOURNEY_v1 · 12-04) */
+.hearts{display:flex;gap:4px}.hearts svg{width:24px;height:22px;image-rendering:pixelated;shape-rendering:crispEdges;flex:none}
+.coin{display:inline-flex;align-items:center;gap:4px;font-size:16px;color:var(--gold);white-space:nowrap}
+.coin i{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--gold);border:2px solid var(--ink);color:var(--ink);font-style:normal;font-size:12px;line-height:14px;text-align:center}
+.stamp{display:inline-block;font-size:28px;color:var(--ink);background:var(--gold);border:3px solid var(--ink);border-radius:10px;padding:0 12px;line-height:36px;transform:rotate(-4deg)}
+.stamp.soft{background:#4a3b52;color:var(--txt);border-color:#c9b6d9}
+.tabs2{flex:none;height:48px;display:flex;gap:6px;margin-top:4px}.tabs2 button{flex:1;min-height:48px;height:48px;font-size:17px}
+#pTabs{margin:4px 0 0}
+/* 지도 §1 */
+#map{height:100vh;height:100dvh;max-height:var(--appH,none);display:flex;flex-direction:column;padding:0 16px;position:relative}
+#mTop{flex:none;height:48px;display:flex;align-items:center;justify-content:space-between}
+#mTop b{font-weight:normal;font-size:22px;color:var(--gold);white-space:nowrap}#mTop b small{font-size:13px;color:var(--sub);margin-left:8px}#mTop span{font-size:14px;white-space:nowrap}#mTop span i{font-style:normal;color:var(--gold)}
+#mBar{flex:none;height:44px;margin-top:8px;display:flex;align-items:center;gap:8px}
+#mHp{height:44px;display:flex;align-items:center;gap:6px;padding:0 10px;border-radius:10px;background:rgba(43,29,46,.7)}#mHp small{font-size:12px;color:var(--sub);white-space:nowrap}
+#mCoin{height:44px;padding:0 10px;border-radius:10px;background:rgba(255,255,255,.07);position:relative}
+#mCoin em{position:absolute;left:50%;top:-6px;font-style:normal;font-size:16px;color:#9bffb0;pointer-events:none;white-space:nowrap}
+#mShop{margin-left:auto;width:72px;min-height:44px;height:44px;font-size:14px;opacity:.45;padding:0;flex:none}@media (max-width:360px){#mShop{width:56px;font-size:0}#mShop:before{content:'🛒';font-size:16px}}
+#mList{flex:1 1 auto;min-height:0;overflow-y:auto;margin-top:8px;padding-bottom:6px}
+.mchH{height:40px;display:flex;align-items:center;justify-content:space-between;font-size:16px;color:var(--gold);padding:0 4px}.mchH small{font-size:13px;color:var(--sub)}
+.mpath{position:relative;padding-top:6px}.mpath:before{content:"";position:absolute;left:23px;top:34px;bottom:28px;width:6px;background:repeating-linear-gradient(#cbb8d655 0 6px,transparent 6px 12px);border-radius:3px}
+.mnode{position:relative;height:56px;display:flex;align-items:center;gap:12px;padding:0 10px 0 6px;border-radius:12px;cursor:pointer;border:2px solid transparent}
+.mnode .dot{flex:none;width:40px;height:40px;border-radius:50%;border:3px solid var(--ink);background:var(--panel);display:flex;align-items:center;justify-content:center;font-size:16px;z-index:1}
+.mnode .nm{flex:1;min-width:0}.mnode .nm b{display:block;font-weight:normal;font-size:16px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mnode .nm small{display:block;font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mnode .st{flex:none;font-size:15px;letter-spacing:1px;color:#ffffff2a}.mnode .st i{font-style:normal;color:#fff4e0}
+.mnode.done .dot{background:var(--gold);color:var(--ink)}
+.mnode.cur .dot{background:var(--sky);color:var(--ink);box-shadow:0 0 0 4px #9be7ff44}
+.mnode.cur{background:#f2c94c14}
+.mnode.sel{border-color:var(--gold)}
+.mnode .pg{display:flex;gap:3px;margin-top:4px;height:6px}.mnode .pg i{flex:1;border-radius:3px;background:#ffffff22}.mnode .pg i.d{background:var(--gold)}.mnode .pg i.cp{box-shadow:0 0 0 1px #fff}
+.mnode .sw{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px}.mnode .flag{font-size:12px;color:#9bffb0}
+.mnode .me{position:absolute;left:-2px;top:-12px;font-size:11px;color:var(--ink);background:var(--sky);border:2px solid var(--ink);border-radius:6px;padding:0 4px;line-height:14px;z-index:2}
+.mnode.lock{opacity:.45}.mnode.lock .dot{background:#2b2333;color:var(--sub)}
+.mnode.boss .dot{width:40px;height:40px;border-radius:10px;transform:rotate(45deg)}.mnode.boss .dot span{transform:rotate(-45deg)}
+.mchC{height:48px;margin-top:4px;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:12px;background:#ffffff0a;border:2px solid #ffffff14;opacity:.6;cursor:pointer}
+.mchC b{font-weight:normal;font-size:16px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mchC small{margin-left:auto;font-size:13px;color:var(--sub);white-space:nowrap}
+.mchC.done{opacity:1;border-color:#f2c94c44;background:#f2c94c0c}.mchC .seal{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--gold);color:var(--gold);font-size:12px;display:flex;align-items:center;justify-content:center;transform:rotate(-8deg)}.mchC .stx{color:#fff4e0}
+.mrb{height:52px;margin-top:6px;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:12px;border:2px dashed #f2c94c66;opacity:.6}.mrb b{font-weight:normal;font-size:16px;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mrb small{margin-left:auto;font-size:13px;color:var(--sub)}
+#mRule{flex:none;height:16px;line-height:16px;font-size:12px;color:var(--sub);text-align:center;margin-bottom:calc(4px + env(safe-area-inset-bottom));white-space:nowrap;overflow:hidden}
+#mGo{flex:none;margin:6px 0 2px;min-height:64px;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;font-size:20px}
+#mGo small{font-size:13px;color:#d8f5dc;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mToast{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);font-size:13px;background:#2b1d2eee;border:2px solid var(--sub);border-radius:8px;padding:6px 10px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}#mToast.on{opacity:1}
+/* 판 화면 ♥ §2-1 · 막간 §2-2 */
+#pHp{position:absolute;right:10px;top:8px;padding:4px 6px;border-radius:8px;background:rgba(43,29,46,.55);z-index:2;pointer-events:none}#pHp .hearts{gap:3px}#pHp svg{width:18px;height:16px}
+#iHp,#iMinus,#iVerd{display:none}#inter.jr #iHp,#inter.jr #iVerd{display:block}
+#iHp{align-self:center;padding:6px 10px;border-radius:10px;background:rgba(43,29,46,.7);z-index:1}#iHp .hearts{gap:6px}#iHp svg{width:32px;height:29px}
+#iMinus{position:absolute;right:-56px;top:4px;font-size:20px;color:#f4a7c0;text-shadow:2px 2px 0 var(--ink);z-index:1}
+#iVerd{align-self:center;margin:10px 0 6px;z-index:1;opacity:0}
+#iPg{font-size:15px;color:#fff;text-shadow:2px 2px 0 var(--ink);margin-top:6px;opacity:0;display:none}#iPg b{font-weight:normal}
+#iCoin{align-self:center;margin-top:6px;padding:4px 10px;border-radius:10px;background:rgba(43,29,46,.8);opacity:0;display:none}
+#iHp{position:relative}#inter.jr #iRes{justify-content:flex-start;padding-top:8px;height:auto!important;min-height:0}#inter.jr #iReps{font-size:36px}#inter.jr #iPg{display:block}#inter.jr #iCoin{display:inline-flex}
+/* 점검 §3 */
+#chk{z-index:22;background:#1d1624;flex-direction:column}
+#chk>*{width:100%;max-width:520px;margin-left:auto;margin-right:auto;padding-left:16px;padding-right:16px}
+#cHead{flex:none;height:48px;display:flex;align-items:center;gap:8px}#cHead b{font-weight:normal;font-size:20px;color:var(--gold);white-space:nowrap;flex:none}#cHead small{min-width:0;font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cHp{margin-left:auto;padding:4px 6px;border-radius:8px;background:rgba(43,29,46,.7);position:relative}#cHp .hearts{gap:3px}#cHp svg{width:18px;height:16px}#cHp em{position:absolute;right:0;top:26px;font-style:normal;font-size:18px;white-space:nowrap}
+#cDots{flex:none;height:40px;margin-top:4px;display:flex;align-items:center;gap:10px}#cDots.b8{gap:8px}
+#cDots i{flex:none;width:20px;height:20px;border-radius:50%;border:3px solid var(--sub)}#cDots.b8 i{width:16px;height:16px}
+#cDots i.now{border-color:var(--sky);box-shadow:0 0 0 3px #9be7ff44}#cDots i.ok{background:var(--gold);border-color:var(--ink)}#cDots i.no{border-color:#c9b6d9;border-style:dashed}
+#cDots span{margin-left:auto;font-size:14px;white-space:nowrap}#cDots span em{font-style:normal;color:#f4a7c0}
+#cQ{flex:1;display:flex;flex-direction:column;min-height:0;position:relative}
+#cKind{flex:none;height:36px;margin-top:8px;display:flex;align-items:baseline;gap:8px}#cKind b{font-weight:normal;font-size:22px;color:#fff;white-space:nowrap}#cKind small{font-size:13px;color:var(--sub);white-space:nowrap}
+#cStage{flex:none;height:272px;margin-top:12px;border-radius:14px;background:#2a2232;border:3px solid var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px}
+.cbx{display:flex;gap:8px;width:100%}
+.cc{flex:1;min-width:0;height:112px;border:2px solid #fff2;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2px;opacity:.62}
+.cc.lit{opacity:1;border-color:var(--gold);background:#f2c94c1a}
+.cc .cj{font-size:20px;line-height:1.55;color:var(--gold);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}.cc .cj rt{font-size:11px;color:#fff}
+.cc .cs{font-size:17px;color:var(--sky);max-width:100%;overflow:hidden;word-break:keep-all;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.cc .ck{font-size:14px;color:#fff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cc.q{opacity:1;border:3px dashed var(--gold);background:#f2c94c10}.cc.q .qm{font-size:44px;color:var(--gold);line-height:1}.cc.q small{font-size:13px;color:var(--sub)}
+.cc.fill{opacity:1;border:3px solid var(--sky);background:#9be7ff1a}
+.wave{display:flex;align-items:center;gap:3px;height:44px}.wave i{width:6px;border-radius:3px;background:#ffffff33}.cc.lit .wave i{background:var(--sky)}
+.cmean{font-size:22px;color:#fff;text-align:center;word-break:keep-all}.cnote{font-size:13px;color:var(--sub)}
+#cPlay{position:absolute;left:16px;top:436px;width:176px;min-height:64px;height:64px;font-size:19px}
+#cPlayN{position:absolute;left:204px;top:456px;font-size:13px;color:var(--sub)}
+#cPlay,#cPlayN{position:static}#cQ .prow{flex:none;display:flex;align-items:center;gap:12px;margin-top:16px}
+#cOpts{flex:none;display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.copt{min-height:80px;height:80px;text-align:left;padding:0 16px;font-size:20px;line-height:1.2;display:flex;flex-direction:column;justify-content:center;position:relative;transition:opacity .15s,transform .05s}
+.copt:disabled{opacity:1}.copt .s{font-size:20px;color:var(--sky)}.copt .k{font-size:14px;color:#fff;margin-top:2px}
+.copt:active,.cchip:active{filter:brightness(1.25);transform:translateY(3px)}
+.copt.ok{background:var(--gold);color:var(--ink);box-shadow:inset 0 -3px 0 #b8902c,0 0 14px #ffe06699}.copt.ok .s,.copt.ok .k{color:var(--ink)}
+.copt.dim{opacity:.4}.copt.no{opacity:.55}
+.copt.ans{border-color:var(--sky);box-shadow:inset 0 -3px 0 var(--panel2),0 0 0 3px var(--sky)}
+.tag{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--ink);background:var(--sky);border-radius:8px;padding:2px 8px}
+#cCards{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.cchip{min-height:88px;height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25;position:relative;padding:2px 4px}
+.cchip .s{font-size:19px;color:var(--sky);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cchip .j{font-size:15px;color:var(--gold);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cchip.gone{opacity:.25;border-style:dashed;box-shadow:none}.cchip.gone .s,.cchip.gone .j{visibility:hidden}
+.cchip.ans{box-shadow:0 0 0 3px var(--sky)}
+#cSlots{display:flex;gap:10px;width:100%}
+#cSlots div{flex:1;min-width:0;height:96px;border:3px dashed #cbb8d688;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:2px}
+#cSlots div b{position:absolute;left:8px;top:4px;font-weight:normal;font-size:13px;color:var(--sub)}
+#cSlots div.f{border:3px solid var(--gold);background:#f2c94c1a}#cSlots div.x{border:3px solid var(--sky);background:#9be7ff1a}
+#cSlots .s{font-size:17px;color:var(--sky);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#cSlots .j{font-size:14px;color:var(--gold);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cPop{position:absolute;left:0;right:0;margin:0 auto;width:max-content!important;padding:0!important;text-align:center;font-size:36px;color:#ffe066;text-shadow:2px 2px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink);opacity:0;pointer-events:none;z-index:3}
+@media (max-height:760px){#cStage{height:200px}#cQ .prow{margin-top:10px}#cOpts,#cCards{margin-top:12px}.copt{height:68px;min-height:68px}.cchip{height:76px;min-height:76px}}
+@media (max-height:660px){#cKind{margin-top:0}#cStage{height:150px;margin-top:8px;gap:6px;padding:6px}.cbx .cc{height:96px!important}#cPlay{height:48px;min-height:48px}.copt{height:56px;min-height:56px;font-size:18px}.cchip{height:60px;min-height:60px}#cSlots div{height:80px}}
+#cEnd{position:absolute;left:0;right:0;top:100px;bottom:0;display:flex;flex-direction:column;align-items:center;background:#1d1624}
+#cEnd .hp{margin-top:26px;padding:6px 10px;border-radius:10px;background:rgba(43,29,46,.7)}#cEnd .hp .hearts{gap:6px}#cEnd .hp svg{width:32px;height:29px}
+#cEnd .ln{font-size:16px;margin-top:12px;color:#fff}#cEnd .ln2{font-size:13px;color:var(--sub);margin-top:4px}
+#cEnd .nx{margin-top:auto;width:100%;padding:0 0 96px;text-align:center}#cEnd .nx small{font-size:15px;color:var(--sub)}#cEnd .nx b{display:block;font-weight:normal;font-size:26px;color:#fff;margin-top:8px;word-break:keep-all}
+#cEnd .bot{position:absolute;left:16px;right:16px;bottom:calc(8px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center}#cEnd .bot button{flex:1;min-height:64px;font-size:19px}
+.jring{position:relative;width:54px;height:54px;flex:none}.jring svg{width:54px;height:54px;transform:rotate(-90deg)}.jring circle{fill:none;stroke-width:6}.jring .bg{stroke:#ffffff22}.jring .arc{stroke:var(--gold);stroke-dasharray:144.5;stroke-dashoffset:0}.jring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:normal}
+/* 보스 시작·끝 §4 · ♥0 §5 */
+.jov{z-index:23;background:#1d1624;flex-direction:column}
+.jov .jw{flex:1;width:100%;max-width:520px;margin:0 auto;padding:0 16px;display:flex;flex-direction:column;align-items:center;min-height:0;overflow-y:auto}
+.jov .hd{flex:none;width:100%;height:48px;display:flex;align-items:center;justify-content:space-between}.jov .hd b{font-weight:normal;font-size:18px;color:var(--gold)}.jov .hd small{font-size:13px;color:var(--sub)}
+.jov .big{font-size:40px;color:var(--gold);margin-top:18px;text-shadow:3px 3px 0 var(--ink)}
+.jov .crown{flex:none;width:72px;height:72px;margin-top:14px;border-radius:14px;transform:rotate(45deg);background:#3a2e42;border:4px solid var(--gold);display:flex;align-items:center;justify-content:center}.jov .crown span{transform:rotate(-45deg);font-size:32px}
+.jov .hp{padding:6px 10px;border-radius:10px;background:rgba(43,29,46,.7)}.jov .hp .hearts{gap:6px}.jov .hp svg{width:32px;height:29px}
+.jov .lbl{font-size:16px;color:#fff;margin-top:8px;text-align:center}.jov .lbl em{font-style:normal;color:#f4a7c0}
+.jov .steps{width:100%;margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.jov .step{padding:10px 12px;border-radius:12px;background:var(--panel);border:3px solid var(--ink)}.jov .step b{font-weight:normal;font-size:17px;color:var(--gold)}.jov .step small{display:block;font-size:13px;color:var(--sub);margin-top:2px}
+.jov .sl{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.jov .sl span{font-size:13px;color:#fff;background:#ffffff12;border-radius:6px;padding:2px 6px}
+.jov .rep{font-size:64px;color:var(--gold);line-height:1}.jov .rep small{font-size:20px;color:var(--sub);margin-left:6px}
+.jov .keep{width:100%;margin-top:14px;padding:12px;border-radius:12px;background:#ffffff0c;border:2px solid #ffffff18}.jov .keep div{display:flex;justify-content:space-between;font-size:16px;line-height:30px}.jov .keep div span:last-child{color:var(--gold)}
+.jov .cp{width:100%;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--panel);border:3px solid var(--ink)}.jov .cp b{font-weight:normal;font-size:17px;color:#fff}.jov .cp small{display:block;font-size:13px;color:var(--sub);margin-top:4px}
+.jov .bar{display:flex;gap:3px;height:10px;margin-top:8px}.jov .bar i{flex:1;border-radius:3px;background:#ffffff22}.jov .bar i.d{background:var(--gold)}.jov .bar i.k{background:var(--gold);box-shadow:0 0 0 2px #fff}.jov .bar i.x{background:#e7a0b4}.jov .bar i.k.x{background:#e7a0b4}
+.jov .unl{width:100%;margin-top:14px;padding:12px;border-radius:12px;border:3px solid var(--sky);background:#9be7ff14;text-align:center}.jov .unl b{font-weight:normal;font-size:20px;color:var(--sky)}.jov .unl small{display:block;font-size:13px;color:var(--sub);margin-top:2px}
+.jov .rstamp{flex:none;width:128px;height:128px;border-radius:50%;border:5px solid var(--gold);color:var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-8deg);margin-top:14px;font-size:26px;line-height:1.1;text-align:center;background:#f2c94c14;word-break:keep-all;padding:8px}.jov .rstamp small{font-size:15px}
+.jov .btnrow{flex:none;width:100%;max-width:520px;margin:0 auto;display:flex;gap:8px;padding:8px 16px calc(8px + env(safe-area-inset-bottom))}.jov .btnrow button{min-height:64px;font-size:19px}.jov .btnrow .go{flex:2}.jov .btnrow button:not(.go){flex:1}
+#sGain{display:flex;align-items:center;gap:10px;height:48px;margin-top:8px;padding:0 12px;border-radius:12px;background:#2a2232;border:3px solid var(--ink)}#sGain .hp{display:flex;align-items:center;gap:6px;font-size:16px;color:#9bffb0}#sGain svg{width:20px;height:18px}#sGain .coin{margin-left:auto;font-size:18px}
 #banner{position:fixed;left:56px;top:2px;z-index:30;display:none;max-width:calc(100vw - 62px);box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* 윗줄 위(무대를 가리지 않음) · 왼쪽 끝은 ⏸(x 6–50) 오른쪽 56px 부터(12-02 재관문: ⏸ 를 덮으면 ⏸ 가 띠로 눌렸음) */
 </style></head>
 <body>
 <!-- ── 3-1 고르기 -->
 <section class="screen" id="pick">
- <div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:0 0 6px"><a href="../index.html" style="color:inherit;opacity:.8">⌂ 메인</a><a href="index.html?v=9b" style="color:inherit;opacity:.8">🥁 비트 모드</a><a href="baseball.html?v=10c" style="color:inherit;opacity:.8">⚾ 야구 모드</a><a href="brush.html?v=1" style="color:inherit;opacity:.8">🖌 먹의 박자</a><a href="lab/feel_lab.html?from=stage.html" style="color:inherit;opacity:.8">🧪 손맛 실험실</a></div>
+ <div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:0 0 6px"><a href="../index.html" style="color:inherit;opacity:.8">⌂ 메인</a><a href="index.html?v=9c" style="color:inherit;opacity:.8">🥁 비트 모드</a><a href="baseball.html?v=10d" style="color:inherit;opacity:.8">⚾ 야구 모드</a><a href="brush.html?v=1" style="color:inherit;opacity:.8">🖌 먹의 박자</a><a href="lab/feel_lab.html?from=stage.html" style="color:inherit;opacity:.8">🧪 손맛 실험실</a></div>
+ <div id="pTabs" class="tabs2"><button data-m="map">🗺 여정</button><button data-m="free" class="on">🎵 자유 연습</button></div>
  <div class="ttl"><b>도카도카 비트</b><span>오늘 <i id="todayAll">×0</i> 반복</span><button id="art" aria-label="테마·캐릭터">🎨</button></div>
  <button id="devchip">⏱ … · 장치 · 다시 ›</button>
  <div id="cats"><button data-c="situation">상황</button><button data-c="story">스토리</button><button data-c="grammar">문법 틀</button><button data-c="topic">주제</button></div>
@@ -199,6 +320,27 @@ details summary{cursor:pointer;font-size:15px;padding:8px 0;color:var(--sub)}
  <div id="songs"></div>
  <div id="pickbar"><button id="startb" class="go">▶ 스테이지 시작</button><button id="oneb">이 곡만</button></div>
 </section>
+<!-- ── 여정 지도(SCREENS_JOURNEY_v1 §1 · UJ1) -->
+<section class="screen" id="map" hidden>
+ <div id="mTop"><b>N5 여정<small id="mStat"></small></b><span>오늘 <i id="mToday">×0</i> 반복</span></div>
+ <div id="mTabs" class="tabs2"><button data-m="map" class="on">🗺 여정</button><button data-m="free">🎵 자유 연습</button></div>
+ <div id="mBar"><div id="mHp"><small id="mHpL">장 1</small><div class="hearts" id="mHs"></div></div><div id="mCoin" class="coin"><i>♪</i><span id="mCoinN">0</span></div><button id="mShop">🛒 곧</button></div>
+ <div id="mList"></div>
+ <button id="mGo" class="go">▶ 시작<small></small></button>
+ <div id="mRule">곡 80% 못 맞히면 ♥−1 · 점검·스테이지 끝 ♥+1</div>
+ <div id="mToast"></div>
+</section>
+<!-- ── 점검(§3 · UJ5) · 보스 시작·끝(§4 · UJ6) · ♥0(§5 · UJ7) -->
+<div class="ov" id="chk">
+ <div id="cHead"><b>점검</b><small id="cSub"></small><div id="cHp"><div class="hearts" id="cHs"></div></div></div>
+ <div id="cDots"></div>
+ <div id="cQ"><div id="cKind"><b></b><small></small></div><div id="cStage"></div><div class="prow"><button id="cPlay">🔊 다시 듣기</button><div id="cPlayN">몇 번이든 들어요</div></div><div id="cOpts"></div><div id="cCards"></div></div>
+ <div id="cPop">맞아요!</div>
+ <div id="cEnd" hidden></div>
+</div>
+<div class="ov jov" id="bossIn"></div>
+<div class="ov jov" id="bossEnd"></div>
+<div class="ov jov" id="h0"></div>
 <!-- ── 3-3 플레이 -->
 <section class="screen" id="playv" hidden>
  <div id="top"><button id="menu" aria-label="멈춤">⏸</button><span id="reps">×0 <small>반복</small></span><div id="sc"><span id="scN">0</span><span id="scU">점</span></div>
@@ -208,7 +350,7 @@ details summary{cursor:pointer;font-size:15px;padding:8px 0;color:var(--sub)}
  <div id="gnd"></div><div id="mean"></div>
  <div id="lchunks"></div>
  <div id="lcells"><div id="lhead"></div></div>
- <div id="pad"><div id="padEdge"></div><div id="pop"></div><div id="popc"></div>
+ <div id="pad"><div id="padEdge"></div><div id="pHp" hidden><div class="hearts" id="pHs"></div></div><div id="pop"></div><div id="popc"></div>
   <div class="in"><button id="go" class="go">▶ 시작</button><div id="padSay"></div><div id="padJp"></div><div id="padHint"></div></div></div>
 </section>
 <!-- ── 3-4 결과 -->
@@ -235,7 +377,7 @@ details summary{cursor:pointer;font-size:15px;padding:8px 0;color:var(--sub)}
 <div class="ov" id="pause"><div class="wrap"><button id="resume" class="go">▶ 계속</button><button id="toSheet">⚙ 손맛 미세 조정</button><button id="toPick">다른 표현 고르기</button><button id="pRe" hidden>↺ 이 곡 처음부터</button><button id="pFirst" hidden>⏮ 스테이지 처음부터</button><button id="pExit" hidden>🏳 스테이지 나가기</button></div></div>
 <!-- ── 스테이지: 막간 · 이어 듣기 · 결과 · 덮어쓰기 확인 -->
 <div class="ov" id="inter"><div class="wrap"><div class="ih"><b id="iTtl"></b><span id="iNo"></span></div><div class="sbar" id="iBar"></div>
- <div id="iRes"><div><span id="iReps">×0</span><small>반복</small></div><div id="iRow"><div class="dbar" id="iDist"><i style="background:#ffe066"></i><i style="background:#9be7ff"></i><i style="background:#c9b6d9"></i><i style="background:#e7a0b4"></i></div><span id="iRk"></span></div><div id="iCnt"></div></div>
+ <div id="iRes"><div id="iHp"><div class="hearts" id="iHs"></div><div id="iMinus">♥ −1</div></div><div id="iVerd"><span class="stamp"></span></div><div><span id="iReps">×0</span><small>반복</small></div><div id="iRow"><div class="dbar" id="iDist"><i style="background:#ffe066"></i><i style="background:#9be7ff"></i><i style="background:#c9b6d9"></i><i style="background:#e7a0b4"></i></div><span id="iRk"></span></div><div id="iCnt"></div><div id="iPg"></div><div id="iCoin" class="coin"><i>♪</i><span></span></div></div>
  <div id="iNext"><div id="iNx"></div><div id="iKo"></div><div id="iJp"></div><div id="iSnd"></div><div id="iMemo"></div></div>
  <div id="iBot"><div id="iRing"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="23" class="bg"/><circle cx="27" cy="27" r="23" id="iArc"/></svg><b id="iNum"></b></div><button id="iGo" class="go">바로 시작 ▶ <small>(아무 데나 탭)</small></button></div></div></div>
 <div class="ov" id="lis"><div class="wrap"><div class="ih"><b>🎧 이야기 이어 듣기</b><button id="lSkip">건너뛰기</button></div><div id="lList"></div><div class="lb">탭 = 다음 줄 · 점수 없음</div></div></div>
@@ -246,7 +388,7 @@ details summary{cursor:pointer;font-size:15px;padding:8px 0;color:var(--sub)}
 <!-- 연출(도트 아티스트 dyn.js). 없거나 깨져도 기본 그리기로 돈다 -->
 <script src="dyn.js?v=8" onerror=""></script>
 <!-- 달리기 그림(pixel-artist run_art.js · window.RUN). 없으면 예전 무대로 돈다 -->
-<script src="run_art/run_art.js?v=9a" onerror=""></script>
+<script src="run_art/run_art.js?v=10v" onerror=""></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -415,7 +557,7 @@ let prof=LS.get('dkbeat.feel.cur','bt');if(!PROF_DEF[prof])prof='bt';
 let V=loadFeel(prof);
 const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)};
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;   // ms · 자동 맞춤이면 그림도 A 만큼(§4-5)
-const DEV=/[?&]dev=1/.test(location.search),VER='st1';
+const DEV=/[?&]dev=1/.test(location.search),VER='st2';
 // ════════ 곡(표현) ════════
 const SONGS=[
  ...(DEV?[{id:'arigato-114',jp:'ありがとうございます',ko:'고맙습니다',src:'chant_chip_114bpm.mp3',B:0.526914,P:4,intro:4,cyc:6,chunks:[['ありがとう',2],['ございます',2]]},
@@ -431,7 +573,7 @@ let PH={};
 const getJ=u=>fetch(u+'?v='+VER,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // 표현 정보는 phrases.json(큐레이터)에서만: ko_short · chunks[].ruby(그대로 innerHTML) · ko_sound · ko
-function info(s){const p=(s.id&&PH[s.id])||{};return {ko:p.ko_short||s.ko||p.meaning_ko||'',tags:(p.tags||[]).filter(t=>/^scene:/.test(t)).map(t=>t.slice(6)),
+function info(s){const p=(s.id&&PH[s.pid||s.id])||{};   /* [여정] 보스 곡 = 지금 표현(pid) */return {ko:p.ko_short||s.ko||p.meaning_ko||'',tags:(p.tags||[]).filter(t=>/^scene:/.test(t)).map(t=>t.slice(6)),
  chunks:s.chunks.map((c,i)=>({text:c[0],beats:c[1],...((p.chunks&&p.chunks.length===s.chunks.length&&p.chunks[i])||{})}))}}
 const jpHTML=c=>c.ruby||esc(c.text);
 // ════════ 오디오: 하나의 AudioContext · 곡·효과음 → master → (가짜 BT 지연) → 출력 ════════
@@ -517,7 +659,7 @@ function dyn(name,...a){const D=window.DYN;if(!D||typeof D[name]!=='function')re
 // ════════ 고르기 화면 ════════
 const dayKey=id=>'dkbeat.reps.'+new Date().toLocaleDateString('sv')+(id?'.'+id:'');
 const today=id=>+(LS.get(dayKey(id),0))||0;
-function addToday(id,n){LS.set(dayKey(),today()+n);LS.set(dayKey(id),today(id)+n)}
+function addToday(id,n,coin=n){LS.set(dayKey(),today()+n);LS.set(dayKey(id),today(id)+n);if(coin>0)LS.set('dkbeat.coins',(+LS.get('dkbeat.coins',0)||0)+coin)}   // [여정 D5] 동전 「음표」 = 친 반복 1번에 1개(자유 연습) · 여정 곡은 jSongEnd 가 따로(통과 +5 · 못 넘음 절반)
 function card(x,i){const b=document.createElement('button'),f=info(x),N=songNotes(x);
  const meta=[...f.tags,'한 판 ×'+x.cyc*2,Math.round(60/x.B)+'BPM',N.some(n=>n.pos%2)?'엇박':'정박'].join(' · ');
  b.className='scard'+(i===si?' on':'');
@@ -526,8 +668,8 @@ function card(x,i){const b=document.createElement('button'),f=info(x),N=songNote
  b.onclick=()=>{si=i;stSel=setOf(x);getBuf(x.src).catch(()=>{});mkSongs.kept=1;const y=$('songs').scrollTop;mkSongs();$('songs').scrollTop=y;mkSongs.kept=0;startLbl()};return b}   // 카드는 고르기만(시작은 아래 버튼)
 // ════════ 곡 목록(12-03 · set1 + set2·set3) · 탭 4(set_type) × 레벨 3 · 세트(title_ko) 묶음 머리 아래 order 순 ════════
 //  set1·시험 곡(level 없음)은 상황 탭 맨 위 「일상 중급」 묶음 · 레벨 칩과 무관하게 늘 보인다
-const PH_BANK='phrases_bank_n5_n3.json';const SET_LISTS=['set2/songs_set2.json','set2/songs_set2_flagged.json','set3/songs_set3.json'];   // flagged = 유키 토요일 03·04(리드 결정: 본 목록)
-const fixSrc=s=>/^(set\w*\/|\/|https?:)/.test(s)?s:'set1/'+s;
+const PH_BANK='phrases_bank_n5_n3.json';const SET_LISTS=['set2/songs_set2.json','set2/songs_set2_flagged.json','set3/songs_set3.json','journey_audio/songs_journey_n5.json'];   // [여정] 커리큘럼 N5 새 표현 곡 12(composer 12-04)   // flagged = 유키 토요일 03·04(리드 결정: 본 목록)
+const fixSrc=s=>/^(set\w*\/|journey_audio\/|\/|https?:)/.test(s)?s:'set1/'+s;
 function addSongs(J,ok,extra){if(J)Object.entries(J).forEach(([id,e],k)=>{if(!e||!e.src||!e.B||!e.P||!ok(e)||SONGS.some(x=>x.id===id))return;
   SONGS.push({...(extra?extra(k):{}),...e,id,src:fixSrc(e.src),intro:e.intro??4,cyc:e.cyc??6})})}
 const PICKF_KEY='dkbeat.pickf';let pickF=Object.assign({c:'situation',l:'N5'},LS.get(PICKF_KEY,{}));
@@ -561,8 +703,8 @@ function fitLbl(b,head,ko){const w=String(ko||'').trim().split(/\s+/).filter(Boo
 const sgn=v=>(v<0?'−':'+')+Math.abs(v);   // 지연 칩 부호(−80ms)
 function devChip(){$('devchip').textContent=`⏱ ${V.autoFit?'🎯 ':''}${sgn(V.A)}ms · ${PROF_DEF[prof].short} 모드 · 다시 ›`}
 function pickUI(){$('todayAll').textContent='×'+today();devChip();mkSongs();startLbl()}
-function showPick(){stopSong();stEnd();['result','pause','sheet','inter','lis','sres','stAsk'].forEach(k=>$(k).classList.remove('on'));$('playv').hidden=true;$('pick').hidden=false;pickUI()}
-function showPlay(){$('pick').hidden=true;$('playv').hidden=false;buildLane();scrollTo(0,0)}
+function showPick(){stopSong();stEnd();$('map').hidden=true;['result','pause','sheet','inter','lis','sres','stAsk','chk','bossIn','bossEnd','h0'].forEach(k=>$(k).classList.remove('on'));$('playv').hidden=true;$('pick').hidden=false;pickUI()}
+function showPlay(){$('pick').hidden=true;$('map').hidden=true;$('playv').hidden=false;buildLane();scrollTo(0,0)}
 $('startb').onclick=()=>{if(!stSel||$('startb').disabled)return;const id=stSel,c=stCur();
  if(c&&c.set_id!==id&&c.i>0){$('askT').textContent=`『${stTitle(c.set_id)}』 ${c.i}/${stSet(c.set_id).length} 기록이 지워져요`;$('stAsk').classList.add('on');$('askGo').onclick=()=>{$('stAsk').classList.remove('on');LS.del(STK+'cur');stBegin(id)};return}
  stBegin(id)};
@@ -619,16 +761,18 @@ function onVP(){document.documentElement.style.setProperty('--appH',innerHeight+
 onVP();addEventListener('resize',onVP);if(window.visualViewport)visualViewport.addEventListener('resize',onVP);
 function chunkOf(k){let b=0;for(let i=0;i<S().chunks.length;i++){b+=S().chunks[i][1];if(k<b)return i}return 0}
 // ════════ 판 시작·끝 ════════
-function stopSong(){self.dkWake&&dkWake(0);missWatchEnd();if(srcNode){srcNode.onended=null;try{srcNode.stop()}catch(e){}srcNode=null}playing=false;paused=false;holdPulse(false)}
+function stopSong(){if(playing&&reps>0&&S())addToday(S().id,reps,STG&&STG.J?Math.floor(reps/2):reps);   /* [여정 ② · game_v10 v10e E1 과 같게] 판 중간에 그만둬도 실제 지난 반복만 셈 */
+ self.dkWake&&dkWake(0);missWatchEnd();if(srcNode){srcNode.onended=null;try{srcNode.stop()}catch(e){}srcNode=null}playing=false;paused=false;holdPulse(false)}
 async function start(){if(cal)return;
  if(!LS.has('dkbeat.feel.'+prof)&&!askedCal){openCal('A',true);return}   // 이 장치를 처음 쓰면 🔊 맞추기(전체 화면)
- const s=S(),NN=songNotes(s),e=s.B/2;stopSong();AC();let buf;try{await actx.resume();buf=await getBuf(s.src)}catch(err){banner('음원을 못 불러왔어요');return}
+ const s=S();if(s.segs)bossPart(s,0);const NN=songNotes(s),e=s.B/2;stopSong();AC();let buf;try{await actx.resume();buf=await getBuf(s.src)}catch(err){banner('음원을 못 불러왔어요');return}
  notes=[];for(let c=0;c<s.cyc;c++)NN.forEach(nt=>{const t=(s.intro+c*2*s.P+s.P)*s.B+nt.pos*e,hold=nt.type==='hold';
    notes.push({c,pos:nt.pos,type:hold?'hold':'tap',len:hold?nt.len:0,t,te:hold?t+nt.len*e:t,st:null,jt:0,hold:null,src:null,thrown:0,baked:0})});
+ if(s.segs){notes=[];s.segs.forEach((sg,c)=>sg.hits.forEach(h=>{const hold=h.type==='hold',t=h.t;notes.push({c,pos:h.pos,type:hold?'hold':'tap',len:hold?h.len:0,t,te:hold?t+h.len*e:t,st:null,jt:0,hold:null,src:null,thrown:0,baked:0})}))}   // [여정] 보스 곡: 칠 시각 = segments[].hits[].t(mp3 시작 기준 초) 그대로
  // 판정 창: 앞·뒤 모두 BAD 창 그대로(12-02 긴급 · 「가장 이른 미판정 우선」으로 고르므로 이웃 간격 절반으로 자르지 않는다)
  notes.sort((a,b)=>a.t-b.t);notes.forEach(n=>{n.wE=n.wL=V.winB/1000});
  hcnt={ok:0,bad:0,tot:notes.filter(n=>n.type==='hold').length};score=0;combo=0;maxCombo=0;fever=0;reps=0;cnt={perfect:0,good:0,bad:0,miss:0};scoreReset();
- ciTaps=[];freeTs=[];ciDone=false;ciWeak=false;hadA=!!V.Asrc;missWatchEnd();$('result').classList.remove('on');
+ ciTaps=[];freeTs=[];extraN=0;ciDone=false;ciWeak=false;hadA=!!V.Asrc;missWatchEnd();$('result').classList.remove('on');
  // outputLatency 가 지난번보다 50ms 넘게 바뀌면 묻는다(R12)
  setTimeout(()=>{if(!playing)return;const ol=olMs();if(ol<10)return;if(V.lastOL!=null&&V.lastOL>=10&&Math.abs(ol-V.lastOL)>50)askDevice('🔊 소리 장치가 바뀌었나요? 다시 맞추기 ›');V.lastOL=ol;saveFeel()},1000);
  srcNode=actx.createBufferSource();srcNode.buffer=buf;srcNode.connect(songGain());latP=lat();t0=actx.currentTime+.08;srcNode.start(t0);
@@ -641,9 +785,9 @@ async function resumeSong(){if(!paused)return;const buf=await getBuf(S().src);aw
 // 곡 전용 음량(결과 때 곡만 0.3초에 줄여 끔 · 효과음은 master 로 그대로 · 12-03 v7)
 let songG=null;function songGain(){if(songG)try{songG.disconnect()}catch(e){}songG=actx.createGain();songG.connect(master);return songG}
 function fadeSong(){if(!srcNode||!songG)return;const n=srcNode,g=songG,at=actx.currentTime;n.onended=null;g.gain.setValueAtTime(1,at);g.gain.linearRampToValueAtTime(0,at+.3);try{n.stop(at+.32)}catch(e){}srcNode=null}
-function finish(){if(!playing)return;playing=false;self.dkWake&&dkWake(0);fadeSong();missWatchEnd();paused=false;bowT=1.6;holdPulse(false);addToday(S().id,S().cyc*2);if(STG){stSongEnd();return}showResult();if(calAfter){calAfter=false;setTimeout(()=>openCal('A',false),1500)}}
+function finish(){if(!playing)return;playing=false;self.dkWake&&dkWake(0);fadeSong();missWatchEnd();paused=false;bowT=1.6;holdPulse(false);addToday(S().id,S().cyc*2,STG&&STG.J?0:S().cyc*2);if(STG){stSongEnd();return}showResult();if(calAfter){calAfter=false;setTimeout(()=>openCal('A',false),1500)}}
 // ════════ 자동 맞춤(탭 기준 적응 보정 · FEEL_SPEC §4-5 · 실험실 fitPush/ciFinish 와 같은 규칙) ════════
-let fitBuf=[],fitIds=[],fitRun=0,fitLog=[],ciTaps=[],ciDone=false,freeTs=[];
+let fitBuf=[],fitIds=[],fitRun=0,fitLog=[],ciTaps=[],ciDone=false,freeTs=[],extraN=0;   // extraN = 치기 마디에서 음표 없는 자리 탭(여정 관문② ③)
 const med=a=>{const b=[...a].sort((x,y)=>x-y),n=b.length;return n?(n%2?b[n>>1]:(b[n/2-1]+b[n/2])/2):0};
 function flog(s){fitLog.unshift(new Date().toLocaleTimeString()+' '+s);fitLog.length=Math.min(fitLog.length,8)}
 function fitPush(e,id){fitIds.length=Math.min(fitIds.length,fitBuf.length);fitBuf.push(e);fitIds.push(id);if(fitBuf.length>FIT.N){fitBuf.shift();fitIds.shift()}
@@ -682,7 +826,8 @@ function ciAssign(){const s=S(),B=s.B,tol=2*FIT.maxMad/1000;let best=null;
  for(const x0 of ciTaps)for(let k0=0;k0<s.intro;k0++){const c=x0-k0*B;if(c*1000<FIT.lo||c*1000>FIT.hi)continue;
    const es=[];let last=false;for(const x of ciTaps){const k=Math.round((x-c)/B);if(k<0||k>s.intro-1||Math.abs(x-k*B-c)>tol)continue;es.push(Math.round((x-k*B)*1000));if(k===s.intro-1)last=true}
    const sc=[es.length,last?1:0,-Math.abs(c*1000-V.A)];
-   if(!best||sc[0]>best.sc[0]||sc[0]===best.sc[0]&&(sc[1]>best.sc[1]||sc[1]===best.sc[1]&&sc[2]>best.sc[2]))best={sc,es}}
+   if(!best||sc[0]>best.sc[0]||sc[0]===best.sc[0]&&(sc[1]>best.sc[1]||sc[1]===best.sc[1]&&sc[2]>best.sc[2]))best={sc,es,c}}
+ if(best){const h=best.c+B/2,half=ciTaps.filter(x=>Math.abs(x-h-Math.round((x-h)/B)*B)<=Math.min(tol,B/4)).length;if(half>=2){flog(`카운트인: 반 박 자리 탭도 ${half}번(8분으로 친 듯) → 해석이 둘이라 무시`);return []}}   // [여정 관문② ②] 8분으로 치면 「박」·「반 박 늦음」 두 해석이 다 맞아 A 가 반 박(≈379ms) 튀던 것
  return best?best.es:[]}
 let hadA=false;   // 판 시작 때 A 가 사용자가 확정한 값이었나(V.Asrc = 'cal' 맞추기 · 'auto' 자동 맞춤 갱신 · 'manual' 손으로) — 기본값·표시 없는 값이면 카운트인 중앙값을 바로 넣는다
 const CI_JUMP=120;   // 12-02 검수 B①: 카운트인 중앙값이 지금 A 와 이만큼 넘게 다르면 저장값이 있어도 한도 없이 바로(이어폰·브라우저가 바뀐 경우 · 카운트인은 음표 배정 모호성이 없음)
@@ -709,7 +854,7 @@ function press(src,x,y){pendIn=performance.now();
  ciSample();const t=tJ();pressTs.push(t);if(pressTs.length>16)pressTs.shift();   // 이번 탭은 갱신 전 A 로 판정
  const best=pickNote(t),bd=best?Math.abs(t-best.t):9,bw=best?(t<best.t?best.wE:best.wL):0;
  if(best&&!isMash(t)&&!skipped(best,t))fitSample(t-best.t,best.t);   // 자동 맞춤 표본 = 판정된 그 음표 기준(B②) · 연타 제외 · 건너뛴 탭 제외
- if(!best){freeTs.push(t);if(freeTs.length>16)freeTs.shift();vib(V.vTap);if(!calling())hitSound('tick');free(t);return}   // 듣기 마디 자유 누름 효과음 끔
+ if(!best){if(!calling()&&sNow()>=S().intro*S().B)extraN++;freeTs.push(t);if(freeTs.length>16)freeTs.shift();vib(V.vTap);if(!calling())hitSound('tick');free(t);return}   // 듣기 마디 자유 누름 효과음 끔
  // hold(문법 G9 · D2): 머리는 창 안이면 「잡음」만(진동 12ms + 패드 테두리 · 팝·점수·콤보·히트스톱 없음) → 점수는 뗀 순간 한 번
  if(best.type==='hold'){best.st='grab';best.hold='on';best.src=src;best.head=t-best.t;vib(12);padEdge(COL.hold);jump('free',6);holdPulse(true);return}
  let j=bd<=Math.min(V.winP/1000,bw)?'perfect':bd<=Math.min(V.winG/1000,bw)?'good':'bad';const mash=isMash(t);if(mash){best.mash=1;if(j==='perfect')j='good'}
@@ -940,14 +1085,14 @@ function stDone(x,i){const c=stCur();return !!c&&c.set_id===setOf(x)&&stSet(c.se
 function stInfo(k){const L=stSet(k);if(!L.length)return '';const rec=stRec(k),sb=rec&&rec.best,c=stCur(),cu=c&&c.set_id===k&&c.i>0&&c.i<L.length?c.i:0,u=SONGS[L[0]].set_type==='story'?'화':'곡';
  return `<span class="st">${THI[stThemes(k)[0]]} · ${L.length}${u} · 약 ${stMin(k)}분${sb?` · <b>${'★'.repeat(sb.stars)}${'☆'.repeat(3-sb.stars)}</b> 최고 ${sb.grade} · ${Math.round(sb.acc*100)}%`:''}${cu?` · 지난번 ${cu}${u}까지`:''}</span>${cu?`<span class="sbar">${barHTML(L.length,cu,cu)}</span>`:''}`}
 function stPauseUI(){const on=!!STG;$('pause').classList.toggle('stg',on);$('pRe').hidden=$('pExit').hidden=!on;$('toPick').hidden=on;$('pFirst').hidden=!(on&&STG.re)}   // [D8] ⏮ 는 이어서 시작한 판에서만
-function stBar(){const b=$('stbar');b.hidden=!STG;if(STG)b.innerHTML=barHTML(STG.L.length,STG.i,STG.i)}
+function stBar(){if(jBar())return;const b=$('stbar');b.hidden=!STG;if(STG)b.innerHTML=barHTML(STG.L.length,STG.i,STG.i)}
 function stBegin(id){const L=stSet(id);if(!L.length)return;stSel=id;const c=stCur(),re=c&&c.set_id===id&&c.i>0&&c.i<L.length;if(c&&!re)LS.del(STK+'cur');
  STG={id,L,i:re?c.i:0,songs:re?c.songs.slice(0,c.i):[],th:stThemes(id),re:!!re};stPauseUI();
  AC();[...new Set(STG.th)].forEach(t=>getBuf('stage/inter_'+ISND[t]+'.mp3').catch(()=>{}));stPlay()}
 function stPlay(){si=STG.L[STG.i];theme=STG.th[STG.i];LS.set('dkbeat.last',S().id);stBar();showPlay();start();const nx=STG.L[STG.i+1];if(nx!=null)getBuf(SONGS[nx].src).catch(()=>{})}   // 다음 곡 음원 미리 읽기(§3)
 function stEnd(){STG=null;IT=null;lisStop();const lk=LS.get('dkbeat.look',{}).theme;theme=THEMES[lk]?lk:'forest';fx=[];$('stbar').hidden=true;stPauseUI()}
 $('pRe').onclick=()=>{$('pause').classList.remove('on');start()};   // 이 곡 기록 버리고 카운트인부터
-$('pExit').onclick=()=>showPick();
+$('pExit').onclick=()=>STG&&STG.J?jMap():showPick();   // [여정] 나가기 = 지도로(곡 끝마다 이미 저장)
 $('pFirst').onclick=()=>{$('askT').textContent=`『${stTitle(STG.id)}』 ${STG.i}/${STG.L.length} 기록이 지워지고 1곡부터 다시 해요`;$('stAsk').classList.add('on');   // [D8] 확인 창 → cur 지우고 1곡부터
  $('askGo').onclick=()=>{$('stAsk').classList.remove('on');$('pause').classList.remove('on');LS.del(STK+'cur');stopSong();STG.i=0;STG.songs=[];STG.re=false;stPauseUI();stPlay()}};
 // [D4] ⚙ 기본 칸 「막간 자동 넘김 켬/끔」 → dkbeat.stage.opt · 끔이면 고리 대신 「탭하면 시작」
@@ -956,19 +1101,20 @@ for(const b of $('autoNext').children)b.onclick=()=>{stOpt.autoNext=+b.dataset.v
 function stSongEnd(){const s=S(),r={id:s.id,p:cnt.perfect,g:cnt.good,b:cnt.bad,m:cnt.miss,n:notes.length,reps:s.cyc*2,score,maxCombo};
  {const bk='dkbeat.best.'+s.id,prev=LS.get(bk,null),first=!prev||typeof prev.score!=='number';if(first||score>prev.score)LS.set(bk,{v:1,score,maxCombo:Math.max(maxCombo,first?0:prev.maxCombo||0),at:Date.now()});else if(maxCombo>(prev.maxCombo||0))LS.set(bk,Object.assign({},prev,{maxCombo}))}   // [관문② ③] 곡별 최고 = showResult 와 같은 규칙
 STG.songs[STG.i]=r;STG.i++;
- LS.set(STK+'cur',{set_id:STG.id,i:STG.i,songs:STG.songs,at:Date.now()});if(window.__STLOG)__STLOG.push({ev:'end',i:STG.i,at:actx.currentTime,pn:performance.now(),r});openInter(r)}
+ if(!STG.J)LS.set(STK+'cur',{set_id:STG.id,i:STG.i,songs:STG.songs,at:Date.now()});if(window.__STLOG)__STLOG.push({ev:'end',i:STG.i,at:actx.currentTime,pn:performance.now(),r});if(STG.J)jSongEnd(r);openInter(r)}
 // 막간 §3: 0 어둡게 200ms · 0~400 반복 수 셈 · 300~600 분포 막대 · 600 등급 팝 + 잠금 풀림 · 1200 예고 + 고리 2.3초(다음 음원이 다 읽힌 뒤 처음부터) · 3500 다음 곡
 function themeFade(th){if(!th||th===theme)return;if(!RED){const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;c.getContext('2d').drawImage(cv,0,0);
   c.style.cssText='position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none;transition:opacity .4s';$('stage').appendChild(c);requestAnimationFrame(()=>requestAnimationFrame(()=>c.style.opacity=0));setTimeout(()=>c.remove(),460)}
  theme=th;fx=[]}   // 배경 교차 페이드 400ms(줄이기면 바로)
 function openInter(r){const n=STG.L.length,last=STG.i>=n,nx=last?null:SONGS[STG.L[STG.i]],story=SONGS[STG.L[0]].set_type==='story',acc=accOf(r);
- $('iTtl').textContent=stTitle(STG.id);$('iNo').textContent=`${STG.i}/${n} 끝`;$('iBar').innerHTML=barHTML(n,STG.i,-1);
+ $('iTtl').textContent=STG.title||stTitle(STG.id);$('iNo').textContent=`${STG.i}/${n} 끝`;$('iBar').innerHTML=barHTML(n,STG.i,-1);
  $('iReps').textContent='×0';[...$('iDist').children].forEach(e=>e.style.width='0');const rk=$('iRk');rk.textContent=rkOf(acc);rk.style.opacity=0;
- $('iCnt').textContent=`PERFECT ${r.p} · GOOD ${r.g} · BAD ${r.b} · MISS ${r.m} · 최대 콤보 ${r.maxCombo}`;$('iCnt').style.opacity=0;
+ $('iCnt').textContent=(r.jmsg?r.jmsg+' · ':'')+`PERFECT ${r.p} · GOOD ${r.g} · BAD ${r.b} · MISS ${r.m} · 최대 콤보 ${r.maxCombo}`;$('iCnt').style.opacity=0;
  if(nx){const f=info(nx),p=PH[nx.id]||{};$('iNx').textContent='다음 · '+(story?nx.order+'화':(STG.i+1)+'/'+n);$('iKo').textContent=f.ko;$('iJp').textContent=nx.jp||f.chunks.map(c=>c.text).join('');
   $('iSnd').textContent=f.chunks.map(c=>c.ko_sound||'').join(' ').trim();$('iMemo').textContent=story?String(p.story_line_ko||p.note_ko||'').replace(/^[^\s:：]{1,4}\s*[:：]\s*/,''):''}   // [관문② ⑤] 「처음:/중간:/끝:」 머리말 빼고 장면 한 줄만
- else{$('iNx').textContent='다음';$('iKo').textContent=story?'🎧 이야기 전체 이어 듣기':'🏁 스테이지 결과';$('iJp').textContent=$('iSnd').textContent=$('iMemo').textContent=''}
+ else{$('iNx').textContent='다음';$('iKo').textContent=STG.J&&STG.J.kind!=='stage'?'📝 보스 점검 '+(STG.J.kind==='rboss'?10:8)+'문제':story?'🎧 이야기 전체 이어 듣기':'🏁 스테이지 결과';$('iJp').textContent=$('iSnd').textContent=$('iMemo').textContent=''}
  $('iGo').innerHTML=stOpt.autoNext?(nx?'바로 시작 ▶':'계속 ▶')+' <small>(아무 데나 탭)</small>':'탭하면 시작 ▶';
+ jInterOpen(r);
  $('iNext').classList.remove('on');$('iNum').textContent='';$('iArc').style.strokeDashoffset=0;$('iRing').style.visibility='hidden';
  const ov=$('inter'),sr={top:$('sky').getBoundingClientRect().top,bottom:$('gnd').getBoundingClientRect().bottom};ov.style.background=`linear-gradient(#1d1624 ${sr.top}px,rgba(0,0,0,.8) ${sr.top}px ${sr.bottom}px,#1d1624 ${sr.bottom}px)`;   // 게임 화면(하늘 띠~땅 띠) 위만 검정 80%(무대가 비쳐 보임)
  ov.classList.add('on');const ihB=$('iBar').getBoundingClientRect().bottom;$('iRes').style.height=Math.max(150,sr.bottom-ihB)+'px';requestAnimationFrame(()=>ov.classList.add('in'));
@@ -978,7 +1124,7 @@ function openInter(r){const n=STG.L.length,last=STG.i>=n,nx=last?null:SONGS[STG.
  getBuf('stage/inter_'+ISND[theme]+'.mp3').then(b=>{if(IT!==I)return;const x=actx.createBufferSource();x.buffer=b;x.connect(master);x.start()}).catch(()=>{});   // 막간 소리 0.6초(composer C1 · 테마별)
  requestAnimationFrame(interTick)}
 function interTick(){const I=IT;if(!I)return;if(I.hid){requestAnimationFrame(interTick);return}const u=(iNow()-I.t0)*1000,r=I.r,tot=r.n||1;
- $('iReps').textContent='×'+Math.round(r.reps*Math.min(1,u/400));
+ $('iReps').textContent='×'+Math.round(r.reps*Math.min(1,u/400));if(STG&&STG.J&&jInterUI(r,u))return;
  const f=Math.max(0,Math.min(1,(u-300)/300)),D=$('iDist').children;[r.p,r.g,r.b,r.m].forEach((v,k)=>D[k].style.width=(100*v/tot*f)+'%');
  if(u>=600&&!I.popped){I.popped=1;const e=$('iRk');e.style.opacity=1;$('iCnt').style.opacity=1;   // 곡 등급 팝(FEEL 팝 곡선 · 히트스톱 없음)
   if(!RED)e.animate([{transform:`scale(${V.popScale})`,easing:'cubic-bezier(.33,1,.68,1)'},{transform:`scale(${V.popUnder})`,offset:V.popIn/(V.popIn+60)},{transform:'scale(1)'}],{duration:V.popIn+60})}
@@ -987,9 +1133,9 @@ function interTick(){const I=IT;if(!I)return;if(I.hid){requestAnimationFrame(int
   if(I.rt0===null)$('iNum').innerHTML='<span id="iLoad">불러오는<br>중</span>';
   else{const rem=2.3-(iNow()-I.rt0);$('iArc').style.strokeDashoffset=144.5*(1-Math.max(0,rem)/2.3);$('iNum').textContent=rem>1.3?'2':'1';if(rem<=0){interGo(1);return}}}
  requestAnimationFrame(interTick)}
-function interGo(auto){const I=IT;if(!I||SHOT)return;const u=(iNow()-I.t0)*1000;if(u<600)return;   // 입력 잠금 600ms(마지막 탭이 막간을 건너뛰지 않게)
+function interGo(auto){const I=IT;if(!I||SHOT||I.r&&I.r.after)return;const u=(iNow()-I.t0)*1000;if(u<600)return;   // 입력 잠금 600ms(마지막 탭이 막간을 건너뛰지 않게)
  IT=null;$('inter').classList.remove('on','in');if(window.__STLOG)__STLOG.push({ev:'go',auto:!!auto,u,pn:performance.now()});
- if(I.nx){if(!I.th)themeFade(STG.th[STG.i]);stPlay()}else if(SONGS[STG.L[0]].set_type==='story')openLis(stResult);else stResult()}
+ if(I.nx){if(!I.th)themeFade(STG.th[STG.i]);stPlay()}else if(STG.J)jStageEnd();else if(SONGS[STG.L[0]].set_type==='story')openLis(stResult);else stResult()}
 $('inter').addEventListener('pointerdown',e=>{e.preventDefault();interGo()});
 // §8 스토리 이어 듣기: 각 화 원어민 목소리 조각(composer C2 · stage/<id>_voice.mp3)을 속도 그대로 한 번씩 · 줄 사이 1.2초 · 탭 = 다음 줄 · 점수·반복 없음
 const lisSrc=x=>'stage/'+x.id+'_voice.mp3';
@@ -1007,15 +1153,15 @@ function lisEnd(){const Z=lisStop();if(Z&&Z.then)Z.then()}
 $('lis').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;e.preventDefault();if(LZ&&LZ.bufs)lisPlay(LZ.k+1)});$('lSkip').onclick=()=>lisEnd();
 addEventListener('keydown',e=>{if(!KEYS.has(e.code)||e.repeat)return;if(IT){e.preventDefault();interGo()}else if(LZ&&LZ.bufs){e.preventDefault();lisPlay(LZ.k+1)}});   // F·스페이스 = 탭
 // §6·§7 스테이지 결과: 총 반복 수(맨 위) → 별·도장 → 정확도·점수·최고 콤보 → 지난 기록 → 곡별 줄 → 버튼
-function stResult(){const R=STG.songs,id=STG.id,L=STG.L,x0=SONGS[L[0]],story=x0.set_type==='story',sum=k=>R.reduce((a,r)=>a+(r?r[k]:0),0);
- const acc=(sum('p')+sum('g')*.7+sum('b')*.3)/(sum('n')||1),grade=rkOf(acc),st=grade==='S'?3:grade==='A'?2:1,reps=sum('reps'),score=sum('score'),mc=Math.max(0,...R.map(r=>r?r.maxCombo:0));
+function stResult(jst){const R=STG.songs,id=STG.id,L=STG.L,x0=SONGS[L[0]],story=x0.set_type==='story',sum=k=>R.reduce((a,r)=>a+(r?r[k]:0),0);
+ const acc=(sum('p')+sum('g')*.7+sum('b')*.3)/(sum('n')||1),grade=rkOf(acc),st=jst??(grade==='S'?3:grade==='A'?2:1),reps=sum('reps'),score=sum('score'),mc=Math.max(0,...R.map(r=>r?r.maxCombo:0));
  const rec=SHOT?{v:1,best:{acc:Math.max(0,acc-.03),grade:'A',stars:2},runs:[]}:stRec(id)||{v:1,best:null,runs:[]},pb=rec.best,a=Math.round(acc*100),b=pb?Math.round(pb.acc*100):0,isNew=!!pb&&a>b,run={acc,grade,stars:st,score,reps,at:Date.now()};
  if(!SHOT){rec.v=1;rec.runs=[run,...(rec.runs||[])].slice(0,5);if(!pb||isNew)rec.best=Object.assign({maxCombo:mc},run);LS.set(STK+id,rec);LS.del(STK+'cur')}
  if(window.__STLOG)__STLOG.push({ev:'result',acc,grade,st,reps,score,mc});
  const catN={situation:'상황',story:'스토리',grammar:'문법',topic:'주제'}[catOf(x0)],CL=[COL.perfect,COL.good,COL.bad,COL.miss];
  $('swrap').innerHTML=`<div class="ih"><b>${esc(stTitle(id))}</b><span>${[x0.level,catN].filter(Boolean).join(' · ')}</span></div>
  <div id="sReps">×<span id="sRN">0</span><small>반복</small></div>
- <div id="sMid"><div id="sStars"><div><i>★</i><i>★</i><i>★</i></div><small>완주 · A 이상 · S</small></div><div id="sStamp">${grade}</div></div>
+ <div id="sMid"><div id="sStars"><div><i>★</i><i>★</i><i>★</i></div><small>${jst!=null?'끝냄 · ♥ 안 잃고 점검 3/3 · S':'완주 · A 이상 · S'}</small></div><div id="sStamp">${grade}</div></div>
  <div id="sLine">정확도 <b>${a}%</b> · 점수 ${fmtN(score)} · 최고 콤보 ${mc}</div>
  <div id="sBest" class="${isNew?'new':''}">${!pb?'첫 기록':isNew?`지난 최고 ${b}% → +${a-b} ▲ 새 기록!`:`지난 최고 ${b}%`}</div>
  <div id="sRows">${L.map((i,k)=>{const x=SONGS[i],r=R[k];return `<div class="srow" data-i="${i}"><span class="c">${story?(x.order??k+1)+'화':k+1}</span><span class="k">${esc(info(x).ko)}</span><span class="dbar">${r?[r.p,r.g,r.b,r.m].map((v,j)=>`<i style="width:${100*v/(r.n||1)}%;background:${CL[j]}"></i>`).join(''):''}</span><span class="r">×${r?r.reps:0}</span><span class="g">${r?rkOf(accOf(r)):''}</span><span class="ar">▶</span></div>`}).join('')}</div>
@@ -1043,6 +1189,295 @@ function shotStage(name){const id=new URLSearchParams(location.search).get('set'
  openInter(STG.songs[k]);IT.t0=SHOT.t-(name==='inter2'?2.1:1.15);IT.ready=true;IT.readyAt=IT.t0}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing&&!paused){pauseSong();stPauseUI();$('pause').classList.add('on')}
  const I=IT;if(I&&actx){if(document.hidden)I.hid=1;else{I.hid=0;I.back=actx.currentTime;if(I.rt0!==null)I.rt0=I.back}}});   // [D7] 막간 중 뒤로 갔다 오면 고리를 멈췄다가 2.3초 처음부터(돌아오자마자 다음 곡 X)   // 앱이 뒤로 가면 자동 ⏸(§5)
+// ════════ 여정(GAME_DESIGN_v2 §10 1단계 · 장 구성 = CURRICULUM_N5_N1 §2-1 · 화면 = SCREENS_JOURNEY_v1 1.1 · 12-04) ════════
+//  N5 7장(장마다 세트 2 + 보스 곡 1 = journey_audio/boss_n5.json) + 종장(1단계는 잠김만)
+//  장 ♥: 장 시작 3 · 최대 5 · 곡 못 넘김(PERFECT+GOOD < 80%) −1 · 중간 점검 2/3 +1 · 스테이지 끝 +1 · 0 → 체크포인트 ♥3
+//  D1 덩어리 순서 = 카드 4장 중 순서대로 · D2 점검은 아무 때나 탭 · D3 끝낸 스테이지 다시 = 그 판만 ♥3(장 ♥ 안 건드림 · 별만)
+//  D4 점검을 끝내면 통과와 상관없이 체크포인트 저장 · D5 동전은 세기만(GAME_DESIGN §5-1) · D6 보스 = 보스 곡 + 점검 8(틀림마다 −1)
+//  저장 dkbeat.journey(v2) · 기록 JLOG = dkbeat.journey.log · 동전 dkbeat.coins · 탭 dkbeat.journey.tab
+const JMAP={region:'N5',rboss:{title:'유키와 보낸 토요일',n:7},chapters:[
+ {name:'처음 만남',stages:['n5-sit-hajimete','n5-top-suki'],boss:'ja-n5-boss-01'},
+ {name:'나의 하루',stages:['n5-top-mainichi','n5-gr-keiken'],boss:'ja-n5-boss-02'},
+ {name:'가게에서',stages:['n5-sit-konbini','n5-gr-tai'],boss:'ja-n5-boss-03'},
+ {name:'식당에서',stages:['n5-sit-shokudou','n5-gr-kata'],boss:'ja-n5-boss-04'},
+ {name:'길·교통',stages:['n5-sit-michi','n5-gr-tekudasai'],boss:'ja-n5-boss-05'},
+ {name:'날씨·몸',stages:['n5-top-tenki','n5-gr-must'],boss:'ja-n5-boss-06'},
+ {name:'약속·이유',stages:['n5-gr-sasou','n5-gr-riyuu'],boss:'ja-n5-boss-07'}]};
+const JK='dkbeat.journey',JPG=.8,JMAX=5,JSTART=3,BOSSQ=8,QT=['mean','blank','order'],NCH=JMAP.chapters.length;
+const J0=()=>({v:2,region:'N5',chapter:0,stage:0,heart:JSTART,cp:{stage:0,song:0},done:{},boss:{},sr:{},first:{},run:null});
+let J=(()=>{const x=LS.get(JK,null);return x&&x.v===2?Object.assign(J0(),x):J0()})(),QZ=null,QA=null,JRP=null,mSel=null,mOpen=null,mCoin0=null,qTm=0;
+const JLOG=window.JLOG=LS.get(JK+'.log',[]);
+function jSave(){if(SHOT)return;J.cp=J.run?{stage:J.stage,song:J.run.cpI||0}:{stage:J.stage,song:0};LS.set(JK,J);LS.set(JK+'.log',JLOG.slice(-300))}
+function jlog(o){const R=jR();JLOG.push(Object.assign({t:Date.now(),heart:jHp(),rp:R&&R.rp?1:0},o));if(JLOG.length>300)JLOG.shift()}
+const jR=()=>STG&&STG.J||null;
+const jHp=(R=jR())=>R&&R.rp?R.hp:J.heart;
+function jHeart(d,R=jR()){const v=Math.max(0,Math.min(JMAX,jHp(R)+d));if(R&&R.rp)R.hp=v;else J.heart=v;return v}
+const jo=(n,a,b)=>{const d=n%10,bat=n%10===0?(n===0?0:1):[0,1,0,1,0,0,1,1,1,0][d];return ' '+(n%10===0?a:bat?(a==='으로'&&(d===1||d===7||d===8)?b:a):b)};   // 받침: 일·삼·육·칠·팔·십 · ㄹ 받침(일·칠·팔)은 「로」
+const coins=()=>+LS.get('dkbeat.coins',0)||0;
+function jCoin(n,why){if(n>0&&!SHOT)LS.set('dkbeat.coins',coins()+n);return n}
+// 도트 하트(CLEAR_LIFE 목업과 같은 9×8) · state full | empty | warn | half-l | half-r
+const HSVG={};function heartSVG(st){if(HSVG[st])return HSVG[st];const core=['.XX.XX.','XXXXXXX','XXXXXXX','.XXXXX.','..XXX..','...X...'],inC=(x,y)=>y>=1&&y<=6&&x>=1&&x<=7&&core[y-1][x-1]==='X';let r='';
+ for(let y=0;y<8;y++)for(let x=0;x<9;x++){if(st==='half-l'&&x>4)continue;if(st==='half-r'&&x<4)continue;let c=null;
+  if(inC(x,y))c=st==='empty'?'rgba(255,255,255,.12)':st==='warn'?'#fff0f6':(y===2&&(x===2||x===3))||(y===3&&x===2)?'#fff0f6':'#f4a7c0';
+  else if(inC(x-1,y)||inC(x+1,y)||inC(x,y-1)||inC(x,y+1))c=st==='empty'?'#cbb8d6':'#2b1d2e';if(c)r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${c}"/>`}
+ return HSVG[st]=`<svg viewBox="0 0 9 8" xmlns="http://www.w3.org/2000/svg">${r}</svg>`}
+const heartsHTML=(n,warn)=>Array.from({length:JMAX},(_,i)=>heartSVG(i<n?(warn&&i===n-1?'warn':'full'):'empty')).join('');
+function jStages(c){return JMAP.chapters[c].stages.filter(id=>stSet(id).length)}
+const jBossI=c=>SONGS.findIndex(x=>x.id===JMAP.chapters[c].boss);
+const jBossX=c=>SONGS[jBossI(c)];
+function jTarget(){const c=J.chapter;if(c>=NCH)return null;const L=jStages(c);return J.stage<L.length?{kind:'stage',ch:c,set:L[J.stage],k:J.stage}:{kind:'boss',ch:c,k:'b'}}
+const jStars=()=>Object.values(J.done).reduce((a,b)=>a+b,0);
+const jPri=i=>{const r=J.sr[SONGS[i].id]||{pass:0,reps:0};return [r.pass?1:0,r.reps]};
+const jSort=L=>L.map((i,k)=>[i,k]).sort((a,b)=>{const x=jPri(a[0]),y=jPri(b[0]);return x[0]-y[0]||x[1]-y[1]||a[1]-b[1]}).map(a=>a[0]);
+// ── 보스 곡(새 형식 · 한 곡 안 표현 여러 개): 표현 칸 = 콜 1마디 + 치기 1마디(모두 P=4 · 박 길이 하나) → 곡 하나로 다루고 cycle 마다 표현을 바꿔 낀다
+function addBoss(BJ){if(!BJ)return;Object.values(BJ).forEach(b=>{if(!b||!b.src||!b.segments||SONGS.some(x=>x.id===b.id))return;
+ const x={id:b.id,boss:1,set_type:'boss',set_id:'boss-'+b.id,level:b.level||'N5',src:b.src,B:b.B,P:4,intro:b.intro??4,cyc:b.segments.length,segs:b.segments,parts:b.parts,title_ko:b.title_ko,story_ko:b.story_ko,chapter:b.chapter,theme:b.theme};bossPart(x,0);SONGS.push(x)})}
+function bossPart(s,c){const p=s.parts[s.segs[Math.max(0,Math.min(s.segs.length-1,c))].part];s.pc=c;s.chunks=p.chunks;s.notes=p.notes;s.pid=p.id;s.jp=p.jp;s.ko=p.ko;s.P=p.P||4}
+const partSongs=x=>[...new Set(x.parts.map(p=>p.id))].map(id=>SONGS.find(y=>y.id===id)).filter(Boolean);
+const koS=s=>String(s||'').replace(/\s*[（(][^)）]*[)）]\s*$/,'');   // 괄호 메모 뺌
+// ── 지도 §1
+function jMap(){stopSong();if(STG)stEnd();['result','pause','sheet','inter','lis','sres','stAsk','chk','bossIn','bossEnd','h0'].forEach(k=>$(k).classList.remove('on'));clearTimeout(qTm);if(QA)try{QA.stop()}catch(e){}QZ=null;JRP=null;
+ $('playv').hidden=true;$('pick').hidden=true;$('map').hidden=false;LS.set(JK+'.tab','map');const t=jTarget();if(!mSel||mSel.stale){mSel=t?{ch:t.ch,k:t.k}:null;mOpen=t?t.ch:NCH-1}jMapUI()}
+function mToast(s){const e=$('mToast');e.textContent=s;e.classList.add('on');clearTimeout(mToast.t);mToast.t=setTimeout(()=>e.classList.remove('on'),1600)}
+function mShake(e){if(!RED)e.animate([{transform:'translateX(0)'},{transform:'translateX(-3px)'},{transform:'translateX(3px)'},{transform:'translateX(-3px)'},{transform:'translateX(3px)'},{transform:'translateX(0)'}],{duration:120*2})}
+function nodeState(c,k){const done=k==='b'?!!J.boss[c]:!!J.done[jStages(c)[k]],t=jTarget(),cur=!!t&&t.ch===c&&t.k===k;return done?'done':cur?'cur':'lock'}
+function jMapUI(){const t=jTarget(),R=J.run;$('mStat').textContent=`장 ${Math.min(J.chapter+1,NCH)}/${NCH} · ★ ${jStars()}/${NCH*2*3}`;$('mToday').textContent='×'+today();
+ $('mHpL').textContent=J.chapter<NCH?'장 '+(J.chapter+1):'N5';$('mHs').innerHTML=heartsHTML(J.heart);
+ {const c=coins(),e=$('mCoinN');if(mCoin0==null||mCoin0>=c||RED||SHOT)e.textContent=fmtN(c);else{const a=mCoin0,t0p=performance.now(),f=now=>{const u=Math.min(1,(now-t0p)/600);e.textContent=fmtN(Math.round(a+(c-a)*eOut(u)));if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f);
+   const p=document.createElement('em');p.textContent='+'+fmtN(c-a);$('mCoin').appendChild(p);p.animate([{transform:'translate(-50%,0)',opacity:1},{transform:'translate(-50%,-12px)',opacity:0}],{duration:600,easing:'ease-out'}).onfinish=()=>p.remove()}mCoin0=c}
+ const box=$('mList');box.innerHTML='';
+ JMAP.chapters.forEach((ch,c)=>{const L=jStages(c),st=L.reduce((a,id)=>a+(J.done[id]||0),0),open=c===mOpen&&c<=J.chapter;
+  if(!open){const d=document.createElement('div'),dn=!!J.boss[c],lk=c>J.chapter;d.className='mchC'+(dn?' done':'');
+   d.innerHTML=dn?`<span class="seal">${c+1}</span><b>장 ${c+1} · ${esc(ch.name)}</b><small><span class="stx">★ ${st}/${L.length*3}</span> · 보스 ✓</small>`:lk?`🔒 <b>장 ${c+1} · ${esc(ch.name)}</b><small>스테이지 ${L.length} + 보스</small>`:`<span class="seal">${c+1}</span><b>장 ${c+1} · ${esc(ch.name)}</b><small>★ ${st}/${L.length*3}</small>`;
+   d.onclick=()=>{if(lk){mShake(d);mToast(`장 ${c} 보스를 넘으면 열려요`);return}mOpen=c;const tt=jTarget();mSel=tt&&tt.ch===c?{ch:c,k:tt.k}:{ch:c,k:0};jMapUI()};box.appendChild(d);return}
+  const h=document.createElement('div');h.className='mchH';h.innerHTML=`<span>장 ${c+1} · ${esc(ch.name)}</span><small>★ ${st}/${L.length*3}</small>`;box.appendChild(h);
+  const pa=document.createElement('div');pa.className='mpath';box.appendChild(pa);
+  const node=(k,html)=>{const s=nodeState(c,k),d=document.createElement('div'),sel=mSel&&mSel.ch===c&&mSel.k===k;d.className='mnode '+s+(k==='b'?' boss':'')+(sel?' sel':'');d.innerHTML=html(s);
+   d.onclick=()=>{if(s==='lock'){mShake(d);mToast(k==='b'?'앞 스테이지를 끝내면 열려요':'앞 스테이지를 끝내면 열려요');return}mSel={ch:c,k};jMapUI()};pa.appendChild(d)};
+  L.forEach((id,k)=>{const n=stSet(id).length,x0=SONGS[stSet(id)[0]],cat={situation:'상황',grammar:'문법',topic:'주제',story:'스토리'}[catOf(x0)];
+   node(k,s=>{const run=s==='cur'&&R&&R.kind==='stage'&&R.set===id?R:null,stars=J.done[id]||0;
+    return (s==='cur'?'<span class="me">지금</span>':'')+`<div class="dot">${s==='lock'?'🔒':k+1}</div><div class="nm"><b>${esc(stTitle(id))}</b>`+
+     (run?`<div class="pg">${Array.from({length:n},(_,i)=>`<i class="${i<run.i?'d':''}${run.quiz&&i===run.cpI?' cp':''}"></i>`).join('')}</div>`:`<small>${cat} · ${n}곡</small>`)+'</div>'+
+     `<div class="sw">${run&&run.quiz?`<div class="flag">⚑ ${run.cpI}/${n}</div>`:''}<div class="st">${'<i>★</i>'.repeat(stars)}${'★'.repeat(3-stars)}</div></div>`})});
+  const bx=jBossX(c);node('b',s=>`<div class="dot"><span>${s==='lock'?'🔒':'👑'}</span></div><div class="nm"><b>보스 곡 · ${esc(bx?bx.title_ko:'(음원 없음)')}</b><small>이 장 표현 ${bx?bx.parts.length:0}개 이어 치기 + 점검</small></div>`)});
+ {const d=document.createElement('div');d.className='mrb';d.innerHTML=`👑 <b>종장 · ${esc(JMAP.rboss.title)}</b><small>${JMAP.rboss.n}화</small>`;d.onclick=()=>{mShake(d);mToast('종장은 다음 단계에서 열려요')};box.appendChild(d)}
+ const g=$('mGo');let a='',b='';
+ if(!mSel){a=J.chapter>=NCH?'N5 장 모두 통과!':'▶ 시작';g.disabled=true}
+ else{const c=mSel.ch,k=mSel.k,s=nodeState(c,k);g.disabled=s==='lock';
+  if(k==='b'){a=s==='done'?'▶ 보스 다시 · ♥3':'▶ 보스 도전';b=`장 ${c+1} 보스 곡 · ${jBossX(c)?jBossX(c).title_ko:''} · ♥ ${s==='done'?3:J.heart}`}
+  else{const id=jStages(c)[k],n=stSet(id).length;if(s==='done'){a='▶ 다시 · 별 올리기';b=`${stTitle(id)} · 이 판만 ♥ 3`}
+   else{const run=R&&R.kind==='stage'&&R.set===id&&R.i>0?R:null;a=run?'▶ 이어 가기':'▶ 시작';b=`${stTitle(id)} · ${run?(run.i+1)+'/'+n+'곡부터':n+'곡'} · ♥ ${J.heart}`}}}
+ g.innerHTML=esc(a)+(b?'<small>'+esc(b)+'</small>':'');
+ const on=box.querySelector('.mnode.sel');if(on)on.scrollIntoView({block:'nearest'})}
+$('mGo').onclick=()=>{if(!mSel)return;const s=nodeState(mSel.ch,mSel.k);if(s==='lock')return;if(mSel.k==='b')openBossIn(mSel.ch,s==='done');else jStart(mSel.ch,mSel.k,s==='done')};
+$('mShop').onclick=()=>mToast('2단계에 열려요');
+for(const b of $('mTabs').children)b.onclick=()=>{if(b.dataset.m==='free'){LS.set(JK+'.tab','free');$('map').hidden=true;showPick()}};
+for(const b of $('pTabs').children)b.onclick=()=>{if(b.dataset.m==='map')jMap()};
+// ── 판 잇기: 여정 판 R = {kind stage|boss, ch, set, i, songs, quiz 0 안 함/1 못 넘음/2 통과, q3, lost, h0, cpI, phase, att, reps, rp(다시 하기 · 그 판만 ♥ hp)}
+const newRun=(kind,ch,set,rp)=>({kind,ch,set:set||null,i:0,songs:[],quiz:0,q3:0,lost:0,h0:0,cpI:0,phase:'song',att:0,reps:0,rp:rp?1:0,hp:rp?JSTART:0});
+function jStart(c,k,rp){const id=jStages(c)[k];let R;
+ if(rp){R=JRP=newRun('stage',c,id,1)}
+ else{R=J.run;if(!R||R.kind!=='stage'||R.set!==id){R=J.run=newRun('stage',c,id,0);jSave()}}
+ jlog({why:'start',kind:'stage',set:id,ch:c});jPlayRun(R)}
+function openBossIn(c,rp){const x=jBossX(c);if(!x)return;const hp=rp?JSTART:J.heart,PS=partSongs(x);$('map').hidden=true;
+ $('bossIn').innerHTML=`<div class="jw"><div class="hd"><b>N5 · 장 ${c+1}</b><small>${esc(JMAP.chapters[c].name)}</small></div><div class="crown"><span>👑</span></div><div class="big">장 ${c+1} 보스</div>
+ <div style="margin-top:14px" class="hp"><div class="hearts">${heartsHTML(hp)}</div></div><div class="lbl">${rp?'다시 하기 · 이 판만 <em>♥</em> 3개':`들고 온 <em>♥</em> ${hp}개 = 틀려도 되는 수`}</div>
+ <div class="steps"><div class="step"><b>① 보스 곡 · ${esc(x.title_ko)}</b><small>이 장 표현 ${x.parts.length}개가 한 이야기로 이어져요 · 80% 못 맞히면 ♥ −1</small><div class="sl">${x.parts.map(p=>{const y=SONGS.find(z=>z.id===p.id);return `<span>${esc(koS(y?info(y).ko:p.ko))}</span>`}).join('')}</div></div>
+ <div class="step"><b>② 점검 ${BOSSQ}문제</b><small>틀릴 때마다 ♥ −1 · 방금 친 말에서 나와요</small></div></div>
+ <div style="font-size:13px;color:var(--sub);margin-top:12px">약 ${Math.round((x.segs.length*8+8)*x.B/60+2)}분 · ${rp?'별·기록만 바뀌어요':c+1<NCH?`끝나면 장 ${c+2}${jo(c+2,'이','가')} 열려요`:'끝나면 N5 장을 모두 넘어요'}</div></div>
+ <div class="btnrow"><button class="go" id="bGo">▶ 보스 시작</button><button id="bMap">지도</button></div>`;
+ $('bossIn').classList.add('on');$('bGo').onclick=()=>{$('bossIn').classList.remove('on');let R;if(rp)R=JRP=newRun('boss',c,null,1);else{R=J.run;if(!R||R.kind!=='boss'||R.ch!==c){R=J.run=newRun('boss',c,null,0);jSave()}}jlog({why:'start',kind:'boss',ch:c});jPlayRun(R)};$('bMap').onclick=()=>jMap();
+ if(!SHOT&&actx){bossJingle()}}
+function bossJingle(){AC();const t=actx.currentTime+.05,v=.25*V.sfxVol;[[130.8,0],[98,.2]].forEach(([f,d])=>tone(t+d,f,.25,v,'triangle'));[523.3,659.3,784].forEach((f,i)=>tone(t+.4+i*.12,f,.12,v*.8,'square'));vib([30,40,60])}
+function jMakeSTG(R){const L=R.kind==='stage'?stSet(R.set):[jBossI(R.ch)];
+ STG={id:R.set||'boss',L,i:Math.min(R.i,L.length),songs:R.songs.slice(),th:R.kind==='stage'?stThemes(R.set):L.map(i=>THEMES[SONGS[i].theme]?SONGS[i].theme:'night'),re:false,J:R,
+  title:R.kind==='stage'?stTitle(R.set):`장 ${R.ch+1} 보스 · ${jBossX(R.ch).title_ko}`};stPauseUI();$('map').hidden=true;return L}
+function jPlayRun(R){const L=jMakeSTG(R);AC();[...new Set(STG.th)].forEach(t=>getBuf('stage/inter_'+ISND[t]+'.mp3').catch(()=>{}));
+ if(R.phase==='quiz'||STG.i>=L.length){si=L[L.length-1];theme=STG.th[L.length-1];stBar();showPlay();jStageEnd();return}stPlay()}
+// 곡 끝(stSongEnd 뒤 · STG.i 는 이미 다음 곡): 곡 결론 · ♥ · 동전 → 막간(r.after = quiz | h0 이면 막간 1.2초 뒤 그쪽으로)
+function jSongEnd(r){const R=STG.J,pg=(r.p+r.g)/(r.n||1),pass=pg>=JPG;r.pg=+pg.toFixed(3);r.pass=pass;r.hp0=jHp(R);r.extra=extraN;if(extraN>.5*(r.n||1)){R.mash8=1;jlog({why:'mash8',song:r.id,extra:extraN,n:r.n})}   /* [관문② ③] 음표 없는 자리 탭 > 음표 수 50% → 그 판 별 ★1 까지(♥ 는 그대로) */
+ const sr=J.sr[r.id]||(J.sr[r.id]={pass:0,reps:0});sr.reps+=r.reps;if(pass)sr.pass=1;R.reps+=r.reps;
+ r.coin=jCoin(pass?r.reps+5:Math.floor(r.reps/2));R.coin=(R.coin||0)+r.coin;if(pass)R.passN=(R.passN||0)+1;else R.half=(R.half||0)+r.reps-r.coin;if(!pass){jHeart(-1,R);R.lost++}r.hp=jHp(R);
+ jlog({song:r.id,pg:r.pg,pass,why:pass?'song':'song −1',kind:R.kind});R.i=STG.i;R.songs=STG.songs.slice();jSave();
+ const n=STG.L.length,mid=Math.ceil(n/2);r.after=r.hp<=0?'h0':R.kind==='stage'&&!R.quiz&&STG.i===mid&&mid<n?'quiz':null}
+function jInterUI(r,u){const R=STG.J,I=IT;if(!R||!r||r.pass==null)return;
+ if(u<600)$('iHs').innerHTML=heartsHTML(r.hp0);
+ const v=$('iVerd');if(u>=400&&!I.jv){I.jv=1;v.style.opacity=1;if(!RED)v.animate(r.pass?[{transform:'scale(2.2)'},{transform:'scale(.94)',offset:.6},{transform:'scale(1)'}]:[{transform:'translateY(-12px)'},{transform:'translateY(0)'}],{duration:240,easing:'ease-out'});if(!SHOT&&r.pass)vib(25)}
+ if(u>=600&&!I.jp){I.jp=1;$('iPg').style.opacity=1;const c=$('iCoin');c.style.opacity=1;if(!RED)c.animate([{transform:'scale(0)'},{transform:'scale(1.2)'},{transform:'scale(1)'}],{duration:180});
+  $('iHs').innerHTML=heartsHTML(r.hp);if(!r.pass){const m=$('iMinus');m.style.display='block';if(!RED)m.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:200,fill:'forwards'});
+   if(!SHOT&&actx){tone(actx.currentTime,660,.08,.2*V.sfxVol,'square');tone(actx.currentTime+.09,440,.12,.2*V.sfxVol,'square');vib(r.hp<=0?[15,60,15]:20)}}
+  else if(!SHOT&&actx)tone(actx.currentTime,2637,.03,.1*V.sfxVol,'square',3951)}
+ if(r.after==='quiz'&&u>=1200&&!SHOT){IT=null;openQuiz('mid');return true}
+ if(r.after==='h0'&&u>=1800&&!SHOT){IT=null;jH0();return true}}
+function jInterOpen(r){const R=STG.J,on=!!(R&&r.pass!=null);$('inter').classList.toggle('jr',on);$('iMinus').style.display='none';$('iVerd').style.opacity=0;$('iPg').style.opacity=0;$('iCoin').style.opacity=0;if(!on)return;
+ $('iVerd').innerHTML=`<span class="stamp${r.pass?'':' soft'}">${r.pass?'성공!':'아깝다!'}</span>`;$('iHs').innerHTML=heartsHTML(r.hp0);
+ $('iPg').innerHTML=`맞힘 <b style="color:${r.pass?'#ffe066':'#e7a0b4'}">${Math.round(r.pg*100)}%</b> · ${r.pass?'80% 넘음':'80%면 성공'}`;$('iCoin').querySelector('span').textContent='+'+r.coin;
+ const n=STG.L.length;if(r.after==='quiz'){$('iNx').textContent='다음 · 📝 중간 점검 3문제';$('iKo').textContent='';$('iJp').textContent=$('iSnd').textContent=$('iMemo').textContent=''}
+ else if(r.after==='h0'){$('iNx').textContent='';$('iKo').textContent='';$('iJp').textContent=$('iSnd').textContent=$('iMemo').textContent=''}
+ else if(STG.i<n)$('iNx').textContent=`다음 ${STG.i+1}/${n} · ♥ ${r.hp}개로 이어 가요`;
+ if(r.after)$('iGo').innerHTML='잠깐만요…'}
+// ♥0 §5
+function jH0(){const R=STG.J,b=R.kind==='boss';jlog({why:'heart0',kind:R.kind,at:R.i});const cp=b?0:R.quiz?R.cpI:0;R.next=cp;jSave();
+ ['inter','chk'].forEach(k=>$(k).classList.remove('on','in'));IT=null;
+ const L=STG.L,n=L.length,ok=b?0:R.songs.slice(0,n).filter(x=>x&&x.pass).length,stars=b?jStages(R.ch).reduce((a,id)=>a+(J.done[id]||0),0):0;
+ const bar=b?'':`<div class="bar">${L.map((_,i)=>{const r=R.songs[i];return `<i class="${i<cp?'d':''}${i===cp&&cp?' k':''}${r&&!r.pass&&i>=cp?' x':''}"></i>`}).join('')}</div>`;
+ $('h0').innerHTML=`<div class="jw"><div class="hd"><b>${esc(b?`장 ${R.ch+1} 보스`:stTitle(R.set))}</b><small>♥ 0</small></div>
+ <div style="font-size:44px;margin-top:18px;text-shadow:3px 3px 0 var(--ink)">아깝다!</div><div class="rep" style="margin-top:18px">×${R.reps}<small>반복</small></div>
+ <div style="font-size:22px;color:#fff;margin-top:8px">한 번도 안 사라져요</div>
+ <div class="keep" id="h0Keep"><div><span>이 판 친 반복</span><span>×${R.reps} 그대로</span></div><div><span>모은 음표</span><span>♪ ${fmtN(coins())} 그대로</span></div><div><span>${b?`장 ${R.ch+1} 스테이지 별`:'성공한 곡 도장'}</span><span>${b?'★ '+stars:ok+'곡'} 그대로</span></div></div>
+ <div class="cp" id="h0Cp">${b?`<b>👑 보스 처음부터 · ♥ ${JSTART}</b><small>${(R.wrong||[]).length?`틀린 말 ${Math.min(2,R.wrong.length)}개를 먼저 한 번 들어요`:'보스 곡부터 다시 해요'}</small>`:`<b>⚑ ${cp?'체크포인트 · '+(cp+1)+'곡째부터':'스테이지 처음부터'} · ♥ ${JSTART}</b>${bar}<small>${cp?`앞 ${cp}곡은 끝낸 것으로 남아요 · `:''}이 스테이지 별은 ★1 까지</small>`}</div></div>
+ <div class="btnrow"><button class="go" id="h0Go">▶ ${b?'보스 다시':'여기서 다시'}</button><button id="h0Map">지도</button></div>`;
+ $('h0').classList.add('on');$('h0Go').onclick=()=>{$('h0').classList.remove('on');const pre=b?[...new Set(R.wrong||[])].slice(0,2):[];jBack(R);if(pre.length)jPreListen(R,pre);else jPlayRun(R)};$('h0Map').onclick=()=>{jBack(R);jMap()};
+ if(!RED&&!SHOT){const e=$('h0').querySelector('.rep');e.animate([{transform:'scale(2.2)'},{transform:'scale(.94)',offset:.6},{transform:'scale(1)'}],{duration:240});[...$('h0Keep').children].forEach((d,i)=>d.animate([{opacity:0},{opacity:1}],{duration:150,delay:400+120*i,fill:'backwards'}))}}
+// 보스 다시 전에 틀린 말 먼저 듣기(GAME_DESIGN §3-2 · 명세 §5): 그 표현 곡의 첫 콜 마디(원어민 목소리)를 속도 그대로 차례로 · 오디오 시계로 이어 붙임
+function jPreListen(R,ids){const L=ids.map(id=>SONGS.find(x=>x.id===id)).filter(Boolean);R.wrong=[];jSave();$('map').hidden=true;
+ $('bossIn').innerHTML=`<div class="jw"><div class="hd"><b>장 ${R.ch+1} 보스 · 다시</b><small>♥ ${jHp(R)}</small></div><div class="big" style="font-size:28px">틀린 말 먼저 들어요</div>
+ <div class="steps">${L.map((x,i)=>{const f=info(x);return `<div class="step" id="pre${i}"><b>${esc(koS(f.ko))}</b><small style="color:var(--gold);font-size:16px">${esc(x.jp||f.chunks.map(c=>c.text).join(''))}</small><small style="color:var(--sky);font-size:15px">${esc(f.chunks.map(c=>c.ko_sound||'').join(' ').trim())}</small></div>`}).join('')}</div>
+ <div class="lbl" style="font-size:13px;color:var(--sub)">원어민 소리 그대로 · 한 번씩</div></div><div class="btnrow"><button class="go" id="bGo">▶ 보스 시작</button><button id="bMap">지도</button></div>`;
+ $('bossIn').classList.add('on');$('bGo').onclick=()=>{if(QA)try{QA.stop()}catch(e){}$('bossIn').classList.remove('on');jPlayRun(R)};$('bMap').onclick=()=>jMap();jlog({why:'preListen',ids});
+ if(SHOT)return;AC();actx.resume().then(()=>Promise.all(L.map(x=>getBuf(x.src)))).then(bs=>{let at=actx.currentTime+.3;bs.forEach((b,i)=>{const x=L[i],s=actx.createBufferSource(),d=x.P*x.B+.3;s.buffer=b;s.connect(master);s.start(at,x.intro*x.B,d);QA=s;
+  const e=$('pre'+i),t=at;setTimeout(()=>{if(e)e.style.boxShadow='0 0 0 3px var(--gold)'},Math.max(0,(t-actx.currentTime)*1000));at+=d+.8})}).catch(()=>{})}
+function jBack(R){if(R.next==null)return;const cp=R.next;R.next=null;R.i=cp;R.songs=R.songs.slice(0,cp);R.h0=1;R.att++;R.phase='song';if(R.kind==='stage'&&!cp)R.quiz=0;if(R.rp)R.hp=JSTART;else J.heart=JSTART;jlog({why:'checkpoint',to:cp,kind:R.kind});jSave()}
+// 마지막 곡 막간 뒤: 스테이지 = ♥+1 · 별 · 결과 / 보스 = 점검 8
+function jStageEnd(){const R=STG.J;if(R.kind==='boss'){openQuiz('boss');return}
+ const h0=jHp(R),full=h0>=JMAX;jHeart(+1,R);const fullC=full?jCoin(20):0;const S2=STG.songs,sum=k=>S2.reduce((a,r)=>a+(r?r[k]:0),0),acc=(sum('p')+sum('g')*.7+sum('b')*.3)/(sum('n')||1);
+ const st=R.h0||R.mash8?1:R.lost===0&&R.q3===3?(rkOf(acc)==='S'?3:2):1,f=J.first[R.set]||0;let coin=0;for(let k=f+1;k<=st;k++)coin+=30;if(st>f)J.first[R.set]=st;jCoin(coin);
+ J.done[R.set]=Math.max(J.done[R.set]||0,st);jlog({why:'stageEnd +1',set:R.set,stars:st,lost:R.lost,q3:R.q3});
+ if(!R.rp){if(R.ch===J.chapter&&jStages(R.ch)[J.stage]===R.set)J.stage++;J.run=null}JRP=null;jSave();
+ stResult(st);const runCoin=S2.reduce((a,r)=>a+(r&&r.coin||0),0)+(R.quiz===2?10+(R.qFull?20:0):0)+coin+fullC;
+ {const gr=rkOf(acc),g=(a,b)=>`<span style="color:#fff4e0">${a}</span>${b?` · <span>${b}</span>`:''}`,e=$('sStars').querySelector('small');   // [관문① ⑥] 받은 별 조건(금) + 다음 별까지 모자란 것(CHECK_journey §2-2)
+  e.innerHTML=R.h0?g('★ 끝냄','이번엔 ★1 까지(♥ 0 이 됐어요)'):R.mash8?g('★ 끝냄','이번엔 ★1 까지(음표 없는 자리를 많이 쳤어요)'):st===3?g('★★★ 모두 받음'):st===2?g('★★ ♥ 지킴 · 점검 3/3',`★★★ 까지: 등급 S (지금 ${gr})`):R.lost>0?g('★ 끝냄',`★★ 까지: ♥ 안 잃기${R.q3<3?` · 점검 ${R.q3}/3 → 3/3`:''}`):g('★ 끝냄','★★ 까지: 점검 3/3');e.style.textAlign='center';e.style.maxWidth='240px';e.style.wordBreak='keep-all'}
+ {const pg=Math.round(100*(sum('p')+sum('g'))/(sum('n')||1));$('sLine').innerHTML=`맞힘 <b>${pg}%</b> · 점수 ${fmtN(sum('score'))} · 최고 콤보 ${Math.max(0,...S2.map(r=>r?r.maxCombo:0))}`;$('sBest').textContent=''}   // [관문② ⑥] 막간 「맞힘」과 같은 말·같은 계산(PERFECT+GOOD ÷ 음표)
+ const gg=document.createElement('div');gg.id='sGain';gg.innerHTML=`<div class="hp"><div class="hearts">${heartsHTML(jHp(R))}</div>${full?'<span style="color:var(--sub)">♥ 가득 → ♪+20</span>':'♥ +1'}</div><div class="coin"><i>♪</i>+${runCoin}</div>`;$('sLine').after(gg);
+ const t=jTarget();$('sNext').textContent=t?'다음 스테이지 ▶':'지도로 ▶';$('sPick').textContent='지도';$('sNext').hidden=false;
+ $('sNext').onclick=()=>{$('sres').classList.remove('on');if(!t){mSel=null;jMap();return}mSel={ch:t.ch,k:t.k};mOpen=t.ch;if(t.kind==='boss'){jMap();openBossIn(t.ch,false)}else{stEnd();jStart(t.ch,t.k,false)}};
+ $('sPick').onclick=()=>{mSel={stale:1};jMap()};
+ for(const e of $('swrap').querySelectorAll('.srow'))e.onclick=null}
+function jBossPass(){const R=STG.J,c=R.ch,left=jHp(R),first=!J.boss[c],qok=R.bq||0;jlog({why:'bossPass',ch:c,rp:R.rp});
+ const coin=jCoin(first&&!R.rp?100:0),runCoin=(R.coin||0)+coin;
+ if(!R.rp){J.boss[c]=1;J.chapter=Math.max(J.chapter,c+1);J.stage=0;J.heart=JSTART;J.run=null}JRP=null;jSave();
+ $('chk').classList.remove('on');const nx=c+1<NCH?JMAP.chapters[c+1]:null;
+ $('bossEnd').innerHTML=`<div class="jw"><div class="hd"><b>N5 · 장 ${c+1} 보스</b><small>${esc(JMAP.chapters[c].name)}</small></div>
+ <span class="stamp" style="font-size:36px;line-height:48px;padding:0 18px;margin-top:16px">장 ${c+1} 통과!</span><div class="rep" style="margin-top:18px">×${R.reps}<small>반복</small></div>
+ <div class="rstamp">${esc(JMAP.chapters[c].name)}<small>장 도장</small></div>
+ <div style="margin-top:16px" class="hp"><div class="hearts">${heartsHTML(left)}</div></div><div class="lbl">남은 <em>♥</em> ${left} · 점검 ${qok}/${BOSSQ}</div>
+ <div class="coin" style="margin-top:10px;font-size:18px;padding:4px 12px;border-radius:10px;background:rgba(43,29,46,.8)"><i>♪</i>+${runCoin} <small style="font-size:13px;color:var(--sub);margin-left:4px">반복 ${R.reps}${R.passN?' + 통과 '+5*R.passN:''}${R.half?' − 못 넘은 곡 절반 '+R.half:''}${coin?' + 보스 '+coin:''}</small></div>
+ ${R.rp?'':nx?`<div class="unl"><b>🔓 장 ${c+2} · ${esc(nx.name)}</b><small>새 스테이지 ${jStages(c+1).length}개가 열렸어요 · ♥ ${JSTART} 으로 시작</small></div>`:`<div class="unl"><b>N5 장 모두 통과!</b><small>종장은 다음 단계에서 열려요</small></div>`}</div>
+ <div class="btnrow"><button class="go" id="beGo">${R.rp||!nx?'▶ 지도':`▶ 장 ${c+2}${jo(c+2,'으로','로')}`}</button><button id="beMap">지도</button></div>`;
+ $('bossEnd').classList.add('on');const go=()=>{const t=jTarget();mSel=t?{ch:t.ch,k:t.k}:null;mOpen=t?t.ch:c;jMap()};$('beGo').onclick=go;$('beMap').onclick=go;
+ if(!RED&&!SHOT){const s=$('bossEnd').querySelector('.rstamp');s.animate([{transform:'rotate(-8deg) scale(3)',opacity:0},{transform:'rotate(-8deg) scale(.9)',opacity:1,offset:.7},{transform:'rotate(-8deg) scale(1)'}],{duration:300,delay:900,fill:'backwards'})}
+ if(!SHOT&&actx){hitSound('rank');vib([40,30,80])}}
+// ── 점검 문제(곡 데이터에서 자동) · 보기 = 같은 세트 먼저 → 같은 레벨 · 같은 뜻·같은 덩어리 제외
+function rng(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return ()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return (h>>>0)/4294967296}}
+const shuf=(a,R)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function jPool(x,R){const ok=y=>y!==x&&!y.boss&&y.set_id,a=shuf(SONGS.filter(y=>ok(y)&&y.set_id===x.set_id),R),b=shuf(SONGS.filter(y=>ok(y)&&y.set_id!==x.set_id&&y.level===x.level),R);return a.concat(b)}
+// 보이는 이웃 덩어리(앞·뒤)와 어느 곡에서든 바로 붙어 나온 덩어리 = 그 칸에 넣어도 실제 문장 → 답이 둘이 되므로 방해 보기 금지
+function joins(t,C,k){const pv=k>0?C[k-1].text:null,nx=k<C.length-1?C[k+1].text:null;return SONGS.some(y=>{if(y.boss||!y.chunks)return false;const Y=y.chunks;for(let i=0;i<Y.length;i++){if(Y[i][0]!==t)continue;if(pv!=null&&i>0&&Y[i-1][0]===pv||nx!=null&&i<Y.length-1&&Y[i+1][0]===nx)return true}return false})}
+function jQ(type,x,k){const R=rng(x.id+'|'+type+'|'+k+'|'+((jR()&&jR().att)||0)),f=info(x),C=f.chunks;if(type!=='mean'&&C.length<2)type='mean';
+ const Q={type,x,ko:f.ko};
+ if(type==='mean'){const seen=new Set([f.ko]),o=[{t:f.ko,ok:1}];for(const y of jPool(x,R)){const t=info(y).ko;if(!t||seen.has(t))continue;seen.add(t);o.push({t});if(o.length>=3)break}Q.opts=shuf(o,R)}
+ if(type==='blank'){const pool=jPool(x,R),ks=shuf(C.map((_,i)=>i),R);let best=null;
+  for(const k of ks){const c=C[k],seen=new Set([c.text]),last=t=>String(t||'').slice(-1),cand=[];
+   for(const y of pool){const D=info(y).chunks,d=D[Math.min(k,D.length-1)];if(!d||seen.has(d.text)||(d.ko_sound||d.text)===(c.ko_sound||c.text)||(d.ko&&d.ko===c.ko)||joins(d.text,C,k))continue;seen.add(d.text);cand.push({t:d.ko_sound||d.text,sub:d.ko||'',g:last(d.text)===last(c.text)?0:1})}
+   cand.sort((a,b)=>a.g-b.g);const o=[{t:c.ko_sound||c.text,sub:c.ko||'',ok:1},...cand.slice(0,2)];if(o.length>=3){best={k,o};break}if(!best||o.length>best.o.length)best={k,o}}
+  if(best&&best.o.length>=3){Q.k=best.k;Q.opts=shuf(best.o,R)}else return jQ('mean',x,k)}   // [관문② ①] 같은 자리 다른 곡 덩어리 · 끝 글자(조사)가 같은 것 먼저(문법은 맞고 뜻이 다른 것) · 보이는 이웃과 실제 곡에서 붙어 있던 덩어리는 뺌(답이 둘) · 모자라면 다른 칸
+ if(type==='order'){const n=Math.min(4,C.length),cards=C.slice(0,n).map((c,i)=>({c,i})),seen=new Set(C.map(c=>c.text));   // D1: 카드 4장 = 정답 덩어리 + 같은 세트 다른 곡 덩어리(덩어리 4개 곡이면 방해 없음)
+  for(const y of jPool(x,R)){if(cards.length>=4)break;for(const d of shuf(info(y).chunks,R)){if(seen.has(d.text)||(d.ko_sound&&C.some(c=>c.ko_sound===d.ko_sound)))continue;seen.add(d.text);cards.push({c:d,i:-1});break}}
+  Q.n=n;Q.cards=shuf(cards,R);Q.seq=[];Q.miss=0}
+ if(Q.opts)Q.ans=Q.opts.findIndex(o=>o.ok);return Q}
+function openQuiz(kind){const R=STG.J;let qs;
+ if(kind==='mid'){const pool=STG.L.slice(0,STG.i).map((i,k)=>({x:SONGS[i],pg:STG.songs[k]?STG.songs[k].pg??1:1})).sort((a,b)=>a.pg-b.pg);qs=QT.map((t,k)=>jQ(t,pool[k%pool.length].x,k))}   // 방금 친 앞 절반 · 놓친 곡 먼저
+ else{const pool=jSort(partSongs(jBossX(R.ch)).map(y=>SONGS.indexOf(y)));qs=Array.from({length:BOSSQ},(_,k)=>jQ(QT[k%3],SONGS[pool[k%pool.length]],k));R.phase='quiz';R.bq=0;jSave()}
+ QZ={kind,qs,k:0,ok:0,res:[]};$('inter').classList.remove('on','in');IT=null;
+ $('cHead').querySelector('b').textContent=kind==='mid'?'점검':'보스 점검';$('cSub').textContent=kind==='mid'?STG.title+' · 중간':`장 ${R.ch+1} · ${jBossX(R.ch).title_ko}`;
+ $('cEnd').hidden=true;$('cQ').hidden=false;$('chk').classList.add('on');jQShow()}
+function cDots(Z=QZ){const n=Z.qs.length,mid=Z.kind==='mid',d=$('cDots');d.className=mid?'':'b8';
+ const hint=mid?(Z.ok>=2?(Z.res.some(v=>v===false)?'통과!':'통과! · 3/3 이면 ★★'):'2개 맞히면 <em>♥</em> +1'):'틀리면 <em>♥</em> −1';
+ d.innerHTML=Array.from({length:n},(_,i)=>`<i class="${Z.res[i]===true?'ok':Z.res[i]===false?'no':i===Z.k&&!Z.end?'now':''}"></i>`).join('')+`<span>${hint}</span>`}
+const cHp=()=>{$('cHs').innerHTML=heartsHTML(jHp())};
+const waveH=(n,s)=>'<div class="wave">'+Array.from({length:n},(_,i)=>`<i style="height:${10+Math.round(30*Math.abs(Math.sin(i*1.7+s)))}px"></i>`).join('')+'</div>';
+const chunkBox=(c,cl='')=>`<div class="cc ${cl}"><div class="cj">${jpHTML(c)}</div>${c.ko_sound?`<div class="cs">${esc(c.ko_sound)}</div>`:''}${c.ko?`<div class="ck">${esc(c.ko)}</div>`:''}</div>`;
+function jQShow(){const Q=QZ.qs[QZ.k],C=info(Q.x).chunks;window.JQ=Q;Q.got=null;Q.t0=performance.now();cHp();cDots();
+ const K=$('cKind'),st=$('cStage'),O=$('cOpts'),CD=$('cCards');O.innerHTML='';CD.innerHTML='';O.hidden=CD.hidden=true;$('cPlayN').textContent='몇 번이든 들어요';
+ const kind={mean:['들은 말의 뜻은?','① 뜻 고르기'],blank:['비어 있는 덩어리는?','② 빈 덩어리 고르기'],order:[`들은 순서대로 ${Q.n||2}개`,'③ 덩어리 순서']}[Q.type];K.querySelector('b').textContent=kind[0];K.querySelector('small').textContent=kind[1];
+ const opt=(o,i)=>{const b=document.createElement('button');b.className='copt';b.innerHTML=Q.type==='mean'?`<span>${esc(o.t)}</span>`:`<span class="s">${esc(o.t)}</span>${o.sub?`<span class="k">${esc(o.sub)}</span>`:''}`;b.onclick=()=>jAns(i===Q.ans,b);O.appendChild(b)};
+ if(Q.type==='mean'){st.innerHTML=`<div class="cbx">${C.map((_,i)=>`<div class="cc" style="height:96px" data-i="${i}">${waveH(12-i*2,i+.6)}</div>`).join('')}</div><div class="cnote">원어민이 말하는 중 · 덩어리 ${C.length}개</div>`;O.hidden=false;Q.opts.forEach(opt)}
+ if(Q.type==='blank'){st.innerHTML=`<div class="cbx">${C.map((c,i)=>i===Q.k?`<div class="cc q" data-i="${i}"><div class="qm">?</div><small>여기가 「삐」</small></div>`:chunkBox(c).replace('class="cc ','data-i="'+i+'" class="cc ')).join('')}</div><div class="cnote">「삐」 자리에 들어갈 말</div>`;O.hidden=false;Q.opts.forEach(opt)}
+ if(Q.type==='order'){CD.hidden=false;const slots=()=>`<div id="cSlots">${Array.from({length:Q.n},(_,i)=>{const ci=Q.seq[i];return ci!=null?`<div class="f"><b>${i+1}</b><span class="s">${esc(C[ci].ko_sound||'')}</span><span class="j">${jpHTML(C[ci])}</span></div>`:`<div><b>${i+1}</b><span class="cnote">?</span></div>`}).join('')}</div><div class="cnote">카드 ${Q.cards.length}장 중 ${Q.n}장 · 순서대로 탭</div>`;st.innerHTML=slots();Q.redraw=()=>{st.innerHTML=slots()};
+  Q.cards.forEach((cd,j)=>{const b=document.createElement('button');b.className='cchip';b.innerHTML=`<span class="s">${esc(cd.c.ko_sound||cd.c.text)}</span><span class="j">${jpHTML(cd.c)}</span>`;b.onclick=()=>cardTap(Q,cd,b);CD.appendChild(b)})}
+ if(!SHOT)qTm=setTimeout(()=>jQAudio(Q,Q.type==='blank'),400)}
+function cardTap(Q,cd,b){if(Q.done||b.classList.contains('gone'))return;const want=Q.seq.length;
+ if(cd.i===want){Q.seq.push(cd.i);b.classList.add('gone');Q.redraw();if(Q.seq.length===Q.n){Q.done=1;jAns(Q.miss===0,null)}return}
+ Q.miss++;if(!RED)b.animate([{transform:'translateY(0)'},{transform:'translateY(-14px)'},{transform:'translateY(0)'}],{duration:220,easing:'ease-out'});   // 틀린 카드 = 튕겨 제자리 · 그 문제는 틀림 · 끝까지 맞춰 보게 둠
+ if(Q.miss===1){qFeel(false);QZ.res[QZ.k]=false;cDots()}const right=Q.cards.findIndex(x=>x.i===want);$('cCards').children[right].classList.add('ans')}
+function jQAudio(Q,blank){if(SHOT||!Q)return;AC();const x=Q.x;actx.resume().then(()=>getBuf(x.src)).then(buf=>{if(QA)try{QA.stop()}catch(e){}const s=actx.createBufferSource(),g=actx.createGain();s.buffer=buf;s.connect(g).connect(master);   // 곡 첫 콜 마디(원어민 목소리) 그대로 · 속도 손대지 않음
+  const at=actx.currentTime+.05,dur=x.P*x.B+.3;if(blank){let b0=0;for(let i=0;i<Q.k;i++)b0+=x.chunks[i][1];const s0=at+b0*x.B,s1=s0+x.chunks[Q.k][1]*x.B;g.gain.setValueAtTime(1,at);g.gain.setValueAtTime(1,Math.max(at,s0-.01));g.gain.linearRampToValueAtTime(0,s0);g.gain.setValueAtTime(0,s1-.01);g.gain.linearRampToValueAtTime(1,s1);
+   const o=actx.createOscillator(),og=actx.createGain();o.type='sine';o.frequency.value=1000;og.gain.setValueAtTime(0,s0);og.gain.linearRampToValueAtTime(.12*V.sfxVol,s0+.005);og.gain.setValueAtTime(.12*V.sfxVol,s1-.005);og.gain.linearRampToValueAtTime(0,s1);o.connect(og).connect(master);o.start(s0);o.stop(s1+.01)}   // 빈 덩어리 = 그 구간 음량 0 + 「삐」(C1-c · 속도·길이 그대로)
+  s.start(at,x.intro*x.B,dur);QA=s;Q.aEnd=at+dur;
+  const lit=()=>{const el=$('cStage');if(!el||!QZ||QZ.qs[QZ.k]!==Q)return;const u=actx.currentTime-at;let b=0,cur=-1;for(let i=0;i<x.chunks.length;i++){if(u>=b*x.B&&u<(b+x.chunks[i][1])*x.B)cur=i;b+=x.chunks[i][1]}
+   el.querySelectorAll('.cc[data-i]').forEach(e=>e.classList.toggle('lit',+e.dataset.i===cur));if(u<dur)requestAnimationFrame(lit)};requestAnimationFrame(lit)}).catch(()=>{})}
+$('cPlay').onclick=()=>{const Q=QZ&&QZ.qs[QZ.k];if(Q)jQAudio(Q,Q.type==='blank'&&Q.got==null)};
+function qFeel(ok){if(!actx||SHOT)return;const t=actx.currentTime;if(ok){[1046.5,1318.5,1568].forEach((f,i)=>tone(t+i*.05,f,i===2?.12:.05,.22*V.sfxVol,'square'));vib(18)}else{tone(t,659.3,.07,.12*V.sfxVol,'triangle');tone(t+.07,523.3,.07,.12*V.sfxVol,'triangle');vib(10)}}
+function cPop(b){const p=$('cPop'),r=b.getBoundingClientRect(),q=$('chk').getBoundingClientRect();p.style.top=(r.top-q.top-4-p.offsetHeight)+'px';p.style.opacity=1;if(!RED)p.animate([{transform:'rotate(-4deg) scale(.4)'},{transform:'rotate(-4deg) scale(1.25) translateY(-6px)',offset:.6},{transform:'rotate(-4deg) scale(1) translateY(-12px)'}],{duration:260,easing:'ease-out',fill:'forwards'});setTimeout(()=>{p.style.opacity=0},1100)}
+function jAns(ok,b){const Q=QZ.qs[QZ.k],R=STG.J;if(Q.got!=null)return;Q.got=!!ok;clearTimeout(qTm);
+ if(QZ.res[QZ.k]!==false)QZ.res[QZ.k]=Q.got;if(Q.got)QZ.ok++;if(QZ.kind==='boss'&&Q.got)R.bq=(R.bq||0)+1;
+ const O=$('cOpts');if(Q.opts){[...O.children].forEach((x,i)=>{x.disabled=true;if(i===Q.ans)x.classList.add(ok?'ok':'ans');else if(x===b)x.classList.add('no');else x.classList.add('dim')});
+  if(!ok)O.children[Q.ans].insertAdjacentHTML('beforeend','<span class="tag">이거예요</span>');if(ok)cPop(O.children[Q.ans]);else if(b&&!RED)b.animate([{transform:'rotate(0)'},{transform:'rotate(-2deg)'},{transform:'rotate(1.5deg) translateX(4px)'},{transform:'rotate(-1.2deg)'},{transform:'none'}],{duration:240})}
+ else if(ok)cPop($('cCards'));
+ if(Q.type!=='order'||ok)qFeel(ok);cDots();
+ if(QZ.kind==='boss'&&!ok){(R.wrong=R.wrong||[]).push(Q.x.id);jHeart(-1,R);jlog({why:'bossQ −1',song:Q.x.id,type:Q.type});jSave();setTimeout(()=>{cHp();const e=document.createElement('em');e.style.color='#f4a7c0';e.textContent='♥ −1';$('cHp').appendChild(e);setTimeout(()=>e.remove(),900)},200)}
+ else jlog({why:ok?'quiz ok':'quiz x',song:Q.x.id,type:Q.type,kind:QZ.kind});
+ if(QZ.kind==='mid'&&ok&&QZ.ok===2){const R2=R;setTimeout(()=>{const full=jHp(R2)>=JMAX;jHeart(+1,R2);if(full)jCoin(20);jlog({why:'quiz +1'});jSave();cHp();cDots();R2.qFull=full;const e=document.createElement('em');e.style.color=full?'var(--sub)':'#9bffb0';e.textContent=full?'♥ 가득 → ♪+20':'♥ +1';$('cHp').appendChild(e);setTimeout(()=>e.remove(),1100)},SHOT?0:300)}   // 통과 순간 = 2번째 맞음 +300ms
+ // 답 뒤: 문제 그림 → 답 카드(뜻 + 덩어리 칸) · +400 원어민 소리 1번(원본) · 소리 끝 +800 다음 문제 · 600ms 뒤부터 아무 데나 탭 = 바로 다음
+ setTimeout(()=>{if(!QZ||QZ.qs[QZ.k]!==Q)return;const C=info(Q.x).chunks;$('cStage').innerHTML=`<div class="cmean">${esc(Q.ko)}</div><div class="cbx">${C.map((c,i)=>chunkBox(c,Q.type==='blank'&&i===Q.k&&!ok?'fill':'').replace('class="cc ','data-i="'+i+'" class="cc ')).join('')}</div>`},SHOT?0:250);
+ Q.ta=performance.now();if(SHOT)return;qTm=setTimeout(()=>{jQAudio(Q,false);const wait=()=>{if(!QZ||QZ.qs[QZ.k]!==Q)return;if(Q.aEnd&&actx.currentTime>Q.aEnd+.8)jNext();else qTm=setTimeout(wait,50)};qTm=setTimeout(wait,300)},400)}
+function jNext(){if(!QZ)return;const Q=QZ.qs[QZ.k];if(Q.got==null)return;clearTimeout(qTm);if(QA)try{QA.stop()}catch(e){}
+ if(jHp()<=0){jH0();return}if(QZ.k<QZ.qs.length-1){QZ.k++;jQShow();return}jQDone()}
+$('chk').addEventListener('pointerdown',e=>{if(!QZ)return;const Q=QZ.qs[QZ.k];if(Q&&Q.got!=null&&performance.now()-Q.ta>600&&!e.target.closest('#cPlay'))jNext()});
+function jQDone(){const R=STG.J,q=QZ;QZ=null;if(QA)try{QA.stop()}catch(e){}
+ if(q.kind==='mid'){const pass=q.ok>=2;R.quiz=pass?2:1;R.q3=q.ok;R.cpI=STG.i;if(pass)jCoin(10);jlog({why:pass?'quiz pass':'quiz 못 넘음',ok:q.ok});jSave();q.end=1;cEnd(R,pass,q);return}   // D4: 통과와 상관없이 체크포인트
+ jBossPass()}
+// 점검 끝 §3-5: 도장 · ♥ 줄 · 체크포인트 · 동전 · 다음 곡 예고 + 고리 2.3초(1200 → 3500)
+function cEnd(R,pass,q){const n=STG.L.length,nx=SONGS[STG.L[STG.i]],f=info(nx),E=$('cEnd');$('cQ').hidden=true;cDots(q);
+ E.innerHTML=`<span class="stamp${pass?'':' soft'}" style="font-size:36px;line-height:48px;padding:0 18px;margin-top:20px">${pass?'점검 통과!':'다음엔 꼭!'}</span>
+ <div class="hp"><div class="hearts">${heartsHTML(jHp(R))}</div></div><div style="font-size:${pass?18:13}px;color:${pass?'#9bffb0':'var(--sub)'};margin-top:6px">${pass?(R.qFull?'♥ 가득 → ♪+20':'♥ +1'):'♥ 는 그대로예요'}</div>
+ <div class="ln">⚑ 체크포인트 저장 · ${STG.i}/${n}곡</div><div class="ln2">♥ 가 다 떨어져도 여기서 다시 해요</div>
+ ${pass?`<div class="coin" style="margin-top:12px;padding:4px 10px;border-radius:10px;background:rgba(43,29,46,.8)"><i>♪</i>+${R.qFull?30:10}</div>`:''}
+ <div class="nx"><small>다음 ${STG.i+1}/${n}곡 · ♥ ${jHp(R)}개로 이어 가요</small><b>${esc(f.ko)}</b></div>
+ <div class="bot"><div class="jring"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="23" class="bg"/><circle cx="27" cy="27" r="23" class="arc" id="cArc"/></svg><b id="cNum"></b></div><button class="go" id="cGo">바로 시작 ▶ <small style="font-size:13px">(아무 데나 탭)</small></button></div>`;
+ E.hidden=false;const t0c=iNow(),go=()=>{if(CE!==tok)return;CE=null;$('chk').classList.remove('on');stPlay()},tok={};let CE=tok;cEnd.go=go;
+ $('cGo').onclick=go;E.onpointerdown=e=>{if((iNow()-t0c)>.6&&!e.target.closest('#cGo'))go()};getBuf(nx.src).catch(()=>{});
+ if(SHOT)return;const tick=()=>{if(CE!==tok)return;const u=iNow()-t0c;if(u>=1.2&&stOpt.autoNext){const rem=3.5-u;$('cArc').style.strokeDashoffset=144.5*(1-Math.max(0,rem)/2.3);$('cNum').textContent=rem>1.3?'2':'1';if(rem<=0){go();return}}requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+// 판 화면 장 ♥(§2-1): 5칸 · 곡 안에서 안 줄어듦 · 위험 맥박 = 치기 마디 ≥ 2 지남 & (P+G)/판정 < 0.80 → 오른쪽 끝 찬 ♥ 흰 + 박마다 1→1.12→1(0.82 위에서 멈춤)
+let pHpK='',pWarn=false;
+function pHpTick(ph){const e=$('pHp'),R=jR();if(!R){if(!e.hidden)e.hidden=true;return}e.hidden=false;const hp=jHp(R),jd=cnt.perfect+cnt.good+cnt.bad+cnt.miss,pg=jd?(cnt.perfect+cnt.good)/jd:1;
+ if(!playing||Math.floor(reps/2)<2)pWarn=false;else if(pg<.8)pWarn=true;else if(pg>=.82)pWarn=false;
+ const k=hp+'|'+pWarn;if(k!==pHpK){pHpK=k;$('pHs').innerHTML=heartsHTML(hp,pWarn&&hp>0)}
+ if(pWarn&&hp>0&&!RED){const sv=$('pHs').children[hp-1];if(sv)sv.style.transform=`scale(${(1+.12*Math.max(0,1-2*ph)).toFixed(3)})`}}
+// 보스 판 진행 막대 = 칸 2개(보스 곡 · 점검 ×2 폭) · 👑
+function jBar(){const b=$('stbar');if(!(STG&&STG.J&&STG.J.kind==='boss'))return false;b.hidden=false;const R=STG.J,d=R.phase==='quiz'||STG.i>=1;b.innerHTML=`<span style="font-size:12px;line-height:8px">👑</span><i class="${d?'d':'c'}"></i><i style="flex:2" class="${d?'c':''}"></i>`;return true}
+// ?shot= 장면(UJ8 · J7): map · check1 · check1ok · check2no · check3 · checkend · boss · bossclear · heart0 · heart0boss · interfail (+ 옛 이름 quiz=check1 · chapterend=bossclear)
+function jShot(name){name={quiz:'check1',chapterend:'bossclear'}[name]||name;
+ if(!['map','check1','check1ok','check2no','check3','checkend','boss','bossq','bossclear','heart0','heart0boss','interfail','stageend','bossre'].includes(name))return false;
+ SHOT={t:100};J=J0();JLOG.length=0;const fk=(L,a)=>L.map((i,k)=>Object.assign(fakeRes(SONGS[i],k),{pg:a,pass:a>=JPG,coin:a>=JPG?SONGS[i].cyc*2+5:Math.floor(SONGS[i].cyc*2/2),hp:4}));
+ const ready=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{window.SHOT_READY=1}));
+ const prog=(c,st)=>{J.chapter=c;for(let i=0;i<c;i++){J.boss[i]=1;jStages(i).forEach((id,k)=>J.done[id]=k?2:3)}J.stage=st;for(let k=0;k<st;k++)J.done[jStages(c)[k]]=2};
+ const show=R=>{const L=jMakeSTG(R);si=L[Math.max(0,Math.min(R.i,L.length)-1)];if(SONGS[si].segs)bossPart(SONGS[si],0);theme=STG.th[STG.L.indexOf(si)]||'forest';stBar();showPlay()};
+ const midRun=(c,k,ok)=>{const id=jStages(c)[k],L=stSet(id),mid=Math.ceil(L.length/2);const R=J.run=Object.assign(newRun('stage',c,id,0),{i:mid,songs:fk(L.slice(0,mid),.92),reps:mid*20});show(R);openQuiz('mid');return R};
+ if(name==='map'){prog(2,0);J.heart=4;const id=jStages(2)[0],n=stSet(id).length;J.run=Object.assign(newRun('stage',2,id,0),{i:4,quiz:2,cpI:4});mCoin0=null;LS.set('dkbeat.coins',1240);mSel=null;jMap()}
+ if(name==='check1'||name==='check1ok'){prog(2,0);J.heart=4;midRun(2,0);if(name==='check1ok'){const Q=QZ.qs[0];jAns(true,$('cOpts').children[Q.ans])}}
+ if(name==='check2no'){prog(2,0);J.heart=4;midRun(2,0);QZ.qs[0].got=true;QZ.res[0]=true;QZ.ok=1;QZ.k=1;jQShow();const Q=QZ.qs[1];jAns(false,$('cOpts').children[(Q.ans+1)%3])}
+ if(name==='check3'){prog(2,0);J.heart=4;midRun(2,0);QZ.res=[true,false];QZ.ok=1;QZ.k=2;jQShow();const Q=QZ.qs[2],i=Q.cards.findIndex(x=>x.i===0);cardTap(Q,Q.cards[i],$('cCards').children[i])}
+ if(name==='checkend'){prog(2,0);J.heart=5;const R=midRun(2,0);QZ.res=[true,false,true];QZ.ok=2;QZ.k=2;const q=QZ;QZ=null;q.end=1;R.quiz=2;R.q3=2;R.cpI=STG.i;cEnd(R,true,q)}
+ if(name==='boss'){prog(0,2);J.heart=5;mSel=null;$('map').hidden=true;openBossIn(0,false)}
+ if(name==='bossq'){prog(0,2);J.heart=4;const R=J.run=Object.assign(newRun('boss',0,null,0),{i:1,phase:'quiz',songs:fk([jBossI(0)],.9),reps:24});show(R);openQuiz('boss');QZ.res=[true,true];QZ.ok=2;QZ.k=2;jQShow()}
+ if(name==='bossclear'){prog(0,2);J.heart=3;const R=J.run=Object.assign(newRun('boss',0,null,0),{i:1,phase:'quiz',songs:fk([jBossI(0)],.9),reps:24,bq:7,coin:29,passN:1});show(R);jBossPass()}
+ if(name==='heart0'){prog(2,0);J.heart=0;const id=jStages(2)[0],L=stSet(id);const R=J.run=Object.assign(newRun('stage',2,id,0),{i:5,quiz:2,cpI:4,songs:fk(L.slice(0,5),.6).map((r,k)=>Object.assign(r,{pass:k<4})),reps:152,lost:3});show(R);jH0()}
+ if(name==='heart0boss'){prog(0,2);J.heart=0;const R=J.run=Object.assign(newRun('boss',0,null,0),{i:1,phase:'quiz',songs:fk([jBossI(0)],.7),reps:24});show(R);jH0()}
+ if(name==='interfail'){prog(2,0);J.heart=3;const id=jStages(2)[0],L=stSet(id),R=J.run=Object.assign(newRun('stage',2,id,0),{i:3,quiz:2,cpI:4});show(R);STG.i=3;const r=Object.assign(fakeRes(SONGS[L[2]],2),{pg:.74,pass:false,hp0:3,hp:2});r.coin=Math.floor(r.reps/2);r.p=Math.round(r.n*.38);r.g=Math.round(r.n*.36);r.b=Math.round(r.n*.12);r.m=r.n-r.p-r.g-r.b;STG.songs[2]=r;openInter(r);SHOT.t=101}
+ if(name==='stageend'){prog(2,0);J.heart=3;const id=jStages(2)[0],L=stSet(id),R=J.run=Object.assign(newRun('stage',2,id,0),{i:L.length,quiz:2,q3:2,cpI:4,lost:1,songs:fk(L,.9),reps:L.length*20});show(R);jStageEnd()}
+ if(name==='bossre'){prog(0,2);J.heart=0;const ids=partSongs(jBossX(0)).slice(1,3).map(x=>x.id),R=J.run=Object.assign(newRun('boss',0,null,0),{i:1,phase:'quiz',songs:fk([jBossI(0)],.9),reps:24,wrong:ids});show(R);jH0();$('h0Go').click()}
+ ready();return true}
 // ════════ 그리기 ════════
 const BCOL=['#f29a4a','#5ac8c8','#b98ae0','#7cd67c'];
 function block(x,y,c){P('#2b1d2e',x-5,y-10,10,10);P(c,x-4,y-9,8,8);P('#fff6',x-4,y-9,8,2);P('#0002',x-4,y-3,8,2)}
@@ -1053,8 +1488,9 @@ function frame(now){const real=Math.min(.1,(now-prev)/1000);prev=now;if(real>0&&
  const stopped=now<hsUntil,dt=stopped?0:real;fxT+=dt;T+=dt;
  const s=S(),B=s.B,live=playing&&!paused,tv=live||paused?tVis():0,tj=live?tJ():0;
  const nb=tv/B-s.intro,inPlay=(playing)&&nb>=0,w=inPlay?((nb%(2*s.P))+2*s.P)%(2*s.P):-1;
+ if(s.segs&&(playing||paused)){const c=Math.max(0,Math.min(s.cyc-1,Math.floor(nb/(2*s.P))));if(c!==s.pc){bossPart(s,c);if(!$('playv').hidden)buildLane()}}   // [여정] 보스 곡: 표현 칸이 바뀌면 뜻·덩어리 띠도 그 표현으로
  const call=inPlay&&w<s.P&&nb<s.cyc*2*s.P,resp=inPlay&&w>=s.P,k=Math.floor(call?w:w-s.P),ph=(((tv+BL())/B)%1+1)%1;   // 박 위상(그림 시계 + 반 프레임) · bob·dyn beatPh 가 모두 이것
- const beatPh=playing?ph:(T/0.5)%1,beat=Math.floor(nb);
+ const beatPh=playing?ph:(T/0.5)%1,beat=Math.floor(nb);pHpTick(ph);
  fever=combo>=10?Math.max(fever,Math.min(1,fever+dt*2)):0;
  // 오디오 시계로 도는 것(히트스톱과 무관): 카운트인 첫 추정 · 자동 MISS · 박에 박은 타격음 예약 · 반복 수 · 끝
  if(live){const sn=sNow();if(sn>=s.intro*B+FIT.hi/1000)ciFinish();
@@ -1137,14 +1573,14 @@ function frame(now){const real=Math.min(.1,(now-prev)/1000);prev=now;if(real>0&&
    {const h=V.autoFit?'🎯<small>'+sgn(V.A)+'ms</small>':'🎯<small>끔</small>',e=$('bFit');if(e.innerHTML!==h)e.innerHTML=h}}
  dbg(now);requestAnimationFrame(frame)}
 // ════════ 시작 ════════
-Promise.all([getJ('set1/charts.json'),getJ('phrases.json'),...SET_LISTS.map(getJ),getJ(PH_BANK)]).then(([J,Q,...JS])=>{const QB=JS.pop();
+Promise.all([getJ('set1/charts.json'),getJ('phrases.json'),...SET_LISTS.map(getJ),getJ('journey_audio/boss_n5.json'),getJ(PH_BANK)]).then(([J,Q,...JS])=>{const QB=JS.pop(),BJ=JS.pop();
  for(const q of [Q,QB]){const L=Array.isArray(q)?q:q&&Array.isArray(q.phrases)?q.phrases:[];L.forEach(p=>{if(p&&p.id&&!PH[p.id])PH[p.id]=p})}   // set1 = phrases.json · set2·3 = 은행(큐레이터 · 곡 id 로 조인)
- const ok=e=>Array.isArray(e.notes);addSongs(J,ok,k=>({order:k+1}));JS.forEach(j=>addSongs(j,ok));
+ const ok=e=>Array.isArray(e.notes);addSongs(J,ok,k=>({order:k+1}));JS.forEach(j=>addSongs(j,ok));addBoss(BJ);   // [여정] 장 보스 곡 7(새 형식)
  // 첫 곡은 악보 곡 중 첫째(있으면)
  const first=SONGS.findIndex(x=>PH[x.id]);if(first>=0&&si===0&&!LS.get('dkbeat.last',null))si=first;
- const last=LS.get('dkbeat.last',null),li=SONGS.findIndex(x=>x.id===last);if(li>=0){si=li;followSong()}pickUI();if(SHOTQ)shotStage(SHOTQ)});
+ const last=LS.get('dkbeat.last',null),li=SONGS.findIndex(x=>x.id===last);if(li>=0){si=li;followSong()}pickUI();if(SHOTQ){if(!jShot(SHOTQ))shotStage(SHOTQ)}else if(LS.get('dkbeat.journey.tab','map')==='free')showPick();else jMap()});   // [여정] 처음 화면 = 지도
 addEventListener('pageshow',e=>{if(!e.persisted)return;const p=LS.get('dkbeat.feel.cur',prof);if(PROF_DEF[p])prof=p;V=loadFeel(prof);fitBuf=[];setFake();devChip();if($('sheet').classList.contains('on'))sheetUI()});   // 12-03 v9 · STAGE_SPEC S12: 손맛 실험실에서 뒤로 오면(bfcache) 실험실이 저장한 값을 새로 읽음
 addEventListener('beforeunload',()=>{if(S())LS.set('dkbeat.last',S().id)});
 pickUI();requestAnimationFrame(frame);
-try{document.fonts.ready.then(()=>{startLbl();scFit.k=-1;setScN(scShown)})}catch(e){}   // 글꼴이 늦게 읽히면 폭을 다시 잼(G22·G23)
+try{document.fonts.ready.then(()=>{startLbl();scFit.k=-1;setScN(scShown)});document.fonts.addEventListener('loadingdone',()=>{if(!$('playv').hidden){fitLane();fitStage()}})}catch(e){}   /* [관문① ⑨] 글자 묶음이 늦게 읽히면 뜻 줄·덩어리 칸도 다시 맞춤(game_v9 와 같음) */   // 글꼴이 늦게 읽히면 폭을 다시 잼(G22·G23)
 </script></body></html>

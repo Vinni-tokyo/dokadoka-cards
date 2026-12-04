@@ -1,0 +1,802 @@
+{
+ "ja-n5-gr-tai-05": {
+  "src": "journey_audio/ja-n5-gr-tai-05_A_79bpm.mp3",
+  "B": 0.75977,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "お昼",
+    2
+   ],
+   [
+    "食べに行きませんか",
+    2
+   ]
+  ],
+  "jp": "お昼、食べに行きませんか",
+  "ko": "점심 먹으러 안 갈래요? (동료 권유)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "お",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "る",
+    "err_ms": 9.0
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "た",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "き",
+    "err_ms": 51.6
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "せ",
+    "err_ms": 19.3
+   }
+  ],
+  "set_id": "n5-gr-tai",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "〜하고 싶다 · 〜갖고 싶다",
+  "order": 5
+ },
+ "ja-n5-gr-must-02": {
+  "src": "journey_audio/ja-n5-gr-must-02_A_71bpm.mp3",
+  "B": 0.84002,
+  "P": 4,
+  "intro": 4,
+  "cyc": 9,
+  "chunks": [
+   [
+    "書類は今日中に",
+    2
+   ],
+   [
+    "出さなくてはなりません",
+    2
+   ]
+  ],
+  "jp": "書類は今日中に出さなくてはなりません",
+  "ko": "서류는 오늘 안에 내야 합니다 (규칙 · 딱딱한 말)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "しょ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "う",
+    "err_ms": 30.7
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "に",
+    "err_ms": 6.1
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "だ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "な",
+    "err_ms": 13.3
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "せ",
+    "err_ms": 23.6
+   }
+  ],
+  "set_id": "n5-gr-must",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "해야 해요 · 안 해도 돼요",
+  "order": 2
+ },
+ "ja-n5-gr-sasou-01": {
+  "src": "journey_audio/ja-n5-gr-sasou-01_A_79bpm.mp3",
+  "B": 0.75636,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "今度、一緒に",
+    2
+   ],
+   [
+    "飲みに行きませんか",
+    2
+   ]
+  ],
+  "jp": "今度、一緒に飲みに行きませんか",
+  "ko": "다음에 같이 한잔하러 안 갈래요? (권유)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "こ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "しょ",
+    "err_ms": 7.5
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "に",
+    "err_ms": 20.7
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "の",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "に",
+    "err_ms": 29.9
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "ま",
+    "err_ms": 36.5
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "せ",
+    "err_ms": 14.2
+   }
+  ],
+  "set_id": "n5-gr-sasou",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "같이 할래요? · 해요 · 해 드릴까요?",
+  "order": 1
+ },
+ "ja-n5-gr-riyuu-08": {
+  "src": "journey_audio/ja-n5-gr-riyuu-08_A_85bpm.mp3",
+  "B": 0.70531,
+  "P": 4,
+  "intro": 4,
+  "cyc": 11,
+  "chunks": [
+   [
+    "でも、今日は",
+    2
+   ],
+   [
+    "無理です",
+    2
+   ]
+  ],
+  "jp": "でも、今日は無理です",
+  "ko": "하지만 오늘은 안 돼요 (거절)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "で",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "も",
+    "err_ms": 59.5
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "う",
+    "err_ms": 20.3
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "む",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "で",
+    "err_ms": 42.1
+   }
+  ],
+  "set_id": "n5-gr-riyuu",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "왜냐하면 · 그렇지만",
+  "order": 8
+ },
+ "ja-n5-gr-riyuu-09": {
+  "src": "journey_audio/ja-n5-gr-riyuu-09_A_76bpm.mp3",
+  "B": 0.78538,
+  "P": 4,
+  "intro": 4,
+  "cyc": 9,
+  "chunks": [
+   [
+    "しかし、結果は",
+    2
+   ],
+   [
+    "良くありませんでした",
+    2
+   ]
+  ],
+  "jp": "しかし、結果は良くありませんでした",
+  "ko": "그러나 결과는 좋지 않았습니다 (발표·보고 말투)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "し",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "し",
+    "err_ms": 31.1
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "か",
+    "err_ms": 1.7
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "は",
+    "err_ms": 46.8
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "よ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "せ",
+    "err_ms": 42.3
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "し",
+    "err_ms": 17.8
+   }
+  ],
+  "set_id": "n5-gr-riyuu",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "왜냐하면 · 그렇지만",
+  "order": 9
+ },
+ "ja-n5-sit-michi-01": {
+  "src": "journey_audio/ja-n5-sit-michi-01_B_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "空港まで",
+    2
+   ],
+   [
+    "どうやって行きますか",
+    2
+   ]
+  ],
+  "jp": "空港までどうやって行きますか",
+  "ko": "공항까지 어떻게 가요? (방법 묻기)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "く",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "ど",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "や",
+    "err_ms": 20.9
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 12.8
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "か",
+    "err_ms": 24.4
+   }
+  ],
+  "set_id": "n5-sit-michi",
+  "set_type": "situation",
+  "level": "N5",
+  "title_ko": "길 찾기·교통",
+  "order": 1
+ },
+ "ja-n5-sit-shokudou-05": {
+  "src": "journey_audio/ja-n5-sit-shokudou-05_A_82bpm.mp3",
+  "B": 0.7353,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "予約したほうが",
+    2
+   ],
+   [
+    "いいですよ",
+    2
+   ]
+  ],
+  "jp": "予約したほうがいいですよ",
+  "ko": "예약하는 게 좋아요 (조언)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "よ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "く",
+    "err_ms": 19.3
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "ほ",
+    "err_ms": 25.2
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "で",
+    "err_ms": 38.7
+   }
+  ],
+  "set_id": "n5-sit-shokudou",
+  "set_type": "situation",
+  "level": "N5",
+  "title_ko": "식당에서",
+  "order": 5
+ },
+ "ja-n5-sit-shokudou-06": {
+  "src": "journey_audio/ja-n5-sit-shokudou-06_A_73bpm.mp3",
+  "B": 0.82721,
+  "P": 4,
+  "intro": 4,
+  "cyc": 9,
+  "chunks": [
+   [
+    "ビールを一杯だけ",
+    2
+   ],
+   [
+    "お願いします",
+    2
+   ]
+  ],
+  "jp": "ビールを一杯だけお願いします",
+  "ko": "맥주 한 잔만 주세요 (주문)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "び",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "を",
+    "err_ms": 27.6
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "だ",
+    "err_ms": 18.9
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "お",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 10.2
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 43.5
+   }
+  ],
+  "set_id": "n5-sit-shokudou",
+  "set_type": "situation",
+  "level": "N5",
+  "title_ko": "식당에서",
+  "order": 6
+ },
+ "ja-n5-sit-shokudou-07": {
+  "src": "journey_audio/ja-n5-sit-shokudou-07_B_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "この店",
+    2
+   ],
+   [
+    "雰囲気がいいですね",
+    2
+   ]
+  ],
+  "jp": "この店、雰囲気がいいですね",
+  "ko": "이 가게 분위기 좋네요 (감상)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "こ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "み",
+    "err_ms": 9.3
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "ふ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "き",
+    "err_ms": 25.5
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 41.8
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 1.2
+   }
+  ],
+  "set_id": "n5-sit-shokudou",
+  "set_type": "situation",
+  "level": "N5",
+  "title_ko": "식당에서",
+  "order": 7
+ },
+ "ja-n5-gr-keiken-04": {
+  "src": "journey_audio/ja-n5-gr-keiken-04_A_71bpm.mp3",
+  "B": 0.84087,
+  "P": 4,
+  "intro": 4,
+  "cyc": 9,
+  "chunks": [
+   [
+    "来年、日本に",
+    2
+   ],
+   [
+    "留学するつもりです",
+    2
+   ]
+  ],
+  "jp": "来年、日本に留学するつもりです",
+  "ko": "내년에 일본에 유학 갈 생각이에요 (계획)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "ら",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "ほ",
+    "err_ms": 35.7
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "に",
+    "err_ms": 42.3
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "りゅ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "く",
+    "err_ms": 9.1
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "つ",
+    "err_ms": 24.1
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 39.0
+   }
+  ],
+  "set_id": "n5-gr-keiken",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "해 본 적 · 아직 · 벌써 · 할 생각",
+  "order": 4
+ },
+ "ja-n5-gr-keiken-08": {
+  "src": "journey_audio/ja-n5-gr-keiken-08_A_76bpm.mp3",
+  "B": 0.78709,
+  "P": 4,
+  "intro": 4,
+  "cyc": 9,
+  "chunks": [
+   [
+    "冷蔵庫にケーキが",
+    2
+   ],
+   [
+    "入れてありますよ",
+    2
+   ]
+  ],
+  "jp": "冷蔵庫にケーキが入れてありますよ",
+  "ko": "냉장고에 케이크 넣어 놨어요 (결과 상태)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "れ",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "け",
+    "err_ms": 25.6
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "き",
+    "err_ms": 21.0
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "す",
+    "err_ms": 9.2
+   }
+  ],
+  "set_id": "n5-gr-keiken",
+  "set_type": "grammar",
+  "level": "N5",
+  "title_ko": "해 본 적 · 아직 · 벌써 · 할 생각",
+  "order": 8
+ },
+ "ja-n5-top-tenki-07": {
+  "src": "journey_audio/ja-n5-top-tenki-07_A_71bpm.mp3",
+  "B": 0.84855,
+  "P": 4,
+  "intro": 4,
+  "cyc": 9,
+  "chunks": [
+   [
+    "傘",
+    2
+   ],
+   [
+    "持って行ったほうがいいよ",
+    2
+   ]
+  ],
+  "jp": "傘、持って行ったほうがいいよ",
+  "ko": "우산 가져가는 게 좋아 (반말 조언)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "か",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "も",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 16.9
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "い",
+    "err_ms": 33.3
+   }
+  ],
+  "set_id": "n5-top-tenki",
+  "set_type": "topic",
+  "level": "N5",
+  "title_ko": "날씨와 몸 상태",
+  "order": 7
+ }
+}

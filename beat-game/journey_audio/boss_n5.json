@@ -1,0 +1,11146 @@
+{
+ "ja-n5-boss-01": {
+  "id": "ja-n5-boss-01",
+  "kind": "boss",
+  "level": "N5",
+  "chapter": 1,
+  "title_ko": "회사 환영회",
+  "story_ko": "처음 만난 동료와 자기소개하고 좋아하는 것을 말한다",
+  "theme": "town",
+  "src": "journey_audio/ja-n5-boss-01_80bpm.mp3",
+  "B": 0.75,
+  "bpm": 80.0,
+  "tempo_from": "ja-n5-sit-hajimete-01",
+  "intro": 4,
+  "structure": "카운트인 1마디 → 1막 듣고 치기(표현마다 콜 nb마디 → 치기 nb마디) → 2막 이어 치기(같은 순서 · 치기 마디 고조 · 후크 +12) → 끝마디",
+  "time_base": "초 · mp3 시작 기준 · 마디 b 시작 = b×4×B · 마디 0 = 카운트인",
+  "parts": [
+   {
+    "id": "ja-n5-sit-hajimete-01",
+    "jp": "はじめまして、韓国のキムです",
+    "ko": "처음 뵙겠습니다, 한국에서 온 김이에요 (첫인사)",
+    "chunks": [
+     [
+      "はじめまして",
+      2
+     ],
+     [
+      "韓国のキムです",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "B",
+    "song_bpm": 80.0,
+    "fill_at_boss": 0.8146,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "err_ms": 47.6
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "く",
+      "err_ms": 48.8
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "き",
+      "err_ms": 10.5
+     }
+    ]
+   },
+   {
+    "id": "ja-n5-sit-hajimete-05",
+    "jp": "日本は初めてですか",
+    "ko": "일본은 처음이세요? (상대에게 묻기)",
+    "chunks": [
+     [
+      "日本は",
+      2
+     ],
+     [
+      "初めてですか",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "B",
+    "song_bpm": 90.82,
+    "fill_at_boss": 0.6607,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "に",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "ほ",
+      "err_ms": 25.5
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "err_ms": 45.3
+     }
+    ]
+   },
+   {
+    "id": "ja-n5-sit-hajimete-02",
+    "jp": "仕事はエンジニアです",
+    "ko": "일은 엔지니어예요 (직업 소개)",
+    "chunks": [
+     [
+      "仕事は",
+      2
+     ],
+     [
+      "エンジニアです",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "B",
+    "song_bpm": 106.57,
+    "fill_at_boss": 0.563,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "と",
+      "err_ms": 2.3
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "え",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "に",
+      "err_ms": 8.1
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "err_ms": 36.0
+     }
+    ]
+   },
+   {
+    "id": "ja-n5-top-suki-01",
+    "jp": "料理を作るのが好きです",
+    "ko": "요리하는 걸 좋아해요 (취미)",
+    "chunks": [
+     [
+      "料理を作るのが",
+      2
+     ],
+     [
+      "好きです",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "B",
+    "song_bpm": 80.0,
+    "fill_at_boss": 0.7527,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "りょ",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "り",
+      "err_ms": 15.1
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "err_ms": 20.9
+     }
+    ]
+   },
+   {
+    "id": "ja-n5-sit-hajimete-04",
+    "jp": "私もコーヒーが好きです",
+    "ko": "저도 커피 좋아해요 (맞장구)",
+    "chunks": [
+     [
+      "私も",
+      2
+     ],
+     [
+      "コーヒーが好きです",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "B",
+    "song_bpm": 80.12,
+    "fill_at_boss": 0.7488,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "わ",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "err_ms": 15.1
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "き",
+      "err_ms": 4.6
+     }
+    ]
+   },
+   {
+    "id": "ja-n5-top-suki-09",
+    "jp": "静かな所が好きです",
+    "ko": "조용한 곳이 좋아요 (な형용사)",
+    "chunks": [
+     [
+      "静かな所が",
+      2
+     ],
+     [
+      "好きです",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "B",
+    "song_bpm": 81.38,
+    "fill_at_boss": 0.7373,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "err_ms": 20.9
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "err_ms": 10.5
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "err_ms": 20.9
+     }
+    ]
+   }
+  ],
+  "segments": [
+   {
+    "seg": 0,
+    "round": 1,
+    "part": 0,
+    "id": "ja-n5-sit-hajimete-01",
+    "call_bar": 1,
+    "resp_bar": 2,
+    "nb": 1,
+    "t_call": 3.0,
+    "t_resp": 6.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "t": 6.0,
+      "midi": 76
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 6.75,
+      "midi": 79
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 7.5,
+      "midi": 81
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "く",
+      "t": 7.875,
+      "midi": 84
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "き",
+      "t": 8.25,
+      "midi": 77
+     }
+    ]
+   },
+   {
+    "seg": 1,
+    "round": 1,
+    "part": 1,
+    "id": "ja-n5-sit-hajimete-05",
+    "call_bar": 3,
+    "resp_bar": 4,
+    "nb": 1,
+    "t_call": 9.0,
+    "t_resp": 12.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "に",
+      "t": 12.0,
+      "midi": 77
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "ほ",
+      "t": 12.375,
+      "midi": 76
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "t": 13.5,
+      "midi": 72
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 14.25,
+      "midi": 74
+     }
+    ]
+   },
+   {
+    "seg": 2,
+    "round": 1,
+    "part": 2,
+    "id": "ja-n5-sit-hajimete-02",
+    "call_bar": 5,
+    "resp_bar": 6,
+    "nb": 1,
+    "t_call": 15.0,
+    "t_resp": 18.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 18.0,
+      "midi": 76
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "と",
+      "t": 18.375,
+      "midi": 72
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "え",
+      "t": 19.5,
+      "midi": 79
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "に",
+      "t": 19.875,
+      "midi": 76
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "t": 20.25,
+      "midi": 74
+     }
+    ]
+   },
+   {
+    "seg": 3,
+    "round": 1,
+    "part": 3,
+    "id": "ja-n5-top-suki-01",
+    "call_bar": 7,
+    "resp_bar": 8,
+    "nb": 1,
+    "t_call": 21.0,
+    "t_resp": 24.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "りょ",
+      "t": 24.0,
+      "midi": 74
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "り",
+      "t": 24.375,
+      "midi": 79
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 25.5,
+      "midi": 83
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "t": 25.875,
+      "midi": 86
+     }
+    ]
+   },
+   {
+    "seg": 4,
+    "round": 1,
+    "part": 4,
+    "id": "ja-n5-sit-hajimete-04",
+    "call_bar": 9,
+    "resp_bar": 10,
+    "nb": 1,
+    "t_call": 27.0,
+    "t_resp": 30.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "わ",
+      "t": 30.0,
+      "midi": 76
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 30.375,
+      "midi": 79
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 31.5,
+      "midi": 81
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "き",
+      "t": 32.25,
+      "midi": 84
+     }
+    ]
+   },
+   {
+    "seg": 5,
+    "round": 1,
+    "part": 5,
+    "id": "ja-n5-top-suki-09",
+    "call_bar": 11,
+    "resp_bar": 12,
+    "nb": 1,
+    "t_call": 33.0,
+    "t_resp": 36.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 36.0,
+      "midi": 77
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 36.375,
+      "midi": 76
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 36.75,
+      "midi": 72
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 37.5,
+      "midi": 74
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "t": 37.875,
+      "midi": 76
+     }
+    ]
+   },
+   {
+    "seg": 6,
+    "round": 2,
+    "part": 0,
+    "id": "ja-n5-sit-hajimete-01",
+    "call_bar": 13,
+    "resp_bar": 14,
+    "nb": 1,
+    "t_call": 39.0,
+    "t_resp": 42.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "t": 42.0,
+      "midi": 88
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 42.75,
+      "midi": 84
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 43.5,
+      "midi": 91
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "く",
+      "t": 43.875,
+      "midi": 88
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "き",
+      "t": 44.25,
+      "midi": 86
+     }
+    ]
+   },
+   {
+    "seg": 7,
+    "round": 2,
+    "part": 1,
+    "id": "ja-n5-sit-hajimete-05",
+    "call_bar": 15,
+    "resp_bar": 16,
+    "nb": 1,
+    "t_call": 45.0,
+    "t_resp": 48.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "に",
+      "t": 48.0,
+      "midi": 86
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "ほ",
+      "t": 48.375,
+      "midi": 91
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "t": 49.5,
+      "midi": 95
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 50.25,
+      "midi": 98
+     }
+    ]
+   },
+   {
+    "seg": 8,
+    "round": 2,
+    "part": 2,
+    "id": "ja-n5-sit-hajimete-02",
+    "call_bar": 17,
+    "resp_bar": 18,
+    "nb": 1,
+    "t_call": 51.0,
+    "t_resp": 54.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 54.0,
+      "midi": 88
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "と",
+      "t": 54.375,
+      "midi": 91
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "え",
+      "t": 55.5,
+      "midi": 93
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "に",
+      "t": 55.875,
+      "midi": 96
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "t": 56.25,
+      "midi": 89
+     }
+    ]
+   },
+   {
+    "seg": 9,
+    "round": 2,
+    "part": 3,
+    "id": "ja-n5-top-suki-01",
+    "call_bar": 19,
+    "resp_bar": 20,
+    "nb": 1,
+    "t_call": 57.0,
+    "t_resp": 60.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "りょ",
+      "t": 60.0,
+      "midi": 89
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "り",
+      "t": 60.375,
+      "midi": 88
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 61.5,
+      "midi": 84
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "t": 61.875,
+      "midi": 86
+     }
+    ]
+   },
+   {
+    "seg": 10,
+    "round": 2,
+    "part": 4,
+    "id": "ja-n5-sit-hajimete-04",
+    "call_bar": 21,
+    "resp_bar": 22,
+    "nb": 1,
+    "t_call": 63.0,
+    "t_resp": 66.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "わ",
+      "t": 66.0,
+      "midi": 88
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 66.375,
+      "midi": 84
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 67.5,
+      "midi": 91
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "き",
+      "t": 68.25,
+      "midi": 88
+     }
+    ]
+   },
+   {
+    "seg": 11,
+    "round": 2,
+    "part": 5,
+    "id": "ja-n5-top-suki-09",
+    "call_bar": 23,
+    "resp_bar": 24,
+    "nb": 1,
+    "t_call": 69.0,
+    "t_resp": 72.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 72.0,
+      "midi": 86
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 72.375,
+      "midi": 91
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 72.75,
+      "midi": 95
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 73.5,
+      "midi": 98
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "t": 73.875,
+      "midi": 88
+     }
+    ]
+   }
+  ],
+  "rounds": [
+   {
+    "round": 1,
+    "name": "듣고 치기",
+    "bars": [
+     1,
+     12
+    ]
+   },
+   {
+    "round": 2,
+    "name": "이어 치기",
+    "bars": [
+     13,
+     24
+    ]
+   }
+  ],
+  "end_bar": 25,
+  "file_len_s": 79.5,
+  "bars": [
+   {
+    "bar": 0,
+    "type": "count",
+    "t": 0.0
+   },
+   {
+    "bar": 1,
+    "type": "call",
+    "round": 1,
+    "part": 0,
+    "t": 3.0,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 3.0,
+      "len_s": 0.849
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 4.5,
+      "len_s": 1.222
+     }
+    ]
+   },
+   {
+    "bar": 2,
+    "type": "resp",
+    "round": 1,
+    "part": 0,
+    "t": 6.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "t": 6.0,
+      "midi": 76
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 6.75,
+      "midi": 79
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 7.5,
+      "midi": 81
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "く",
+      "t": 7.875,
+      "midi": 84
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "き",
+      "t": 8.25,
+      "midi": 77
+     }
+    ]
+   },
+   {
+    "bar": 3,
+    "type": "call",
+    "round": 1,
+    "part": 1,
+    "t": 9.0,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 9.0,
+      "len_s": 0.543
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 10.5,
+      "len_s": 0.991
+     }
+    ]
+   },
+   {
+    "bar": 4,
+    "type": "resp",
+    "round": 1,
+    "part": 1,
+    "t": 12.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "に",
+      "t": 12.0,
+      "midi": 77
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "ほ",
+      "t": 12.375,
+      "midi": 76
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "t": 13.5,
+      "midi": 72
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 14.25,
+      "midi": 74
+     }
+    ]
+   },
+   {
+    "bar": 5,
+    "type": "call",
+    "round": 1,
+    "part": 2,
+    "t": 15.0,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 15.0,
+      "len_s": 0.659
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 16.5,
+      "len_s": 0.8445
+     }
+    ]
+   },
+   {
+    "bar": 6,
+    "type": "resp",
+    "round": 1,
+    "part": 2,
+    "t": 18.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 18.0,
+      "midi": 76
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "と",
+      "t": 18.375,
+      "midi": 72
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "え",
+      "t": 19.5,
+      "midi": 79
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "に",
+      "t": 19.875,
+      "midi": 76
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "t": 20.25,
+      "midi": 74
+     }
+    ]
+   },
+   {
+    "bar": 7,
+    "type": "call",
+    "round": 1,
+    "part": 3,
+    "t": 21.0,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 21.0,
+      "len_s": 1.129
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 22.5,
+      "len_s": 0.5195
+     }
+    ]
+   },
+   {
+    "bar": 8,
+    "type": "resp",
+    "round": 1,
+    "part": 3,
+    "t": 24.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "りょ",
+      "t": 24.0,
+      "midi": 74
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "り",
+      "t": 24.375,
+      "midi": 79
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 25.5,
+      "midi": 83
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "t": 25.875,
+      "midi": 86
+     }
+    ]
+   },
+   {
+    "bar": 9,
+    "type": "call",
+    "round": 1,
+    "part": 4,
+    "t": 27.0,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 27.0,
+      "len_s": 0.5805
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 28.5,
+      "len_s": 1.1233
+     }
+    ]
+   },
+   {
+    "bar": 10,
+    "type": "resp",
+    "round": 1,
+    "part": 4,
+    "t": 30.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "わ",
+      "t": 30.0,
+      "midi": 76
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 30.375,
+      "midi": 79
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 31.5,
+      "midi": 81
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "き",
+      "t": 32.25,
+      "midi": 84
+     }
+    ]
+   },
+   {
+    "bar": 11,
+    "type": "call",
+    "round": 1,
+    "part": 5,
+    "t": 33.0,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 33.0,
+      "len_s": 1.106
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 34.5,
+      "len_s": 0.5137
+     }
+    ]
+   },
+   {
+    "bar": 12,
+    "type": "resp",
+    "round": 1,
+    "part": 5,
+    "t": 36.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 36.0,
+      "midi": 77
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 36.375,
+      "midi": 76
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 36.75,
+      "midi": 72
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 37.5,
+      "midi": 74
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "t": 37.875,
+      "midi": 76
+     }
+    ]
+   },
+   {
+    "bar": 13,
+    "type": "call",
+    "round": 2,
+    "part": 0,
+    "t": 39.0,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 39.0,
+      "len_s": 0.849
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 40.5,
+      "len_s": 1.222
+     }
+    ]
+   },
+   {
+    "bar": 14,
+    "type": "resp",
+    "round": 2,
+    "part": 0,
+    "t": 42.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "t": 42.0,
+      "midi": 88
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 42.75,
+      "midi": 84
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 43.5,
+      "midi": 91
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "く",
+      "t": 43.875,
+      "midi": 88
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "き",
+      "t": 44.25,
+      "midi": 86
+     }
+    ]
+   },
+   {
+    "bar": 15,
+    "type": "call",
+    "round": 2,
+    "part": 1,
+    "t": 45.0,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 45.0,
+      "len_s": 0.543
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 46.5,
+      "len_s": 0.991
+     }
+    ]
+   },
+   {
+    "bar": 16,
+    "type": "resp",
+    "round": 2,
+    "part": 1,
+    "t": 48.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "に",
+      "t": 48.0,
+      "midi": 86
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "ほ",
+      "t": 48.375,
+      "midi": 91
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "t": 49.5,
+      "midi": 95
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 50.25,
+      "midi": 98
+     }
+    ]
+   },
+   {
+    "bar": 17,
+    "type": "call",
+    "round": 2,
+    "part": 2,
+    "t": 51.0,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 51.0,
+      "len_s": 0.659
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 52.5,
+      "len_s": 0.8445
+     }
+    ]
+   },
+   {
+    "bar": 18,
+    "type": "resp",
+    "round": 2,
+    "part": 2,
+    "t": 54.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 54.0,
+      "midi": 88
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "と",
+      "t": 54.375,
+      "midi": 91
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "え",
+      "t": 55.5,
+      "midi": 93
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "に",
+      "t": 55.875,
+      "midi": 96
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "t": 56.25,
+      "midi": 89
+     }
+    ]
+   },
+   {
+    "bar": 19,
+    "type": "call",
+    "round": 2,
+    "part": 3,
+    "t": 57.0,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 57.0,
+      "len_s": 1.129
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 58.5,
+      "len_s": 0.5195
+     }
+    ]
+   },
+   {
+    "bar": 20,
+    "type": "resp",
+    "round": 2,
+    "part": 3,
+    "t": 60.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "りょ",
+      "t": 60.0,
+      "midi": 89
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "り",
+      "t": 60.375,
+      "midi": 88
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 61.5,
+      "midi": 84
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "t": 61.875,
+      "midi": 86
+     }
+    ]
+   },
+   {
+    "bar": 21,
+    "type": "call",
+    "round": 2,
+    "part": 4,
+    "t": 63.0,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 63.0,
+      "len_s": 0.5805
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 64.5,
+      "len_s": 1.1233
+     }
+    ]
+   },
+   {
+    "bar": 22,
+    "type": "resp",
+    "round": 2,
+    "part": 4,
+    "t": 66.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "わ",
+      "t": 66.0,
+      "midi": 88
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 66.375,
+      "midi": 84
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 67.5,
+      "midi": 91
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "き",
+      "t": 68.25,
+      "midi": 88
+     }
+    ]
+   },
+   {
+    "bar": 23,
+    "type": "call",
+    "round": 2,
+    "part": 5,
+    "t": 69.0,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 69.0,
+      "len_s": 1.106
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 70.5,
+      "len_s": 0.5137
+     }
+    ]
+   },
+   {
+    "bar": 24,
+    "type": "resp",
+    "round": 2,
+    "part": 5,
+    "t": 72.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 72.0,
+      "midi": 86
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 72.375,
+      "midi": 91
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 72.75,
+      "midi": 95
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 73.5,
+      "midi": 98
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "t": 73.875,
+      "midi": 88
+     }
+    ]
+   },
+   {
+    "bar": 25,
+    "type": "end",
+    "t": 75.0
+   }
+  ]
+ },
+ "ja-n5-boss-02": {
+  "id": "ja-n5-boss-02",
+  "kind": "boss",
+  "level": "N5",
+  "chapter": 2,
+  "title_ko": "바쁜 수요일",
+  "story_ko": "아침부터 저녁까지, 점심도 못 먹다가 내일은 쉬는 날!",
+  "theme": "office",
+  "src": "journey_audio/ja-n5-boss-02_80bpm.mp3",
+  "B": 0.75,
+  "bpm": 80.0,
+  "tempo_from": "ja-n5-top-mainichi-02",
+  "intro": 4,
+  "structure": "카운트인 1마디 → 1막 듣고 치기(표현마다 콜 nb마디 → 치기 nb마디) → 2막 이어 치기(같은 순서 · 치기 마디 고조 · 후크 +12) → 끝마디",
+  "time_base": "초 · mp3 시작 기준 · 마디 b 시작 = b×4×B · 마디 0 = 카운트인",
+  "parts": [
+   {
+    "id": "ja-n5-top-mainichi-01",
+    "jp": "いつも七時に起きます",
+    "ko": "늘 7시에 일어나요 (기상)",
+    "chunks": [
+     [
+      "いつも七時に",
+      2
+     ],
+     [
+      "起きます",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "A",
+    "song_bpm": 85.54,
+    "fill_at_boss": 0.7014,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "も",
+      "err_ms": 32.5
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "ち",
+      "err_ms": 12.8
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "err_ms": 9.3
+     }
+    ]
+   },
+   {
+    "id": "ja-n5-top-mainichi-02",
+    "jp": "シャワーを浴びてから出かけます",
+    "ko": "샤워하고 나서 나가요 (순서)",
+    "chunks": [
+     [
+      "シャワーを浴びてから",
+      2
+     ],
+     [
+      "出かけます",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "A",
+    "song_bpm": 80.0,
+    "fill_at_boss": 0.8437,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "しゃ",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "び",
+      "err_ms": 16.3
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "け",
+      "err_ms": 2.3
+     }
+    ]
+   },
+   {
+    "id": "ja-n5-top-mainichi-05",
+    "jp": "それから、駅まで歩きます",
+    "ko": "그러고 나서 역까지 걸어가요 (다음 순서)",
+    "chunks": [
+     [
+      "それから",
+      2
+     ],
+     [
+      "駅まで歩きます",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "A",
+    "song_bpm": 80.0,
+    "fill_at_boss": 0.7779,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "そ",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "err_ms": 20.9
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "え",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "き",
+      "err_ms": 39.5
+     }
+    ]
+   },
+   {
+    "id": "ja-n5-top-mainichi-04",
+    "jp": "九時から五時まで仕事です",
+    "ko": "9시부터 5시까지 일해요 (근무 시간)",
+    "chunks": [
+     [
+      "九時から五時まで",
+      2
+     ],
+     [
+      "仕事です",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "B",
+    "song_bpm": 80.0,
+    "fill_at_boss": 0.77,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "く",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "err_ms": 49.9
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "じ",
+      "err_ms": 45.3
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "err_ms": 31.3
+     }
+    ]
+   },
+   {
+    "id": "ja-n5-gr-keiken-05",
+    "jp": "もうお昼、食べましたか",
+    "ko": "점심 벌써 먹었어요? (안부)",
+    "chunks": [
+     [
+      "もうお昼",
+      2
+     ],
+     [
+      "食べましたか",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "B",
+    "song_bpm": 113.79,
+    "fill_at_boss": 0.5273,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "も",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "err_ms": 31.3
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "err_ms": 9.3
+     }
+    ]
+   },
+   {
+    "id": "ja-n5-gr-keiken-06",
+    "jp": "いいえ、まだ食べていません",
+    "ko": "아뇨, 아직 안 먹었어요 (대답)",
+    "chunks": [
+     [
+      "いいえ、まだ",
+      2
+     ],
+     [
+      "食べていません",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "A",
+    "song_bpm": 86.98,
+    "fill_at_boss": 0.6898,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "err_ms": 1.2
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "err_ms": 0.0
+     }
+    ]
+   },
+   {
+    "id": "ja-n5-top-mainichi-09",
+    "jp": "やった、明日は休みだ",
+    "ko": "앗싸, 내일은 쉬는 날이다 (혼잣말 · だ 반말)",
+    "chunks": [
+     [
+      "やった",
+      2
+     ],
+     [
+      "明日は休みだ",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "A",
+    "song_bpm": 80.54,
+    "fill_at_boss": 0.745,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "や",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "err_ms": 15.1
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "err_ms": 48.8
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "err_ms": 10.5
+     }
+    ]
+   }
+  ],
+  "segments": [
+   {
+    "seg": 0,
+    "round": 1,
+    "part": 0,
+    "id": "ja-n5-top-mainichi-01",
+    "call_bar": 1,
+    "resp_bar": 2,
+    "nb": 1,
+    "t_call": 3.0,
+    "t_resp": 6.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 6.0,
+      "midi": 79
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "も",
+      "t": 6.375,
+      "midi": 76
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "ち",
+      "t": 6.75,
+      "midi": 84
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 7.5,
+      "midi": 79
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "t": 7.875,
+      "midi": 74
+     }
+    ]
+   },
+   {
+    "seg": 1,
+    "round": 1,
+    "part": 1,
+    "id": "ja-n5-top-mainichi-02",
+    "call_bar": 3,
+    "resp_bar": 4,
+    "nb": 1,
+    "t_call": 9.0,
+    "t_resp": 12.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "しゃ",
+      "t": 12.0,
+      "midi": 74
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "び",
+      "t": 12.75,
+      "midi": 79
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "t": 13.5,
+      "midi": 83
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "け",
+      "t": 13.875,
+      "midi": 79
+     }
+    ]
+   },
+   {
+    "seg": 2,
+    "round": 1,
+    "part": 2,
+    "id": "ja-n5-top-mainichi-05",
+    "call_bar": 5,
+    "resp_bar": 6,
+    "nb": 1,
+    "t_call": 15.0,
+    "t_resp": 18.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "そ",
+      "t": 18.0,
+      "midi": 76
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 18.375,
+      "midi": 81
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "え",
+      "t": 19.5,
+      "midi": 84
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "き",
+      "t": 20.25,
+      "midi": 88
+     }
+    ]
+   },
+   {
+    "seg": 3,
+    "round": 1,
+    "part": 3,
+    "id": "ja-n5-top-mainichi-04",
+    "call_bar": 7,
+    "resp_bar": 8,
+    "nb": 1,
+    "t_call": 21.0,
+    "t_resp": 24.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "く",
+      "t": 24.0,
+      "midi": 77
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 24.375,
+      "midi": 81
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "じ",
+      "t": 24.75,
+      "midi": 79
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 25.5,
+      "midi": 77
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "t": 25.875,
+      "midi": 79
+     }
+    ]
+   },
+   {
+    "seg": 4,
+    "round": 1,
+    "part": 4,
+    "id": "ja-n5-gr-keiken-05",
+    "call_bar": 9,
+    "resp_bar": 10,
+    "nb": 1,
+    "t_call": 27.0,
+    "t_resp": 30.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "も",
+      "t": 30.0,
+      "midi": 79
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 30.375,
+      "midi": 76
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "t": 31.5,
+      "midi": 84
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "t": 31.875,
+      "midi": 79
+     }
+    ]
+   },
+   {
+    "seg": 5,
+    "round": 1,
+    "part": 5,
+    "id": "ja-n5-gr-keiken-06",
+    "call_bar": 11,
+    "resp_bar": 12,
+    "nb": 1,
+    "t_call": 33.0,
+    "t_resp": 36.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 36.0,
+      "midi": 74
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "t": 36.75,
+      "midi": 79
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "t": 37.5,
+      "midi": 83
+     }
+    ]
+   },
+   {
+    "seg": 6,
+    "round": 1,
+    "part": 6,
+    "id": "ja-n5-top-mainichi-09",
+    "call_bar": 13,
+    "resp_bar": 14,
+    "nb": 1,
+    "t_call": 39.0,
+    "t_resp": 42.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "や",
+      "t": 42.0,
+      "midi": 76
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "t": 42.375,
+      "midi": 81
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 43.5,
+      "midi": 84
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "t": 43.875,
+      "midi": 88
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 44.25,
+      "midi": 77
+     }
+    ]
+   },
+   {
+    "seg": 7,
+    "round": 2,
+    "part": 0,
+    "id": "ja-n5-top-mainichi-01",
+    "call_bar": 15,
+    "resp_bar": 16,
+    "nb": 1,
+    "t_call": 45.0,
+    "t_resp": 48.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 48.0,
+      "midi": 89
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "も",
+      "t": 48.375,
+      "midi": 93
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "ち",
+      "t": 48.75,
+      "midi": 91
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 49.5,
+      "midi": 89
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "t": 49.875,
+      "midi": 91
+     }
+    ]
+   },
+   {
+    "seg": 8,
+    "round": 2,
+    "part": 1,
+    "id": "ja-n5-top-mainichi-02",
+    "call_bar": 17,
+    "resp_bar": 18,
+    "nb": 1,
+    "t_call": 51.0,
+    "t_resp": 54.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "しゃ",
+      "t": 54.0,
+      "midi": 91
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "び",
+      "t": 54.75,
+      "midi": 88
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "t": 55.5,
+      "midi": 96
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "け",
+      "t": 55.875,
+      "midi": 91
+     }
+    ]
+   },
+   {
+    "seg": 9,
+    "round": 2,
+    "part": 2,
+    "id": "ja-n5-top-mainichi-05",
+    "call_bar": 19,
+    "resp_bar": 20,
+    "nb": 1,
+    "t_call": 57.0,
+    "t_resp": 60.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "そ",
+      "t": 60.0,
+      "midi": 86
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 60.375,
+      "midi": 91
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "え",
+      "t": 61.5,
+      "midi": 95
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "き",
+      "t": 62.25,
+      "midi": 91
+     }
+    ]
+   },
+   {
+    "seg": 10,
+    "round": 2,
+    "part": 3,
+    "id": "ja-n5-top-mainichi-04",
+    "call_bar": 21,
+    "resp_bar": 22,
+    "nb": 1,
+    "t_call": 63.0,
+    "t_resp": 66.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "く",
+      "t": 66.0,
+      "midi": 88
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 66.375,
+      "midi": 93
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "じ",
+      "t": 66.75,
+      "midi": 96
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 67.5,
+      "midi": 100
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "t": 67.875,
+      "midi": 89
+     }
+    ]
+   },
+   {
+    "seg": 11,
+    "round": 2,
+    "part": 4,
+    "id": "ja-n5-gr-keiken-05",
+    "call_bar": 23,
+    "resp_bar": 24,
+    "nb": 1,
+    "t_call": 69.0,
+    "t_resp": 72.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "も",
+      "t": 72.0,
+      "midi": 89
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 72.375,
+      "midi": 93
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "t": 73.5,
+      "midi": 91
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "t": 73.875,
+      "midi": 89
+     }
+    ]
+   },
+   {
+    "seg": 12,
+    "round": 2,
+    "part": 5,
+    "id": "ja-n5-gr-keiken-06",
+    "call_bar": 25,
+    "resp_bar": 26,
+    "nb": 1,
+    "t_call": 75.0,
+    "t_resp": 78.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 78.0,
+      "midi": 91
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "t": 78.75,
+      "midi": 88
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "t": 79.5,
+      "midi": 96
+     }
+    ]
+   },
+   {
+    "seg": 13,
+    "round": 2,
+    "part": 6,
+    "id": "ja-n5-top-mainichi-09",
+    "call_bar": 27,
+    "resp_bar": 28,
+    "nb": 1,
+    "t_call": 81.0,
+    "t_resp": 84.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "や",
+      "t": 84.0,
+      "midi": 86
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "t": 84.375,
+      "midi": 91
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 85.5,
+      "midi": 95
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "t": 85.875,
+      "midi": 91
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 86.25,
+      "midi": 88
+     }
+    ]
+   }
+  ],
+  "rounds": [
+   {
+    "round": 1,
+    "name": "듣고 치기",
+    "bars": [
+     1,
+     14
+    ]
+   },
+   {
+    "round": 2,
+    "name": "이어 치기",
+    "bars": [
+     15,
+     28
+    ]
+   }
+  ],
+  "end_bar": 29,
+  "file_len_s": 91.5,
+  "bars": [
+   {
+    "bar": 0,
+    "type": "count",
+    "t": 0.0
+   },
+   {
+    "bar": 1,
+    "type": "call",
+    "round": 1,
+    "part": 0,
+    "t": 3.0,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 3.0,
+      "len_s": 1.0522
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 4.5,
+      "len_s": 0.5558
+     }
+    ]
+   },
+   {
+    "bar": 2,
+    "type": "resp",
+    "round": 1,
+    "part": 0,
+    "t": 6.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 6.0,
+      "midi": 79
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "も",
+      "t": 6.375,
+      "midi": 76
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "ち",
+      "t": 6.75,
+      "midi": 84
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 7.5,
+      "midi": 79
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "t": 7.875,
+      "midi": 74
+     }
+    ]
+   },
+   {
+    "bar": 3,
+    "type": "call",
+    "round": 1,
+    "part": 1,
+    "t": 9.0,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 9.0,
+      "len_s": 1.2655
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 10.5,
+      "len_s": 0.7634
+     }
+    ]
+   },
+   {
+    "bar": 4,
+    "type": "resp",
+    "round": 1,
+    "part": 1,
+    "t": 12.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "しゃ",
+      "t": 12.0,
+      "midi": 74
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "び",
+      "t": 12.75,
+      "midi": 79
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "t": 13.5,
+      "midi": 83
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "け",
+      "t": 13.875,
+      "midi": 79
+     }
+    ]
+   },
+   {
+    "bar": 5,
+    "type": "call",
+    "round": 1,
+    "part": 2,
+    "t": 15.0,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 15.0,
+      "len_s": 0.6052
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 16.5,
+      "len_s": 1.1668
+     }
+    ]
+   },
+   {
+    "bar": 6,
+    "type": "resp",
+    "round": 1,
+    "part": 2,
+    "t": 18.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "そ",
+      "t": 18.0,
+      "midi": 76
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 18.375,
+      "midi": 81
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "え",
+      "t": 19.5,
+      "midi": 84
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "き",
+      "t": 20.25,
+      "midi": 88
+     }
+    ]
+   },
+   {
+    "bar": 7,
+    "type": "call",
+    "round": 1,
+    "part": 3,
+    "t": 21.0,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 21.0,
+      "len_s": 1.155
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 22.5,
+      "len_s": 0.656
+     }
+    ]
+   },
+   {
+    "bar": 8,
+    "type": "resp",
+    "round": 1,
+    "part": 3,
+    "t": 24.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "く",
+      "t": 24.0,
+      "midi": 77
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 24.375,
+      "midi": 81
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "じ",
+      "t": 24.75,
+      "midi": 79
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 25.5,
+      "midi": 77
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "t": 25.875,
+      "midi": 79
+     }
+    ]
+   },
+   {
+    "bar": 9,
+    "type": "call",
+    "round": 1,
+    "part": 4,
+    "t": 27.0,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 27.0,
+      "len_s": 0.73
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 28.5,
+      "len_s": 0.7909
+     }
+    ]
+   },
+   {
+    "bar": 10,
+    "type": "resp",
+    "round": 1,
+    "part": 4,
+    "t": 30.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "も",
+      "t": 30.0,
+      "midi": 79
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 30.375,
+      "midi": 76
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "t": 31.5,
+      "midi": 84
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "t": 31.875,
+      "midi": 79
+     }
+    ]
+   },
+   {
+    "bar": 11,
+    "type": "call",
+    "round": 1,
+    "part": 5,
+    "t": 33.0,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 33.0,
+      "len_s": 1.0347
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 34.5,
+      "len_s": 0.8795
+     }
+    ]
+   },
+   {
+    "bar": 12,
+    "type": "resp",
+    "round": 1,
+    "part": 5,
+    "t": 36.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 36.0,
+      "midi": 74
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "t": 36.75,
+      "midi": 79
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "t": 37.5,
+      "midi": 83
+     }
+    ]
+   },
+   {
+    "bar": 13,
+    "type": "call",
+    "round": 1,
+    "part": 6,
+    "t": 39.0,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 39.0,
+      "len_s": 0.5007
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 40.5,
+      "len_s": 1.1175
+     }
+    ]
+   },
+   {
+    "bar": 14,
+    "type": "resp",
+    "round": 1,
+    "part": 6,
+    "t": 42.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "や",
+      "t": 42.0,
+      "midi": 76
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "t": 42.375,
+      "midi": 81
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 43.5,
+      "midi": 84
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "t": 43.875,
+      "midi": 88
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 44.25,
+      "midi": 77
+     }
+    ]
+   },
+   {
+    "bar": 15,
+    "type": "call",
+    "round": 2,
+    "part": 0,
+    "t": 45.0,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 45.0,
+      "len_s": 1.0522
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 46.5,
+      "len_s": 0.5558
+     }
+    ]
+   },
+   {
+    "bar": 16,
+    "type": "resp",
+    "round": 2,
+    "part": 0,
+    "t": 48.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 48.0,
+      "midi": 89
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "も",
+      "t": 48.375,
+      "midi": 93
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "ち",
+      "t": 48.75,
+      "midi": 91
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 49.5,
+      "midi": 89
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "t": 49.875,
+      "midi": 91
+     }
+    ]
+   },
+   {
+    "bar": 17,
+    "type": "call",
+    "round": 2,
+    "part": 1,
+    "t": 51.0,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 51.0,
+      "len_s": 1.2655
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 52.5,
+      "len_s": 0.7634
+     }
+    ]
+   },
+   {
+    "bar": 18,
+    "type": "resp",
+    "round": 2,
+    "part": 1,
+    "t": 54.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "しゃ",
+      "t": 54.0,
+      "midi": 91
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "び",
+      "t": 54.75,
+      "midi": 88
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "t": 55.5,
+      "midi": 96
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "け",
+      "t": 55.875,
+      "midi": 91
+     }
+    ]
+   },
+   {
+    "bar": 19,
+    "type": "call",
+    "round": 2,
+    "part": 2,
+    "t": 57.0,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 57.0,
+      "len_s": 0.6052
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 58.5,
+      "len_s": 1.1668
+     }
+    ]
+   },
+   {
+    "bar": 20,
+    "type": "resp",
+    "round": 2,
+    "part": 2,
+    "t": 60.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "そ",
+      "t": 60.0,
+      "midi": 86
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 60.375,
+      "midi": 91
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "え",
+      "t": 61.5,
+      "midi": 95
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "き",
+      "t": 62.25,
+      "midi": 91
+     }
+    ]
+   },
+   {
+    "bar": 21,
+    "type": "call",
+    "round": 2,
+    "part": 3,
+    "t": 63.0,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 63.0,
+      "len_s": 1.155
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 64.5,
+      "len_s": 0.656
+     }
+    ]
+   },
+   {
+    "bar": 22,
+    "type": "resp",
+    "round": 2,
+    "part": 3,
+    "t": 66.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "く",
+      "t": 66.0,
+      "midi": 88
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 66.375,
+      "midi": 93
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "じ",
+      "t": 66.75,
+      "midi": 96
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 67.5,
+      "midi": 100
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "t": 67.875,
+      "midi": 89
+     }
+    ]
+   },
+   {
+    "bar": 23,
+    "type": "call",
+    "round": 2,
+    "part": 4,
+    "t": 69.0,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 69.0,
+      "len_s": 0.73
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 70.5,
+      "len_s": 0.7909
+     }
+    ]
+   },
+   {
+    "bar": 24,
+    "type": "resp",
+    "round": 2,
+    "part": 4,
+    "t": 72.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "も",
+      "t": 72.0,
+      "midi": 89
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 72.375,
+      "midi": 93
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "t": 73.5,
+      "midi": 91
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "t": 73.875,
+      "midi": 89
+     }
+    ]
+   },
+   {
+    "bar": 25,
+    "type": "call",
+    "round": 2,
+    "part": 5,
+    "t": 75.0,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 75.0,
+      "len_s": 1.0347
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 76.5,
+      "len_s": 0.8795
+     }
+    ]
+   },
+   {
+    "bar": 26,
+    "type": "resp",
+    "round": 2,
+    "part": 5,
+    "t": 78.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 78.0,
+      "midi": 91
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "t": 78.75,
+      "midi": 88
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "t": 79.5,
+      "midi": 96
+     }
+    ]
+   },
+   {
+    "bar": 27,
+    "type": "call",
+    "round": 2,
+    "part": 6,
+    "t": 81.0,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 81.0,
+      "len_s": 0.5007
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 82.5,
+      "len_s": 1.1175
+     }
+    ]
+   },
+   {
+    "bar": 28,
+    "type": "resp",
+    "round": 2,
+    "part": 6,
+    "t": 84.0,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "や",
+      "t": 84.0,
+      "midi": 86
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "t": 84.375,
+      "midi": 91
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 85.5,
+      "midi": 95
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "t": 85.875,
+      "midi": 91
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 86.25,
+      "midi": 88
+     }
+    ]
+   },
+   {
+    "bar": 29,
+    "type": "end",
+    "t": 87.0
+   }
+  ]
+ },
+ "ja-n5-boss-03": {
+  "id": "ja-n5-boss-03",
+  "kind": "boss",
+  "level": "N5",
+  "chapter": 3,
+  "title_ko": "야근 뒤 편의점",
+  "story_ko": "배고픈 밤 편의점에서 장보기",
+  "theme": "shrine",
+  "src": "journey_audio/ja-n5-boss-03_85bpm.mp3",
+  "B": 0.7024,
+  "bpm": 85.42,
+  "tempo_from": "ja-n5-sit-konbini-02",
+  "intro": 4,
+  "structure": "카운트인 1마디 → 1막 듣고 치기(표현마다 콜 nb마디 → 치기 nb마디) → 2막 이어 치기(같은 순서 · 치기 마디 고조 · 후크 +12) → 끝마디",
+  "time_base": "초 · mp3 시작 기준 · 마디 b 시작 = b×4×B · 마디 0 = 카운트인",
+  "parts": [
+   {
+    "id": "ja-n5-gr-tai-01",
+    "jp": "ラーメンが食べたいです",
+    "ko": "라멘 먹고 싶어요 (바람)",
+    "chunks": [
+     [
+      "ラーメンが",
+      2
+     ],
+     [
+      "食べたいです",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "B",
+    "song_bpm": 117.9,
+    "fill_at_boss": 0.5434,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "ら",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "err_ms": 0.0
+     }
+    ]
+   },
+   {
+    "id": "ja-n5-sit-konbini-02",
+    "jp": "温かいお茶ありますか",
+    "ko": "따뜻한 차 있어요? (물건 찾기)",
+    "chunks": [
+     [
+      "温かいお茶",
+      2
+     ],
+     [
+      "ありますか",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "A",
+    "song_bpm": 85.42,
+    "fill_at_boss": 0.75,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "err_ms": 31.9
+     },
+     {
+      "pos": 3,
+      "type": "tap",
+      "len": 1,
+      "syl": "ちゃ",
+      "err_ms": 55.1
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "err_ms": 20.3
+     }
+    ]
+   },
+   {
+    "id": "ja-n5-sit-konbini-05",
+    "jp": "おにぎりとお茶をください",
+    "ko": "주먹밥이랑 차 주세요 (두 개 주문)",
+    "chunks": [
+     [
+      "おにぎりと",
+      2
+     ],
+     [
+      "お茶をください",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "A",
+    "song_bpm": 91.6,
+    "fill_at_boss": 0.6994,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "ぎ",
+      "err_ms": 49.3
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "さ",
+      "err_ms": 46.4
+     }
+    ]
+   },
+   {
+    "id": "ja-n5-sit-konbini-08",
+    "jp": "お箸、一つください",
+    "ko": "젓가락 하나 주세요 (도시락 살 때)",
+    "chunks": [
+     [
+      "お箸",
+      2
+     ],
+     [
+      "一つください",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "B",
+    "song_bpm": 100.35,
+    "fill_at_boss": 0.6384,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "err_ms": 2.9
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "ひ",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "つ",
+      "err_ms": 2.9
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "さ",
+      "err_ms": 0.0
+     }
+    ]
+   },
+   {
+    "id": "ja-n5-sit-konbini-03",
+    "jp": "カードで払います",
+    "ko": "카드로 낼게요 (결제 수단)",
+    "chunks": [
+     [
+      "カードで",
+      2
+     ],
+     [
+      "払います",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "A",
+    "song_bpm": 144.56,
+    "fill_at_boss": 0.4432,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "err_ms": 37.7
+     }
+    ]
+   }
+  ],
+  "segments": [
+   {
+    "seg": 0,
+    "round": 1,
+    "part": 0,
+    "id": "ja-n5-gr-tai-01",
+    "call_bar": 1,
+    "resp_bar": 2,
+    "nb": 1,
+    "t_call": 2.8096,
+    "t_resp": 5.6192,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "ら",
+      "t": 5.6192,
+      "midi": 81
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "t": 7.024,
+      "midi": 82
+     }
+    ]
+   },
+   {
+    "seg": 1,
+    "round": 1,
+    "part": 1,
+    "id": "ja-n5-sit-konbini-02",
+    "call_bar": 3,
+    "resp_bar": 4,
+    "nb": 1,
+    "t_call": 8.4288,
+    "t_resp": 11.2384,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 11.2384,
+      "midi": 79
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "t": 11.5896,
+      "midi": 81
+     },
+     {
+      "pos": 3,
+      "type": "tap",
+      "len": 1,
+      "syl": "ちゃ",
+      "t": 12.292,
+      "midi": 75
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 12.6432,
+      "midi": 74
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "t": 12.9944,
+      "midi": 81
+     }
+    ]
+   },
+   {
+    "seg": 2,
+    "round": 1,
+    "part": 2,
+    "id": "ja-n5-sit-konbini-05",
+    "call_bar": 5,
+    "resp_bar": 6,
+    "nb": 1,
+    "t_call": 14.048,
+    "t_resp": 16.8576,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 16.8576,
+      "midi": 81
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "ぎ",
+      "t": 17.2088,
+      "midi": 86
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 18.2624,
+      "midi": 87
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "さ",
+      "t": 18.9648,
+      "midi": 86
+     }
+    ]
+   },
+   {
+    "seg": 3,
+    "round": 1,
+    "part": 3,
+    "id": "ja-n5-sit-konbini-08",
+    "call_bar": 7,
+    "resp_bar": 8,
+    "nb": 1,
+    "t_call": 19.6672,
+    "t_resp": 22.4768,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 22.4768,
+      "midi": 82
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "t": 22.828,
+      "midi": 81
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "ひ",
+      "t": 23.8816,
+      "midi": 79
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "つ",
+      "t": 24.2328,
+      "midi": 74
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "さ",
+      "t": 24.584,
+      "midi": 81
+     }
+    ]
+   },
+   {
+    "seg": 4,
+    "round": 1,
+    "part": 4,
+    "id": "ja-n5-sit-konbini-03",
+    "call_bar": 9,
+    "resp_bar": 10,
+    "nb": 1,
+    "t_call": 25.2864,
+    "t_resp": 28.096,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 28.096,
+      "midi": 81
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "t": 29.5008,
+      "midi": 82
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "t": 29.852,
+      "midi": 86
+     }
+    ]
+   },
+   {
+    "seg": 5,
+    "round": 2,
+    "part": 0,
+    "id": "ja-n5-gr-tai-01",
+    "call_bar": 11,
+    "resp_bar": 12,
+    "nb": 1,
+    "t_call": 30.9056,
+    "t_resp": 33.7152,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "ら",
+      "t": 33.7152,
+      "midi": 91
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "t": 35.12,
+      "midi": 93
+     }
+    ]
+   },
+   {
+    "seg": 6,
+    "round": 2,
+    "part": 1,
+    "id": "ja-n5-sit-konbini-02",
+    "call_bar": 13,
+    "resp_bar": 14,
+    "nb": 1,
+    "t_call": 36.5248,
+    "t_resp": 39.3344,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 39.3344,
+      "midi": 93
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "t": 39.6856,
+      "midi": 98
+     },
+     {
+      "pos": 3,
+      "type": "tap",
+      "len": 1,
+      "syl": "ちゃ",
+      "t": 40.388,
+      "midi": 99
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 40.7392,
+      "midi": 98
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "t": 41.0904,
+      "midi": 94
+     }
+    ]
+   },
+   {
+    "seg": 7,
+    "round": 2,
+    "part": 2,
+    "id": "ja-n5-sit-konbini-05",
+    "call_bar": 15,
+    "resp_bar": 16,
+    "nb": 1,
+    "t_call": 42.144,
+    "t_resp": 44.9536,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 44.9536,
+      "midi": 94
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "ぎ",
+      "t": 45.3048,
+      "midi": 93
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 46.3584,
+      "midi": 91
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "さ",
+      "t": 47.0608,
+      "midi": 86
+     }
+    ]
+   },
+   {
+    "seg": 8,
+    "round": 2,
+    "part": 3,
+    "id": "ja-n5-sit-konbini-08",
+    "call_bar": 17,
+    "resp_bar": 18,
+    "nb": 1,
+    "t_call": 47.7632,
+    "t_resp": 50.5728,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 50.5728,
+      "midi": 93
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "t": 50.924,
+      "midi": 94
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "ひ",
+      "t": 51.9776,
+      "midi": 98
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "つ",
+      "t": 52.3288,
+      "midi": 93
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "さ",
+      "t": 52.68,
+      "midi": 91
+     }
+    ]
+   },
+   {
+    "seg": 9,
+    "round": 2,
+    "part": 4,
+    "id": "ja-n5-sit-konbini-03",
+    "call_bar": 19,
+    "resp_bar": 20,
+    "nb": 1,
+    "t_call": 53.3824,
+    "t_resp": 56.192,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 56.192,
+      "midi": 91
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "t": 57.5968,
+      "midi": 93
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "t": 57.948,
+      "midi": 87
+     }
+    ]
+   }
+  ],
+  "rounds": [
+   {
+    "round": 1,
+    "name": "듣고 치기",
+    "bars": [
+     1,
+     10
+    ]
+   },
+   {
+    "round": 2,
+    "name": "이어 치기",
+    "bars": [
+     11,
+     20
+    ]
+   }
+  ],
+  "end_bar": 21,
+  "file_len_s": 63.31,
+  "bars": [
+   {
+    "bar": 0,
+    "type": "count",
+    "t": 0.0
+   },
+   {
+    "bar": 1,
+    "type": "call",
+    "round": 1,
+    "part": 0,
+    "t": 2.8096,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 2.8096,
+      "len_s": 0.58
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 4.2144,
+      "len_s": 0.7634
+     }
+    ]
+   },
+   {
+    "bar": 2,
+    "type": "resp",
+    "round": 1,
+    "part": 0,
+    "t": 5.6192,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "ら",
+      "t": 5.6192,
+      "midi": 81
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "t": 7.024,
+      "midi": 82
+     }
+    ]
+   },
+   {
+    "bar": 3,
+    "type": "call",
+    "round": 1,
+    "part": 1,
+    "t": 8.4288,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 8.4288,
+      "len_s": 1.0536
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 9.8336,
+      "len_s": 0.701
+     }
+    ]
+   },
+   {
+    "bar": 4,
+    "type": "resp",
+    "round": 1,
+    "part": 1,
+    "t": 11.2384,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 11.2384,
+      "midi": 79
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "t": 11.5896,
+      "midi": 81
+     },
+     {
+      "pos": 3,
+      "type": "tap",
+      "len": 1,
+      "syl": "ちゃ",
+      "t": 12.292,
+      "midi": 75
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 12.6432,
+      "midi": 74
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "t": 12.9944,
+      "midi": 81
+     }
+    ]
+   },
+   {
+    "bar": 5,
+    "type": "call",
+    "round": 1,
+    "part": 2,
+    "t": 14.048,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 14.048,
+      "len_s": 0.7314
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 15.4528,
+      "len_s": 0.9825
+     }
+    ]
+   },
+   {
+    "bar": 6,
+    "type": "resp",
+    "round": 1,
+    "part": 2,
+    "t": 16.8576,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 16.8576,
+      "midi": 81
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "ぎ",
+      "t": 17.2088,
+      "midi": 86
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 18.2624,
+      "midi": 87
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "さ",
+      "t": 18.9648,
+      "midi": 86
+     }
+    ]
+   },
+   {
+    "bar": 7,
+    "type": "call",
+    "round": 1,
+    "part": 3,
+    "t": 19.6672,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 19.6672,
+      "len_s": 0.5312
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 21.072,
+      "len_s": 0.8969
+     }
+    ]
+   },
+   {
+    "bar": 8,
+    "type": "resp",
+    "round": 1,
+    "part": 3,
+    "t": 22.4768,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 22.4768,
+      "midi": 82
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "t": 22.828,
+      "midi": 81
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "ひ",
+      "t": 23.8816,
+      "midi": 79
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "つ",
+      "t": 24.2328,
+      "midi": 74
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "さ",
+      "t": 24.584,
+      "midi": 81
+     }
+    ]
+   },
+   {
+    "bar": 9,
+    "type": "call",
+    "round": 1,
+    "part": 4,
+    "t": 25.2864,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 25.2864,
+      "len_s": 0.5558
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 26.6912,
+      "len_s": 0.6226
+     }
+    ]
+   },
+   {
+    "bar": 10,
+    "type": "resp",
+    "round": 1,
+    "part": 4,
+    "t": 28.096,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 28.096,
+      "midi": 81
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "t": 29.5008,
+      "midi": 82
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "t": 29.852,
+      "midi": 86
+     }
+    ]
+   },
+   {
+    "bar": 11,
+    "type": "call",
+    "round": 2,
+    "part": 0,
+    "t": 30.9056,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 30.9056,
+      "len_s": 0.58
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 32.3104,
+      "len_s": 0.7634
+     }
+    ]
+   },
+   {
+    "bar": 12,
+    "type": "resp",
+    "round": 2,
+    "part": 0,
+    "t": 33.7152,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "ら",
+      "t": 33.7152,
+      "midi": 91
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "t": 35.12,
+      "midi": 93
+     }
+    ]
+   },
+   {
+    "bar": 13,
+    "type": "call",
+    "round": 2,
+    "part": 1,
+    "t": 36.5248,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 36.5248,
+      "len_s": 1.0536
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 37.9296,
+      "len_s": 0.701
+     }
+    ]
+   },
+   {
+    "bar": 14,
+    "type": "resp",
+    "round": 2,
+    "part": 1,
+    "t": 39.3344,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 39.3344,
+      "midi": 93
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "t": 39.6856,
+      "midi": 98
+     },
+     {
+      "pos": 3,
+      "type": "tap",
+      "len": 1,
+      "syl": "ちゃ",
+      "t": 40.388,
+      "midi": 99
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 40.7392,
+      "midi": 98
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "t": 41.0904,
+      "midi": 94
+     }
+    ]
+   },
+   {
+    "bar": 15,
+    "type": "call",
+    "round": 2,
+    "part": 2,
+    "t": 42.144,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 42.144,
+      "len_s": 0.7314
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 43.5488,
+      "len_s": 0.9825
+     }
+    ]
+   },
+   {
+    "bar": 16,
+    "type": "resp",
+    "round": 2,
+    "part": 2,
+    "t": 44.9536,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 44.9536,
+      "midi": 94
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "ぎ",
+      "t": 45.3048,
+      "midi": 93
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 46.3584,
+      "midi": 91
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "さ",
+      "t": 47.0608,
+      "midi": 86
+     }
+    ]
+   },
+   {
+    "bar": 17,
+    "type": "call",
+    "round": 2,
+    "part": 3,
+    "t": 47.7632,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 47.7632,
+      "len_s": 0.5312
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 49.168,
+      "len_s": 0.8969
+     }
+    ]
+   },
+   {
+    "bar": 18,
+    "type": "resp",
+    "round": 2,
+    "part": 3,
+    "t": 50.5728,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 50.5728,
+      "midi": 93
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "t": 50.924,
+      "midi": 94
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "ひ",
+      "t": 51.9776,
+      "midi": 98
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "つ",
+      "t": 52.3288,
+      "midi": 93
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "さ",
+      "t": 52.68,
+      "midi": 91
+     }
+    ]
+   },
+   {
+    "bar": 19,
+    "type": "call",
+    "round": 2,
+    "part": 4,
+    "t": 53.3824,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 53.3824,
+      "len_s": 0.5558
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 54.7872,
+      "len_s": 0.6226
+     }
+    ]
+   },
+   {
+    "bar": 20,
+    "type": "resp",
+    "round": 2,
+    "part": 4,
+    "t": 56.192,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 56.192,
+      "midi": 91
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "t": 57.5968,
+      "midi": 93
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "t": 57.948,
+      "midi": 87
+     }
+    ]
+   },
+   {
+    "bar": 21,
+    "type": "end",
+    "t": 59.0016
+   }
+  ]
+ },
+ "ja-n5-boss-04": {
+  "id": "ja-n5-boss-04",
+  "kind": "boss",
+  "level": "N5",
+  "chapter": 4,
+  "title_ko": "너무 매운 카레",
+  "story_ko": "친구와 처음 간 식당",
+  "theme": "festival",
+  "src": "journey_audio/ja-n5-boss-04_73bpm.mp3",
+  "B": 0.82721,
+  "bpm": 72.53,
+  "tempo_from": "ja-n5-sit-shokudou-06",
+  "intro": 4,
+  "structure": "카운트인 1마디 → 1막 듣고 치기(표현마다 콜 nb마디 → 치기 nb마디) → 2막 이어 치기(같은 순서 · 치기 마디 고조 · 후크 +12) → 끝마디",
+  "time_base": "초 · mp3 시작 기준 · 마디 b 시작 = b×4×B · 마디 0 = 카운트인",
+  "parts": [
+   {
+    "id": "ja-n5-sit-shokudou-03",
+    "jp": "英語のメニューはありますか",
+    "ko": "영어 메뉴 있나요? (묻기)",
+    "chunks": [
+     [
+      "英語のメニューは",
+      2
+     ],
+     [
+      "ありますか",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "B",
+    "song_bpm": 90.63,
+    "fill_at_boss": 0.6002,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "え",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "の",
+      "err_ms": 36.3
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "err_ms": 43.5
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "err_ms": 16.0
+     }
+    ]
+   },
+   {
+    "id": "ja-n5-sit-shokudou-01",
+    "jp": "じゃあ、私はカレーにします",
+    "ko": "그럼 저는 카레로 할게요 (메뉴 고르기)",
+    "chunks": [
+     [
+      "じゃあ",
+      1
+     ],
+     [
+      "私は",
+      1
+     ],
+     [
+      "カレーにします",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "A",
+    "song_bpm": 80.0,
+    "fill_at_boss": 0.7544,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "じゃ",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "わ",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 3,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "err_ms": 18.9
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "れ",
+      "err_ms": 36.3
+     }
+    ]
+   },
+   {
+    "id": "ja-n5-sit-shokudou-06",
+    "jp": "ビールを一杯だけお願いします",
+    "ko": "맥주 한 잔만 주세요 (주문)",
+    "chunks": [
+     [
+      "ビールを一杯だけ",
+      2
+     ],
+     [
+      "お願いします",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "A",
+    "song_bpm": 72.53,
+    "fill_at_boss": 0.85,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "び",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "を",
+      "err_ms": 27.6
+     },
+     {
+      "pos": 3,
+      "type": "tap",
+      "len": 1,
+      "syl": "だ",
+      "err_ms": 18.9
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "err_ms": 10.2
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "err_ms": 43.5
+     }
+    ]
+   },
+   {
+    "id": "ja-n5-sit-shokudou-04",
+    "jp": "これ、ちょっと辛すぎます",
+    "ko": "이거 좀 너무 매워요 (맛)",
+    "chunks": [
+     [
+      "これ、ちょっと",
+      2
+     ],
+     [
+      "辛すぎます",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "A",
+    "song_bpm": 96.6,
+    "fill_at_boss": 0.5632,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "と",
+      "err_ms": 31.9
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "ぎ",
+      "err_ms": 39.2
+     }
+    ]
+   },
+   {
+    "id": "ja-n5-sit-shokudou-02",
+    "jp": "お水をください",
+    "ko": "물 주세요 (요청)",
+    "chunks": [
+     [
+      "お水を",
+      2
+     ],
+     [
+      "ください",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "A",
+    "song_bpm": 159.83,
+    "fill_at_boss": 0.3404,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "ず",
+      "err_ms": 1.5
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "く",
+      "err_ms": 0.0
+     }
+    ]
+   },
+   {
+    "id": "ja-n5-sit-shokudou-08",
+    "jp": "本当においしかったなあ",
+    "ko": "정말 맛있었다 (혼잣말 감탄)",
+    "chunks": [
+     [
+      "本当に",
+      2
+     ],
+     [
+      "おいしかったなあ",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "A",
+    "song_bpm": 91.07,
+    "fill_at_boss": 0.5974,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "ほ",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "う",
+      "err_ms": 56.6
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "err_ms": 0.0
+     }
+    ]
+   }
+  ],
+  "segments": [
+   {
+    "seg": 0,
+    "round": 1,
+    "part": 0,
+    "id": "ja-n5-sit-shokudou-03",
+    "call_bar": 1,
+    "resp_bar": 2,
+    "nb": 1,
+    "t_call": 3.3088,
+    "t_resp": 6.6177,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "え",
+      "t": 6.6177,
+      "midi": 79
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "の",
+      "t": 7.0313,
+      "midi": 83
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "t": 7.4449,
+      "midi": 86
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 8.2721,
+      "midi": 91
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 8.6857,
+      "midi": 88
+     }
+    ]
+   },
+   {
+    "seg": 1,
+    "round": 1,
+    "part": 1,
+    "id": "ja-n5-sit-shokudou-01",
+    "call_bar": 3,
+    "resp_bar": 4,
+    "nb": 1,
+    "t_call": 9.9265,
+    "t_resp": 13.2354,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "じゃ",
+      "t": 13.2354,
+      "midi": 88
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "わ",
+      "t": 14.0626,
+      "midi": 84
+     },
+     {
+      "pos": 3,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 14.4762,
+      "midi": 86
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 14.8898,
+      "midi": 79
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "れ",
+      "t": 15.3034,
+      "midi": 81
+     }
+    ]
+   },
+   {
+    "seg": 2,
+    "round": 1,
+    "part": 2,
+    "id": "ja-n5-sit-shokudou-06",
+    "call_bar": 5,
+    "resp_bar": 6,
+    "nb": 1,
+    "t_call": 16.5442,
+    "t_resp": 19.853,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "び",
+      "t": 19.853,
+      "midi": 81
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "を",
+      "t": 20.2666,
+      "midi": 86
+     },
+     {
+      "pos": 3,
+      "type": "tap",
+      "len": 1,
+      "syl": "だ",
+      "t": 21.0939,
+      "midi": 90
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 21.5075,
+      "midi": 86
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 21.9211,
+      "midi": 91
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 22.3347,
+      "midi": 86
+     }
+    ]
+   },
+   {
+    "seg": 3,
+    "round": 1,
+    "part": 3,
+    "id": "ja-n5-sit-shokudou-04",
+    "call_bar": 7,
+    "resp_bar": 8,
+    "nb": 1,
+    "t_call": 23.1619,
+    "t_resp": 26.4707,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 26.4707,
+      "midi": 91
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "と",
+      "t": 27.2979,
+      "midi": 86
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 28.1251,
+      "midi": 83
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "ぎ",
+      "t": 28.5387,
+      "midi": 79
+     }
+    ]
+   },
+   {
+    "seg": 4,
+    "round": 1,
+    "part": 4,
+    "id": "ja-n5-sit-shokudou-02",
+    "call_bar": 9,
+    "resp_bar": 10,
+    "nb": 1,
+    "t_call": 29.7796,
+    "t_resp": 33.0884,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 33.0884,
+      "midi": 79
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "ず",
+      "t": 33.502,
+      "midi": 83
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "く",
+      "t": 34.7428,
+      "midi": 86
+     }
+    ]
+   },
+   {
+    "seg": 5,
+    "round": 1,
+    "part": 5,
+    "id": "ja-n5-sit-shokudou-08",
+    "call_bar": 11,
+    "resp_bar": 12,
+    "nb": 1,
+    "t_call": 36.3972,
+    "t_resp": 39.7061,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "ほ",
+      "t": 39.7061,
+      "midi": 88
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "う",
+      "t": 40.1197,
+      "midi": 84
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 41.3605,
+      "midi": 86
+     }
+    ]
+   },
+   {
+    "seg": 6,
+    "round": 2,
+    "part": 0,
+    "id": "ja-n5-sit-shokudou-03",
+    "call_bar": 13,
+    "resp_bar": 14,
+    "nb": 1,
+    "t_call": 43.0149,
+    "t_resp": 46.3238,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "え",
+      "t": 46.3238,
+      "midi": 93
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "の",
+      "t": 46.7374,
+      "midi": 98
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "t": 47.151,
+      "midi": 102
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 47.9782,
+      "midi": 98
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 48.3918,
+      "midi": 103
+     }
+    ]
+   },
+   {
+    "seg": 7,
+    "round": 2,
+    "part": 1,
+    "id": "ja-n5-sit-shokudou-01",
+    "call_bar": 15,
+    "resp_bar": 16,
+    "nb": 1,
+    "t_call": 49.6326,
+    "t_resp": 52.9414,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "じゃ",
+      "t": 52.9414,
+      "midi": 103
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "わ",
+      "t": 53.7687,
+      "midi": 98
+     },
+     {
+      "pos": 3,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 54.1823,
+      "midi": 95
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 54.5959,
+      "midi": 91
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "れ",
+      "t": 55.0095,
+      "midi": 91
+     }
+    ]
+   },
+   {
+    "seg": 8,
+    "round": 2,
+    "part": 2,
+    "id": "ja-n5-sit-shokudou-06",
+    "call_bar": 17,
+    "resp_bar": 18,
+    "nb": 1,
+    "t_call": 56.2503,
+    "t_resp": 59.5591,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "び",
+      "t": 59.5591,
+      "midi": 91
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "を",
+      "t": 59.9727,
+      "midi": 95
+     },
+     {
+      "pos": 3,
+      "type": "tap",
+      "len": 1,
+      "syl": "だ",
+      "t": 60.7999,
+      "midi": 98
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 61.2135,
+      "midi": 103
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 61.6271,
+      "midi": 100
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 62.0408,
+      "midi": 96
+     }
+    ]
+   },
+   {
+    "seg": 9,
+    "round": 2,
+    "part": 3,
+    "id": "ja-n5-sit-shokudou-04",
+    "call_bar": 19,
+    "resp_bar": 20,
+    "nb": 1,
+    "t_call": 62.868,
+    "t_resp": 66.1768,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 66.1768,
+      "midi": 100
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "と",
+      "t": 67.004,
+      "midi": 96
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 67.8312,
+      "midi": 98
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "ぎ",
+      "t": 68.2448,
+      "midi": 91
+     }
+    ]
+   },
+   {
+    "seg": 10,
+    "round": 2,
+    "part": 4,
+    "id": "ja-n5-sit-shokudou-02",
+    "call_bar": 21,
+    "resp_bar": 22,
+    "nb": 1,
+    "t_call": 69.4856,
+    "t_resp": 72.7945,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 72.7945,
+      "midi": 93
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "ず",
+      "t": 73.2081,
+      "midi": 98
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "く",
+      "t": 74.4489,
+      "midi": 102
+     }
+    ]
+   },
+   {
+    "seg": 11,
+    "round": 2,
+    "part": 5,
+    "id": "ja-n5-sit-shokudou-08",
+    "call_bar": 23,
+    "resp_bar": 24,
+    "nb": 1,
+    "t_call": 76.1033,
+    "t_resp": 79.4122,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "ほ",
+      "t": 79.4122,
+      "midi": 103
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "う",
+      "t": 79.8258,
+      "midi": 98
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 81.0666,
+      "midi": 95
+     }
+    ]
+   }
+  ],
+  "rounds": [
+   {
+    "round": 1,
+    "name": "듣고 치기",
+    "bars": [
+     1,
+     12
+    ]
+   },
+   {
+    "round": 2,
+    "name": "이어 치기",
+    "bars": [
+     13,
+     24
+    ]
+   }
+  ],
+  "end_bar": 25,
+  "file_len_s": 87.53,
+  "bars": [
+   {
+    "bar": 0,
+    "type": "count",
+    "t": 0.0
+   },
+   {
+    "bar": 1,
+    "type": "call",
+    "round": 1,
+    "part": 0,
+    "t": 3.3088,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 3.3088,
+      "len_s": 0.993
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 4.9633,
+      "len_s": 0.6647
+     }
+    ]
+   },
+   {
+    "bar": 2,
+    "type": "resp",
+    "round": 1,
+    "part": 0,
+    "t": 6.6177,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "え",
+      "t": 6.6177,
+      "midi": 79
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "の",
+      "t": 7.0313,
+      "midi": 83
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "t": 7.4449,
+      "midi": 86
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 8.2721,
+      "midi": 91
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 8.6857,
+      "midi": 88
+     }
+    ]
+   },
+   {
+    "bar": 3,
+    "type": "call",
+    "round": 1,
+    "part": 1,
+    "t": 9.9265,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 9.9265,
+      "len_s": 0.386
+     },
+     {
+      "i": 1,
+      "beat": 1,
+      "t": 10.7537,
+      "len_s": 0.624
+     },
+     {
+      "i": 2,
+      "beat": 2,
+      "t": 11.5809,
+      "len_s": 0.8809
+     }
+    ]
+   },
+   {
+    "bar": 4,
+    "type": "resp",
+    "round": 1,
+    "part": 1,
+    "t": 13.2354,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "じゃ",
+      "t": 13.2354,
+      "midi": 88
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "わ",
+      "t": 14.0626,
+      "midi": 84
+     },
+     {
+      "pos": 3,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 14.4762,
+      "midi": 86
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 14.8898,
+      "midi": 79
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "れ",
+      "t": 15.3034,
+      "midi": 81
+     }
+    ]
+   },
+   {
+    "bar": 5,
+    "type": "call",
+    "round": 1,
+    "part": 2,
+    "t": 16.5442,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 16.5442,
+      "len_s": 1.4063
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 18.1986,
+      "len_s": 0.8446
+     }
+    ]
+   },
+   {
+    "bar": 6,
+    "type": "resp",
+    "round": 1,
+    "part": 2,
+    "t": 19.853,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "び",
+      "t": 19.853,
+      "midi": 81
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "を",
+      "t": 20.2666,
+      "midi": 86
+     },
+     {
+      "pos": 3,
+      "type": "tap",
+      "len": 1,
+      "syl": "だ",
+      "t": 21.0939,
+      "midi": 90
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 21.5075,
+      "midi": 86
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 21.9211,
+      "midi": 91
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 22.3347,
+      "midi": 86
+     }
+    ]
+   },
+   {
+    "bar": 7,
+    "type": "call",
+    "round": 1,
+    "part": 3,
+    "t": 23.1619,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 23.1619,
+      "len_s": 0.9317
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 24.8163,
+      "len_s": 0.8345
+     }
+    ]
+   },
+   {
+    "bar": 8,
+    "type": "resp",
+    "round": 1,
+    "part": 3,
+    "t": 26.4707,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 26.4707,
+      "midi": 91
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "と",
+      "t": 27.2979,
+      "midi": 86
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 28.1251,
+      "midi": 83
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "ぎ",
+      "t": 28.5387,
+      "midi": 79
+     }
+    ]
+   },
+   {
+    "bar": 9,
+    "type": "call",
+    "round": 1,
+    "part": 4,
+    "t": 29.7796,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 29.7796,
+      "len_s": 0.5631
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 31.434,
+      "len_s": 0.5587
+     }
+    ]
+   },
+   {
+    "bar": 10,
+    "type": "resp",
+    "round": 1,
+    "part": 4,
+    "t": 33.0884,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 33.0884,
+      "midi": 79
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "ず",
+      "t": 33.502,
+      "midi": 83
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "く",
+      "t": 34.7428,
+      "midi": 86
+     }
+    ]
+   },
+   {
+    "bar": 11,
+    "type": "call",
+    "round": 1,
+    "part": 5,
+    "t": 36.3972,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 36.3972,
+      "len_s": 0.698
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 38.0517,
+      "len_s": 0.9883
+     }
+    ]
+   },
+   {
+    "bar": 12,
+    "type": "resp",
+    "round": 1,
+    "part": 5,
+    "t": 39.7061,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "ほ",
+      "t": 39.7061,
+      "midi": 88
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "う",
+      "t": 40.1197,
+      "midi": 84
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 41.3605,
+      "midi": 86
+     }
+    ]
+   },
+   {
+    "bar": 13,
+    "type": "call",
+    "round": 2,
+    "part": 0,
+    "t": 43.0149,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 43.0149,
+      "len_s": 0.993
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 44.6693,
+      "len_s": 0.6647
+     }
+    ]
+   },
+   {
+    "bar": 14,
+    "type": "resp",
+    "round": 2,
+    "part": 0,
+    "t": 46.3238,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "え",
+      "t": 46.3238,
+      "midi": 93
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "の",
+      "t": 46.7374,
+      "midi": 98
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "t": 47.151,
+      "midi": 102
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 47.9782,
+      "midi": 98
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 48.3918,
+      "midi": 103
+     }
+    ]
+   },
+   {
+    "bar": 15,
+    "type": "call",
+    "round": 2,
+    "part": 1,
+    "t": 49.6326,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 49.6326,
+      "len_s": 0.386
+     },
+     {
+      "i": 1,
+      "beat": 1,
+      "t": 50.4598,
+      "len_s": 0.624
+     },
+     {
+      "i": 2,
+      "beat": 2,
+      "t": 51.287,
+      "len_s": 0.8809
+     }
+    ]
+   },
+   {
+    "bar": 16,
+    "type": "resp",
+    "round": 2,
+    "part": 1,
+    "t": 52.9414,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "じゃ",
+      "t": 52.9414,
+      "midi": 103
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "わ",
+      "t": 53.7687,
+      "midi": 98
+     },
+     {
+      "pos": 3,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 54.1823,
+      "midi": 95
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 54.5959,
+      "midi": 91
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "れ",
+      "t": 55.0095,
+      "midi": 91
+     }
+    ]
+   },
+   {
+    "bar": 17,
+    "type": "call",
+    "round": 2,
+    "part": 2,
+    "t": 56.2503,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 56.2503,
+      "len_s": 1.4063
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 57.9047,
+      "len_s": 0.8446
+     }
+    ]
+   },
+   {
+    "bar": 18,
+    "type": "resp",
+    "round": 2,
+    "part": 2,
+    "t": 59.5591,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "び",
+      "t": 59.5591,
+      "midi": 91
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "を",
+      "t": 59.9727,
+      "midi": 95
+     },
+     {
+      "pos": 3,
+      "type": "tap",
+      "len": 1,
+      "syl": "だ",
+      "t": 60.7999,
+      "midi": 98
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 61.2135,
+      "midi": 103
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 61.6271,
+      "midi": 100
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 62.0408,
+      "midi": 96
+     }
+    ]
+   },
+   {
+    "bar": 19,
+    "type": "call",
+    "round": 2,
+    "part": 3,
+    "t": 62.868,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 62.868,
+      "len_s": 0.9317
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 64.5224,
+      "len_s": 0.8345
+     }
+    ]
+   },
+   {
+    "bar": 20,
+    "type": "resp",
+    "round": 2,
+    "part": 3,
+    "t": 66.1768,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 66.1768,
+      "midi": 100
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "と",
+      "t": 67.004,
+      "midi": 96
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 67.8312,
+      "midi": 98
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "ぎ",
+      "t": 68.2448,
+      "midi": 91
+     }
+    ]
+   },
+   {
+    "bar": 21,
+    "type": "call",
+    "round": 2,
+    "part": 4,
+    "t": 69.4856,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 69.4856,
+      "len_s": 0.5631
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 71.1401,
+      "len_s": 0.5587
+     }
+    ]
+   },
+   {
+    "bar": 22,
+    "type": "resp",
+    "round": 2,
+    "part": 4,
+    "t": 72.7945,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 72.7945,
+      "midi": 93
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "ず",
+      "t": 73.2081,
+      "midi": 98
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "く",
+      "t": 74.4489,
+      "midi": 102
+     }
+    ]
+   },
+   {
+    "bar": 23,
+    "type": "call",
+    "round": 2,
+    "part": 5,
+    "t": 76.1033,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 76.1033,
+      "len_s": 0.698
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 77.7577,
+      "len_s": 0.9883
+     }
+    ]
+   },
+   {
+    "bar": 24,
+    "type": "resp",
+    "round": 2,
+    "part": 5,
+    "t": 79.4122,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "ほ",
+      "t": 79.4122,
+      "midi": 103
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "う",
+      "t": 79.8258,
+      "midi": 98
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 81.0666,
+      "midi": 95
+     }
+    ]
+   },
+   {
+    "bar": 25,
+    "type": "end",
+    "t": 82.721
+   }
+  ]
+ },
+ "ja-n5-boss-05": {
+  "id": "ja-n5-boss-05",
+  "kind": "boss",
+  "level": "N5",
+  "chapter": 5,
+  "title_ko": "공항 가는 길",
+  "story_ko": "역에서 길을 묻는다",
+  "theme": "town",
+  "src": "journey_audio/ja-n5-boss-05_66bpm.mp3",
+  "B": 0.90831,
+  "bpm": 66.06,
+  "tempo_from": "ja-n5-gr-tekudasai-02",
+  "intro": 4,
+  "structure": "카운트인 1마디 → 1막 듣고 치기(표현마다 콜 nb마디 → 치기 nb마디) → 2막 이어 치기(같은 순서 · 치기 마디 고조 · 후크 +12) → 끝마디",
+  "time_base": "초 · mp3 시작 기준 · 마디 b 시작 = b×4×B · 마디 0 = 카운트인",
+  "parts": [
+   {
+    "id": "ja-n5-sit-michi-01",
+    "jp": "空港までどうやって行きますか",
+    "ko": "공항까지 어떻게 가요? (방법 묻기)",
+    "chunks": [
+     [
+      "空港まで",
+      2
+     ],
+     [
+      "どうやって行きますか",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "B",
+    "song_bpm": 80.0,
+    "fill_at_boss": 0.6781,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "く",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "ど",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "て",
+      "err_ms": 27.7
+     }
+    ]
+   },
+   {
+    "id": "ja-n5-sit-michi-03",
+    "jp": "あそこに駅員さんがいますよ",
+    "ko": "저기 역무원 있어요 (알려 주기)",
+    "chunks": [
+     [
+      "あそこに",
+      2
+     ],
+     [
+      "駅員さんがいますよ",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "A",
+    "song_bpm": 72.91,
+    "fill_at_boss": 0.7701,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "に",
+      "err_ms": 45.1
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "え",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "err_ms": 36.2
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "err_ms": 32.1
+     },
+     {
+      "pos": 7,
+      "type": "tap",
+      "len": 1,
+      "syl": "よ",
+      "err_ms": 44.7
+     }
+    ]
+   },
+   {
+    "id": "ja-n5-gr-tekudasai-02",
+    "jp": "もう少しゆっくり話してください",
+    "ko": "조금 더 천천히 말해 주세요 (못 알아들을 때)",
+    "chunks": [
+     [
+      "もう少し",
+      2
+     ],
+     [
+      "ゆっくり話してください",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "A",
+    "song_bpm": 66.06,
+    "fill_at_boss": 0.85,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "も",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "err_ms": 24.6
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "ゆ",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "て",
+      "err_ms": 55.3
+     },
+     {
+      "pos": 7,
+      "type": "tap",
+      "len": 1,
+      "syl": "さ",
+      "err_ms": 15.7
+     }
+    ]
+   },
+   {
+    "id": "ja-n5-sit-michi-02",
+    "jp": "この電車は新宿へ行きますか",
+    "ko": "이 전철 신주쿠 가나요? (확인)",
+    "chunks": [
+     [
+      "この電車は",
+      2
+     ],
+     [
+      "新宿へ行きますか",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "A",
+    "song_bpm": 71.87,
+    "fill_at_boss": 0.7813,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "err_ms": 16.0
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "く",
+      "err_ms": 21.9
+     },
+     {
+      "pos": 7,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "err_ms": 44.7
+     }
+    ]
+   },
+   {
+    "id": "ja-n5-sit-michi-07",
+    "jp": "二つ目の駅で電車を降ります",
+    "ko": "두 번째 역에서 내려요 (내릴 곳 말하기)",
+    "chunks": [
+     [
+      "二つ目の駅で",
+      2
+     ],
+     [
+      "電車を降ります",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "B",
+    "song_bpm": 83.58,
+    "fill_at_boss": 0.5928,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "ふ",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "め",
+      "err_ms": 30.4
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "き",
+      "err_ms": 3.1
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "err_ms": 33.5
+     }
+    ]
+   }
+  ],
+  "segments": [
+   {
+    "seg": 0,
+    "round": 1,
+    "part": 0,
+    "id": "ja-n5-sit-michi-01",
+    "call_bar": 1,
+    "resp_bar": 2,
+    "nb": 1,
+    "t_call": 3.6332,
+    "t_resp": 7.2665,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "く",
+      "t": 7.2665,
+      "midi": 76
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "ど",
+      "t": 9.0831,
+      "midi": 79
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "て",
+      "t": 9.5373,
+      "midi": 81
+     }
+    ]
+   },
+   {
+    "seg": 1,
+    "round": 1,
+    "part": 1,
+    "id": "ja-n5-sit-michi-03",
+    "call_bar": 3,
+    "resp_bar": 4,
+    "nb": 1,
+    "t_call": 10.8997,
+    "t_resp": 14.533,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 14.533,
+      "midi": 77
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "に",
+      "t": 14.9871,
+      "midi": 76
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "え",
+      "t": 16.3496,
+      "midi": 72
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 16.8037,
+      "midi": 74
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 17.2579,
+      "midi": 76
+     },
+     {
+      "pos": 7,
+      "type": "tap",
+      "len": 1,
+      "syl": "よ",
+      "t": 17.712,
+      "midi": 72
+     }
+    ]
+   },
+   {
+    "seg": 2,
+    "round": 1,
+    "part": 2,
+    "id": "ja-n5-gr-tekudasai-02",
+    "call_bar": 5,
+    "resp_bar": 6,
+    "nb": 1,
+    "t_call": 18.1662,
+    "t_resp": 21.7994,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "も",
+      "t": 21.7994,
+      "midi": 76
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 22.2536,
+      "midi": 72
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "ゆ",
+      "t": 23.6161,
+      "midi": 79
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "て",
+      "t": 24.5244,
+      "midi": 76
+     },
+     {
+      "pos": 7,
+      "type": "tap",
+      "len": 1,
+      "syl": "さ",
+      "t": 24.9785,
+      "midi": 74
+     }
+    ]
+   },
+   {
+    "seg": 3,
+    "round": 1,
+    "part": 3,
+    "id": "ja-n5-sit-michi-02",
+    "call_bar": 7,
+    "resp_bar": 8,
+    "nb": 1,
+    "t_call": 25.4327,
+    "t_resp": 29.0659,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 29.0659,
+      "midi": 74
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "t": 29.5201,
+      "midi": 79
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 30.8825,
+      "midi": 83
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "く",
+      "t": 31.3367,
+      "midi": 86
+     },
+     {
+      "pos": 7,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 32.245,
+      "midi": 76
+     }
+    ]
+   },
+   {
+    "seg": 4,
+    "round": 1,
+    "part": 4,
+    "id": "ja-n5-sit-michi-07",
+    "call_bar": 9,
+    "resp_bar": 10,
+    "nb": 1,
+    "t_call": 32.6992,
+    "t_resp": 36.3324,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "ふ",
+      "t": 36.3324,
+      "midi": 76
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "め",
+      "t": 36.7866,
+      "midi": 79
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "き",
+      "t": 37.2407,
+      "midi": 81
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "t": 38.149,
+      "midi": 84
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 38.6032,
+      "midi": 77
+     }
+    ]
+   },
+   {
+    "seg": 5,
+    "round": 2,
+    "part": 0,
+    "id": "ja-n5-sit-michi-01",
+    "call_bar": 11,
+    "resp_bar": 12,
+    "nb": 1,
+    "t_call": 39.9656,
+    "t_resp": 43.5989,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "く",
+      "t": 43.5989,
+      "midi": 89
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "ど",
+      "t": 45.4155,
+      "midi": 88
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "て",
+      "t": 45.8697,
+      "midi": 84
+     }
+    ]
+   },
+   {
+    "seg": 6,
+    "round": 2,
+    "part": 1,
+    "id": "ja-n5-sit-michi-03",
+    "call_bar": 13,
+    "resp_bar": 14,
+    "nb": 1,
+    "t_call": 47.2321,
+    "t_resp": 50.8654,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 50.8654,
+      "midi": 88
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "に",
+      "t": 51.3195,
+      "midi": 84
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "え",
+      "t": 52.682,
+      "midi": 91
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 53.1361,
+      "midi": 88
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 53.5903,
+      "midi": 86
+     },
+     {
+      "pos": 7,
+      "type": "tap",
+      "len": 1,
+      "syl": "よ",
+      "t": 54.0444,
+      "midi": 91
+     }
+    ]
+   },
+   {
+    "seg": 7,
+    "round": 2,
+    "part": 2,
+    "id": "ja-n5-gr-tekudasai-02",
+    "call_bar": 15,
+    "resp_bar": 16,
+    "nb": 1,
+    "t_call": 54.4986,
+    "t_resp": 58.1318,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "も",
+      "t": 58.1318,
+      "midi": 86
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 58.586,
+      "midi": 91
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "ゆ",
+      "t": 59.9485,
+      "midi": 95
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "て",
+      "t": 60.8568,
+      "midi": 98
+     },
+     {
+      "pos": 7,
+      "type": "tap",
+      "len": 1,
+      "syl": "さ",
+      "t": 61.3109,
+      "midi": 88
+     }
+    ]
+   },
+   {
+    "seg": 8,
+    "round": 2,
+    "part": 3,
+    "id": "ja-n5-sit-michi-02",
+    "call_bar": 17,
+    "resp_bar": 18,
+    "nb": 1,
+    "t_call": 61.7651,
+    "t_resp": 65.3983,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 65.3983,
+      "midi": 88
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "t": 65.8525,
+      "midi": 91
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 67.2149,
+      "midi": 93
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "く",
+      "t": 67.6691,
+      "midi": 96
+     },
+     {
+      "pos": 7,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 68.5774,
+      "midi": 89
+     }
+    ]
+   },
+   {
+    "seg": 9,
+    "round": 2,
+    "part": 4,
+    "id": "ja-n5-sit-michi-07",
+    "call_bar": 19,
+    "resp_bar": 20,
+    "nb": 1,
+    "t_call": 69.0316,
+    "t_resp": 72.6648,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "ふ",
+      "t": 72.6648,
+      "midi": 89
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "め",
+      "t": 73.119,
+      "midi": 88
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "き",
+      "t": 73.5731,
+      "midi": 84
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "t": 74.4814,
+      "midi": 86
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 74.9356,
+      "midi": 88
+     }
+    ]
+   }
+  ],
+  "rounds": [
+   {
+    "round": 1,
+    "name": "듣고 치기",
+    "bars": [
+     1,
+     10
+    ]
+   },
+   {
+    "round": 2,
+    "name": "이어 치기",
+    "bars": [
+     11,
+     20
+    ]
+   }
+  ],
+  "end_bar": 21,
+  "file_len_s": 81.43,
+  "bars": [
+   {
+    "bar": 0,
+    "type": "count",
+    "t": 0.0
+   },
+   {
+    "bar": 1,
+    "type": "call",
+    "round": 1,
+    "part": 0,
+    "t": 3.6332,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 3.6332,
+      "len_s": 0.781
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 5.4499,
+      "len_s": 1.2319
+     }
+    ]
+   },
+   {
+    "bar": 2,
+    "type": "resp",
+    "round": 1,
+    "part": 0,
+    "t": 7.2665,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "く",
+      "t": 7.2665,
+      "midi": 76
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "ど",
+      "t": 9.0831,
+      "midi": 79
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "て",
+      "t": 9.5373,
+      "midi": 81
+     }
+    ]
+   },
+   {
+    "bar": 3,
+    "type": "call",
+    "round": 1,
+    "part": 1,
+    "t": 10.8997,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 10.8997,
+      "len_s": 0.6255
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 12.7163,
+      "len_s": 1.399
+     }
+    ]
+   },
+   {
+    "bar": 4,
+    "type": "resp",
+    "round": 1,
+    "part": 1,
+    "t": 14.533,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 14.533,
+      "midi": 77
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "に",
+      "t": 14.9871,
+      "midi": 76
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "え",
+      "t": 16.3496,
+      "midi": 72
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 16.8037,
+      "midi": 74
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 17.2579,
+      "midi": 76
+     },
+     {
+      "pos": 7,
+      "type": "tap",
+      "len": 1,
+      "syl": "よ",
+      "t": 17.712,
+      "midi": 72
+     }
+    ]
+   },
+   {
+    "bar": 5,
+    "type": "call",
+    "round": 1,
+    "part": 2,
+    "t": 18.1662,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 18.1662,
+      "len_s": 0.759
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 19.9828,
+      "len_s": 1.5441
+     }
+    ]
+   },
+   {
+    "bar": 6,
+    "type": "resp",
+    "round": 1,
+    "part": 2,
+    "t": 21.7994,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "も",
+      "t": 21.7994,
+      "midi": 76
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 22.2536,
+      "midi": 72
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "ゆ",
+      "t": 23.6161,
+      "midi": 79
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "て",
+      "t": 24.5244,
+      "midi": 76
+     },
+     {
+      "pos": 7,
+      "type": "tap",
+      "len": 1,
+      "syl": "さ",
+      "t": 24.9785,
+      "midi": 74
+     }
+    ]
+   },
+   {
+    "bar": 7,
+    "type": "call",
+    "round": 1,
+    "part": 3,
+    "t": 25.4327,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 25.4327,
+      "len_s": 0.8504
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 27.2493,
+      "len_s": 1.4193
+     }
+    ]
+   },
+   {
+    "bar": 8,
+    "type": "resp",
+    "round": 1,
+    "part": 3,
+    "t": 29.0659,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 29.0659,
+      "midi": 74
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "t": 29.5201,
+      "midi": 79
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 30.8825,
+      "midi": 83
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "く",
+      "t": 31.3367,
+      "midi": 86
+     },
+     {
+      "pos": 7,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 32.245,
+      "midi": 76
+     }
+    ]
+   },
+   {
+    "bar": 9,
+    "type": "call",
+    "round": 1,
+    "part": 4,
+    "t": 32.6992,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 32.6992,
+      "len_s": 1.0768
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 34.5158,
+      "len_s": 0.9243
+     }
+    ]
+   },
+   {
+    "bar": 10,
+    "type": "resp",
+    "round": 1,
+    "part": 4,
+    "t": 36.3324,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "ふ",
+      "t": 36.3324,
+      "midi": 76
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "め",
+      "t": 36.7866,
+      "midi": 79
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "き",
+      "t": 37.2407,
+      "midi": 81
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "t": 38.149,
+      "midi": 84
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 38.6032,
+      "midi": 77
+     }
+    ]
+   },
+   {
+    "bar": 11,
+    "type": "call",
+    "round": 2,
+    "part": 0,
+    "t": 39.9656,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 39.9656,
+      "len_s": 0.781
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 41.7823,
+      "len_s": 1.2319
+     }
+    ]
+   },
+   {
+    "bar": 12,
+    "type": "resp",
+    "round": 2,
+    "part": 0,
+    "t": 43.5989,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "く",
+      "t": 43.5989,
+      "midi": 89
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "ど",
+      "t": 45.4155,
+      "midi": 88
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "て",
+      "t": 45.8697,
+      "midi": 84
+     }
+    ]
+   },
+   {
+    "bar": 13,
+    "type": "call",
+    "round": 2,
+    "part": 1,
+    "t": 47.2321,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 47.2321,
+      "len_s": 0.6255
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 49.0487,
+      "len_s": 1.399
+     }
+    ]
+   },
+   {
+    "bar": 14,
+    "type": "resp",
+    "round": 2,
+    "part": 1,
+    "t": 50.8654,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 50.8654,
+      "midi": 88
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "に",
+      "t": 51.3195,
+      "midi": 84
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "え",
+      "t": 52.682,
+      "midi": 91
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 53.1361,
+      "midi": 88
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 53.5903,
+      "midi": 86
+     },
+     {
+      "pos": 7,
+      "type": "tap",
+      "len": 1,
+      "syl": "よ",
+      "t": 54.0444,
+      "midi": 91
+     }
+    ]
+   },
+   {
+    "bar": 15,
+    "type": "call",
+    "round": 2,
+    "part": 2,
+    "t": 54.4986,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 54.4986,
+      "len_s": 0.759
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 56.3152,
+      "len_s": 1.5441
+     }
+    ]
+   },
+   {
+    "bar": 16,
+    "type": "resp",
+    "round": 2,
+    "part": 2,
+    "t": 58.1318,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "も",
+      "t": 58.1318,
+      "midi": 86
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 58.586,
+      "midi": 91
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "ゆ",
+      "t": 59.9485,
+      "midi": 95
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "て",
+      "t": 60.8568,
+      "midi": 98
+     },
+     {
+      "pos": 7,
+      "type": "tap",
+      "len": 1,
+      "syl": "さ",
+      "t": 61.3109,
+      "midi": 88
+     }
+    ]
+   },
+   {
+    "bar": 17,
+    "type": "call",
+    "round": 2,
+    "part": 3,
+    "t": 61.7651,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 61.7651,
+      "len_s": 0.8504
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 63.5817,
+      "len_s": 1.4193
+     }
+    ]
+   },
+   {
+    "bar": 18,
+    "type": "resp",
+    "round": 2,
+    "part": 3,
+    "t": 65.3983,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 65.3983,
+      "midi": 88
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "t": 65.8525,
+      "midi": 91
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "し",
+      "t": 67.2149,
+      "midi": 93
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "く",
+      "t": 67.6691,
+      "midi": 96
+     },
+     {
+      "pos": 7,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 68.5774,
+      "midi": 89
+     }
+    ]
+   },
+   {
+    "bar": 19,
+    "type": "call",
+    "round": 2,
+    "part": 4,
+    "t": 69.0316,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 69.0316,
+      "len_s": 1.0768
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 70.8482,
+      "len_s": 0.9243
+     }
+    ]
+   },
+   {
+    "bar": 20,
+    "type": "resp",
+    "round": 2,
+    "part": 4,
+    "t": 72.6648,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "ふ",
+      "t": 72.6648,
+      "midi": 89
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "め",
+      "t": 73.119,
+      "midi": 88
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "き",
+      "t": 73.5731,
+      "midi": 84
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "t": 74.4814,
+      "midi": 86
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 74.9356,
+      "midi": 88
+     }
+    ]
+   },
+   {
+    "bar": 21,
+    "type": "end",
+    "t": 76.298
+   }
+  ]
+ },
+ "ja-n5-boss-06": {
+  "id": "ja-n5-boss-06",
+  "kind": "boss",
+  "level": "N5",
+  "chapter": 6,
+  "title_ko": "감기 기운 있는 금요일",
+  "story_ko": "추워진 날, 약 먹고 쉬니 날이 갠다",
+  "theme": "office",
+  "src": "journey_audio/ja-n5-boss-06_73bpm.mp3",
+  "B": 0.81782,
+  "bpm": 73.37,
+  "tempo_from": "ja-n5-top-tenki-04",
+  "intro": 4,
+  "structure": "카운트인 1마디 → 1막 듣고 치기(표현마다 콜 nb마디 → 치기 nb마디) → 2막 이어 치기(같은 순서 · 치기 마디 고조 · 후크 +12) → 끝마디",
+  "time_base": "초 · mp3 시작 기준 · 마디 b 시작 = b×4×B · 마디 0 = 카운트인",
+  "parts": [
+   {
+    "id": "ja-n5-top-tenki-03",
+    "jp": "朝と夜は寒くなりましたね",
+    "ko": "아침저녁으로 추워졌네요 (계절 인사)",
+    "chunks": [
+     [
+      "朝と夜は",
+      2
+     ],
+     [
+      "寒くなりましたね",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "B",
+    "song_bpm": 80.0,
+    "fill_at_boss": 0.7107,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "err_ms": 5.1
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "さ",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "な",
+      "err_ms": 38.1
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "err_ms": 51.6
+     }
+    ]
+   },
+   {
+    "id": "ja-n5-top-tenki-08",
+    "jp": "風が強くて寒いです",
+    "ko": "바람이 세서 추워요 (い형용사 て형)",
+    "chunks": [
+     [
+      "風が強くて",
+      2
+     ],
+     [
+      "寒いです",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "B",
+    "song_bpm": 108.61,
+    "fill_at_boss": 0.5066,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "て",
+      "err_ms": 45.8
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "さ",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "err_ms": 14.2
+     }
+    ]
+   },
+   {
+    "id": "ja-n5-gr-must-04",
+    "jp": "あ、薬を飲まなくちゃ",
+    "ko": "아, 약 먹어야지 (혼잣말 · 반말)",
+    "chunks": [
+     [
+      "あ、薬を",
+      2
+     ],
+     [
+      "飲まなくちゃ",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "A",
+    "song_bpm": 86.49,
+    "fill_at_boss": 0.6362,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "り",
+      "err_ms": 45.8
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "の",
+      "err_ms": 0.0
+     }
+    ]
+   },
+   {
+    "id": "ja-n5-gr-must-06",
+    "jp": "明日は来なくてもいいですよ",
+    "ko": "내일은 안 와도 돼요 (면제)",
+    "chunks": [
+     [
+      "明日は来なくても",
+      2
+     ],
+     [
+      "いいですよ",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "A",
+    "song_bpm": 80.0,
+    "fill_at_boss": 0.763,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "err_ms": 3.2
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "く",
+      "err_ms": 52.9
+     },
+     {
+      "pos": 3,
+      "type": "tap",
+      "len": 1,
+      "syl": "も",
+      "err_ms": 36.7
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "err_ms": 2.6
+     }
+    ]
+   },
+   {
+    "id": "ja-n5-top-tenki-04",
+    "jp": "雨がやんで、いい天気になりました",
+    "ko": "비가 그치고 날이 개었어요 (변화)",
+    "chunks": [
+     [
+      "雨がやんで",
+      2
+     ],
+     [
+      "いい天気になりました",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "A",
+    "song_bpm": 73.37,
+    "fill_at_boss": 0.85,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "や",
+      "err_ms": 55.5
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "な",
+      "err_ms": 5.1
+     },
+     {
+      "pos": 7,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "err_ms": 44.6
+     }
+    ]
+   }
+  ],
+  "segments": [
+   {
+    "seg": 0,
+    "round": 1,
+    "part": 0,
+    "id": "ja-n5-top-tenki-03",
+    "call_bar": 1,
+    "resp_bar": 2,
+    "nb": 1,
+    "t_call": 3.2713,
+    "t_resp": 6.5426,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 6.5426,
+      "midi": 79
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "t": 7.3604,
+      "midi": 76
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "さ",
+      "t": 8.1782,
+      "midi": 84
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "な",
+      "t": 8.5871,
+      "midi": 79
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "t": 8.996,
+      "midi": 74
+     }
+    ]
+   },
+   {
+    "seg": 1,
+    "round": 1,
+    "part": 1,
+    "id": "ja-n5-top-tenki-08",
+    "call_bar": 3,
+    "resp_bar": 4,
+    "nb": 1,
+    "t_call": 9.8138,
+    "t_resp": 13.0851,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 13.0851,
+      "midi": 74
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "て",
+      "t": 13.9029,
+      "midi": 79
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "さ",
+      "t": 14.7208,
+      "midi": 83
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 15.1297,
+      "midi": 79
+     }
+    ]
+   },
+   {
+    "seg": 2,
+    "round": 1,
+    "part": 2,
+    "id": "ja-n5-gr-must-04",
+    "call_bar": 5,
+    "resp_bar": 6,
+    "nb": 1,
+    "t_call": 16.3564,
+    "t_resp": 19.6277,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 19.6277,
+      "midi": 76
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "り",
+      "t": 20.4455,
+      "midi": 81
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "の",
+      "t": 21.2633,
+      "midi": 84
+     }
+    ]
+   },
+   {
+    "seg": 3,
+    "round": 1,
+    "part": 3,
+    "id": "ja-n5-gr-must-06",
+    "call_bar": 7,
+    "resp_bar": 8,
+    "nb": 1,
+    "t_call": 22.899,
+    "t_resp": 26.1702,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 26.1702,
+      "midi": 77
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "t": 26.5791,
+      "midi": 81
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "く",
+      "t": 26.9881,
+      "midi": 79
+     },
+     {
+      "pos": 3,
+      "type": "tap",
+      "len": 1,
+      "syl": "も",
+      "t": 27.397,
+      "midi": 77
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 27.8059,
+      "midi": 79
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 28.2148,
+      "midi": 76
+     }
+    ]
+   },
+   {
+    "seg": 4,
+    "round": 1,
+    "part": 4,
+    "id": "ja-n5-top-tenki-04",
+    "call_bar": 9,
+    "resp_bar": 10,
+    "nb": 1,
+    "t_call": 29.4415,
+    "t_resp": 32.7128,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 32.7128,
+      "midi": 79
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "や",
+      "t": 33.1217,
+      "midi": 76
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 34.3484,
+      "midi": 84
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "な",
+      "t": 35.1663,
+      "midi": 79
+     },
+     {
+      "pos": 7,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "t": 35.5752,
+      "midi": 74
+     }
+    ]
+   },
+   {
+    "seg": 5,
+    "round": 2,
+    "part": 0,
+    "id": "ja-n5-top-tenki-03",
+    "call_bar": 11,
+    "resp_bar": 12,
+    "nb": 1,
+    "t_call": 35.9841,
+    "t_resp": 39.2554,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 39.2554,
+      "midi": 86
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "t": 40.0732,
+      "midi": 91
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "さ",
+      "t": 40.891,
+      "midi": 95
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "な",
+      "t": 41.2999,
+      "midi": 91
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "t": 41.7088,
+      "midi": 88
+     }
+    ]
+   },
+   {
+    "seg": 6,
+    "round": 2,
+    "part": 1,
+    "id": "ja-n5-top-tenki-08",
+    "call_bar": 13,
+    "resp_bar": 14,
+    "nb": 1,
+    "t_call": 42.5266,
+    "t_resp": 45.7979,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 45.7979,
+      "midi": 88
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "て",
+      "t": 46.6157,
+      "midi": 93
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "さ",
+      "t": 47.4336,
+      "midi": 96
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 47.8425,
+      "midi": 100
+     }
+    ]
+   },
+   {
+    "seg": 7,
+    "round": 2,
+    "part": 2,
+    "id": "ja-n5-gr-must-04",
+    "call_bar": 15,
+    "resp_bar": 16,
+    "nb": 1,
+    "t_call": 49.0692,
+    "t_resp": 52.3405,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 52.3405,
+      "midi": 89
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "り",
+      "t": 53.1583,
+      "midi": 93
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "の",
+      "t": 53.9761,
+      "midi": 91
+     }
+    ]
+   },
+   {
+    "seg": 8,
+    "round": 2,
+    "part": 3,
+    "id": "ja-n5-gr-must-06",
+    "call_bar": 17,
+    "resp_bar": 18,
+    "nb": 1,
+    "t_call": 55.6118,
+    "t_resp": 58.883,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 58.883,
+      "midi": 91
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "t": 59.2919,
+      "midi": 88
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "く",
+      "t": 59.7009,
+      "midi": 96
+     },
+     {
+      "pos": 3,
+      "type": "tap",
+      "len": 1,
+      "syl": "も",
+      "t": 60.1098,
+      "midi": 91
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 60.5187,
+      "midi": 86
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 60.9276,
+      "midi": 91
+     }
+    ]
+   },
+   {
+    "seg": 9,
+    "round": 2,
+    "part": 4,
+    "id": "ja-n5-top-tenki-04",
+    "call_bar": 19,
+    "resp_bar": 20,
+    "nb": 1,
+    "t_call": 62.1543,
+    "t_resp": 65.4256,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 65.4256,
+      "midi": 86
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "や",
+      "t": 65.8345,
+      "midi": 91
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 67.0612,
+      "midi": 95
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "な",
+      "t": 67.8791,
+      "midi": 91
+     },
+     {
+      "pos": 7,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "t": 68.288,
+      "midi": 88
+     }
+    ]
+   }
+  ],
+  "rounds": [
+   {
+    "round": 1,
+    "name": "듣고 치기",
+    "bars": [
+     1,
+     10
+    ]
+   },
+   {
+    "round": 2,
+    "name": "이어 치기",
+    "bars": [
+     11,
+     20
+    ]
+   }
+  ],
+  "end_bar": 21,
+  "file_len_s": 73.47,
+  "bars": [
+   {
+    "bar": 0,
+    "type": "count",
+    "t": 0.0
+   },
+   {
+    "bar": 1,
+    "type": "call",
+    "round": 1,
+    "part": 0,
+    "t": 3.2713,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 3.2713,
+      "len_s": 0.868
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 4.9069,
+      "len_s": 1.1624
+     }
+    ]
+   },
+   {
+    "bar": 2,
+    "type": "resp",
+    "round": 1,
+    "part": 0,
+    "t": 6.5426,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 6.5426,
+      "midi": 79
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "t": 7.3604,
+      "midi": 76
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "さ",
+      "t": 8.1782,
+      "midi": 84
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "な",
+      "t": 8.5871,
+      "midi": 79
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "t": 8.996,
+      "midi": 74
+     }
+    ]
+   },
+   {
+    "bar": 3,
+    "type": "call",
+    "round": 1,
+    "part": 1,
+    "t": 9.8138,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 9.8138,
+      "len_s": 0.8287
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 11.4495,
+      "len_s": 0.8214
+     }
+    ]
+   },
+   {
+    "bar": 4,
+    "type": "resp",
+    "round": 1,
+    "part": 1,
+    "t": 13.0851,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 13.0851,
+      "midi": 74
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "て",
+      "t": 13.9029,
+      "midi": 79
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "さ",
+      "t": 14.7208,
+      "midi": 83
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 15.1297,
+      "midi": 79
+     }
+    ]
+   },
+   {
+    "bar": 5,
+    "type": "call",
+    "round": 1,
+    "part": 2,
+    "t": 16.3564,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 16.3564,
+      "len_s": 1.0405
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 17.992,
+      "len_s": 0.759
+     }
+    ]
+   },
+   {
+    "bar": 6,
+    "type": "resp",
+    "round": 1,
+    "part": 2,
+    "t": 19.6277,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 19.6277,
+      "midi": 76
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "り",
+      "t": 20.4455,
+      "midi": 81
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "の",
+      "t": 21.2633,
+      "midi": 84
+     }
+    ]
+   },
+   {
+    "bar": 7,
+    "type": "call",
+    "round": 1,
+    "part": 3,
+    "t": 22.899,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 22.899,
+      "len_s": 1.2481
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 24.5346,
+      "len_s": 0.6763
+     }
+    ]
+   },
+   {
+    "bar": 8,
+    "type": "resp",
+    "round": 1,
+    "part": 3,
+    "t": 26.1702,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 26.1702,
+      "midi": 77
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "t": 26.5791,
+      "midi": 81
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "く",
+      "t": 26.9881,
+      "midi": 79
+     },
+     {
+      "pos": 3,
+      "type": "tap",
+      "len": 1,
+      "syl": "も",
+      "t": 27.397,
+      "midi": 77
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 27.8059,
+      "midi": 79
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 28.2148,
+      "midi": 76
+     }
+    ]
+   },
+   {
+    "bar": 9,
+    "type": "call",
+    "round": 1,
+    "part": 4,
+    "t": 29.4415,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 29.4415,
+      "len_s": 0.8533
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 31.0772,
+      "len_s": 1.3903
+     }
+    ]
+   },
+   {
+    "bar": 10,
+    "type": "resp",
+    "round": 1,
+    "part": 4,
+    "t": 32.7128,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 32.7128,
+      "midi": 79
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "や",
+      "t": 33.1217,
+      "midi": 76
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 34.3484,
+      "midi": 84
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "な",
+      "t": 35.1663,
+      "midi": 79
+     },
+     {
+      "pos": 7,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "t": 35.5752,
+      "midi": 74
+     }
+    ]
+   },
+   {
+    "bar": 11,
+    "type": "call",
+    "round": 2,
+    "part": 0,
+    "t": 35.9841,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 35.9841,
+      "len_s": 0.868
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 37.6197,
+      "len_s": 1.1624
+     }
+    ]
+   },
+   {
+    "bar": 12,
+    "type": "resp",
+    "round": 2,
+    "part": 0,
+    "t": 39.2554,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 39.2554,
+      "midi": 86
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "t": 40.0732,
+      "midi": 91
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "さ",
+      "t": 40.891,
+      "midi": 95
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "な",
+      "t": 41.2999,
+      "midi": 91
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "t": 41.7088,
+      "midi": 88
+     }
+    ]
+   },
+   {
+    "bar": 13,
+    "type": "call",
+    "round": 2,
+    "part": 1,
+    "t": 42.5266,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 42.5266,
+      "len_s": 0.8287
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 44.1623,
+      "len_s": 0.8214
+     }
+    ]
+   },
+   {
+    "bar": 14,
+    "type": "resp",
+    "round": 2,
+    "part": 1,
+    "t": 45.7979,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "か",
+      "t": 45.7979,
+      "midi": 88
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "て",
+      "t": 46.6157,
+      "midi": 93
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "さ",
+      "t": 47.4336,
+      "midi": 96
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 47.8425,
+      "midi": 100
+     }
+    ]
+   },
+   {
+    "bar": 15,
+    "type": "call",
+    "round": 2,
+    "part": 2,
+    "t": 49.0692,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 49.0692,
+      "len_s": 1.0405
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 50.7048,
+      "len_s": 0.759
+     }
+    ]
+   },
+   {
+    "bar": 16,
+    "type": "resp",
+    "round": 2,
+    "part": 2,
+    "t": 52.3405,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 52.3405,
+      "midi": 89
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "り",
+      "t": 53.1583,
+      "midi": 93
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "の",
+      "t": 53.9761,
+      "midi": 91
+     }
+    ]
+   },
+   {
+    "bar": 17,
+    "type": "call",
+    "round": 2,
+    "part": 3,
+    "t": 55.6118,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 55.6118,
+      "len_s": 1.2481
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 57.2474,
+      "len_s": 0.6763
+     }
+    ]
+   },
+   {
+    "bar": 18,
+    "type": "resp",
+    "round": 2,
+    "part": 3,
+    "t": 58.883,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 58.883,
+      "midi": 91
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "t": 59.2919,
+      "midi": 88
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "く",
+      "t": 59.7009,
+      "midi": 96
+     },
+     {
+      "pos": 3,
+      "type": "tap",
+      "len": 1,
+      "syl": "も",
+      "t": 60.1098,
+      "midi": 91
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 60.5187,
+      "midi": 86
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 60.9276,
+      "midi": 91
+     }
+    ]
+   },
+   {
+    "bar": 19,
+    "type": "call",
+    "round": 2,
+    "part": 4,
+    "t": 62.1543,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 62.1543,
+      "len_s": 0.8533
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 63.79,
+      "len_s": 1.3903
+     }
+    ]
+   },
+   {
+    "bar": 20,
+    "type": "resp",
+    "round": 2,
+    "part": 4,
+    "t": 65.4256,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "あ",
+      "t": 65.4256,
+      "midi": 86
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "や",
+      "t": 65.8345,
+      "midi": 91
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 67.0612,
+      "midi": 95
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "な",
+      "t": 67.8791,
+      "midi": 91
+     },
+     {
+      "pos": 7,
+      "type": "tap",
+      "len": 1,
+      "syl": "た",
+      "t": 68.288,
+      "midi": 88
+     }
+    ]
+   },
+   {
+    "bar": 21,
+    "type": "end",
+    "t": 68.6969
+   }
+  ]
+ },
+ "ja-n5-boss-07": {
+  "id": "ja-n5-boss-07",
+  "kind": "boss",
+  "level": "N5",
+  "chapter": 7,
+  "title_ko": "미뤄진 한잔",
+  "story_ko": "거절했다가 다음 주에 다시 만나는데 늦는다",
+  "theme": "festival",
+  "src": "journey_audio/ja-n5-boss-07_70bpm.mp3",
+  "B": 0.86221,
+  "bpm": 69.59,
+  "tempo_from": "ja-n5-gr-sasou-06",
+  "intro": 4,
+  "structure": "카운트인 1마디 → 1막 듣고 치기(표현마다 콜 nb마디 → 치기 nb마디) → 2막 이어 치기(같은 순서 · 치기 마디 고조 · 후크 +12) → 끝마디",
+  "time_base": "초 · mp3 시작 기준 · 마디 b 시작 = b×4×B · 마디 0 = 카운트인",
+  "parts": [
+   {
+    "id": "ja-n5-gr-sasou-01",
+    "jp": "今度、一緒に飲みに行きませんか",
+    "ko": "다음에 같이 한잔하러 안 갈래요? (권유)",
+    "chunks": [
+     [
+      "今度、一緒に",
+      2
+     ],
+     [
+      "飲みに行きませんか",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "A",
+    "song_bpm": 79.33,
+    "fill_at_boss": 0.7456,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 3,
+      "type": "tap",
+      "len": 1,
+      "syl": "に",
+      "err_ms": 51.0
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "の",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "せ",
+      "err_ms": 14.3
+     }
+    ]
+   },
+   {
+    "id": "ja-n5-gr-riyuu-07",
+    "jp": "行きたいけれども、時間がありません",
+    "ko": "가고 싶지만 시간이 없어요 (정중한 역접)",
+    "chunks": [
+     [
+      "行きたいけれども",
+      2
+     ],
+     [
+      "時間がありません",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "B",
+    "song_bpm": 80.0,
+    "fill_at_boss": 0.6691,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "じ",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "が",
+      "err_ms": 4.3
+     }
+    ]
+   },
+   {
+    "id": "ja-n5-gr-sasou-06",
+    "jp": "来週の金曜日はどうですか",
+    "ko": "다음 주 금요일 어때요? (날짜 제안)",
+    "chunks": [
+     [
+      "来週の金曜日は",
+      2
+     ],
+     [
+      "どうですか",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "A",
+    "song_bpm": 69.59,
+    "fill_at_boss": 0.85,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "ら",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 3,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "err_ms": 47.6
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "ど",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "err_ms": 21.7
+     }
+    ]
+   },
+   {
+    "id": "ja-n5-gr-riyuu-05",
+    "jp": "遅れてすみません、電車が止まったんです",
+    "ko": "늦어서 죄송합니다, 전철이 멈췄거든요 (정중한 해명)",
+    "chunks": [
+     [
+      "遅れてすみません",
+      2
+     ],
+     [
+      "電車が止まったんです",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "A",
+    "song_bpm": 72.98,
+    "fill_at_boss": 0.8104,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "て",
+      "err_ms": 19.0
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "err_ms": 26.3
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "が",
+      "err_ms": 24.8
+     }
+    ]
+   },
+   {
+    "id": "ja-n5-gr-sasou-08",
+    "jp": "一緒に写真を撮りませんか",
+    "ko": "같이 사진 안 찍을래요? (권유)",
+    "chunks": [
+     [
+      "一緒に写真を",
+      2
+     ],
+     [
+      "撮りませんか",
+      2
+     ]
+    ],
+    "P": 4,
+    "method": "A",
+    "song_bpm": 80.0,
+    "fill_at_boss": 0.659,
+    "notes": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "しょ",
+      "err_ms": 19.0
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "と",
+      "err_ms": 0.0
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "err_ms": 19.0
+     }
+    ]
+   }
+  ],
+  "segments": [
+   {
+    "seg": 0,
+    "round": 1,
+    "part": 0,
+    "id": "ja-n5-gr-sasou-01",
+    "call_bar": 1,
+    "resp_bar": 2,
+    "nb": 1,
+    "t_call": 3.4488,
+    "t_resp": 6.8977,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 6.8977,
+      "midi": 79
+     },
+     {
+      "pos": 3,
+      "type": "tap",
+      "len": 1,
+      "syl": "に",
+      "t": 8.191,
+      "midi": 83
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "の",
+      "t": 8.6221,
+      "midi": 86
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "せ",
+      "t": 9.4843,
+      "midi": 91
+     }
+    ]
+   },
+   {
+    "seg": 1,
+    "round": 1,
+    "part": 1,
+    "id": "ja-n5-gr-riyuu-07",
+    "call_bar": 3,
+    "resp_bar": 4,
+    "nb": 1,
+    "t_call": 10.3465,
+    "t_resp": 13.7954,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 13.7954,
+      "midi": 88
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "じ",
+      "t": 15.5198,
+      "midi": 84
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "が",
+      "t": 15.9509,
+      "midi": 86
+     }
+    ]
+   },
+   {
+    "seg": 2,
+    "round": 1,
+    "part": 2,
+    "id": "ja-n5-gr-sasou-06",
+    "call_bar": 5,
+    "resp_bar": 6,
+    "nb": 1,
+    "t_call": 17.2442,
+    "t_resp": 20.693,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "ら",
+      "t": 20.693,
+      "midi": 81
+     },
+     {
+      "pos": 3,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "t": 21.9864,
+      "midi": 86
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "ど",
+      "t": 22.4175,
+      "midi": 90
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 22.8486,
+      "midi": 86
+     }
+    ]
+   },
+   {
+    "seg": 3,
+    "round": 1,
+    "part": 3,
+    "id": "ja-n5-gr-riyuu-05",
+    "call_bar": 7,
+    "resp_bar": 8,
+    "nb": 1,
+    "t_call": 24.1419,
+    "t_resp": 27.5907,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 27.5907,
+      "midi": 91
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "て",
+      "t": 28.0218,
+      "midi": 86
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "t": 28.4529,
+      "midi": 83
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "t": 29.3151,
+      "midi": 79
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "が",
+      "t": 29.7462,
+      "midi": 79
+     }
+    ]
+   },
+   {
+    "seg": 4,
+    "round": 1,
+    "part": 4,
+    "id": "ja-n5-gr-sasou-08",
+    "call_bar": 9,
+    "resp_bar": 10,
+    "nb": 1,
+    "t_call": 31.0396,
+    "t_resp": 34.4884,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 34.4884,
+      "midi": 79
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "しょ",
+      "t": 34.9195,
+      "midi": 83
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "と",
+      "t": 36.2128,
+      "midi": 86
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "t": 36.6439,
+      "midi": 91
+     }
+    ]
+   },
+   {
+    "seg": 5,
+    "round": 2,
+    "part": 0,
+    "id": "ja-n5-gr-sasou-01",
+    "call_bar": 11,
+    "resp_bar": 12,
+    "nb": 1,
+    "t_call": 37.9372,
+    "t_resp": 41.3861,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 41.3861,
+      "midi": 100
+     },
+     {
+      "pos": 3,
+      "type": "tap",
+      "len": 1,
+      "syl": "に",
+      "t": 42.6794,
+      "midi": 96
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "の",
+      "t": 43.1105,
+      "midi": 98
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "せ",
+      "t": 43.9727,
+      "midi": 91
+     }
+    ]
+   },
+   {
+    "seg": 6,
+    "round": 2,
+    "part": 1,
+    "id": "ja-n5-gr-riyuu-07",
+    "call_bar": 13,
+    "resp_bar": 14,
+    "nb": 1,
+    "t_call": 44.8349,
+    "t_resp": 48.2838,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 48.2838,
+      "midi": 93
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "じ",
+      "t": 50.0082,
+      "midi": 98
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "が",
+      "t": 50.4393,
+      "midi": 102
+     }
+    ]
+   },
+   {
+    "seg": 7,
+    "round": 2,
+    "part": 2,
+    "id": "ja-n5-gr-sasou-06",
+    "call_bar": 15,
+    "resp_bar": 16,
+    "nb": 1,
+    "t_call": 51.7326,
+    "t_resp": 55.1814,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "ら",
+      "t": 55.1814,
+      "midi": 103
+     },
+     {
+      "pos": 3,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "t": 56.4748,
+      "midi": 98
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "ど",
+      "t": 56.9059,
+      "midi": 95
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 57.337,
+      "midi": 91
+     }
+    ]
+   },
+   {
+    "seg": 8,
+    "round": 2,
+    "part": 3,
+    "id": "ja-n5-gr-riyuu-05",
+    "call_bar": 17,
+    "resp_bar": 18,
+    "nb": 1,
+    "t_call": 58.6303,
+    "t_resp": 62.0791,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 62.0791,
+      "midi": 91
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "て",
+      "t": 62.5102,
+      "midi": 95
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "t": 62.9413,
+      "midi": 98
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "t": 63.8035,
+      "midi": 103
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "が",
+      "t": 64.2346,
+      "midi": 100
+     }
+    ]
+   },
+   {
+    "seg": 9,
+    "round": 2,
+    "part": 4,
+    "id": "ja-n5-gr-sasou-08",
+    "call_bar": 19,
+    "resp_bar": 20,
+    "nb": 1,
+    "t_call": 65.528,
+    "t_resp": 68.9768,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 68.9768,
+      "midi": 100
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "しょ",
+      "t": 69.4079,
+      "midi": 96
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "と",
+      "t": 70.7012,
+      "midi": 98
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "t": 71.1323,
+      "midi": 91
+     }
+    ]
+   }
+  ],
+  "rounds": [
+   {
+    "round": 1,
+    "name": "듣고 치기",
+    "bars": [
+     1,
+     10
+    ]
+   },
+   {
+    "round": 2,
+    "name": "이어 치기",
+    "bars": [
+     11,
+     20
+    ]
+   }
+  ],
+  "end_bar": 21,
+  "file_len_s": 77.37,
+  "bars": [
+   {
+    "bar": 0,
+    "type": "count",
+    "t": 0.0
+   },
+   {
+    "bar": 1,
+    "type": "call",
+    "round": 1,
+    "part": 0,
+    "t": 3.4488,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 3.4488,
+      "len_s": 1.2829
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 5.1733,
+      "len_s": 1.2858
+     }
+    ]
+   },
+   {
+    "bar": 2,
+    "type": "resp",
+    "round": 1,
+    "part": 0,
+    "t": 6.8977,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 6.8977,
+      "midi": 79
+     },
+     {
+      "pos": 3,
+      "type": "tap",
+      "len": 1,
+      "syl": "に",
+      "t": 8.191,
+      "midi": 83
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "の",
+      "t": 8.6221,
+      "midi": 86
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "せ",
+      "t": 9.4843,
+      "midi": 91
+     }
+    ]
+   },
+   {
+    "bar": 3,
+    "type": "call",
+    "round": 1,
+    "part": 1,
+    "t": 10.3465,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 10.3465,
+      "len_s": 1.1537
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 12.0709,
+      "len_s": 1.1171
+     }
+    ]
+   },
+   {
+    "bar": 4,
+    "type": "resp",
+    "round": 1,
+    "part": 1,
+    "t": 13.7954,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 13.7954,
+      "midi": 88
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "じ",
+      "t": 15.5198,
+      "midi": 84
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "が",
+      "t": 15.9509,
+      "midi": 86
+     }
+    ]
+   },
+   {
+    "bar": 5,
+    "type": "call",
+    "round": 1,
+    "part": 2,
+    "t": 17.2442,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 17.2442,
+      "len_s": 1.4658
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 18.9686,
+      "len_s": 0.6995
+     }
+    ]
+   },
+   {
+    "bar": 6,
+    "type": "resp",
+    "round": 1,
+    "part": 2,
+    "t": 20.693,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "ら",
+      "t": 20.693,
+      "midi": 81
+     },
+     {
+      "pos": 3,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "t": 21.9864,
+      "midi": 86
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "ど",
+      "t": 22.4175,
+      "midi": 90
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 22.8486,
+      "midi": 86
+     }
+    ]
+   },
+   {
+    "bar": 7,
+    "type": "call",
+    "round": 1,
+    "part": 3,
+    "t": 24.1419,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 24.1419,
+      "len_s": 1.2031
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 25.8663,
+      "len_s": 1.3976
+     }
+    ]
+   },
+   {
+    "bar": 8,
+    "type": "resp",
+    "round": 1,
+    "part": 3,
+    "t": 27.5907,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 27.5907,
+      "midi": 91
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "て",
+      "t": 28.0218,
+      "midi": 86
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "t": 28.4529,
+      "midi": 83
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "t": 29.3151,
+      "midi": 79
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "が",
+      "t": 29.7462,
+      "midi": 79
+     }
+    ]
+   },
+   {
+    "bar": 9,
+    "type": "call",
+    "round": 1,
+    "part": 4,
+    "t": 31.0396,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 31.0396,
+      "len_s": 1.1363
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 32.764,
+      "len_s": 0.8446
+     }
+    ]
+   },
+   {
+    "bar": 10,
+    "type": "resp",
+    "round": 1,
+    "part": 4,
+    "t": 34.4884,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 34.4884,
+      "midi": 79
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "しょ",
+      "t": 34.9195,
+      "midi": 83
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "と",
+      "t": 36.2128,
+      "midi": 86
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "t": 36.6439,
+      "midi": 91
+     }
+    ]
+   },
+   {
+    "bar": 11,
+    "type": "call",
+    "round": 2,
+    "part": 0,
+    "t": 37.9372,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 37.9372,
+      "len_s": 1.2829
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 39.6617,
+      "len_s": 1.2858
+     }
+    ]
+   },
+   {
+    "bar": 12,
+    "type": "resp",
+    "round": 2,
+    "part": 0,
+    "t": 41.3861,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "こ",
+      "t": 41.3861,
+      "midi": 100
+     },
+     {
+      "pos": 3,
+      "type": "tap",
+      "len": 1,
+      "syl": "に",
+      "t": 42.6794,
+      "midi": 96
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "の",
+      "t": 43.1105,
+      "midi": 98
+     },
+     {
+      "pos": 6,
+      "type": "tap",
+      "len": 1,
+      "syl": "せ",
+      "t": 43.9727,
+      "midi": 91
+     }
+    ]
+   },
+   {
+    "bar": 13,
+    "type": "call",
+    "round": 2,
+    "part": 1,
+    "t": 44.8349,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 44.8349,
+      "len_s": 1.1537
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 46.5593,
+      "len_s": 1.1171
+     }
+    ]
+   },
+   {
+    "bar": 14,
+    "type": "resp",
+    "round": 2,
+    "part": 1,
+    "t": 48.2838,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 48.2838,
+      "midi": 93
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "じ",
+      "t": 50.0082,
+      "midi": 98
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "が",
+      "t": 50.4393,
+      "midi": 102
+     }
+    ]
+   },
+   {
+    "bar": 15,
+    "type": "call",
+    "round": 2,
+    "part": 2,
+    "t": 51.7326,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 51.7326,
+      "len_s": 1.4658
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 53.457,
+      "len_s": 0.6995
+     }
+    ]
+   },
+   {
+    "bar": 16,
+    "type": "resp",
+    "round": 2,
+    "part": 2,
+    "t": 55.1814,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "ら",
+      "t": 55.1814,
+      "midi": 103
+     },
+     {
+      "pos": 3,
+      "type": "tap",
+      "len": 1,
+      "syl": "は",
+      "t": 56.4748,
+      "midi": 98
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "ど",
+      "t": 56.9059,
+      "midi": 95
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "す",
+      "t": 57.337,
+      "midi": 91
+     }
+    ]
+   },
+   {
+    "bar": 17,
+    "type": "call",
+    "round": 2,
+    "part": 3,
+    "t": 58.6303,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 58.6303,
+      "len_s": 1.2031
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 60.3547,
+      "len_s": 1.3976
+     }
+    ]
+   },
+   {
+    "bar": 18,
+    "type": "resp",
+    "round": 2,
+    "part": 3,
+    "t": 62.0791,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "お",
+      "t": 62.0791,
+      "midi": 91
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "て",
+      "t": 62.5102,
+      "midi": 95
+     },
+     {
+      "pos": 2,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "t": 62.9413,
+      "midi": 98
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "で",
+      "t": 63.8035,
+      "midi": 103
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "が",
+      "t": 64.2346,
+      "midi": 100
+     }
+    ]
+   },
+   {
+    "bar": 19,
+    "type": "call",
+    "round": 2,
+    "part": 4,
+    "t": 65.528,
+    "chunks": [
+     {
+      "i": 0,
+      "beat": 0,
+      "t": 65.528,
+      "len_s": 1.1363
+     },
+     {
+      "i": 1,
+      "beat": 2,
+      "t": 67.2524,
+      "len_s": 0.8446
+     }
+    ]
+   },
+   {
+    "bar": 20,
+    "type": "resp",
+    "round": 2,
+    "part": 4,
+    "t": 68.9768,
+    "hits": [
+     {
+      "pos": 0,
+      "type": "tap",
+      "len": 1,
+      "syl": "い",
+      "t": 68.9768,
+      "midi": 100
+     },
+     {
+      "pos": 1,
+      "type": "tap",
+      "len": 1,
+      "syl": "しょ",
+      "t": 69.4079,
+      "midi": 96
+     },
+     {
+      "pos": 4,
+      "type": "tap",
+      "len": 1,
+      "syl": "と",
+      "t": 70.7012,
+      "midi": 98
+     },
+     {
+      "pos": 5,
+      "type": "tap",
+      "len": 1,
+      "syl": "ま",
+      "t": 71.1323,
+      "midi": 91
+     }
+    ]
+   },
+   {
+    "bar": 21,
+    "type": "end",
+    "t": 72.4256
+   }
+  ]
+ }
+}

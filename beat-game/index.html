@@ -155,7 +155,7 @@ details summary{cursor:pointer;font-size:15px;padding:8px 0;color:var(--sub)}
 <body>
 <!-- ── 3-1 고르기 -->
 <section class="screen" id="pick">
- <div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:0 0 6px"><a href="../index.html" style="color:inherit;opacity:.8">⌂ 메인</a><a href="baseball.html?v=10c" style="color:inherit;opacity:.8">⚾ 야구 모드</a><a href="stage.html?v=st1" style="color:inherit;opacity:.8">🎬 스테이지</a><a href="v10.html?v=10v" style="color:inherit;opacity:.8">🧪 새 판 시험</a><a href="ml.html?v=ml1" style="color:inherit;opacity:.8">🌏 다국어 샘플</a><a href="brush.html?v=1" style="color:inherit;opacity:.8">🖌 먹의 박자</a><a href="lab/feel_lab.html?from=index.html" style="color:inherit;opacity:.8">🧪 손맛 실험실</a></div>
+ <div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:0 0 6px"><a href="../index.html" style="color:inherit;opacity:.8">⌂ 메인</a><a href="baseball.html?v=10d" style="color:inherit;opacity:.8">⚾ 야구 모드</a><a href="stage.html?v=st2" style="color:inherit;opacity:.8">🗺 여정·스테이지</a><a href="v10.html?v=10w" style="color:inherit;opacity:.8">🧪 새 판 시험</a><a href="ml.html?v=ml2" style="color:inherit;opacity:.8">🌏 다국어 샘플</a><a href="brush.html?v=1" style="color:inherit;opacity:.8">🖌 먹의 박자</a><a href="lab/feel_lab.html?from=index.html" style="color:inherit;opacity:.8">🧪 손맛 실험실</a></div>
  <div class="ttl"><b>도카도카 비트</b><span>오늘 <i id="todayAll">×0</i> 반복</span></div>
  <button id="devchip">⏱ … · 장치 · 다시 ›</button>
  <div id="cats"><button data-c="situation">상황</button><button data-c="story">스토리</button><button data-c="grammar">문법 틀</button><button data-c="topic">주제</button></div>
@@ -370,7 +370,7 @@ let prof=LS.get('dkbeat.feel.cur','bt');if(!PROF_DEF[prof])prof='bt';
 let V=loadFeel(prof);
 const saveFeel=()=>{LS.set('dkbeat.feel.'+prof,V);LS.set('dkbeat.feel.cur',prof)};
 const visDelay=()=>V.autoFit?V.A:V.visAuto?(V.A-V.Vv):V.visManual;   // ms · 자동 맞춤이면 그림도 A 만큼(§4-5)
-const DEV=/[?&]dev=1/.test(location.search),VER='9b';
+const DEV=/[?&]dev=1/.test(location.search),VER='9c';
 // ════════ 곡(표현) ════════
 const SONGS=[
  ...(DEV?[{id:'arigato-114',jp:'ありがとうございます',ko:'고맙습니다',src:'chant_chip_114bpm.mp3',B:0.526914,P:4,intro:4,cyc:6,chunks:[['ありがとう',2],['ございます',2]]},
@@ -631,8 +631,8 @@ function ciAssign(){const s=S(),B=s.B,tol=2*FIT.maxMad/1000;let best=null;
  for(const x0 of ciTaps)for(let k0=0;k0<s.intro;k0++){const c=x0-k0*B;if(c*1000<FIT.lo||c*1000>FIT.hi)continue;
    const es=[];let last=false;for(const x of ciTaps){const k=Math.round((x-c)/B);if(k<0||k>s.intro-1||Math.abs(x-k*B-c)>tol)continue;es.push(Math.round((x-k*B)*1000));if(k===s.intro-1)last=true}
    const sc=[es.length,last?1:0,-Math.abs(c*1000-V.A)];
-   if(!best||sc[0]>best.sc[0]||sc[0]===best.sc[0]&&(sc[1]>best.sc[1]||sc[1]===best.sc[1]&&sc[2]>best.sc[2]))best={sc,es}}
- return best?best.es:[]}
+   if(!best||sc[0]>best.sc[0]||sc[0]===best.sc[0]&&(sc[1]>best.sc[1]||sc[1]===best.sc[1]&&sc[2]>best.sc[2]))best={sc,es,c}}
+ if(best){const h=best.c+B/2,half=ciTaps.filter(x=>Math.abs(x-h-Math.round((x-h)/B)*B)<=Math.min(tol,B/4)).length;if(half>=2){flog(`카운트인: 반 박 자리 탭도 ${half}번(8분으로 친 듯) → 해석이 둘이라 무시`);return []}}return best?best.es:[]}
 let hadA=false;   // 판 시작 때 A 가 사용자가 확정한 값이었나(V.Asrc = 'cal' 맞추기 · 'auto' 자동 맞춤 갱신 · 'manual' 손으로) — 기본값·표시 없는 값이면 카운트인 중앙값을 바로 넣는다
 const CI_JUMP=120;   // 12-02 검수 B①: 카운트인 중앙값이 지금 A 와 이만큼 넘게 다르면 저장값이 있어도 한도 없이 바로(이어폰·브라우저가 바뀐 경우 · 카운트인은 음표 배정 모호성이 없음)
 let ciWeak=false;   // 카운트인 탭이 3번 미만 → 첫 반복 동안 안내(12-03 v7)
