@@ -7,6 +7,7 @@
 // hold       = 길게→떼기 음표 시험(?dev=1 의 test-offbeat 곡)
 // sw         = 서비스 워커가 붙어야 하는 페이지
 // live       = 판 도중 계속 커져야 하는 값(효과 시계 등 · 페이지 안 전역 식) — 멈추면 실패
+// stageMin   = [무대 상자, 화면 높이 비율] 판 화면에서 무대가 이보다 작으면 실패(12-04 야구 무대가 200px 로 줄었던 고장)
 // pre        = 페이지를 연 뒤 먼저 돌릴 식(예: 언어 고르기 setLang('en'))
 // popVisual  = 판정 팝이 패드 크기에 맞춰 줄어 그려지는 페이지(겹침을 그려진 상자로 잼 · 아니면 레이아웃 상자)
 // shots      = ?shot= 장면 고정 주소로 띄워 잴 화면 [{ q: 주소 값, root: 화면 상자, play: 판 화면이면 패드·표현 칸도, qs: 이 장면만 쓸 덧붙일 주소, warn: 알리기만, ready: SHOT_READY 기다림, ignore: 뺄 겹침(정규식) }]
@@ -19,7 +20,7 @@ module.exports = [
   { name: 'baseball', file: 'beat-game/baseball.html', game: true, sw: true,
     pad: ['#pop', '#popc', '#say', '#sayjp', '#hint', '#go'],
     board: ['#bmean', '.cell .jp', '.cell .ks', '.cell .ko'],
-    pop: ['perfect', '홈런!', '12 COMBO'], song: '반납구', live: 'FX' },   // FX = 효과 시계(히트스톱·슬로·조각)
+    pop: ['perfect', '홈런!', '12 COMBO'], song: '반납구', live: 'FX', stageMin: ['#stagew', 0.33] },   // FX = 효과 시계(히트스톱·슬로·조각)
   { name: 'brush',    file: 'beat-game/brush.html',    game: true, sw: true,
     pad: ['#pop', '#lamps', '#padk', '#padh', '#go'],
     board: ['#mean'],

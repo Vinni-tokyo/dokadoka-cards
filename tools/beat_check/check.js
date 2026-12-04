@@ -32,7 +32,7 @@ async function openGame(br, pg, w, h, q = '') {
   await ctx.addInitScript(() => { localStorage.setItem('dkbeat.feel.cur', '"bt"'); localStorage.setItem('dkbeat.feel.bt', JSON.stringify({ feelVer: 2, A: 0, autoFit: 0, Asrc: 'manual' })); });
   const p = await ctx.newPage(); const errs = watchErrors(p);
   await p.goto(BASE + pg.file + q);
-  await p.waitForFunction(() => typeof SONGS !== 'undefined' && SONGS.length > 0 && typeof info === 'function', null, { timeout: 20000 });
+  if (pg.game !== false) await p.waitForFunction(() => typeof SONGS !== 'undefined' && SONGS.length > 0 && typeof info === 'function', null, { timeout: 20000 });   // 판이 없는 페이지(홈)는 곡 목록을 안 기다림
   if (pg.pre) { await p.evaluate(ex => (0, eval)(ex), pg.pre); await p.waitForFunction(() => SONGS.length > 0, null, { timeout: 20000 }); }   // 열자마자 돌릴 식(언어 고르기 등)
   await p.waitForTimeout(300);
   return { ctx, p, errs };
@@ -44,7 +44,7 @@ const songT = p => p.evaluate(() => { const s = S(); return { intro: s.intro, P:
 
 // 한 장면 재기: 패드 글 겹침 · 패드 밖 잘림 · 글 가로 넘침 · 표현 칸 넘침 · 화면 가로 넘침 · 패드가 화면 밖
 function measure(p, pg) {
-  return p.evaluate(({ PS, BS, PV }) => {
+  return p.evaluate(({ PS, BS, PV, ST }) => {
     const $ = q => document.querySelector(q), W = innerWidth, H = innerHeight, out = [];
     const pv = $('#playv'), playOn = pv && !pv.hidden;
     const pad = $('#pad'), pr = playOn && pad ? pad.getBoundingClientRect() : null;
@@ -56,13 +56,15 @@ function measure(p, pg) {
       for (let i = 0; i < it.length; i++) for (let j = i + 1; j < it.length; j++) { const a = it[i], c = it[j]; const dy = Math.min(a.bot, c.bot) - Math.max(a.top, c.top), dx = Math.min(a.r, c.r) - Math.max(a.l, c.l); if (dy > .5 && dx > .5) out.push(`겹침 ${a.q}×${c.q} ${dy.toFixed(1)}px`); }
       it.forEach(a => { if (a.top < pr.top - .5 || a.bot > pr.bottom + .5) out.push(`패드 밖 잘림 ${a.q}`); if (a.sw) out.push(`글 넘침 ${a.q}`); });
       if (pr.bottom > H + .5) out.push(`패드가 화면 밖 ${Math.round(pr.bottom)}>${H}`);
+      const se = ST && $(ST[0]), sh = se ? Math.round(se.getBoundingClientRect().height) : null;
+      if (se && sh < ST[1] * H) out.push(`무대가 작음 ${ST[0]} ${sh}px < 화면의 ${Math.round(ST[1] * 100)}%(${Math.round(ST[1] * H)}px)`);
       BS.forEach(q => document.querySelectorAll(q).forEach(e => { if (vis(e) && e.scrollWidth > e.clientWidth + 1) out.push(`칸 넘침 ${q} 「${(e.textContent || '').slice(0, 12)}」 ${e.scrollWidth}>${e.clientWidth}`); }));
     }
     if (document.documentElement.scrollWidth > W + .5) out.push(`화면 가로 넘침 ${document.documentElement.scrollWidth}>${W}`);
     const hx = new Set(); document.querySelectorAll('body *').forEach(e => { if (e.closest('[hidden]')) return; if (e.closest('.ov') && !e.closest('.ov.on')) return; const cs = getComputedStyle(e); if (cs.display === 'none' || cs.position === 'fixed' && cs.visibility === 'hidden') return; const b = e.getBoundingClientRect(); if (!b.width || !b.height) return; if (b.right <= W + .5 && b.left >= -.5) return; for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) { const ox = getComputedStyle(a).overflowX; if (ox !== 'visible') { const ab = a.getBoundingClientRect(); if (ab.right <= W + .5 && ab.left >= -.5) return; } } hx.add(e.id || e.className || e.tagName); });   // 잘라 내는 부모(overflow) 안이면 화면 밖으로 안 나감
     [...hx].slice(0, 4).forEach(x => out.push(`가로 넘침 ${x}`));
-    return { out, padH: pr && pr.height ? Math.round(pr.height) : null };
-  }, { PS: pg.pad || [], BS: pg.board || [], PV: !!pg.popVisual });
+    return { out, padH: pr && pr.height ? Math.round(pr.height) : null, stH: ST && pr && pr.height && $(ST[0]) ? Math.round($(ST[0]).getBoundingClientRect().height) : null };
+  }, { PS: pg.pad || [], BS: pg.board || [], PV: !!pg.popVisual, ST: pg.stageMin || null });
 }
 
 // ── quick ① 4쪽 연기 시험(오류 · 가로 넘침 · 서비스 워커)
@@ -79,10 +81,10 @@ async function smoke(br, pg) {
 }
 // ── quick ② 9개 크기 × 장면: 처음 크기로 연 뒤 창 크기를 바꿔 가며(바꿀 때 다시 맞추는 길도 함께 시험)
 async function layout(br, pg) {
-  const [w0, h0] = SIZES[0]; const { ctx, p, errs } = await openGame(br, pg, w0, h0); const f = [], padH = {};
+  const [w0, h0] = SIZES[0]; const { ctx, p, errs } = await openGame(br, pg, w0, h0); const f = [], padH = {}, stH = {};
   const song = await pickSong(p, pg.song);
   const sweep = async (scene, before) => { for (const [w, h] of SIZES) { await p.setViewportSize({ width: w, height: h }); if (before) await before(); await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))); await p.waitForTimeout(60);
-    const m = await measure(p, pg); if (scene === 'call') padH[w + 'x' + h] = m.padH;
+    const m = await measure(p, pg); if (scene === 'call') { padH[w + 'x' + h] = m.padH; if (m.stH !== null) stH[w + 'x' + h] = m.stH; }
     if (m.out.length) { const s = await shot(p, `layout_${pg.name}_${scene}_${w}x${h}`); m.out.forEach(x => f.push(`${scene} ${w}x${h} ${x}${s ? ' → ' + s : ''}`)); } } };
   await sweep('pick');
   await p.setViewportSize({ width: w0, height: h0 }); await startPlay(p); const T = await songT(p);
@@ -93,7 +95,7 @@ async function layout(br, pg) {
   await sweep('hit', () => p.evaluate(a => pop(...a), pg.pop));   // 크기마다 판정 팝을 새로 띄우고(보이는 동안) 잰다
   await p.evaluate(() => finish()); await p.waitForTimeout(1500); await sweep('result');   // 판정 팝이 사라진 뒤(실제 판도 마지막 공 뒤 2박 넘어 끝남)
   errs.forEach(e => f.push(e));
-  add('layout', pg.name, f, `곡 ${song} · 패드 높이(듣기) ${Object.entries(padH).map(([k, v]) => k + ':' + v).join(' ')}`);
+  add('layout', pg.name, f, `곡 ${song} · 패드 높이(듣기) ${Object.entries(padH).map(([k, v]) => k + ':' + v).join(' ')}${Object.keys(stH).length ? ` · 무대 높이(듣기) ${Object.entries(stH).map(([k, v]) => k + ':' + v).join(' ')}` : ''}`);
   await ctx.close();
 }
 // ── quick ③ 장면 고정(?shot=) × 9개 크기: 겹침 화면 안 글끼리 겹침 · 글 넘침 · 버튼이 화면 밖 · 가로 넘침
