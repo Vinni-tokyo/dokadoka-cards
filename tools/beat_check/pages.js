@@ -33,7 +33,10 @@ module.exports = [
     shots: [{ q: 'inter', root: '#inter' }, { q: 'inter2', root: '#inter' }, { q: 'stageend', root: '#sres' },   // 막간(결과 1.15초·예고 0.9초) · 스테이지 결과
       // 여정(st2): 지도 · 중간 점검 문제 · 보스 · 하트 0 · 막간 실패 — 12-04 첫 판 경고 0 이라 막는 점검 · 점검 팝 #cPop 이 흐려진 보기(.copt)를 덮는 것은 의도
       ...[['map', '#map'], ['check1', '#chk'], ['check1ok', '#chk'], ['check2no', '#chk'], ['check3', '#chk'], ['checkend', '#chk'], ['bossq', '#chk'], ['boss', '#bossIn'], ['bossre', '#bossIn'], ['bossclear', '#bossEnd'], ['heart0', '#h0'], ['heart0boss', '#h0'], ['interfail', '#inter']]
-        .map(([q, root]) => ({ q, root, ready: true, qs: [''], ignore: ['겹침 .*#cPop×\\.copt', '겹침 .*\\.copt×#cPop'] }))],
+        .map(([q, root]) => ({ q, root, ready: true, qs: [''], ignore: ['겹침 .*#cPop×\\.copt', '겹침 .*\\.copt×#cPop'] })),
+      // 개인 여정 1단계(st2e · mem.js): 장 간판 · 간판 전체 · 다시 들를 곳 없음/있음 · 복습 판 · 복습 끝 · 스테이지 결과 말 · 간판 가장 긴 것
+      ...[['sign', '#map'], ['signall', '#jSign'], ['due0', '#map'], ['duepl', '#inter'], ['duerun', '#playv'], ['dueend', '#bossEnd'], ['sres', '#sres'], ['signmax', '#map']]
+        .map(([q, root]) => ({ q, root, ready: true, qs: [''] }))],
     shotQs: ['', 'set=n4-gr-inyou'] },   // 기본(유키와 보낸 토요일) · 10곡 세트
   { name: 'v10',      file: 'beat-game/v10.html',      game: true, sw: true, hold: true, late: true,   // 새 판 시험(웹 세션 · 4막) — 상자 id 는 본편과 같음 · 4막 장면 고정 주소는 아직 없음
     pad: ['#pop', '#popc', '#padSay', '#padJp', '#padHint', '#go'],
