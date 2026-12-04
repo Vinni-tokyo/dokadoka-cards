@@ -1,0 +1,660 @@
+{
+ "en-a1-sit-travelday-01": {
+  "src": "ml/set_en/en-a1-sit-travelday-01_B_80bpm.mp3",
+  "B": 0.75,
+  "P": 4,
+  "intro": 4,
+  "cyc": 10,
+  "chunks": [
+   [
+    "Hi there,",
+    1
+   ],
+   [
+    "can I get a",
+    1
+   ],
+   [
+    "small latte",
+    1
+   ],
+   [
+    "to go?",
+    1
+   ]
+  ],
+  "jp": "Hi there, can I get a small latte to go?",
+  "text": "Hi there, can I get a small latte to go?",
+  "lang": "en",
+  "ko": "안녕하세요, 작은 라테 한 잔 포장해 주세요. (카페 주문)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "hi",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "can",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "a",
+    "err_ms": 19.7
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "small",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "to",
+    "err_ms": 0.0
+   }
+  ],
+  "set_id": "en-a1-sit-travelday",
+  "set_type": "situation",
+  "level": "A1",
+  "level_step": 1,
+  "title_ko": "여행 첫날: 주문과 길 묻기",
+  "order": 1,
+  "bpm": 80.0
+ },
+ "en-a1-sit-travelday-02": {
+  "src": "ml/set_en/en-a1-sit-travelday-02_A_106bpm.mp3",
+  "B": 0.56405,
+  "P": 8,
+  "intro": 4,
+  "cyc": 7,
+  "chunks": [
+   [
+    "Excuse me,",
+    2
+   ],
+   [
+    "is there a",
+    2
+   ],
+   [
+    "pharmacy",
+    2
+   ],
+   [
+    "near here?",
+    2
+   ]
+  ],
+  "jp": "Excuse me, is there a pharmacy near here?",
+  "text": "Excuse me, is there a pharmacy near here?",
+  "lang": "en",
+  "ko": "실례합니다, 이 근처에 약국 있나요? (길 묻기)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "excuse",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "excuse",
+    "err_ms": 19.8
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "me",
+    "err_ms": 45.5
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "me",
+    "err_ms": 10.2
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "is",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "there",
+    "err_ms": 38.2
+   },
+   {
+    "pos": 8,
+    "type": "tap",
+    "len": 1,
+    "syl": "pharmacy",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 9,
+    "type": "tap",
+    "len": 1,
+    "syl": "pharmacy",
+    "err_ms": 8.2
+   },
+   {
+    "pos": 12,
+    "type": "tap",
+    "len": 1,
+    "syl": "near",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 13,
+    "type": "tap",
+    "len": 1,
+    "syl": "near",
+    "err_ms": 9.2
+   },
+   {
+    "pos": 14,
+    "type": "tap",
+    "len": 1,
+    "syl": "here",
+    "err_ms": 59.0
+   }
+  ],
+  "set_id": "en-a1-sit-travelday",
+  "set_type": "situation",
+  "level": "A1",
+  "level_step": 1,
+  "title_ko": "여행 첫날: 주문과 길 묻기",
+  "order": 2,
+  "bpm": 106.37
+ },
+ "en-b1-story-reschedule-01": {
+  "src": "ml/set_en/en-b1-story-reschedule-01_B_101bpm.mp3",
+  "B": 0.59598,
+  "P": 8,
+  "intro": 4,
+  "cyc": 6,
+  "chunks": [
+   [
+    "I'm so sorry,",
+    2
+   ],
+   [
+    "something came up.",
+    2
+   ],
+   [
+    "Could we move it",
+    2
+   ],
+   [
+    "to Thursday?",
+    2
+   ]
+  ],
+  "jp": "I'm so sorry, something came up. Could we move it to Thursday?",
+  "text": "I'm so sorry, something came up. Could we move it to Thursday?",
+  "lang": "en",
+  "ko": "정말 미안해요, 일이 좀 생겼어요. 목요일로 옮길 수 있을까요? (회의를 미루자고 부탁)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "im",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "im",
+    "err_ms": 48.4
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "sorry",
+    "err_ms": 48.4
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "something",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "something",
+    "err_ms": 31.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "up",
+    "err_ms": 48.4
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "up",
+    "err_ms": 17.4
+   },
+   {
+    "pos": 8,
+    "type": "tap",
+    "len": 1,
+    "syl": "could",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 9,
+    "type": "tap",
+    "len": 1,
+    "syl": "move",
+    "err_ms": 1.9
+   },
+   {
+    "pos": 12,
+    "type": "tap",
+    "len": 1,
+    "syl": "to",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 13,
+    "type": "tap",
+    "len": 1,
+    "syl": "thursday",
+    "err_ms": 38.7
+   }
+  ],
+  "set_id": "en-b1-story-reschedule",
+  "set_type": "story",
+  "level": "B1",
+  "level_step": 2,
+  "title_ko": "회의를 목요일로",
+  "order": 1,
+  "bpm": 100.67
+ },
+ "en-b1-story-reschedule-02": {
+  "src": "ml/set_en/en-b1-story-reschedule-02_A_80bpm.mp3",
+  "B": 0.75,
+  "P": 8,
+  "intro": 4,
+  "cyc": 5,
+  "chunks": [
+   [
+    "Sure, no problem.",
+    2
+   ],
+   [
+    "Does Thursday morning",
+    2
+   ],
+   [
+    "work for you?",
+    2
+   ],
+   [
+    "Just let me know.",
+    2
+   ]
+  ],
+  "jp": "Sure, no problem. Does Thursday morning work for you? Just let me know.",
+  "text": "Sure, no problem. Does Thursday morning work for you? Just let me know.",
+  "lang": "en",
+  "ko": "그럼요, 괜찮아요. 목요일 오전 괜찮으세요? 알려만 주세요. (동료의 답)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "sure",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "no",
+    "err_ms": 4.6
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "does",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "morning",
+    "err_ms": 7.0
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "morning",
+    "err_ms": 51.1
+   },
+   {
+    "pos": 8,
+    "type": "tap",
+    "len": 1,
+    "syl": "work",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 9,
+    "type": "tap",
+    "len": 1,
+    "syl": "for",
+    "err_ms": 20.9
+   },
+   {
+    "pos": 12,
+    "type": "tap",
+    "len": 1,
+    "syl": "just",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 13,
+    "type": "tap",
+    "len": 1,
+    "syl": "let",
+    "err_ms": 55.7
+   },
+   {
+    "pos": 14,
+    "type": "tap",
+    "len": 1,
+    "syl": "know",
+    "err_ms": 10.5
+   }
+  ],
+  "set_id": "en-b1-story-reschedule",
+  "set_type": "story",
+  "level": "B1",
+  "level_step": 2,
+  "title_ko": "회의를 목요일로",
+  "order": 2,
+  "bpm": 80.0
+ },
+ "en-b2c1-top-opinion-news-01": {
+  "src": "ml/set_en/en-b2c1-top-opinion-news-01_A_80bpm.mp3",
+  "B": 0.75,
+  "P": 8,
+  "intro": 4,
+  "cyc": 5,
+  "chunks": [
+   [
+    "Well,",
+    1
+   ],
+   [
+    "I see your point,",
+    2
+   ],
+   [
+    "but I'm not sure",
+    2
+   ],
+   [
+    "that's realistic",
+    2
+   ],
+   [
+    "right now.",
+    1
+   ]
+  ],
+  "jp": "Well, I see your point, but I'm not sure that's realistic right now.",
+  "text": "Well, I see your point, but I'm not sure that's realistic right now.",
+  "lang": "en",
+  "ko": "음, 무슨 말인지는 알겠는데, 지금 그게 현실적인지는 잘 모르겠어요. (반대 의견을 부드럽게)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "well",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "i",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "see",
+    "err_ms": 32.5
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "but",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "im",
+    "err_ms": 19.7
+   },
+   {
+    "pos": 10,
+    "type": "tap",
+    "len": 1,
+    "syl": "thats",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 11,
+    "type": "tap",
+    "len": 1,
+    "syl": "thats",
+    "err_ms": 3.5
+   },
+   {
+    "pos": 12,
+    "type": "tap",
+    "len": 1,
+    "syl": "realistic",
+    "err_ms": 24.4
+   },
+   {
+    "pos": 14,
+    "type": "tap",
+    "len": 1,
+    "syl": "right",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 15,
+    "type": "tap",
+    "len": 1,
+    "syl": "now",
+    "err_ms": 13.9
+   }
+  ],
+  "set_id": "en-b2c1-top-opinion-news",
+  "set_type": "topic",
+  "level": "B2",
+  "level_step": 3,
+  "title_ko": "의견과 뉴스",
+  "order": 1,
+  "bpm": 80.0
+ },
+ "en-b2c1-top-opinion-news-02": {
+  "src": "ml/set_en/en-b2c1-top-opinion-news-02_B_96bpm.mp3",
+  "B": 0.62694,
+  "P": 8,
+  "intro": 4,
+  "cyc": 6,
+  "chunks": [
+   [
+    "Critics argue",
+    2
+   ],
+   [
+    "that the new plan",
+    2
+   ],
+   [
+    "falls short of",
+    2
+   ],
+   [
+    "what was promised.",
+    2
+   ]
+  ],
+  "jp": "Critics argue that the new plan falls short of what was promised.",
+  "text": "Critics argue that the new plan falls short of what was promised.",
+  "lang": "en",
+  "ko": "비판하는 쪽은 새 계획이 약속한 것에 못 미친다고 주장한다. (뉴스 보도 문장)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "critics",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "critics",
+    "err_ms": 23.2
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "argue",
+    "err_ms": 23.2
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "that",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "the",
+    "err_ms": 5.8
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "new",
+    "err_ms": 58.0
+   },
+   {
+    "pos": 8,
+    "type": "tap",
+    "len": 1,
+    "syl": "falls",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 9,
+    "type": "tap",
+    "len": 1,
+    "syl": "short",
+    "err_ms": 58.0
+   },
+   {
+    "pos": 10,
+    "type": "tap",
+    "len": 1,
+    "syl": "of",
+    "err_ms": 40.6
+   },
+   {
+    "pos": 12,
+    "type": "tap",
+    "len": 1,
+    "syl": "what",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 13,
+    "type": "tap",
+    "len": 1,
+    "syl": "what",
+    "err_ms": 40.6
+   },
+   {
+    "pos": 14,
+    "type": "tap",
+    "len": 1,
+    "syl": "promised",
+    "err_ms": 5.8
+   },
+   {
+    "pos": 15,
+    "type": "tap",
+    "len": 1,
+    "syl": "promised",
+    "err_ms": 34.8
+   }
+  ],
+  "set_id": "en-b2c1-top-opinion-news",
+  "set_type": "topic",
+  "level": "C1",
+  "level_step": 3,
+  "title_ko": "의견과 뉴스",
+  "order": 2,
+  "bpm": 95.7
+ }
+}

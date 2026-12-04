@@ -1,0 +1,44 @@
+[
+ {
+  "set_id": "en-a1-sit-travelday",
+  "lang": "en",
+  "set_type": "situation",
+  "level": "A1",
+  "level_step": 1,
+  "title_ko": "여행 첫날: 주문과 길 묻기",
+  "story_ko": "여행지에 막 도착해 카페에서 주문하고, 약국을 찾는다",
+  "songs": [
+   "en-a1-sit-travelday-01",
+   "en-a1-sit-travelday-02"
+  ]
+ },
+ {
+  "set_id": "en-b1-story-reschedule",
+  "lang": "en",
+  "set_type": "story",
+  "level": "B1",
+  "level_step": 2,
+  "title_ko": "회의를 목요일로",
+  "story_ko": [
+   "아침에 급한 일이 생겨 동료에게 회의를 미루자고 한다(나).",
+   "동료가 흔쾌히 목요일 오전을 제안한다(동료)."
+  ],
+  "songs": [
+   "en-b1-story-reschedule-01",
+   "en-b1-story-reschedule-02"
+  ]
+ },
+ {
+  "set_id": "en-b2c1-top-opinion-news",
+  "lang": "en",
+  "set_type": "topic",
+  "level": "B2-C1",
+  "level_step": 3,
+  "title_ko": "의견과 뉴스",
+  "story_ko": "회의에서 반대 의견을 부드럽게 말하기 · 뉴스 보도 문장",
+  "songs": [
+   "en-b2c1-top-opinion-news-01",
+   "en-b2c1-top-opinion-news-02"
+  ]
+ }
+]

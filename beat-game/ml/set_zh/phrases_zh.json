@@ -1,0 +1,659 @@
+[
+ {
+  "id": "zh-hsk12-sit-shop-01",
+  "lang": "zh",
+  "level": "HSK1-2",
+  "level_step": 1,
+  "set_id": "zh-hsk12-sit-shop",
+  "set_type": "situation",
+  "title_ko": "식당과 가게",
+  "story_ko": "식당에서 주문하고, 가게에서 값을 깎는다",
+  "order": 1,
+  "text": "服务员，我要这个，再来一杯茶。",
+  "tts_text": "服务员，我要这个，再来一杯茶。",
+  "listen_only": false,
+  "reading": "fú wù yuán wǒ yào zhè ge zài lái yì bēi chá",
+  "meaning_ko": "저기요, 이거 주세요. 그리고 차 한 잔 더요. (식당 주문)",
+  "ko_short": "저기요, 이거 주세요. 그리고 차 한 잔 더요.",
+  "note_ko": "식당 주문",
+  "chunks": [
+   {
+    "text": "服务员，",
+    "beats": 2,
+    "reading": "fú wù yuán",
+    "ruby": "<ruby>服<rt>fú</rt></ruby><ruby>务<rt>wù</rt></ruby><ruby>员<rt>yuán</rt></ruby>，",
+    "sound": "푸우위엔",
+    "meaning": {
+     "ko": "저기요(종업원)"
+    },
+    "ko_sound": "푸우위엔",
+    "ko": "저기요(종업원)",
+    "tts_text": "服务员，",
+    "syl": 3,
+    "est_sec": 0.66
+   },
+   {
+    "text": "我要这个，",
+    "beats": 2,
+    "reading": "wǒ yào zhè ge",
+    "ruby": "<ruby>我<rt>wǒ</rt></ruby><ruby>要<rt>yào</rt></ruby><ruby>这<rt>zhè</rt></ruby><ruby>个<rt>ge</rt></ruby>，",
+    "sound": "워야오 저거",
+    "meaning": {
+     "ko": "이거 주세요"
+    },
+    "ko_sound": "워야오 저거",
+    "ko": "이거 주세요",
+    "tts_text": "我要这个，",
+    "syl": 4,
+    "est_sec": 0.78
+   },
+   {
+    "text": "再来",
+    "beats": 2,
+    "reading": "zài lái",
+    "ruby": "<ruby>再<rt>zài</rt></ruby><ruby>来<rt>lái</rt></ruby>",
+    "sound": "짜이라이",
+    "meaning": {
+     "ko": "추가로 주세요"
+    },
+    "ko_sound": "짜이라이",
+    "ko": "추가로 주세요",
+    "tts_text": "再来",
+    "syl": 2,
+    "est_sec": 0.44
+   },
+   {
+    "text": "一杯茶。",
+    "beats": 2,
+    "reading": "yì bēi chá",
+    "ruby": "<ruby>一<rt>yì</rt></ruby><ruby>杯<rt>bēi</rt></ruby><ruby>茶<rt>chá</rt></ruby>。",
+    "sound": "이뻬이 차",
+    "meaning": {
+     "ko": "차 한 잔"
+    },
+    "ko_sound": "이뻬이 차",
+    "ko": "차 한 잔",
+    "tts_text": "一杯茶。",
+    "syl": 3,
+    "est_sec": 0.66
+   }
+  ],
+  "total_beats": 8,
+  "tags": [
+   "set:zh-hsk12-sit-shop",
+   "type:situation",
+   "level:HSK1-2",
+   "lang:zh",
+   "scene:식당",
+   "swap:再来 + 一杯茶/一碗米饭"
+  ],
+  "pitfalls": [
+   "服 의 f: 윗니로 아랫입술 — 「푸」(ㅍ)와 다름",
+   "员 yuán: ü 입술을 둥글게 「위엔」",
+   "一 은 뒤가 1성(杯)이라 4성 yì 로 읽음",
+   "这个 의 个 는 경성(짧고 가볍게)",
+   "再 z 「쯔」 계열 · 茶 ch 는 혀를 말아 올림 — 둘 다 한국어 ㅈ·ㅊ 과 다름"
+  ],
+  "source": "큐레이터 작성 · 원문 근거 미확보 · HSK 단계는 큐레이터 추정",
+  "syllables": 12,
+  "est_sec": 2.54,
+  "est_bpm": 115,
+  "est_spread": 1.77,
+  "review_flags": [],
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "voice_alt": "zh-CN-YunxiNeural",
+  "meaning": {
+   "ko": "저기요, 이거 주세요. 그리고 차 한 잔 더요."
+  }
+ },
+ {
+  "id": "zh-hsk12-sit-shop-02",
+  "lang": "zh",
+  "level": "HSK1-2",
+  "level_step": 1,
+  "set_id": "zh-hsk12-sit-shop",
+  "set_type": "situation",
+  "title_ko": "식당과 가게",
+  "story_ko": "식당에서 주문하고, 가게에서 값을 깎는다",
+  "order": 2,
+  "text": "这个多少钱？太贵了，便宜点儿吧。",
+  "tts_text": "这个多少钱？太贵了，便宜点儿吧。",
+  "listen_only": false,
+  "reading": "zhè ge duō shao qián tài guì le pián yi diǎnr ba",
+  "meaning_ko": "이거 얼마예요? 너무 비싸요, 좀 깎아 주세요. (가게에서 값 깎기)",
+  "ko_short": "이거 얼마예요? 너무 비싸요, 좀 깎아 주세요.",
+  "note_ko": "가게에서 값 깎기",
+  "chunks": [
+   {
+    "text": "这个",
+    "beats": 2,
+    "reading": "zhè ge",
+    "ruby": "<ruby>这<rt>zhè</rt></ruby><ruby>个<rt>ge</rt></ruby>",
+    "sound": "저거",
+    "meaning": {
+     "ko": "이거"
+    },
+    "ko_sound": "저거",
+    "ko": "이거",
+    "tts_text": "这个",
+    "syl": 2,
+    "est_sec": 0.34
+   },
+   {
+    "text": "多少钱？",
+    "beats": 2,
+    "reading": "duō shao qián",
+    "ruby": "<ruby>多<rt>duō</rt></ruby><ruby>少<rt>shao</rt></ruby><ruby>钱<rt>qián</rt></ruby>？",
+    "sound": "뚜오샤오 치엔?",
+    "meaning": {
+     "ko": "얼마예요?"
+    },
+    "ko_sound": "뚜오샤오 치엔?",
+    "ko": "얼마예요?",
+    "tts_text": "多少钱？",
+    "syl": 3,
+    "est_sec": 0.56
+   },
+   {
+    "text": "太贵了，",
+    "beats": 2,
+    "reading": "tài guì le",
+    "ruby": "<ruby>太<rt>tài</rt></ruby><ruby>贵<rt>guì</rt></ruby><ruby>了<rt>le</rt></ruby>，",
+    "sound": "타이꾸이러",
+    "meaning": {
+     "ko": "너무 비싸요"
+    },
+    "ko_sound": "타이꾸이러",
+    "ko": "너무 비싸요",
+    "tts_text": "太贵了，",
+    "syl": 3,
+    "est_sec": 0.56
+   },
+   {
+    "text": "便宜点儿吧。",
+    "beats": 2,
+    "reading": "pián yi diǎnr ba",
+    "ruby": "<ruby>便<rt>pián</rt></ruby><ruby>宜<rt>yi</rt></ruby><ruby>点<rt>diǎn</rt></ruby><ruby>儿<rt>r</rt></ruby><ruby>吧<rt>ba</rt></ruby>。",
+    "sound": "피엔이 띠알 바",
+    "meaning": {
+     "ko": "좀 싸게 해 주세요"
+    },
+    "ko_sound": "피엔이 띠알 바",
+    "ko": "좀 싸게 해 주세요",
+    "tts_text": "便宜点儿吧。",
+    "syl": 4,
+    "est_sec": 0.68
+   }
+  ],
+  "total_beats": 8,
+  "tags": [
+   "set:zh-hsk12-sit-shop",
+   "type:situation",
+   "level:HSK1-2",
+   "lang:zh",
+   "scene:쇼핑",
+   "contrast:太贵了 / 太好了"
+  ],
+  "pitfalls": [
+   "多少 의 少 는 경성 duōshao",
+   "钱 q 는 「치」 — 혀끝을 아랫니 뒤에",
+   "贵 guì 의 g 는 거센소리 아님 「꾸이」",
+   "点儿 은 얼화: 「디엔 얼」 두 음절이 아니라 「띠알」 한 음절",
+   "了·吧·宜 경성"
+  ],
+  "source": "큐레이터 작성 · 원문 근거 미확보 · HSK 단계는 큐레이터 추정",
+  "syllables": 12,
+  "est_sec": 2.14,
+  "est_bpm": 132,
+  "est_spread": 2.0,
+  "review_flags": [],
+  "voice": "zh-CN-YunxiNeural",
+  "voice_alt": "zh-CN-XiaoxiaoNeural",
+  "meaning": {
+   "ko": "이거 얼마예요? 너무 비싸요, 좀 깎아 주세요."
+  }
+ },
+ {
+  "id": "zh-hsk34-gr-yuelaiyue-01",
+  "lang": "zh",
+  "level": "HSK3",
+  "level_step": 2,
+  "set_id": "zh-hsk34-gr-yuelaiyue",
+  "set_type": "grammar",
+  "title_ko": "越来越 — 점점 ~해지다",
+  "story_ko": "같은 틀(越来越 + 형용사 + 了)에 날씨·실력을 바꿔 끼운다",
+  "order": 1,
+  "text": "最近天气越来越冷了，出门的时候多穿一点儿。",
+  "tts_text": "最近天气越来越冷了，出门的时候多穿一点儿。",
+  "listen_only": false,
+  "reading": "zuì jìn tiān qì yuè lái yuè lěng le chū mén de shí hou duō chuān yì diǎnr",
+  "meaning_ko": "요즘 날씨가 점점 추워져요. 나갈 땐 옷 좀 더 껴입어요. (날씨 · 걱정해 주는 말)",
+  "ko_short": "요즘 날씨가 점점 추워져요. 나갈 땐 옷 좀 더 껴입어요.",
+  "note_ko": "날씨 · 걱정해 주는 말",
+  "chunks": [
+   {
+    "text": "最近天气",
+    "beats": 2,
+    "reading": "zuì jìn tiān qì",
+    "ruby": "<ruby>最<rt>zuì</rt></ruby><ruby>近<rt>jìn</rt></ruby><ruby>天<rt>tiān</rt></ruby><ruby>气<rt>qì</rt></ruby>",
+    "sound": "쭈이진 티엔치",
+    "meaning": {
+     "ko": "요즘 날씨가"
+    },
+    "ko_sound": "쭈이진 티엔치",
+    "ko": "요즘 날씨가",
+    "tts_text": "最近天气",
+    "syl": 4,
+    "est_sec": 0.88
+   },
+   {
+    "text": "越来越冷了，",
+    "beats": 2,
+    "reading": "yuè lái yuè lěng le",
+    "ruby": "<ruby>越<rt>yuè</rt></ruby><ruby>来<rt>lái</rt></ruby><ruby>越<rt>yuè</rt></ruby><ruby>冷<rt>lěng</rt></ruby><ruby>了<rt>le</rt></ruby>，",
+    "sound": "위에라이위에 렁러",
+    "meaning": {
+     "ko": "점점 추워져요"
+    },
+    "ko_sound": "위에라이위에 렁러",
+    "ko": "점점 추워져요",
+    "tts_text": "越来越冷了，",
+    "syl": 5,
+    "est_sec": 1.0
+   },
+   {
+    "text": "出门的时候",
+    "beats": 2,
+    "reading": "chū mén de shí hou",
+    "ruby": "<ruby>出<rt>chū</rt></ruby><ruby>门<rt>mén</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>时<rt>shí</rt></ruby><ruby>候<rt>hou</rt></ruby>",
+    "sound": "추먼더 스허우",
+    "meaning": {
+     "ko": "나갈 때"
+    },
+    "ko_sound": "추먼더 스허우",
+    "ko": "나갈 때",
+    "tts_text": "出门的时候",
+    "syl": 5,
+    "est_sec": 0.9
+   },
+   {
+    "text": "多穿一点儿。",
+    "beats": 2,
+    "reading": "duō chuān yì diǎnr",
+    "ruby": "<ruby>多<rt>duō</rt></ruby><ruby>穿<rt>chuān</rt></ruby><ruby>一<rt>yì</rt></ruby><ruby>点<rt>diǎn</rt></ruby><ruby>儿<rt>r</rt></ruby>。",
+    "sound": "뚜오촨 이띠알",
+    "meaning": {
+     "ko": "좀 더 입어요"
+    },
+    "ko_sound": "뚜오촨 이띠알",
+    "ko": "좀 더 입어요",
+    "tts_text": "多穿一点儿。",
+    "syl": 4,
+    "est_sec": 0.88
+   }
+  ],
+  "total_beats": 8,
+  "tags": [
+   "set:zh-hsk34-gr-yuelaiyue",
+   "type:grammar",
+   "level:HSK3",
+   "lang:zh",
+   "scene:날씨",
+   "grammar:越来越",
+   "swap:越来越 + 冷/好"
+  ],
+  "pitfalls": [
+   "越 yuè: ü 입술을 둥글게 「위에」",
+   "冷 3성: 낮게 눌렀다 올림 · 뒤 了 경성",
+   "的·候 경성 · 时 sh 는 혀를 말아 「스」(「시」 X)",
+   "一 은 뒤가 3성(点)이라 4성 yì",
+   "越来越 + 형용사 + 了: 앞에 很 을 넣지 않음"
+  ],
+  "source": "큐레이터 작성 · 원문 근거 미확보 · HSK 단계는 큐레이터 추정 · 문법 항목 단계: https://mandarintemple.com/chinese-grammar/hsk-2/yue-lai-yue (페이지 표기 「HSK 3 Grammar Point 39」 · 웹 확인 12-04 · 이 페이지 예문 「天气越来越冷了」와 01 의 둘째 덩어리 앞부분이 겹침 — 교과서식 흔한 꼴)",
+  "syllables": 18,
+  "est_sec": 3.66,
+  "est_bpm": 90,
+  "est_spread": 1.14,
+  "review_flags": [],
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "voice_alt": "zh-CN-XiaoyiNeural",
+  "meaning": {
+   "ko": "요즘 날씨가 점점 추워져요. 나갈 땐 옷 좀 더 껴입어요."
+  }
+ },
+ {
+  "id": "zh-hsk34-gr-yuelaiyue-02",
+  "lang": "zh",
+  "level": "HSK3-4",
+  "level_step": 2,
+  "set_id": "zh-hsk34-gr-yuelaiyue",
+  "set_type": "grammar",
+  "title_ko": "越来越 — 점점 ~해지다",
+  "story_ko": "같은 틀(越来越 + 형용사 + 了)에 날씨·실력을 바꿔 끼운다",
+  "order": 2,
+  "text": "我的中文越来越好了，可是听力还不太行。",
+  "tts_text": "我的中文越来越好了，可是听力还不太行。",
+  "listen_only": false,
+  "reading": "wǒ de zhōng wén yuè lái yuè hǎo le kě shì tīng lì hái bú tài xíng",
+  "meaning_ko": "제 중국어가 점점 늘고 있는데, 듣기는 아직 별로예요. (공부 · 내 실력 말하기)",
+  "ko_short": "제 중국어가 점점 늘고 있는데, 듣기는 아직 별로예요.",
+  "note_ko": "공부 · 내 실력 말하기",
+  "chunks": [
+   {
+    "text": "我的中文",
+    "beats": 2,
+    "reading": "wǒ de zhōng wén",
+    "ruby": "<ruby>我<rt>wǒ</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>中<rt>zhōng</rt></ruby><ruby>文<rt>wén</rt></ruby>",
+    "sound": "워더 중원",
+    "meaning": {
+     "ko": "제 중국어가"
+    },
+    "ko_sound": "워더 중원",
+    "ko": "제 중국어가",
+    "tts_text": "我的中文",
+    "syl": 4,
+    "est_sec": 0.78
+   },
+   {
+    "text": "越来越好了，",
+    "beats": 2,
+    "reading": "yuè lái yuè hǎo le",
+    "ruby": "<ruby>越<rt>yuè</rt></ruby><ruby>来<rt>lái</rt></ruby><ruby>越<rt>yuè</rt></ruby><ruby>好<rt>hǎo</rt></ruby><ruby>了<rt>le</rt></ruby>，",
+    "sound": "위에라이위에 하오러",
+    "meaning": {
+     "ko": "점점 좋아져요"
+    },
+    "ko_sound": "위에라이위에 하오러",
+    "ko": "점점 좋아져요",
+    "tts_text": "越来越好了，",
+    "syl": 5,
+    "est_sec": 1.0
+   },
+   {
+    "text": "可是听力",
+    "beats": 2,
+    "reading": "kě shì tīng lì",
+    "ruby": "<ruby>可<rt>kě</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>听<rt>tīng</rt></ruby><ruby>力<rt>lì</rt></ruby>",
+    "sound": "커스 팅리",
+    "meaning": {
+     "ko": "그런데 듣기는"
+    },
+    "ko_sound": "커스 팅리",
+    "ko": "그런데 듣기는",
+    "tts_text": "可是听力",
+    "syl": 4,
+    "est_sec": 0.88
+   },
+   {
+    "text": "还不太行。",
+    "beats": 2,
+    "reading": "hái bú tài xíng",
+    "ruby": "<ruby>还<rt>hái</rt></ruby><ruby>不<rt>bú</rt></ruby><ruby>太<rt>tài</rt></ruby><ruby>行<rt>xíng</rt></ruby>。",
+    "sound": "하이 부타이 싱",
+    "meaning": {
+     "ko": "아직 별로예요"
+    },
+    "ko_sound": "하이 부타이 싱",
+    "ko": "아직 별로예요",
+    "tts_text": "还不太行。",
+    "syl": 4,
+    "est_sec": 0.88
+   }
+  ],
+  "total_beats": 8,
+  "tags": [
+   "set:zh-hsk34-gr-yuelaiyue",
+   "type:grammar",
+   "level:HSK3-4",
+   "lang:zh",
+   "scene:공부",
+   "grammar:越来越",
+   "swap:越来越 + 冷/好"
+  ],
+  "pitfalls": [
+   "不 는 뒤가 4성(太)이라 2성 bú",
+   "中 zh 는 혀를 말아 올림 · 是 shì 「스」",
+   "行 xíng 의 x 는 「시」 — 혀끝을 아랫니 뒤에",
+   "的 경성(앞 我 3성에 가볍게 붙음)"
+  ],
+  "source": "큐레이터 작성 · 원문 근거 미확보 · HSK 단계는 큐레이터 추정 · 문법 항목 단계: https://mandarintemple.com/chinese-grammar/hsk-2/yue-lai-yue (페이지 표기 「HSK 3 Grammar Point 39」 · 웹 확인 12-04 · 이 페이지 예문 「天气越来越冷了」와 01 의 둘째 덩어리 앞부분이 겹침 — 교과서식 흔한 꼴)",
+  "syllables": 17,
+  "est_sec": 3.54,
+  "est_bpm": 90,
+  "est_spread": 1.28,
+  "review_flags": [],
+  "voice": "zh-CN-YunxiNeural",
+  "voice_alt": "zh-CN-YunjianNeural",
+  "meaning": {
+   "ko": "제 중국어가 점점 늘고 있는데, 듣기는 아직 별로예요."
+  }
+ },
+ {
+  "id": "zh-hsk56-top-honest-01",
+  "lang": "zh",
+  "level": "HSK5",
+  "level_step": 3,
+  "set_id": "zh-hsk56-top-honest",
+  "set_type": "topic",
+  "title_ko": "솔직한 속마음",
+  "story_ko": "회의에서 솔직한 의견 · 지친 마음 털어놓기",
+  "order": 1,
+  "text": "其实，我觉得这个方案还不够成熟，最好再改改。",
+  "tts_text": "其实，我觉得这个方案还不够成熟，最好再改改。",
+  "listen_only": false,
+  "reading": "qí shí wǒ jué de zhè ge fāng àn hái bú gòu chéng shú zuì hǎo zài gǎi gai",
+  "meaning_ko": "사실 제 생각엔 이 안은 아직 덜 다듬어졌어요. 좀 더 고치는 게 좋겠어요. (회의 · 솔직한 의견)",
+  "ko_short": "사실 제 생각엔 이 안은 아직 덜 다듬어졌어요. 좀 더 고치는 게 좋겠어요.",
+  "note_ko": "회의 · 솔직한 의견",
+  "chunks": [
+   {
+    "text": "其实，",
+    "beats": 1,
+    "reading": "qí shí",
+    "ruby": "<ruby>其<rt>qí</rt></ruby><ruby>实<rt>shí</rt></ruby>，",
+    "sound": "치스",
+    "meaning": {
+     "ko": "사실은"
+    },
+    "ko_sound": "치스",
+    "ko": "사실은",
+    "tts_text": "其实，",
+    "syl": 2,
+    "est_sec": 0.44
+   },
+   {
+    "text": "我觉得",
+    "beats": 1,
+    "reading": "wǒ jué de",
+    "ruby": "<ruby>我<rt>wǒ</rt></ruby><ruby>觉<rt>jué</rt></ruby><ruby>得<rt>de</rt></ruby>",
+    "sound": "워쥐에더",
+    "meaning": {
+     "ko": "제 생각엔"
+    },
+    "ko_sound": "워쥐에더",
+    "ko": "제 생각엔",
+    "tts_text": "我觉得",
+    "syl": 3,
+    "est_sec": 0.56
+   },
+   {
+    "text": "这个方案",
+    "beats": 2,
+    "reading": "zhè ge fāng àn",
+    "ruby": "<ruby>这<rt>zhè</rt></ruby><ruby>个<rt>ge</rt></ruby><ruby>方<rt>fāng</rt></ruby><ruby>案<rt>àn</rt></ruby>",
+    "sound": "저거 팡안",
+    "meaning": {
+     "ko": "이 안(계획)이"
+    },
+    "ko_sound": "저거 팡안",
+    "ko": "이 안(계획)이",
+    "tts_text": "这个方案",
+    "syl": 4,
+    "est_sec": 0.78
+   },
+   {
+    "text": "还不够成熟，",
+    "beats": 2,
+    "reading": "hái bú gòu chéng shú",
+    "ruby": "<ruby>还<rt>hái</rt></ruby><ruby>不<rt>bú</rt></ruby><ruby>够<rt>gòu</rt></ruby><ruby>成<rt>chéng</rt></ruby><ruby>熟<rt>shú</rt></ruby>，",
+    "sound": "하이 부꺼우 청수",
+    "meaning": {
+     "ko": "아직 덜 다듬어졌어요"
+    },
+    "ko_sound": "하이 부꺼우 청수",
+    "ko": "아직 덜 다듬어졌어요",
+    "tts_text": "还不够成熟，",
+    "syl": 5,
+    "est_sec": 1.1
+   },
+   {
+    "text": "最好再改改。",
+    "beats": 2,
+    "reading": "zuì hǎo zài gǎi gai",
+    "ruby": "<ruby>最<rt>zuì</rt></ruby><ruby>好<rt>hǎo</rt></ruby><ruby>再<rt>zài</rt></ruby><ruby>改<rt>gǎi</rt></ruby><ruby>改<rt>gai</rt></ruby>。",
+    "sound": "쭈이하오 짜이 까이가이",
+    "meaning": {
+     "ko": "좀 더 고치는 게 좋겠어요"
+    },
+    "ko_sound": "쭈이하오 짜이 까이가이",
+    "ko": "좀 더 고치는 게 좋겠어요",
+    "tts_text": "最好再改改。",
+    "syl": 5,
+    "est_sec": 1.0
+   }
+  ],
+  "total_beats": 8,
+  "tags": [
+   "set:zh-hsk56-top-honest",
+   "type:topic",
+   "level:HSK5",
+   "lang:zh",
+   "scene:회의",
+   "scene:의견"
+  ],
+  "pitfalls": [
+   "方案 은 fāng|àn 두 음절 「팡안」 — 「팡난」으로 잇지 않기",
+   "不 는 뒤가 4성(够)이라 2성 bú",
+   "成熟 은 chéngshú(구어는 chéngshóu 도) — TTS 가 어느 쪽으로 읽는지 확인 필요",
+   "改改 둘째 글자는 경성 · 得 경성",
+   "其 q 는 「치」(혀끝 아랫니 뒤) · 实 sh 는 혀를 말아 「스」 — 其实 를 「기시」처럼 읽지 않기"
+  ],
+  "source": "큐레이터 작성 · 원문 근거 미확보 · HSK 단계는 큐레이터 추정",
+  "syllables": 19,
+  "est_sec": 3.88,
+  "est_bpm": 80,
+  "est_spread": 1.44,
+  "review_flags": [],
+  "voice": "zh-CN-YunxiNeural",
+  "voice_alt": "zh-CN-YunyangNeural",
+  "meaning": {
+   "ko": "사실 제 생각엔 이 안은 아직 덜 다듬어졌어요. 좀 더 고치는 게 좋겠어요."
+  }
+ },
+ {
+  "id": "zh-hsk56-top-honest-02",
+  "lang": "zh",
+  "level": "HSK5-6",
+  "level_step": 3,
+  "set_id": "zh-hsk56-top-honest",
+  "set_type": "topic",
+  "title_ko": "솔직한 속마음",
+  "story_ko": "회의에서 솔직한 의견 · 지친 마음 털어놓기",
+  "order": 2,
+  "text": "这阵子忙得喘不过气来，真想好好放个假。",
+  "tts_text": "这阵子忙得喘不过气来，真想好好放个假。",
+  "listen_only": false,
+  "reading": "zhè zhèn zi máng de chuǎn bu guò qì lái zhēn xiǎng hǎo hǎo fàng ge jià",
+  "meaning_ko": "요즘 숨 돌릴 틈도 없이 바빠요. 정말 제대로 한번 쉬고 싶어요. (감정 · 지친 마음 털어놓기)",
+  "ko_short": "요즘 숨 돌릴 틈도 없이 바빠요. 정말 제대로 한번 쉬고 싶어요.",
+  "note_ko": "감정 · 지친 마음 털어놓기",
+  "chunks": [
+   {
+    "text": "这阵子忙得",
+    "beats": 2,
+    "reading": "zhè zhèn zi máng de",
+    "ruby": "<ruby>这<rt>zhè</rt></ruby><ruby>阵<rt>zhèn</rt></ruby><ruby>子<rt>zi</rt></ruby><ruby>忙<rt>máng</rt></ruby><ruby>得<rt>de</rt></ruby>",
+    "sound": "저전쯔 망더",
+    "meaning": {
+     "ko": "요즘 바빠서"
+    },
+    "ko_sound": "저전쯔 망더",
+    "ko": "요즘 바빠서",
+    "tts_text": "这阵子忙得",
+    "syl": 5,
+    "est_sec": 0.9
+   },
+   {
+    "text": "喘不过气来，",
+    "beats": 2,
+    "reading": "chuǎn bu guò qì lái",
+    "ruby": "<ruby>喘<rt>chuǎn</rt></ruby><ruby>不<rt>bu</rt></ruby><ruby>过<rt>guò</rt></ruby><ruby>气<rt>qì</rt></ruby><ruby>来<rt>lái</rt></ruby>，",
+    "sound": "촨부꿔 치라이",
+    "meaning": {
+     "ko": "숨도 못 쉴 만큼"
+    },
+    "ko_sound": "촨부꿔 치라이",
+    "ko": "숨도 못 쉴 만큼",
+    "tts_text": "喘不过气来，",
+    "syl": 5,
+    "est_sec": 1.0
+   },
+   {
+    "text": "真想好好",
+    "beats": 2,
+    "reading": "zhēn xiǎng hǎo hǎo",
+    "ruby": "<ruby>真<rt>zhēn</rt></ruby><ruby>想<rt>xiǎng</rt></ruby><ruby>好<rt>hǎo</rt></ruby><ruby>好<rt>hǎo</rt></ruby>",
+    "sound": "전시앙 하오하오",
+    "meaning": {
+     "ko": "정말 제대로"
+    },
+    "ko_sound": "전시앙 하오하오",
+    "ko": "정말 제대로",
+    "tts_text": "真想好好",
+    "syl": 4,
+    "est_sec": 0.88
+   },
+   {
+    "text": "放个假。",
+    "beats": 2,
+    "reading": "fàng ge jià",
+    "ruby": "<ruby>放<rt>fàng</rt></ruby><ruby>个<rt>ge</rt></ruby><ruby>假<rt>jià</rt></ruby>。",
+    "sound": "팡거 지아",
+    "meaning": {
+     "ko": "휴가 한번 내고 싶어요"
+    },
+    "ko_sound": "팡거 지아",
+    "ko": "휴가 한번 내고 싶어요",
+    "tts_text": "放个假。",
+    "syl": 3,
+    "est_sec": 0.56
+   }
+  ],
+  "total_beats": 8,
+  "tags": [
+   "set:zh-hsk56-top-honest",
+   "type:topic",
+   "level:HSK5-6",
+   "lang:zh",
+   "scene:감정",
+   "scene:일"
+  ],
+  "pitfalls": [
+   "想好好 는 3성 셋 연속 → 앞 둘이 2성처럼(xiáng háo hǎo) · 구어는 hǎohāor 로도 — 덩어리 하나 안에 둬서 변조가 깨지지 않게 함",
+   "喘不过气来 의 不 는 가능보어 안이라 경성 bu",
+   "子·得·个 경성",
+   "假 jià(휴가) 4성 — jiǎ(가짜) 3성과 구분"
+  ],
+  "source": "큐레이터 작성 · 원문 근거 미확보 · HSK 단계는 큐레이터 추정",
+  "syllables": 17,
+  "est_sec": 3.34,
+  "est_bpm": 90,
+  "est_spread": 1.79,
+  "review_flags": [],
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "voice_alt": "zh-CN-XiaoyiNeural",
+  "meaning": {
+   "ko": "요즘 숨 돌릴 틈도 없이 바빠요. 정말 제대로 한번 쉬고 싶어요."
+  }
+ }
+]

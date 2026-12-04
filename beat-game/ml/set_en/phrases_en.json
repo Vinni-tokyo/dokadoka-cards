@@ -1,0 +1,641 @@
+[
+ {
+  "id": "en-a1-sit-travelday-01",
+  "lang": "en",
+  "level": "A1",
+  "level_step": 1,
+  "set_id": "en-a1-sit-travelday",
+  "set_type": "situation",
+  "title_ko": "여행 첫날: 주문과 길 묻기",
+  "story_ko": "여행지에 막 도착해 카페에서 주문하고, 약국을 찾는다",
+  "order": 1,
+  "text": "Hi there, can I get a small latte to go?",
+  "tts_text": "Hi there, can I get a small latte to go?",
+  "listen_only": false,
+  "reading": "HI THERE, can‿i GET‿a SMALL LAT·te to GO?",
+  "meaning_ko": "안녕하세요, 작은 라테 한 잔 포장해 주세요. (카페 주문)",
+  "ko_short": "안녕하세요, 작은 라테 한 잔 포장해 주세요.",
+  "note_ko": "카페 주문",
+  "chunks": [
+   {
+    "text": "Hi there,",
+    "beats": 1,
+    "reading": "HI THERE,",
+    "sound": "하이 데어",
+    "meaning": {
+     "ko": "안녕하세요"
+    },
+    "ko_sound": "하이 데어",
+    "ko": "안녕하세요",
+    "tts_text": "Hi there,",
+    "syl": 2,
+    "est_sec": 0.6
+   },
+   {
+    "text": "can I get a",
+    "beats": 1,
+    "reading": "can‿i GET‿a",
+    "sound": "캐나이 게러",
+    "meaning": {
+     "ko": "~ 주세요(주문 틀)"
+    },
+    "ko_sound": "캐나이 게러",
+    "ko": "~ 주세요(주문 틀)",
+    "tts_text": "can I get a",
+    "syl": 4,
+    "est_sec": 0.75
+   },
+   {
+    "text": "small latte",
+    "beats": 1,
+    "reading": "SMALL LAT·te",
+    "sound": "스모-올 라-테이",
+    "meaning": {
+     "ko": "작은 라테"
+    },
+    "ko_sound": "스모-올 라-테이",
+    "ko": "작은 라테",
+    "tts_text": "small latte",
+    "syl": 3,
+    "est_sec": 0.75
+   },
+   {
+    "text": "to go?",
+    "beats": 1,
+    "reading": "to GO?",
+    "sound": "터 고우?",
+    "meaning": {
+     "ko": "포장으로"
+    },
+    "ko_sound": "터 고우?",
+    "ko": "포장으로",
+    "tts_text": "to go?",
+    "syl": 2,
+    "est_sec": 0.45
+   }
+  ],
+  "total_beats": 4,
+  "tags": [
+   "set:en-a1-sit-travelday",
+   "type:situation",
+   "level:A1",
+   "lang:en",
+   "scene:카페",
+   "swap:can I get a + small latte/bagel/refill",
+   "contrast:to go / for here",
+   "contrast:small / large"
+  ],
+  "pitfalls": [
+   "get a: 미국 발음은 t 가 ㄹ처럼 약해져 「게러」(「겟 어」로 끊지 않기)",
+   "latte: 미국식 「라-테이」 · 한국식 「라떼」와 다름",
+   "to 는 힘 빼서 「터」, go 는 「고우」(이중모음) — 「고」로 끝내지 않기",
+   "Can I 는 이어서 「캐나이」"
+  ],
+  "source": "큐레이터 작성 · 원문 근거 미확보(다른 게임·교재 문장을 옮기지 않음) · CEFR 단계는 큐레이터 추정",
+  "syllables": 11,
+  "est_sec": 2.55,
+  "est_bpm": 68,
+  "est_spread": 1.67,
+  "review_flags": [
+   "추정 템포 68BPM(<80)"
+  ],
+  "voice": "en-US-JennyNeural",
+  "voice_alt": "en-GB-SoniaNeural",
+  "meaning": {
+   "ko": "안녕하세요, 작은 라테 한 잔 포장해 주세요."
+  }
+ },
+ {
+  "id": "en-a1-sit-travelday-02",
+  "lang": "en",
+  "level": "A1",
+  "level_step": 1,
+  "set_id": "en-a1-sit-travelday",
+  "set_type": "situation",
+  "title_ko": "여행 첫날: 주문과 길 묻기",
+  "story_ko": "여행지에 막 도착해 카페에서 주문하고, 약국을 찾는다",
+  "order": 2,
+  "text": "Excuse me, is there a pharmacy near here?",
+  "tts_text": "Excuse me, is there a pharmacy near here?",
+  "listen_only": false,
+  "reading": "ex·CUSE me, is THERE‿a PHAR·ma·cy near HERE?",
+  "meaning_ko": "실례합니다, 이 근처에 약국 있나요? (길 묻기)",
+  "ko_short": "실례합니다, 이 근처에 약국 있나요?",
+  "note_ko": "길 묻기",
+  "chunks": [
+   {
+    "text": "Excuse me,",
+    "beats": 2,
+    "reading": "ex·CUSE me,",
+    "sound": "익스큐-즈 미",
+    "meaning": {
+     "ko": "실례합니다"
+    },
+    "ko_sound": "익스큐-즈 미",
+    "ko": "실례합니다",
+    "tts_text": "Excuse me,",
+    "syl": 3,
+    "est_sec": 0.6
+   },
+   {
+    "text": "is there a",
+    "beats": 2,
+    "reading": "is THERE‿a",
+    "sound": "이즈 데어러",
+    "meaning": {
+     "ko": "~ 있나요"
+    },
+    "ko_sound": "이즈 데어러",
+    "ko": "~ 있나요",
+    "tts_text": "is there a",
+    "syl": 3,
+    "est_sec": 0.6
+   },
+   {
+    "text": "pharmacy",
+    "beats": 2,
+    "reading": "PHAR·ma·cy",
+    "sound": "파-머시",
+    "meaning": {
+     "ko": "약국"
+    },
+    "ko_sound": "파-머시",
+    "ko": "약국",
+    "tts_text": "pharmacy",
+    "syl": 3,
+    "est_sec": 0.6
+   },
+   {
+    "text": "near here?",
+    "beats": 2,
+    "reading": "near HERE?",
+    "sound": "니어 히어?",
+    "meaning": {
+     "ko": "이 근처에"
+    },
+    "ko_sound": "니어 히어?",
+    "ko": "이 근처에",
+    "tts_text": "near here?",
+    "syl": 2,
+    "est_sec": 0.45
+   }
+  ],
+  "total_beats": 8,
+  "tags": [
+   "set:en-a1-sit-travelday",
+   "type:situation",
+   "level:A1",
+   "lang:en",
+   "scene:길 묻기",
+   "swap:is there a + pharmacy/bank/station"
+  ],
+  "pitfalls": [
+   "there 의 th[ð]: 혀끝을 윗니에 대고 울리는 소리 — 「데」와 다름",
+   "there a: r 이 다음 a 와 이어져 「데어러」",
+   "pharmacy 의 ph = f: 윗니로 아랫입술 — 「파」(ㅍ)와 다름",
+   "near · here 끝의 r: 혀를 말기 — 「니아 히아」로 끝내지 않기",
+   "excuse(동사) 의 s 는 [z] 「익스큐-즈」"
+  ],
+  "source": "큐레이터 작성 · 원문 근거 미확보(다른 게임·교재 문장을 옮기지 않음) · CEFR 단계는 큐레이터 추정",
+  "syllables": 11,
+  "est_sec": 2.25,
+  "est_bpm": 150,
+  "est_spread": 1.33,
+  "review_flags": [],
+  "voice": "en-US-GuyNeural",
+  "voice_alt": "en-GB-RyanNeural",
+  "meaning": {
+   "ko": "실례합니다, 이 근처에 약국 있나요?"
+  }
+ },
+ {
+  "id": "en-b1-story-reschedule-01",
+  "lang": "en",
+  "level": "B1",
+  "level_step": 2,
+  "set_id": "en-b1-story-reschedule",
+  "set_type": "story",
+  "title_ko": "회의를 목요일로",
+  "story_ko": [
+   "아침에 급한 일이 생겨 동료에게 회의를 미루자고 한다(나).",
+   "동료가 흔쾌히 목요일 오전을 제안한다(동료)."
+  ],
+  "order": 1,
+  "text": "I'm so sorry, something came up. Could we move it to Thursday?",
+  "tts_text": "I'm so sorry, something came up. Could we move it to Thursday?",
+  "listen_only": false,
+  "reading": "i'm SO SOR·ry, SOME·thing came‿UP. could we MOVE‿it to THURS·day?",
+  "meaning_ko": "정말 미안해요, 일이 좀 생겼어요. 목요일로 옮길 수 있을까요? (회의를 미루자고 부탁)",
+  "ko_short": "정말 미안해요, 일이 좀 생겼어요. 목요일로 옮길 수 있을까요?",
+  "note_ko": "회의를 미루자고 부탁",
+  "chunks": [
+   {
+    "text": "I'm so sorry,",
+    "beats": 2,
+    "reading": "i'm SO SOR·ry,",
+    "sound": "아임 쏘우 싸-리",
+    "meaning": {
+     "ko": "정말 미안해요"
+    },
+    "ko_sound": "아임 쏘우 싸-리",
+    "ko": "정말 미안해요",
+    "tts_text": "I'm so sorry,",
+    "syl": 4,
+    "est_sec": 0.9
+   },
+   {
+    "text": "something came up.",
+    "beats": 2,
+    "reading": "SOME·thing came‿UP.",
+    "sound": "썸씽 케이멉",
+    "meaning": {
+     "ko": "일이 생겼어요"
+    },
+    "ko_sound": "썸씽 케이멉",
+    "ko": "일이 생겼어요",
+    "tts_text": "something came up.",
+    "syl": 4,
+    "est_sec": 0.9
+   },
+   {
+    "text": "Could we move it",
+    "beats": 2,
+    "reading": "could we MOVE‿it",
+    "sound": "쿧위 무-빗",
+    "meaning": {
+     "ko": "옮길 수 있을까요"
+    },
+    "ko_sound": "쿧위 무-빗",
+    "ko": "옮길 수 있을까요",
+    "tts_text": "Could we move it",
+    "syl": 4,
+    "est_sec": 0.75
+   },
+   {
+    "text": "to Thursday?",
+    "beats": 2,
+    "reading": "to THURS·day?",
+    "sound": "터 써-즈데이?",
+    "meaning": {
+     "ko": "목요일로"
+    },
+    "ko_sound": "터 써-즈데이?",
+    "ko": "목요일로",
+    "tts_text": "to Thursday?",
+    "syl": 3,
+    "est_sec": 0.6
+   }
+  ],
+  "total_beats": 8,
+  "tags": [
+   "set:en-b1-story-reschedule",
+   "type:story",
+   "level:B1",
+   "lang:en",
+   "scene:직장",
+   "scene:약속"
+  ],
+  "pitfalls": [
+   "came up: 이어서 「케이멉」(something came up = 일이 생겼다, 한 덩어리 숙어)",
+   "move it: 이어서 「무-빗」 · v 는 윗니로 아랫입술",
+   "something · Thursday 의 th[θ]: 혀끝을 이 사이로 — 「ㅆ」와 다름",
+   "Thursday 의 ur: 혀를 말아 「써-」, sorry(미국식) 「싸-리」"
+  ],
+  "source": "큐레이터 작성 · 원문 근거 미확보(다른 게임·교재 문장을 옮기지 않음) · CEFR 단계는 큐레이터 추정",
+  "syllables": 15,
+  "est_sec": 3.15,
+  "est_bpm": 100,
+  "est_spread": 1.5,
+  "review_flags": [],
+  "voice": "en-US-JennyNeural",
+  "voice_alt": "en-GB-SoniaNeural",
+  "meaning": {
+   "ko": "정말 미안해요, 일이 좀 생겼어요. 목요일로 옮길 수 있을까요?"
+  },
+  "speaker_ko": "나"
+ },
+ {
+  "id": "en-b1-story-reschedule-02",
+  "lang": "en",
+  "level": "B1",
+  "level_step": 2,
+  "set_id": "en-b1-story-reschedule",
+  "set_type": "story",
+  "title_ko": "회의를 목요일로",
+  "story_ko": [
+   "아침에 급한 일이 생겨 동료에게 회의를 미루자고 한다(나).",
+   "동료가 흔쾌히 목요일 오전을 제안한다(동료)."
+  ],
+  "order": 2,
+  "text": "Sure, no problem. Does Thursday morning work for you? Just let me know.",
+  "tts_text": "Sure, no problem. Does Thursday morning work for you? Just let me know.",
+  "listen_only": false,
+  "reading": "SURE, no PROB·lem. does THURS·day MOR·ning WORK for YOU? just LET me KNOW.",
+  "meaning_ko": "그럼요, 괜찮아요. 목요일 오전 괜찮으세요? 알려만 주세요. (동료의 답)",
+  "ko_short": "그럼요, 괜찮아요. 목요일 오전 괜찮으세요? 알려만 주세요.",
+  "note_ko": "동료의 답",
+  "chunks": [
+   {
+    "text": "Sure, no problem.",
+    "beats": 2,
+    "reading": "SURE, no PROB·lem.",
+    "sound": "슈어 노우 프라-블럼",
+    "meaning": {
+     "ko": "그럼요, 괜찮아요"
+    },
+    "ko_sound": "슈어 노우 프라-블럼",
+    "ko": "그럼요, 괜찮아요",
+    "tts_text": "Sure, no problem.",
+    "syl": 4,
+    "est_sec": 0.9
+   },
+   {
+    "text": "Does Thursday morning",
+    "beats": 2,
+    "reading": "does THURS·day MOR·ning",
+    "sound": "더즈 써-즈데이 모-닝",
+    "meaning": {
+     "ko": "목요일 오전이"
+    },
+    "ko_sound": "더즈 써-즈데이 모-닝",
+    "ko": "목요일 오전이",
+    "tts_text": "Does Thursday morning",
+    "syl": 5,
+    "est_sec": 1.05
+   },
+   {
+    "text": "work for you?",
+    "beats": 2,
+    "reading": "WORK for YOU?",
+    "sound": "워-크 퍼 유?",
+    "meaning": {
+     "ko": "괜찮으세요?"
+    },
+    "ko_sound": "워-크 퍼 유?",
+    "ko": "괜찮으세요?",
+    "tts_text": "work for you?",
+    "syl": 3,
+    "est_sec": 0.75
+   },
+   {
+    "text": "Just let me know.",
+    "beats": 2,
+    "reading": "just LET me KNOW.",
+    "sound": "저슷 렛미 노우",
+    "meaning": {
+     "ko": "알려만 주세요"
+    },
+    "ko_sound": "저슷 렛미 노우",
+    "ko": "알려만 주세요",
+    "tts_text": "Just let me know.",
+    "syl": 4,
+    "est_sec": 0.9
+   }
+  ],
+  "total_beats": 8,
+  "tags": [
+   "set:en-b1-story-reschedule",
+   "type:story",
+   "level:B1",
+   "lang:en",
+   "scene:직장",
+   "scene:약속",
+   "swap:Does + 때 + work for you?"
+  ],
+  "pitfalls": [
+   "work[wɜːrk] 은 혀를 만 「워-ㄹ크」 — walk「워-크」와 헷갈리기 쉬움",
+   "~ work for you? = 「~ 괜찮으세요?」 일정 묻는 틀",
+   "let me: t 를 막고 바로 me 「렛미」(「레트 미」 X)"
+  ],
+  "source": "큐레이터 작성 · 원문 근거 미확보(다른 게임·교재 문장을 옮기지 않음) · CEFR 단계는 큐레이터 추정",
+  "syllables": 16,
+  "est_sec": 3.6,
+  "est_bpm": 86,
+  "est_spread": 1.4,
+  "review_flags": [],
+  "voice": "en-US-GuyNeural",
+  "voice_alt": "en-GB-RyanNeural",
+  "meaning": {
+   "ko": "그럼요, 괜찮아요. 목요일 오전 괜찮으세요? 알려만 주세요."
+  },
+  "speaker_ko": "동료"
+ },
+ {
+  "id": "en-b2c1-top-opinion-news-01",
+  "lang": "en",
+  "level": "B2",
+  "level_step": 3,
+  "set_id": "en-b2c1-top-opinion-news",
+  "set_type": "topic",
+  "title_ko": "의견과 뉴스",
+  "story_ko": "회의에서 반대 의견을 부드럽게 말하기 · 뉴스 보도 문장",
+  "order": 1,
+  "text": "Well, I see your point, but I'm not sure that's realistic right now.",
+  "tts_text": "Well, I see your point, but I'm not sure that's realistic right now.",
+  "listen_only": false,
+  "reading": "WELL, i SEE your POINT, but‿i'm NOT SURE that's re·al·IS·tic right NOW.",
+  "meaning_ko": "음, 무슨 말인지는 알겠는데, 지금 그게 현실적인지는 잘 모르겠어요. (반대 의견을 부드럽게)",
+  "ko_short": "음, 무슨 말인지는 알겠는데, 지금 그게 현실적인지는 잘 모르겠어요.",
+  "note_ko": "반대 의견을 부드럽게",
+  "chunks": [
+   {
+    "text": "Well,",
+    "beats": 1,
+    "reading": "WELL,",
+    "sound": "웰",
+    "meaning": {
+     "ko": "음"
+    },
+    "ko_sound": "웰",
+    "ko": "음",
+    "tts_text": "Well,",
+    "syl": 1,
+    "est_sec": 0.3
+   },
+   {
+    "text": "I see your point,",
+    "beats": 2,
+    "reading": "i SEE your POINT,",
+    "sound": "아이 씨- 유어 포인트",
+    "meaning": {
+     "ko": "무슨 말인지 알겠어요"
+    },
+    "ko_sound": "아이 씨- 유어 포인트",
+    "ko": "무슨 말인지 알겠어요",
+    "tts_text": "I see your point,",
+    "syl": 4,
+    "est_sec": 0.9
+   },
+   {
+    "text": "but I'm not sure",
+    "beats": 2,
+    "reading": "but‿i'm NOT SURE",
+    "sound": "버라임 낫 슈어",
+    "meaning": {
+     "ko": "그런데 잘 모르겠어요"
+    },
+    "ko_sound": "버라임 낫 슈어",
+    "ko": "그런데 잘 모르겠어요",
+    "tts_text": "but I'm not sure",
+    "syl": 4,
+    "est_sec": 0.9
+   },
+   {
+    "text": "that's realistic",
+    "beats": 2,
+    "reading": "that's re·al·IS·tic",
+    "sound": "대츠 리-얼리스틱",
+    "meaning": {
+     "ko": "그게 현실적인지"
+    },
+    "ko_sound": "대츠 리-얼리스틱",
+    "ko": "그게 현실적인지",
+    "tts_text": "that's realistic",
+    "syl": 5,
+    "est_sec": 0.9
+   },
+   {
+    "text": "right now.",
+    "beats": 1,
+    "reading": "right NOW.",
+    "sound": "라잇 나우",
+    "meaning": {
+     "ko": "지금은"
+    },
+    "ko_sound": "라잇 나우",
+    "ko": "지금은",
+    "tts_text": "right now.",
+    "syl": 2,
+    "est_sec": 0.45
+   }
+  ],
+  "total_beats": 8,
+  "tags": [
+   "set:en-b2c1-top-opinion-news",
+   "type:topic",
+   "level:B2",
+   "lang:en",
+   "scene:회의",
+   "scene:의견"
+  ],
+  "pitfalls": [
+   "but I'm: t 가 ㄹ처럼 「버라임」",
+   "realistic 강세는 셋째 음절 IS(re·al·IS·tic) — 「리얼리스틱」을 고르게 읽지 않기",
+   "Well 의 끝 l 은 혀끝을 윗잇몸에 — 「웰」 받침 ㄹ 보다 길게 울림",
+   "I see your point, but ~ = 상대를 인정하고 반대하는 틀"
+  ],
+  "source": "큐레이터 작성 · 원문 근거 미확보(다른 게임·교재 문장을 옮기지 않음) · CEFR 단계는 큐레이터 추정",
+  "syllables": 16,
+  "est_sec": 3.45,
+  "est_bpm": 100,
+  "est_spread": 1.5,
+  "review_flags": [],
+  "voice": "en-US-JennyNeural",
+  "voice_alt": "en-GB-SoniaNeural",
+  "meaning": {
+   "ko": "음, 무슨 말인지는 알겠는데, 지금 그게 현실적인지는 잘 모르겠어요."
+  }
+ },
+ {
+  "id": "en-b2c1-top-opinion-news-02",
+  "lang": "en",
+  "level": "C1",
+  "level_step": 3,
+  "set_id": "en-b2c1-top-opinion-news",
+  "set_type": "topic",
+  "title_ko": "의견과 뉴스",
+  "story_ko": "회의에서 반대 의견을 부드럽게 말하기 · 뉴스 보도 문장",
+  "order": 2,
+  "text": "Critics argue that the new plan falls short of what was promised.",
+  "tts_text": "Critics argue that the new plan falls short of what was promised.",
+  "listen_only": false,
+  "reading": "CRI·tics‿AR·gue that the NEW PLAN falls SHORT‿of what was PROM·ised.",
+  "meaning_ko": "비판하는 쪽은 새 계획이 약속한 것에 못 미친다고 주장한다. (뉴스 보도 문장)",
+  "ko_short": "비판하는 쪽은 새 계획이 약속한 것에 못 미친다고 주장한다.",
+  "note_ko": "뉴스 보도 문장",
+  "chunks": [
+   {
+    "text": "Critics argue",
+    "beats": 2,
+    "reading": "CRI·tics‿AR·gue",
+    "sound": "크리릭 사-규",
+    "meaning": {
+     "ko": "비판하는 쪽은 주장한다"
+    },
+    "ko_sound": "크리릭 사-규",
+    "ko": "비판하는 쪽은 주장한다",
+    "tts_text": "Critics argue",
+    "syl": 4,
+    "est_sec": 0.9
+   },
+   {
+    "text": "that the new plan",
+    "beats": 2,
+    "reading": "that the NEW PLAN",
+    "sound": "댓 더 뉴- 플랜",
+    "meaning": {
+     "ko": "새 계획이"
+    },
+    "ko_sound": "댓 더 뉴- 플랜",
+    "ko": "새 계획이",
+    "tts_text": "that the new plan",
+    "syl": 4,
+    "est_sec": 0.9
+   },
+   {
+    "text": "falls short of",
+    "beats": 2,
+    "reading": "falls SHORT‿of",
+    "sound": "폴-즈 쇼-럽",
+    "meaning": {
+     "ko": "~에 못 미친다고"
+    },
+    "ko_sound": "폴-즈 쇼-럽",
+    "ko": "~에 못 미친다고",
+    "tts_text": "falls short of",
+    "syl": 3,
+    "est_sec": 0.6
+   },
+   {
+    "text": "what was promised.",
+    "beats": 2,
+    "reading": "what was PROM·ised.",
+    "sound": "왓 워즈 프라-미스트",
+    "meaning": {
+     "ko": "약속했던 것"
+    },
+    "ko_sound": "왓 워즈 프라-미스트",
+    "ko": "약속했던 것",
+    "tts_text": "what was promised.",
+    "syl": 4,
+    "est_sec": 0.75
+   }
+  ],
+  "total_beats": 8,
+  "tags": [
+   "set:en-b2c1-top-opinion-news",
+   "type:topic",
+   "level:C1",
+   "lang:en",
+   "scene:뉴스",
+   "register:보도"
+  ],
+  "pitfalls": [
+   "critics: 미국식은 가운데 t 가 ㄹ처럼 「크리릭스」, 끝 s 가 argue 에 붙어 「크리릭 사-규」",
+   "short of: 이어서 「쇼-럽」 · falls short of = 못 미치다(한 덩어리 숙어)",
+   "promised 끝 -sed 는 [st] 「-미스트」",
+   "plan · falls 의 l: 「플랜」의 ㄹ 을 r 처럼 굴리지 않기"
+  ],
+  "source": "큐레이터 작성 · 원문 근거 미확보(다른 게임·교재 문장을 옮기지 않음) · CEFR 단계는 큐레이터 추정",
+  "syllables": 15,
+  "est_sec": 3.15,
+  "est_bpm": 100,
+  "est_spread": 1.5,
+  "review_flags": [],
+  "voice": "en-US-ChristopherNeural",
+  "voice_alt": "en-US-GuyNeural",
+  "meaning": {
+   "ko": "비판하는 쪽은 새 계획이 약속한 것에 못 미친다고 주장한다."
+  }
+ }
+]

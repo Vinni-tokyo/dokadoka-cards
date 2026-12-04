@@ -1,0 +1,741 @@
+{
+ "ko-topik12-story-neighbor-01": {
+  "src": "ml/set_ko/ko-topik12-story-neighbor-01_A_80bpm.mp3",
+  "B": 0.75,
+  "P": 8,
+  "intro": 4,
+  "cyc": 5,
+  "chunks": [
+   [
+    "안녕하세요?",
+    2
+   ],
+   [
+    "옆집에 새로",
+    2
+   ],
+   [
+    "이사 왔어요.",
+    2
+   ],
+   [
+    "잘 부탁드려요.",
+    2
+   ]
+  ],
+  "jp": "안녕하세요? 옆집에 새로 이사 왔어요. 잘 부탁드려요.",
+  "text": "안녕하세요? 옆집에 새로 이사 왔어요. 잘 부탁드려요.",
+  "lang": "ko",
+  "ko": "Hello! I just moved in next door. Nice to meet you.",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "안",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "하",
+    "err_ms": 38.3
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "요",
+    "err_ms": 53.4
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "옆",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "집",
+    "err_ms": 19.7
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "새",
+    "err_ms": 33.7
+   },
+   {
+    "pos": 8,
+    "type": "tap",
+    "len": 1,
+    "syl": "이",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 9,
+    "type": "tap",
+    "len": 1,
+    "syl": "왔",
+    "err_ms": 48.8
+   },
+   {
+    "pos": 10,
+    "type": "tap",
+    "len": 1,
+    "syl": "어",
+    "err_ms": 36.0
+   },
+   {
+    "pos": 12,
+    "type": "tap",
+    "len": 1,
+    "syl": "잘",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 13,
+    "type": "tap",
+    "len": 1,
+    "syl": "부",
+    "err_ms": 20.9
+   },
+   {
+    "pos": 14,
+    "type": "tap",
+    "len": 1,
+    "syl": "드",
+    "err_ms": 41.8
+   }
+  ],
+  "set_id": "ko-topik12-story-neighbor",
+  "set_type": "story",
+  "level": "TOPIK1-2",
+  "level_step": 1,
+  "title_ko": "새 이웃과 인사",
+  "order": 1,
+  "bpm": 80.0
+ },
+ "ko-topik12-story-neighbor-02": {
+  "src": "ml/set_ko/ko-topik12-story-neighbor-02_A_84bpm.mp3",
+  "B": 0.71788,
+  "P": 8,
+  "intro": 4,
+  "cyc": 5,
+  "chunks": [
+   [
+    "반가워요.",
+    2
+   ],
+   [
+    "혹시",
+    1
+   ],
+   [
+    "필요한 거 있으면",
+    2
+   ],
+   [
+    "언제든지 말하세요.",
+    3
+   ]
+  ],
+  "jp": "반가워요. 혹시 필요한 거 있으면 언제든지 말하세요.",
+  "text": "반가워요. 혹시 필요한 거 있으면 언제든지 말하세요.",
+  "lang": "ko",
+  "ko": "Nice to meet you. If you ever need anything, just let me know.",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "반",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "워",
+    "err_ms": 59.0
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "혹",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "시",
+    "err_ms": 12.6
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "필",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 8,
+    "type": "tap",
+    "len": 1,
+    "syl": "으",
+    "err_ms": 21.3
+   },
+   {
+    "pos": 10,
+    "type": "tap",
+    "len": 1,
+    "syl": "언",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 11,
+    "type": "tap",
+    "len": 1,
+    "syl": "든",
+    "err_ms": 28.1
+   },
+   {
+    "pos": 12,
+    "type": "tap",
+    "len": 1,
+    "syl": "말",
+    "err_ms": 9.7
+   },
+   {
+    "pos": 13,
+    "type": "tap",
+    "len": 1,
+    "syl": "세",
+    "err_ms": 31.9
+   }
+  ],
+  "set_id": "ko-topik12-story-neighbor",
+  "set_type": "story",
+  "level": "TOPIK2",
+  "level_step": 1,
+  "title_ko": "새 이웃과 인사",
+  "order": 2,
+  "bpm": 83.58
+ },
+ "ko-topik34-gr-baram-01": {
+  "src": "ml/set_ko/ko-topik34-gr-baram-01_A_90bpm.mp3",
+  "B": 0.6637,
+  "P": 12,
+  "intro": 4,
+  "cyc": 4,
+  "chunks": [
+   [
+    "정말 죄송해요.",
+    2
+   ],
+   [
+    "지하철이",
+    2
+   ],
+   [
+    "늦게 오는 바람에",
+    4
+   ],
+   [
+    "한 십 분",
+    2
+   ],
+   [
+    "늦었어요.",
+    2
+   ]
+  ],
+  "jp": "정말 죄송해요. 지하철이 늦게 오는 바람에 한 십 분 늦었어요.",
+  "text": "정말 죄송해요. 지하철이 늦게 오는 바람에 한 십 분 늦었어요.",
+  "lang": "ko",
+  "ko": "I'm really sorry. The subway came late, so I'm about ten minutes late.",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "정",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "죄",
+    "err_ms": 39.7
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "해",
+    "err_ms": 9.7
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "지",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "하",
+    "err_ms": 28.1
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "이",
+    "err_ms": 60.0
+   },
+   {
+    "pos": 8,
+    "type": "tap",
+    "len": 1,
+    "syl": "늦",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 9,
+    "type": "tap",
+    "len": 1,
+    "syl": "오",
+    "err_ms": 33.9
+   },
+   {
+    "pos": 11,
+    "type": "tap",
+    "len": 1,
+    "syl": "람",
+    "err_ms": 43.5
+   },
+   {
+    "pos": 16,
+    "type": "tap",
+    "len": 1,
+    "syl": "한",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 17,
+    "type": "tap",
+    "len": 1,
+    "syl": "십",
+    "err_ms": 10.6
+   },
+   {
+    "pos": 20,
+    "type": "tap",
+    "len": 1,
+    "syl": "늦",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 21,
+    "type": "tap",
+    "len": 1,
+    "syl": "었",
+    "err_ms": 4.8
+   },
+   {
+    "pos": 22,
+    "type": "tap",
+    "len": 1,
+    "syl": "요",
+    "err_ms": 3.9
+   }
+  ],
+  "set_id": "ko-topik34-gr-baram",
+  "set_type": "grammar",
+  "level": "TOPIK3-4",
+  "level_step": 2,
+  "title_ko": "-는 바람에 (뜻밖의 원인 → 나쁜 결과)",
+  "order": 1,
+  "bpm": 90.4
+ },
+ "ko-topik34-gr-baram-02": {
+  "src": "ml/set_ko/ko-topik34-gr-baram-02_A_80bpm.mp3",
+  "B": 0.75,
+  "P": 8,
+  "intro": 4,
+  "cyc": 5,
+  "chunks": [
+   [
+    "갑자기",
+    1
+   ],
+   [
+    "비가 오는 바람에",
+    2
+   ],
+   [
+    "여행 계획이",
+    2
+   ],
+   [
+    "전부 다",
+    1
+   ],
+   [
+    "취소됐어요.",
+    2
+   ]
+  ],
+  "jp": "갑자기 비가 오는 바람에 여행 계획이 전부 다 취소됐어요.",
+  "text": "갑자기 비가 오는 바람에 여행 계획이 전부 다 취소됐어요.",
+  "lang": "ko",
+  "ko": "It suddenly started raining, so all our travel plans got canceled.",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "갑",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "기",
+    "err_ms": 48.8
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "비",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "오",
+    "err_ms": 8.1
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "람",
+    "err_ms": 1.2
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "여",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 7,
+    "type": "tap",
+    "len": 1,
+    "syl": "계",
+    "err_ms": 19.7
+   },
+   {
+    "pos": 10,
+    "type": "tap",
+    "len": 1,
+    "syl": "전",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 11,
+    "type": "tap",
+    "len": 1,
+    "syl": "다",
+    "err_ms": 25.5
+   },
+   {
+    "pos": 12,
+    "type": "tap",
+    "len": 1,
+    "syl": "취",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 13,
+    "type": "tap",
+    "len": 1,
+    "syl": "됐",
+    "err_ms": 2.3
+   },
+   {
+    "pos": 14,
+    "type": "tap",
+    "len": 1,
+    "syl": "요",
+    "err_ms": 18.6
+   }
+  ],
+  "set_id": "ko-topik34-gr-baram",
+  "set_type": "grammar",
+  "level": "TOPIK3-4",
+  "level_step": 2,
+  "title_ko": "-는 바람에 (뜻밖의 원인 → 나쁜 결과)",
+  "order": 2,
+  "bpm": 80.0
+ },
+ "ko-topik56-top-formal-01": {
+  "src": "ml/set_ko/ko-topik56-top-formal-01_B_80bpm.mp3",
+  "B": 0.75,
+  "P": 8,
+  "intro": 4,
+  "cyc": 5,
+  "chunks": [
+   [
+    "말씀하신 취지는",
+    2
+   ],
+   [
+    "이해합니다만,",
+    2
+   ],
+   [
+    "현실적으로는",
+    2
+   ],
+   [
+    "어렵다고 봅니다.",
+    2
+   ]
+  ],
+  "jp": "말씀하신 취지는 이해합니다만, 현실적으로는 어렵다고 봅니다.",
+  "text": "말씀하신 취지는 이해합니다만, 현실적으로는 어렵다고 봅니다.",
+  "lang": "ko",
+  "ko": "I understand the point you're making, but realistically, I think it would be difficult.",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "말",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "하",
+    "err_ms": 20.9
+   },
+   {
+    "pos": 3,
+    "type": "tap",
+    "len": 1,
+    "syl": "는",
+    "err_ms": 51.1
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "이",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "합",
+    "err_ms": 54.6
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "만",
+    "err_ms": 39.5
+   },
+   {
+    "pos": 8,
+    "type": "tap",
+    "len": 1,
+    "syl": "현",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 9,
+    "type": "tap",
+    "len": 1,
+    "syl": "적",
+    "err_ms": 8.1
+   },
+   {
+    "pos": 10,
+    "type": "tap",
+    "len": 1,
+    "syl": "로",
+    "err_ms": 1.2
+   },
+   {
+    "pos": 12,
+    "type": "tap",
+    "len": 1,
+    "syl": "어",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 13,
+    "type": "tap",
+    "len": 1,
+    "syl": "다",
+    "err_ms": 26.7
+   },
+   {
+    "pos": 14,
+    "type": "tap",
+    "len": 1,
+    "syl": "니",
+    "err_ms": 45.3
+   }
+  ],
+  "set_id": "ko-topik56-top-formal",
+  "set_type": "topic",
+  "level": "TOPIK5-6",
+  "level_step": 3,
+  "title_ko": "격식 있는 말: 회의와 뉴스",
+  "order": 1,
+  "bpm": 80.0
+ },
+ "ko-topik56-top-formal-02": {
+  "src": "ml/set_ko/ko-topik56-top-formal-02_A_100bpm.mp3",
+  "B": 0.60178,
+  "P": 12,
+  "intro": 4,
+  "cyc": 4,
+  "chunks": [
+   [
+    "올해 여름은",
+    3
+   ],
+   [
+    "예년보다",
+    3
+   ],
+   [
+    "훨씬 더울 것으로",
+    3
+   ],
+   [
+    "예상됩니다.",
+    3
+   ]
+  ],
+  "jp": "올해 여름은 예년보다 훨씬 더울 것으로 예상됩니다.",
+  "text": "올해 여름은 예년보다 훨씬 더울 것으로 예상됩니다.",
+  "lang": "ko",
+  "ko": "This summer is expected to be much hotter than usual.",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "올",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "여",
+    "err_ms": 53.2
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "름",
+    "err_ms": 60.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "예",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 8,
+    "type": "tap",
+    "len": 1,
+    "syl": "다",
+    "err_ms": 9.7
+   },
+   {
+    "pos": 12,
+    "type": "tap",
+    "len": 1,
+    "syl": "훨",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 13,
+    "type": "tap",
+    "len": 1,
+    "syl": "씬",
+    "err_ms": 16.4
+   },
+   {
+    "pos": 15,
+    "type": "tap",
+    "len": 1,
+    "syl": "것",
+    "err_ms": 37.7
+   },
+   {
+    "pos": 18,
+    "type": "tap",
+    "len": 1,
+    "syl": "예",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 19,
+    "type": "tap",
+    "len": 1,
+    "syl": "상",
+    "err_ms": 51.3
+   },
+   {
+    "pos": 20,
+    "type": "tap",
+    "len": 1,
+    "syl": "니",
+    "err_ms": 7.7
+   }
+  ],
+  "set_id": "ko-topik56-top-formal",
+  "set_type": "topic",
+  "level": "TOPIK5-6",
+  "level_step": 3,
+  "title_ko": "격식 있는 말: 회의와 뉴스",
+  "order": 2,
+  "bpm": 99.7
+ }
+}

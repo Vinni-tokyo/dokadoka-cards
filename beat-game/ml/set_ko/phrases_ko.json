@@ -1,0 +1,693 @@
+[
+ {
+  "id": "ko-topik12-story-neighbor-01",
+  "lang": "ko",
+  "level": "TOPIK1-2",
+  "level_step": 1,
+  "set_id": "ko-topik12-story-neighbor",
+  "set_type": "story",
+  "title_ko": "새 이웃과 인사",
+  "story_ko": [
+   "옆집으로 이사 온 사람이 인사하러 간다(나).",
+   "이웃이 반갑게 맞으며 필요한 게 있으면 말하라고 한다(이웃)."
+  ],
+  "order": 1,
+  "text": "안녕하세요? 옆집에 새로 이사 왔어요. 잘 부탁드려요.",
+  "tts_text": "안녕하세요? 옆집에 새로 이사 왔어요. 잘 부탁드려요.",
+  "listen_only": false,
+  "reading": "[안녕하세요] [엽찌베 새로] [이사 와써요] [잘 부탁뜨려요]",
+  "meaning_ko": null,
+  "ko_short": "Hello! I just moved in next door. Nice to meet you.",
+  "note_ko": "이웃에게 첫인사",
+  "chunks": [
+   {
+    "text": "안녕하세요?",
+    "beats": 2,
+    "reading": "[안녕하세요]",
+    "sound": "annyeonghaseyo?",
+    "meaning": {
+     "en": "Hello",
+     "ja": "こんにちは"
+    },
+    "ko_sound": "annyeonghaseyo?",
+    "ko": "Hello",
+    "tts_text": "안녕하세요?",
+    "syl": 5,
+    "est_sec": 0.75
+   },
+   {
+    "text": "옆집에 새로",
+    "beats": 2,
+    "reading": "[엽찌베 새로]",
+    "sound": "yeopjjibe saero",
+    "meaning": {
+     "en": "newly, next door",
+     "ja": "隣に新しく"
+    },
+    "ko_sound": "yeopjjibe saero",
+    "ko": "newly, next door",
+    "tts_text": "옆집에 새로",
+    "syl": 5,
+    "est_sec": 0.75
+   },
+   {
+    "text": "이사 왔어요.",
+    "beats": 2,
+    "reading": "[이사 와써요]",
+    "sound": "isa wasseoyo",
+    "meaning": {
+     "en": "moved in",
+     "ja": "引っ越してきました"
+    },
+    "ko_sound": "isa wasseoyo",
+    "ko": "moved in",
+    "tts_text": "이사 왔어요.",
+    "syl": 5,
+    "est_sec": 0.75
+   },
+   {
+    "text": "잘 부탁드려요.",
+    "beats": 2,
+    "reading": "[잘 부탁뜨려요]",
+    "sound": "jal butaktteuryeoyo",
+    "meaning": {
+     "en": "I'm glad to know you (lit. please treat me well)",
+     "ja": "よろしくお願いします"
+    },
+    "ko_sound": "jal butaktteuryeoyo",
+    "ko": "I'm glad to know you (lit. please treat me well)",
+    "tts_text": "잘 부탁드려요.",
+    "syl": 6,
+    "est_sec": 0.9
+   }
+  ],
+  "total_beats": 8,
+  "tags": [
+   "set:ko-topik12-story-neighbor",
+   "type:story",
+   "level:TOPIK1-2",
+   "lang:ko",
+   "scene:이웃",
+   "scene:인사"
+  ],
+  "pitfalls": [
+   "옆집에 [엽찌베]: ㅍ 받침은 [ㅂ], 뒤 ㅈ 은 된소리 [ㅉ], 받침 ㅂ 이 「에」로 넘어감(연음)",
+   "왔어요 [와써요]: ㅆ 받침이 뒤로 넘어감",
+   "부탁드려요 [부탁뜨려요]: ㄱ 받침 뒤 ㄷ 된소리",
+   "안녕하세요 의 ㅎ 는 빨리 말하면 약해짐 [안녕아세요] — TTS 가 어느 쪽인지 확인 필요"
+  ],
+  "source": "큐레이터 작성 · 원문 근거 미확보 · TOPIK 단계는 큐레이터 추정",
+  "syllables": 21,
+  "est_sec": 3.15,
+  "est_bpm": 100,
+  "est_spread": 1.2,
+  "review_flags": [],
+  "voice": "ko-KR-SunHiNeural",
+  "voice_alt": "ko-KR-InJoonNeural",
+  "meaning": {
+   "en": "Hello! I just moved in next door. Nice to meet you.",
+   "ja": "こんにちは。隣に引っ越してきました。よろしくお願いします。"
+  },
+  "title_en": "Meeting the new neighbor",
+  "speaker_ko": "나"
+ },
+ {
+  "id": "ko-topik12-story-neighbor-02",
+  "lang": "ko",
+  "level": "TOPIK2",
+  "level_step": 1,
+  "set_id": "ko-topik12-story-neighbor",
+  "set_type": "story",
+  "title_ko": "새 이웃과 인사",
+  "story_ko": [
+   "옆집으로 이사 온 사람이 인사하러 간다(나).",
+   "이웃이 반갑게 맞으며 필요한 게 있으면 말하라고 한다(이웃)."
+  ],
+  "order": 2,
+  "text": "반가워요. 혹시 필요한 거 있으면 언제든지 말하세요.",
+  "tts_text": "반가워요. 혹시 필요한 거 있으면 언제든지 말하세요.",
+  "listen_only": false,
+  "reading": "[반가워요] [혹씨] [피료한 거 이쓰면] [언제든지 말하세요]",
+  "meaning_ko": null,
+  "ko_short": "Nice to meet you. If you ever need anything, just let me know.",
+  "note_ko": "이웃의 답",
+  "chunks": [
+   {
+    "text": "반가워요.",
+    "beats": 2,
+    "reading": "[반가워요]",
+    "sound": "bangawoyo",
+    "meaning": {
+     "en": "Nice to meet you",
+     "ja": "会えてうれしいです"
+    },
+    "ko_sound": "bangawoyo",
+    "ko": "Nice to meet you",
+    "tts_text": "반가워요.",
+    "syl": 4,
+    "est_sec": 0.6
+   },
+   {
+    "text": "혹시",
+    "beats": 1,
+    "reading": "[혹씨]",
+    "sound": "hokssi",
+    "meaning": {
+     "en": "by any chance",
+     "ja": "もし"
+    },
+    "ko_sound": "hokssi",
+    "ko": "by any chance",
+    "tts_text": "혹시",
+    "syl": 2,
+    "est_sec": 0.3
+   },
+   {
+    "text": "필요한 거 있으면",
+    "beats": 2,
+    "reading": "[피료한 거 이쓰면]",
+    "sound": "piryohan geo isseumyeon",
+    "meaning": {
+     "en": "if you need anything",
+     "ja": "必要なものがあれば"
+    },
+    "ko_sound": "piryohan geo isseumyeon",
+    "ko": "if you need anything",
+    "tts_text": "필요한 거 있으면",
+    "syl": 7,
+    "est_sec": 1.05
+   },
+   {
+    "text": "언제든지 말하세요.",
+    "beats": 3,
+    "reading": "[언제든지 말하세요]",
+    "sound": "eonjedeunji malhaseyo",
+    "meaning": {
+     "en": "just tell me anytime",
+     "ja": "いつでも言ってください"
+    },
+    "ko_sound": "eonjedeunji malhaseyo",
+    "ko": "just tell me anytime",
+    "tts_text": "언제든지 말하세요.",
+    "syl": 8,
+    "est_sec": 1.2
+   }
+  ],
+  "total_beats": 8,
+  "tags": [
+   "set:ko-topik12-story-neighbor",
+   "type:story",
+   "level:TOPIK2",
+   "lang:ko",
+   "scene:이웃",
+   "scene:인사"
+  ],
+  "pitfalls": [
+   "혹시 [혹씨]: ㄱ 받침 뒤 ㅅ 된소리",
+   "필요한 [피료한]: ㄹ 받침이 「요」로 넘어감 · 있으면 [이쓰면]",
+   "말하세요 는 빨리 말하면 ㅎ 가 약해져 [마라세요]",
+   "반가워요 는 2박(12-04 템포 대안 · 처음엔 1박에 4음절로 가장 빠듯했음)"
+  ],
+  "source": "큐레이터 작성 · 원문 근거 미확보 · TOPIK 단계는 큐레이터 추정",
+  "syllables": 21,
+  "est_sec": 3.15,
+  "est_bpm": 86,
+  "est_spread": 1.75,
+  "review_flags": [],
+  "voice": "ko-KR-InJoonNeural",
+  "voice_alt": "ko-KR-HyunsuMultilingualNeural",
+  "meaning": {
+   "en": "Nice to meet you. If you ever need anything, just let me know.",
+   "ja": "会えてうれしいです。何か必要なものがあったら、いつでも言ってくださいね。"
+  },
+  "title_en": "Meeting the new neighbor",
+  "speaker_ko": "이웃"
+ },
+ {
+  "id": "ko-topik34-gr-baram-01",
+  "lang": "ko",
+  "level": "TOPIK3-4",
+  "level_step": 2,
+  "set_id": "ko-topik34-gr-baram",
+  "set_type": "grammar",
+  "title_ko": "-는 바람에 (뜻밖의 원인 → 나쁜 결과)",
+  "story_ko": "같은 틀(~ 오는 바람에)에 지각·여행 취소를 바꿔 끼운다",
+  "order": 1,
+  "text": "정말 죄송해요. 지하철이 늦게 오는 바람에 한 십 분 늦었어요.",
+  "tts_text": "정말 죄송해요. 지하철이 늦게 오는 바람에 한 십 분 늦었어요.",
+  "listen_only": false,
+  "reading": "[정말 죄송해요] [지하처리] [늗께 오는 바라메] [한 십뿐] [느저써요]",
+  "meaning_ko": null,
+  "ko_short": "I'm really sorry. The subway came late, so I'm about ten minutes late.",
+  "note_ko": "직장 · 지각 사과",
+  "chunks": [
+   {
+    "text": "정말 죄송해요.",
+    "beats": 2,
+    "reading": "[정말 죄송해요]",
+    "sound": "jeongmal joesonghaeyo",
+    "meaning": {
+     "en": "I'm really sorry",
+     "ja": "本当にすみません"
+    },
+    "ko_sound": "jeongmal joesonghaeyo",
+    "ko": "I'm really sorry",
+    "tts_text": "정말 죄송해요.",
+    "syl": 6,
+    "est_sec": 0.9
+   },
+   {
+    "text": "지하철이",
+    "beats": 2,
+    "reading": "[지하처리]",
+    "sound": "jihacheori",
+    "meaning": {
+     "en": "the subway",
+     "ja": "地下鉄が"
+    },
+    "ko_sound": "jihacheori",
+    "ko": "the subway",
+    "tts_text": "지하철이",
+    "syl": 4,
+    "est_sec": 0.6
+   },
+   {
+    "text": "늦게 오는 바람에",
+    "beats": 4,
+    "reading": "[늗께 오는 바라메]",
+    "sound": "neutkke oneun barame",
+    "meaning": {
+     "en": "came late, so",
+     "ja": "遅れて来たせいで"
+    },
+    "ko_sound": "neutkke oneun barame",
+    "ko": "came late, so",
+    "tts_text": "늦게 오는 바람에",
+    "syl": 7,
+    "est_sec": 1.05
+   },
+   {
+    "text": "한 십 분",
+    "beats": 2,
+    "reading": "[한 십뿐]",
+    "sound": "han sipppun",
+    "meaning": {
+     "en": "about ten minutes",
+     "ja": "10分ほど"
+    },
+    "ko_sound": "han sipppun",
+    "ko": "about ten minutes",
+    "tts_text": "한 십 분",
+    "syl": 3,
+    "est_sec": 0.45
+   },
+   {
+    "text": "늦었어요.",
+    "beats": 2,
+    "reading": "[느저써요]",
+    "sound": "neujeosseoyo",
+    "meaning": {
+     "en": "I was late",
+     "ja": "遅れました"
+    },
+    "ko_sound": "neujeosseoyo",
+    "ko": "I was late",
+    "tts_text": "늦었어요.",
+    "syl": 4,
+    "est_sec": 0.6
+   }
+  ],
+  "total_beats": 12,
+  "tags": [
+   "set:ko-topik34-gr-baram",
+   "type:grammar",
+   "level:TOPIK3-4",
+   "lang:ko",
+   "scene:직장",
+   "grammar:-는 바람에",
+   "swap:~ 오는 바람에 + 결과"
+  ],
+  "pitfalls": [
+   "늦게 [늗께]: ㅈ 받침은 [ㄷ], 뒤 ㄱ 된소리",
+   "바람에 [바라메] · 지하철이 [지하처리] · 늦었어요 [느저써요]: 받침이 뒤 모음으로 넘어감",
+   "-는 바람에 = 뜻밖의 원인 → 나쁜 결과. 뒤에 명령·청유(-세요·-자)를 쓰지 않음",
+   "과거 일이어도 「오는 바람에」(-는 꼴 그대로)",
+   "십 분 [십뿐]: ㅂ 받침 뒤 ㅂ 된소리 · 「한」 = 「대략」"
+  ],
+  "source": "큐레이터 작성 · 원문 근거 미확보 · TOPIK 단계는 큐레이터 추정 · 문법 항목 단계: https://www.topikguide.com/topik-intermediate-grammar-list/ (중급 3~4급 목록에 「-는 바람에」 · 웹 확인 12-04)",
+  "syllables": 24,
+  "est_sec": 3.6,
+  "est_bpm": 100,
+  "est_spread": 2.0,
+  "review_flags": [],
+  "voice": "ko-KR-SunHiNeural",
+  "voice_alt": "ko-KR-InJoonNeural",
+  "meaning": {
+   "en": "I'm really sorry. The subway came late, so I'm about ten minutes late.",
+   "ja": "本当にすみません。地下鉄が遅れて来たせいで、10分ほど遅れました。"
+  },
+  "title_en": "-는 바람에: because (unexpectedly), so (bad result)"
+ },
+ {
+  "id": "ko-topik34-gr-baram-02",
+  "lang": "ko",
+  "level": "TOPIK3-4",
+  "level_step": 2,
+  "set_id": "ko-topik34-gr-baram",
+  "set_type": "grammar",
+  "title_ko": "-는 바람에 (뜻밖의 원인 → 나쁜 결과)",
+  "story_ko": "같은 틀(~ 오는 바람에)에 지각·여행 취소를 바꿔 끼운다",
+  "order": 2,
+  "text": "갑자기 비가 오는 바람에 여행 계획이 전부 다 취소됐어요.",
+  "tts_text": "갑자기 비가 오는 바람에 여행 계획이 전부 다 취소됐어요.",
+  "listen_only": false,
+  "reading": "[갑짜기] [비가 오는 바라메] [여행 계회기] [전부 다] [취소돼써요]",
+  "meaning_ko": null,
+  "ko_short": "It suddenly started raining, so all our travel plans got canceled.",
+  "note_ko": "여행 · 계획이 틀어짐",
+  "chunks": [
+   {
+    "text": "갑자기",
+    "beats": 1,
+    "reading": "[갑짜기]",
+    "sound": "gapjjagi",
+    "meaning": {
+     "en": "suddenly",
+     "ja": "急に"
+    },
+    "ko_sound": "gapjjagi",
+    "ko": "suddenly",
+    "tts_text": "갑자기",
+    "syl": 3,
+    "est_sec": 0.45
+   },
+   {
+    "text": "비가 오는 바람에",
+    "beats": 2,
+    "reading": "[비가 오는 바라메]",
+    "sound": "biga oneun barame",
+    "meaning": {
+     "en": "it rained, so",
+     "ja": "雨が降ったせいで"
+    },
+    "ko_sound": "biga oneun barame",
+    "ko": "it rained, so",
+    "tts_text": "비가 오는 바람에",
+    "syl": 7,
+    "est_sec": 1.05
+   },
+   {
+    "text": "여행 계획이",
+    "beats": 2,
+    "reading": "[여행 계회기]",
+    "sound": "yeohaeng gyehoegi",
+    "meaning": {
+     "en": "the travel plans",
+     "ja": "旅行の計画が"
+    },
+    "ko_sound": "yeohaeng gyehoegi",
+    "ko": "the travel plans",
+    "tts_text": "여행 계획이",
+    "syl": 5,
+    "est_sec": 0.75
+   },
+   {
+    "text": "전부 다",
+    "beats": 1,
+    "reading": "[전부 다]",
+    "sound": "jeonbu da",
+    "meaning": {
+     "en": "all of them",
+     "ja": "全部"
+    },
+    "ko_sound": "jeonbu da",
+    "ko": "all of them",
+    "tts_text": "전부 다",
+    "syl": 3,
+    "est_sec": 0.45
+   },
+   {
+    "text": "취소됐어요.",
+    "beats": 2,
+    "reading": "[취소돼써요]",
+    "sound": "chwisodwaesseoyo",
+    "meaning": {
+     "en": "got canceled",
+     "ja": "キャンセルになりました"
+    },
+    "ko_sound": "chwisodwaesseoyo",
+    "ko": "got canceled",
+    "tts_text": "취소됐어요.",
+    "syl": 5,
+    "est_sec": 0.75
+   }
+  ],
+  "total_beats": 8,
+  "tags": [
+   "set:ko-topik34-gr-baram",
+   "type:grammar",
+   "level:TOPIK3-4",
+   "lang:ko",
+   "scene:여행",
+   "grammar:-는 바람에",
+   "swap:~ 오는 바람에 + 결과"
+  ],
+  "pitfalls": [
+   "갑자기 [갑짜기]: ㅂ 받침 뒤 ㅈ 된소리",
+   "계획이: ㅖ 는 [게], ㅚ 는 [ㅞ] 로도 발음해도 표준 — [게훼기]도 맞음",
+   "취소됐어요 [취소돼써요]: 됐 = 되었, ㅆ 받침 연음",
+   "「~ 오는 바람에」 덩어리가 01 과 같은 7음절 — 바꿔 끼우는 칸 길이를 맞춤"
+  ],
+  "source": "큐레이터 작성 · 원문 근거 미확보 · TOPIK 단계는 큐레이터 추정 · 문법 항목 단계: https://www.topikguide.com/topik-intermediate-grammar-list/ (중급 3~4급 목록에 「-는 바람에」 · 웹 확인 12-04)",
+  "syllables": 23,
+  "est_sec": 3.45,
+  "est_bpm": 86,
+  "est_spread": 1.4,
+  "review_flags": [],
+  "voice": "ko-KR-InJoonNeural",
+  "voice_alt": "ko-KR-SunHiNeural",
+  "meaning": {
+   "en": "It suddenly started raining, so all our travel plans got canceled.",
+   "ja": "急に雨が降ったせいで、旅行の計画が全部キャンセルになりました。"
+  },
+  "title_en": "-는 바람에: because (unexpectedly), so (bad result)"
+ },
+ {
+  "id": "ko-topik56-top-formal-01",
+  "lang": "ko",
+  "level": "TOPIK5-6",
+  "level_step": 3,
+  "set_id": "ko-topik56-top-formal",
+  "set_type": "topic",
+  "title_ko": "격식 있는 말: 회의와 뉴스",
+  "story_ko": "회의에서 정중하게 반대하기 · 날씨 뉴스 보도 문장",
+  "order": 1,
+  "text": "말씀하신 취지는 이해합니다만, 현실적으로는 어렵다고 봅니다.",
+  "tts_text": "말씀하신 취지는 이해합니다만, 현실적으로는 어렵다고 봅니다.",
+  "listen_only": false,
+  "reading": "[말씀하신 취지는] [이해함니다만] [현실쩌그로는] [어렵따고 봄니다]",
+  "meaning_ko": null,
+  "ko_short": "I understand the point you're making, but realistically, I think it would be difficult.",
+  "note_ko": "회의 · 정중하게 반대",
+  "chunks": [
+   {
+    "text": "말씀하신 취지는",
+    "beats": 2,
+    "reading": "[말씀하신 취지는]",
+    "sound": "malsseumhasin chwijineun",
+    "meaning": {
+     "en": "the point you made",
+     "ja": "おっしゃった趣旨は"
+    },
+    "ko_sound": "malsseumhasin chwijineun",
+    "ko": "the point you made",
+    "tts_text": "말씀하신 취지는",
+    "syl": 7,
+    "est_sec": 1.05
+   },
+   {
+    "text": "이해합니다만,",
+    "beats": 2,
+    "reading": "[이해함니다만]",
+    "sound": "ihaehamnidaman",
+    "meaning": {
+     "en": "I understand, but",
+     "ja": "理解しますが"
+    },
+    "ko_sound": "ihaehamnidaman",
+    "ko": "I understand, but",
+    "tts_text": "이해합니다만,",
+    "syl": 6,
+    "est_sec": 0.9
+   },
+   {
+    "text": "현실적으로는",
+    "beats": 2,
+    "reading": "[현실쩌그로는]",
+    "sound": "hyeonsiljjeogeuroneun",
+    "meaning": {
+     "en": "realistically",
+     "ja": "現実的には"
+    },
+    "ko_sound": "hyeonsiljjeogeuroneun",
+    "ko": "realistically",
+    "tts_text": "현실적으로는",
+    "syl": 6,
+    "est_sec": 0.9
+   },
+   {
+    "text": "어렵다고 봅니다.",
+    "beats": 2,
+    "reading": "[어렵따고 봄니다]",
+    "sound": "eoryeopttago bomnida",
+    "meaning": {
+     "en": "I think it is difficult",
+     "ja": "難しいと考えます"
+    },
+    "ko_sound": "eoryeopttago bomnida",
+    "ko": "I think it is difficult",
+    "tts_text": "어렵다고 봅니다.",
+    "syl": 7,
+    "est_sec": 1.05
+   }
+  ],
+  "total_beats": 8,
+  "tags": [
+   "set:ko-topik56-top-formal",
+   "type:topic",
+   "level:TOPIK5-6",
+   "lang:ko",
+   "scene:회의",
+   "scene:의견",
+   "register:격식"
+  ],
+  "pitfalls": [
+   "합니다 [함니다] · 봅니다 [봄니다]: ㅂ 받침이 ㄴ 앞에서 [ㅁ]",
+   "현실적 [현실쩍]: 한자어 ㄹ 받침 뒤 ㅈ 된소리",
+   "어렵다고 [어렵따고]: ㅂ 받침 뒤 ㄷ 된소리",
+   "-습니다만 = 정중한 「~지만」 · -다고 봅니다 = 격식 있는 의견 말하기"
+  ],
+  "source": "큐레이터 작성 · 원문 근거 미확보 · TOPIK 단계는 큐레이터 추정",
+  "syllables": 26,
+  "est_sec": 3.9,
+  "est_bpm": 86,
+  "est_spread": 1.17,
+  "review_flags": [],
+  "voice": "ko-KR-InJoonNeural",
+  "voice_alt": "ko-KR-SunHiNeural",
+  "meaning": {
+   "en": "I understand the point you're making, but realistically, I think it would be difficult.",
+   "ja": "おっしゃる趣旨は理解しますが、現実的には難しいと考えます。"
+  },
+  "title_en": "Formal Korean: meetings and news"
+ },
+ {
+  "id": "ko-topik56-top-formal-02",
+  "lang": "ko",
+  "level": "TOPIK5-6",
+  "level_step": 3,
+  "set_id": "ko-topik56-top-formal",
+  "set_type": "topic",
+  "title_ko": "격식 있는 말: 회의와 뉴스",
+  "story_ko": "회의에서 정중하게 반대하기 · 날씨 뉴스 보도 문장",
+  "order": 2,
+  "text": "올해 여름은 예년보다 훨씬 더울 것으로 예상됩니다.",
+  "tts_text": "올해 여름은 예년보다 훨씬 더울 것으로 예상됩니다.",
+  "listen_only": false,
+  "reading": "[올해 여르믄] [예년보다] [훨씬 더울 꺼스로] [예상됨니다]",
+  "meaning_ko": null,
+  "ko_short": "This summer is expected to be much hotter than usual.",
+  "note_ko": "날씨 뉴스 보도 문장",
+  "chunks": [
+   {
+    "text": "올해 여름은",
+    "beats": 3,
+    "reading": "[올해 여르믄]",
+    "sound": "olhae yeoreumeun",
+    "meaning": {
+     "en": "this summer",
+     "ja": "今年の夏は"
+    },
+    "ko_sound": "olhae yeoreumeun",
+    "ko": "this summer",
+    "tts_text": "올해 여름은",
+    "syl": 5,
+    "est_sec": 0.75
+   },
+   {
+    "text": "예년보다",
+    "beats": 3,
+    "reading": "[예년보다]",
+    "sound": "yenyeonboda",
+    "meaning": {
+     "en": "than in usual years",
+     "ja": "例年より"
+    },
+    "ko_sound": "yenyeonboda",
+    "ko": "than in usual years",
+    "tts_text": "예년보다",
+    "syl": 4,
+    "est_sec": 0.6
+   },
+   {
+    "text": "훨씬 더울 것으로",
+    "beats": 3,
+    "reading": "[훨씬 더울 꺼스로]",
+    "sound": "hwolssin deoul kkeoseuro",
+    "meaning": {
+     "en": "much hotter (it will be)",
+     "ja": "ずっと暑くなると"
+    },
+    "ko_sound": "hwolssin deoul kkeoseuro",
+    "ko": "much hotter (it will be)",
+    "tts_text": "훨씬 더울 것으로",
+    "syl": 7,
+    "est_sec": 1.05
+   },
+   {
+    "text": "예상됩니다.",
+    "beats": 3,
+    "reading": "[예상됨니다]",
+    "sound": "yesangdoemnida",
+    "meaning": {
+     "en": "is expected",
+     "ja": "予想されます"
+    },
+    "ko_sound": "yesangdoemnida",
+    "ko": "is expected",
+    "tts_text": "예상됩니다.",
+    "syl": 5,
+    "est_sec": 0.75
+   }
+  ],
+  "total_beats": 12,
+  "tags": [
+   "set:ko-topik56-top-formal",
+   "type:topic",
+   "level:TOPIK5-6",
+   "lang:ko",
+   "scene:뉴스",
+   "scene:날씨",
+   "register:보도"
+  ],
+  "pitfalls": [
+   "것으로 [꺼스로]: -ㄹ 뒤 ㄱ 된소리 + ㅅ 연음",
+   "여름은 [여르믄] 연음 · 됩니다 [됨니다] 비음화",
+   "올해 는 빨리 말하면 ㅎ 가 약해져 [오래]",
+   "-(으)ㄹ 것으로 예상됩니다 = 뉴스·보도의 굳은 틀"
+  ],
+  "source": "큐레이터 작성 · 원문 근거 미확보 · TOPIK 단계는 큐레이터 추정",
+  "syllables": 21,
+  "est_sec": 3.15,
+  "est_bpm": 129,
+  "est_spread": 1.75,
+  "review_flags": [],
+  "voice": "ko-KR-SunHiNeural",
+  "voice_alt": "ko-KR-InJoonNeural",
+  "meaning": {
+   "en": "This summer is expected to be much hotter than usual.",
+   "ja": "今年の夏は例年よりずっと暑くなると予想されています。"
+  },
+  "title_en": "Formal Korean: meetings and news"
+ }
+]

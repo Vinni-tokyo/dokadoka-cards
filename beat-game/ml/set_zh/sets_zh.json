@@ -1,0 +1,41 @@
+[
+ {
+  "set_id": "zh-hsk12-sit-shop",
+  "lang": "zh",
+  "set_type": "situation",
+  "level": "HSK1-2",
+  "level_step": 1,
+  "title_ko": "식당과 가게",
+  "story_ko": "식당에서 주문하고, 가게에서 값을 깎는다",
+  "songs": [
+   "zh-hsk12-sit-shop-01",
+   "zh-hsk12-sit-shop-02"
+  ]
+ },
+ {
+  "set_id": "zh-hsk34-gr-yuelaiyue",
+  "lang": "zh",
+  "set_type": "grammar",
+  "level": "HSK3-4",
+  "level_step": 2,
+  "title_ko": "越来越 — 점점 ~해지다",
+  "story_ko": "같은 틀(越来越 + 형용사 + 了)에 날씨·실력을 바꿔 끼운다",
+  "songs": [
+   "zh-hsk34-gr-yuelaiyue-01",
+   "zh-hsk34-gr-yuelaiyue-02"
+  ]
+ },
+ {
+  "set_id": "zh-hsk56-top-honest",
+  "lang": "zh",
+  "set_type": "topic",
+  "level": "HSK5-6",
+  "level_step": 3,
+  "title_ko": "솔직한 속마음",
+  "story_ko": "회의에서 솔직한 의견 · 지친 마음 털어놓기",
+  "songs": [
+   "zh-hsk56-top-honest-01",
+   "zh-hsk56-top-honest-02"
+  ]
+ }
+]

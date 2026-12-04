@@ -1,0 +1,639 @@
+{
+ "zh-hsk12-sit-shop-01": {
+  "src": "ml/set_zh/zh-hsk12-sit-shop-01_A_115bpm.mp3",
+  "B": 0.52342,
+  "P": 8,
+  "intro": 4,
+  "cyc": 7,
+  "chunks": [
+   [
+    "服务员，",
+    2
+   ],
+   [
+    "我要这个，",
+    2
+   ],
+   [
+    "再来",
+    2
+   ],
+   [
+    "一杯茶。",
+    2
+   ]
+  ],
+  "jp": "服务员，我要这个，再来一杯茶。",
+  "text": "服务员，我要这个，再来一杯茶。",
+  "lang": "zh",
+  "ko": "저기요, 이거 주세요. 그리고 차 한 잔 더요. (식당 주문)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "服",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "务",
+    "err_ms": 23.7
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "员",
+    "err_ms": 51.3
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "我",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "要",
+    "err_ms": 51.8
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "这",
+    "err_ms": 22.3
+   },
+   {
+    "pos": 8,
+    "type": "tap",
+    "len": 1,
+    "syl": "再",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 9,
+    "type": "tap",
+    "len": 1,
+    "syl": "来",
+    "err_ms": 12.1
+   },
+   {
+    "pos": 12,
+    "type": "tap",
+    "len": 1,
+    "syl": "一",
+    "err_ms": 0.0
+   }
+  ],
+  "set_id": "zh-hsk12-sit-shop",
+  "set_type": "situation",
+  "level": "HSK1-2",
+  "level_step": 1,
+  "title_ko": "식당과 가게",
+  "order": 1,
+  "bpm": 114.63
+ },
+ "zh-hsk12-sit-shop-02": {
+  "src": "ml/set_zh/zh-hsk12-sit-shop-02_B_139bpm.mp3",
+  "B": 0.43247,
+  "P": 8,
+  "intro": 4,
+  "cyc": 9,
+  "chunks": [
+   [
+    "这个",
+    2
+   ],
+   [
+    "多少钱？",
+    2
+   ],
+   [
+    "太贵了，",
+    2
+   ],
+   [
+    "便宜点儿吧。",
+    2
+   ]
+  ],
+  "jp": "这个多少钱？太贵了，便宜点儿吧。",
+  "text": "这个多少钱？太贵了，便宜点儿吧。",
+  "lang": "zh",
+  "ko": "이거 얼마예요? 너무 비싸요, 좀 깎아 주세요. (가게에서 값 깎기)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "这",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "个",
+    "err_ms": 16.0
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "多",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "少",
+    "err_ms": 33.4
+   },
+   {
+    "pos": 8,
+    "type": "tap",
+    "len": 1,
+    "syl": "太",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 9,
+    "type": "tap",
+    "len": 1,
+    "syl": "太",
+    "err_ms": 47.9
+   },
+   {
+    "pos": 12,
+    "type": "tap",
+    "len": 1,
+    "syl": "便",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 14,
+    "type": "tap",
+    "len": 1,
+    "syl": "儿",
+    "err_ms": 43.5
+   }
+  ],
+  "set_id": "zh-hsk12-sit-shop",
+  "set_type": "situation",
+  "level": "HSK1-2",
+  "level_step": 1,
+  "title_ko": "식당과 가게",
+  "order": 2,
+  "bpm": 138.74
+ },
+ "zh-hsk34-gr-yuelaiyue-01": {
+  "src": "ml/set_zh/zh-hsk34-gr-yuelaiyue-01_A_92bpm.mp3",
+  "B": 0.65209,
+  "P": 8,
+  "intro": 4,
+  "cyc": 6,
+  "chunks": [
+   [
+    "最近天气",
+    2
+   ],
+   [
+    "越来越冷了，",
+    2
+   ],
+   [
+    "出门的时候",
+    2
+   ],
+   [
+    "多穿一点儿。",
+    2
+   ]
+  ],
+  "jp": "最近天气越来越冷了，出门的时候多穿一点儿。",
+  "text": "最近天气越来越冷了，出门的时候多穿一点儿。",
+  "lang": "zh",
+  "ko": "요즘 날씨가 점점 추워져요. 나갈 땐 옷 좀 더 껴입어요. (날씨 · 걱정해 주는 말)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "最",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "近",
+    "err_ms": 57.1
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "天",
+    "err_ms": 19.3
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "越",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "越",
+    "err_ms": 51.3
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "冷",
+    "err_ms": 32.9
+   },
+   {
+    "pos": 8,
+    "type": "tap",
+    "len": 1,
+    "syl": "出",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 10,
+    "type": "tap",
+    "len": 1,
+    "syl": "时",
+    "err_ms": 19.3
+   },
+   {
+    "pos": 12,
+    "type": "tap",
+    "len": 1,
+    "syl": "多",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 13,
+    "type": "tap",
+    "len": 1,
+    "syl": "穿",
+    "err_ms": 47.4
+   }
+  ],
+  "set_id": "zh-hsk34-gr-yuelaiyue",
+  "set_type": "grammar",
+  "level": "HSK3",
+  "level_step": 2,
+  "title_ko": "越来越 — 점점 ~해지다",
+  "order": 1,
+  "bpm": 92.01
+ },
+ "zh-hsk34-gr-yuelaiyue-02": {
+  "src": "ml/set_zh/zh-hsk34-gr-yuelaiyue-02_A_107bpm.mp3",
+  "B": 0.56212,
+  "P": 8,
+  "intro": 4,
+  "cyc": 7,
+  "chunks": [
+   [
+    "我的中文",
+    2
+   ],
+   [
+    "越来越好了，",
+    2
+   ],
+   [
+    "可是听力",
+    2
+   ],
+   [
+    "还不太行。",
+    2
+   ]
+  ],
+  "jp": "我的中文越来越好了，可是听力还不太行。",
+  "text": "我的中文越来越好了，可是听力还不太行。",
+  "lang": "zh",
+  "ko": "제 중국어가 점점 늘고 있는데, 듣기는 아직 별로예요. (공부 · 내 실력 말하기)",
+  "method": "A",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "我",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "的",
+    "err_ms": 8.2
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "文",
+    "err_ms": 1.0
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "越",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "越",
+    "err_ms": 26.6
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "了",
+    "err_ms": 47.4
+   },
+   {
+    "pos": 8,
+    "type": "tap",
+    "len": 1,
+    "syl": "可",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 9,
+    "type": "tap",
+    "len": 1,
+    "syl": "是",
+    "err_ms": 44.0
+   },
+   {
+    "pos": 10,
+    "type": "tap",
+    "len": 1,
+    "syl": "听",
+    "err_ms": 18.4
+   },
+   {
+    "pos": 12,
+    "type": "tap",
+    "len": 1,
+    "syl": "还",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 13,
+    "type": "tap",
+    "len": 1,
+    "syl": "不",
+    "err_ms": 9.2
+   },
+   {
+    "pos": 14,
+    "type": "tap",
+    "len": 1,
+    "syl": "太",
+    "err_ms": 45.5
+   }
+  ],
+  "set_id": "zh-hsk34-gr-yuelaiyue",
+  "set_type": "grammar",
+  "level": "HSK3-4",
+  "level_step": 2,
+  "title_ko": "越来越 — 점점 ~해지다",
+  "order": 2,
+  "bpm": 106.74
+ },
+ "zh-hsk56-top-honest-01": {
+  "src": "ml/set_zh/zh-hsk56-top-honest-01_B_83bpm.mp3",
+  "B": 0.72562,
+  "P": 8,
+  "intro": 4,
+  "cyc": 5,
+  "chunks": [
+   [
+    "其实，",
+    1
+   ],
+   [
+    "我觉得",
+    1
+   ],
+   [
+    "这个方案",
+    2
+   ],
+   [
+    "还不够成熟，",
+    2
+   ],
+   [
+    "最好再改改。",
+    2
+   ]
+  ],
+  "jp": "其实，我觉得这个方案还不够成熟，最好再改改。",
+  "text": "其实，我觉得这个方案还不够成熟，最好再改改。",
+  "lang": "zh",
+  "ko": "사실 제 생각엔 이 안은 아직 덜 다듬어졌어요. 좀 더 고치는 게 좋겠어요. (회의 · 솔직한 의견)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "其",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 1,
+    "type": "tap",
+    "len": 1,
+    "syl": "实",
+    "err_ms": 14.5
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "我",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "这",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 6,
+    "type": "tap",
+    "len": 1,
+    "syl": "案",
+    "err_ms": 23.2
+   },
+   {
+    "pos": 8,
+    "type": "tap",
+    "len": 1,
+    "syl": "还",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 9,
+    "type": "tap",
+    "len": 1,
+    "syl": "不",
+    "err_ms": 49.3
+   },
+   {
+    "pos": 12,
+    "type": "tap",
+    "len": 1,
+    "syl": "最",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 13,
+    "type": "tap",
+    "len": 1,
+    "syl": "再",
+    "err_ms": 26.1
+   }
+  ],
+  "set_id": "zh-hsk56-top-honest",
+  "set_type": "topic",
+  "level": "HSK5",
+  "level_step": 3,
+  "title_ko": "솔직한 속마음",
+  "order": 1,
+  "bpm": 82.69
+ },
+ "zh-hsk56-top-honest-02": {
+  "src": "ml/set_zh/zh-hsk56-top-honest-02_B_97bpm.mp3",
+  "B": 0.6192,
+  "P": 8,
+  "intro": 4,
+  "cyc": 6,
+  "chunks": [
+   [
+    "这阵子忙得",
+    2
+   ],
+   [
+    "喘不过气来，",
+    2
+   ],
+   [
+    "真想好好",
+    2
+   ],
+   [
+    "放个假。",
+    2
+   ]
+  ],
+  "jp": "这阵子忙得喘不过气来，真想好好放个假。",
+  "text": "这阵子忙得喘不过气来，真想好好放个假。",
+  "lang": "zh",
+  "ko": "요즘 숨 돌릴 틈도 없이 바빠요. 정말 제대로 한번 쉬고 싶어요. (감정 · 지친 마음 털어놓기)",
+  "method": "B",
+  "notes": [
+   {
+    "pos": 0,
+    "type": "tap",
+    "len": 1,
+    "syl": "这",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 2,
+    "type": "tap",
+    "len": 1,
+    "syl": "得",
+    "err_ms": 54.2
+   },
+   {
+    "pos": 4,
+    "type": "tap",
+    "len": 1,
+    "syl": "喘",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 5,
+    "type": "tap",
+    "len": 1,
+    "syl": "不",
+    "err_ms": 21.3
+   },
+   {
+    "pos": 8,
+    "type": "tap",
+    "len": 1,
+    "syl": "真",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 9,
+    "type": "tap",
+    "len": 1,
+    "syl": "想",
+    "err_ms": 42.6
+   },
+   {
+    "pos": 10,
+    "type": "tap",
+    "len": 1,
+    "syl": "好",
+    "err_ms": 60.0
+   },
+   {
+    "pos": 12,
+    "type": "tap",
+    "len": 1,
+    "syl": "放",
+    "err_ms": 0.0
+   },
+   {
+    "pos": 13,
+    "type": "tap",
+    "len": 1,
+    "syl": "个",
+    "err_ms": 7.7
+   }
+  ],
+  "set_id": "zh-hsk56-top-honest",
+  "set_type": "topic",
+  "level": "HSK5-6",
+  "level_step": 3,
+  "title_ko": "솔직한 속마음",
+  "order": 2,
+  "bpm": 96.9
+ }
+}

@@ -1,0 +1,47 @@
+[
+ {
+  "set_id": "ko-topik12-story-neighbor",
+  "lang": "ko",
+  "set_type": "story",
+  "level": "TOPIK1-2",
+  "level_step": 1,
+  "title_ko": "새 이웃과 인사",
+  "title_en": "Meeting the new neighbor",
+  "story_ko": [
+   "옆집으로 이사 온 사람이 인사하러 간다(나).",
+   "이웃이 반갑게 맞으며 필요한 게 있으면 말하라고 한다(이웃)."
+  ],
+  "songs": [
+   "ko-topik12-story-neighbor-01",
+   "ko-topik12-story-neighbor-02"
+  ]
+ },
+ {
+  "set_id": "ko-topik34-gr-baram",
+  "lang": "ko",
+  "set_type": "grammar",
+  "level": "TOPIK3-4",
+  "level_step": 2,
+  "title_ko": "-는 바람에 (뜻밖의 원인 → 나쁜 결과)",
+  "title_en": "-는 바람에: because (unexpectedly), so (bad result)",
+  "story_ko": "같은 틀(~ 오는 바람에)에 지각·여행 취소를 바꿔 끼운다",
+  "songs": [
+   "ko-topik34-gr-baram-01",
+   "ko-topik34-gr-baram-02"
+  ]
+ },
+ {
+  "set_id": "ko-topik56-top-formal",
+  "lang": "ko",
+  "set_type": "topic",
+  "level": "TOPIK5-6",
+  "level_step": 3,
+  "title_ko": "격식 있는 말: 회의와 뉴스",
+  "title_en": "Formal Korean: meetings and news",
+  "story_ko": "회의에서 정중하게 반대하기 · 날씨 뉴스 보도 문장",
+  "songs": [
+   "ko-topik56-top-formal-01",
+   "ko-topik56-top-formal-02"
+  ]
+ }
+]
