@@ -9,7 +9,7 @@
 // live       = 판 도중 계속 커져야 하는 값(효과 시계 등 · 페이지 안 전역 식) — 멈추면 실패
 // pre        = 페이지를 연 뒤 먼저 돌릴 식(예: 언어 고르기 setLang('en'))
 // popVisual  = 판정 팝이 패드 크기에 맞춰 줄어 그려지는 페이지(겹침을 그려진 상자로 잼 · 아니면 레이아웃 상자)
-// shots      = ?shot= 장면 고정 주소로 띄워 잴 화면 [{ q: 주소 값, root: 화면 상자, play: 판 화면이면 패드·표현 칸도, qs: 이 장면만 쓸 덧붙일 주소 }]
+// shots      = ?shot= 장면 고정 주소로 띄워 잴 화면 [{ q: 주소 값, root: 화면 상자, play: 판 화면이면 패드·표현 칸도, qs: 이 장면만 쓸 덧붙일 주소, warn: 알리기만, ready: SHOT_READY 기다림, ignore: 뺄 겹침(정규식) }]
 // shotQs     = 장면마다 바꿔 볼 덧붙일 주소(빈 값 = 기본 · 'set=…' · 'song=…') · shotReady = window.SHOT_READY===1 을 기다린 뒤 잼 · shotWarn = 장면 문제를 경고로만(시험판)
 module.exports = [
   { name: 'beat',     file: 'beat-game/index.html',    game: true, sw: true, hold: true,
@@ -28,7 +28,10 @@ module.exports = [
     pad: ['#pop', '#popc', '#padSay', '#padJp', '#padHint', '#go'],
     board: ['#mean', '#lchunks .cj', '#lchunks .cs', '#lchunks .ck'],
     pop: ['perfect', 'PERFECT', '12 COMBO'], popVisual: true, song: '반납구',
-    shots: [{ q: 'inter', root: '#inter' }, { q: 'inter2', root: '#inter' }, { q: 'stageend', root: '#sres' }],   // 막간(결과 1.15초·예고 0.9초) · 스테이지 결과
+    shots: [{ q: 'inter', root: '#inter' }, { q: 'inter2', root: '#inter' }, { q: 'stageend', root: '#sres' },   // 막간(결과 1.15초·예고 0.9초) · 스테이지 결과
+      // 여정(st2): 지도 · 중간 점검 문제 · 보스 · 하트 0 · 막간 실패 — 12-04 첫 판 경고 0 이라 막는 점검 · 점검 팝 #cPop 이 흐려진 보기(.copt)를 덮는 것은 의도
+      ...[['map', '#map'], ['check1', '#chk'], ['check1ok', '#chk'], ['check2no', '#chk'], ['check3', '#chk'], ['checkend', '#chk'], ['bossq', '#chk'], ['boss', '#bossIn'], ['bossre', '#bossIn'], ['bossclear', '#bossEnd'], ['heart0', '#h0'], ['heart0boss', '#h0'], ['interfail', '#inter']]
+        .map(([q, root]) => ({ q, root, ready: true, qs: [''], ignore: ['겹침 .*#cPop×\\.copt', '겹침 .*\\.copt×#cPop'] }))],
     shotQs: ['', 'set=n4-gr-inyou'] },   // 기본(유키와 보낸 토요일) · 10곡 세트
   { name: 'v10',      file: 'beat-game/v10.html',      game: true, sw: true, hold: true,   // 새 판 시험(웹 세션 · 4막) — 상자 id 는 본편과 같음 · 4막 장면 고정 주소는 아직 없음
     pad: ['#pop', '#popc', '#padSay', '#padJp', '#padHint', '#go'],

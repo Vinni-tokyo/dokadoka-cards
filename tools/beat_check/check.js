@@ -135,21 +135,21 @@ function measureShot(p, root, skip) {
   }, { root, skip: skip || null });
 }
 async function shots(br, pg) {
-  const f = []; let n = 0; const qsAll = pg.shotQs || [''];
+  const f = [], wn = []; let n = 0; const qsAll = pg.shotQs || [''];
   for (const s of pg.shots) for (const qx of s.qs || qsAll) {
     const tag = `${s.q}${qx ? '(' + qx + ')' : ''}`;
     const [w0, h0] = SIZES[0]; const { ctx, p, errs } = await openGame(br, pg, w0, h0, `?shot=${s.q}${qx ? '&' + qx : ''}`);
-    if (pg.shotReady) { const ok = await p.waitForFunction(() => window.SHOT_READY === 1, null, { timeout: 15000 }).then(() => 1, () => 0); if (!ok) { f.push(`${tag} 준비 신호(SHOT_READY) 안 옴`); await ctx.close(); continue; } }
+    const F = s.warn || pg.shotWarn ? wn : f, ign = (s.ignore || []).map(x => new RegExp(x));   // 장면별 warn = 알리기만 · ignore = 뺄 겹침(정규식)
+    if (s.ready || pg.shotReady) { const ok = await p.waitForFunction(() => window.SHOT_READY === 1, null, { timeout: 15000 }).then(() => 1, () => 0); if (!ok) { f.push(`${tag} 준비 신호(SHOT_READY) 안 옴`); await ctx.close(); continue; } }
     else await p.waitForTimeout(400);
     for (const [w, h] of SIZES) { await p.setViewportSize({ width: w, height: h }); await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))); await p.waitForTimeout(60); n++;
       const m = await measureShot(p, s.root, s.play ? '#pad' : null); if (s.play) m.push(...(await measure(p, pg)).out);   // 판 화면 장면: 패드 글·표현 칸 점검도 함께
-      const mm = [...new Set(m)];
-      if (mm.length) { const sh = await shot(p, `shot_${pg.name}_${s.q}_${(qx || 'def').replace(/\W+/g, '_')}_${w}x${h}`); mm.forEach(x => f.push(`${tag} ${w}x${h} ${x}${sh ? ' → ' + sh : ''}`)); } }
+      const mm = [...new Set(m)].filter(x => !ign.some(r => r.test(x)));
+      if (mm.length) { const sh = await shot(p, `shot_${pg.name}_${s.q}_${(qx || 'def').replace(/\W+/g, '_')}_${w}x${h}`); mm.forEach(x => F.push(`${tag} ${w}x${h} ${x}${sh ? ' → ' + sh : ''}`)); } }
     errs.forEach(e => f.push(`${tag} ${e}`)); await ctx.close();
   }
   const info = `${pg.shots.map(s => s.q).join('·')} × ${qsAll.map(x => x || '기본').join('·')} × 9크기 = ${n}화면`;
-  if (pg.shotWarn && f.length) { add('shots', pg.name, f.filter(x => /pageerror|console|준비 신호/.test(x)), `${info} · 경고 ${f.length}개(시험판 · 막지 않음)`); R[R.length - 1].warns = f.filter(x => !/pageerror|console|준비 신호/.test(x)); }   // 시험판 장면 문제는 알리기만(오류·장면 안 뜸은 막음)
-  else add('shots', pg.name, f, info);
+  add('shots', pg.name, f, info + (wn.length ? ` · 경고 ${wn.length}개(막지 않음)` : '')); if (wn.length) R[R.length - 1].warns = wn;   // 경고 장면의 문제는 알리기만(오류·장면 안 뜸은 막음)
 }
 // ── full ① 판정 오차: 지연 보정 0 · 음표 시각에 합성 탭 → (엔진 판정 오차 − 실제로 쏜 늦음)
 async function timing(br, pg) {
