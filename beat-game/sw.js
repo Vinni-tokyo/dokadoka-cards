@@ -13,7 +13,7 @@ const CORE = 'dkbeat-core-v2', AUDIO = 'dkbeat-audio-v1', FONT = 'dkbeat-font-v1
 const KEEP = [CORE, AUDIO, FONT];
 // 미리 받기(12-04 · 홈 1단계): 설치 때 홈과 그 딸린 파일을 받아 두어 처음부터 오프라인에서도 홈이 뜨게.
 //   옛 core 캐시(v1)에 있던 저장본은 v2 로 옮겨 담는다(판 번호를 올려도 오프라인 페이지가 사라지지 않게).
-const PRE = ['home.html', 'pwa.js', 'manifest.webmanifest'];
+const PRE = ['home.html', 'pwa.js', 'manifest.webmanifest', 'journey_map.json'];
 
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil((async () => {
   const c = await caches.open(CORE);
