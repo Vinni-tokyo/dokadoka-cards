@@ -70,3 +70,10 @@
   .trace { font-size: 14pt; color: #b9c3c0; letter-spacing: .04em; border-bottom: .6pt solid #9aa7a4; height: 9mm; line-height: 9mm; }
   .def { font-size: 9.6pt; }
   .note { font-size: 8.4pt; color: #45524f; }
+
+/* 화면에서만 보이는 내려받기 줄 — 인쇄·PDF 에는 안 나온다 */
+.dl { display: flex; gap: 3mm; justify-content: center; padding: 3mm 0; }
+.dl a { font: 600 10pt/1 system-ui, sans-serif; color: #fff; background: #1f4d45; padding: 2.4mm 5mm; border-radius: 3pt; text-decoration: none; }
+.dl a + a { background: #fff; color: #1f4d45; border: .8pt solid #1f4d45; }
+.dl .ja { font-weight: 400; opacity: .85; color: inherit; }
+@media print { .dl { display: none !important; } }

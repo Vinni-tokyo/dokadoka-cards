@@ -222,6 +222,9 @@ python3 src/fetch.py <YouTube URL 또는 영상ID> <시리즈id>
 | `seondeok-c01-1-beginner.html` | 선덕여왕 · 종과 횡 | 초급 |
 | `seondeok-c02-2-intermediate.html` | 선덕여왕 · 신권을 버린다는 것 | 중급 |
 | `seondeok-c04-3-advanced.html` | 선덕여왕 · 환상인가 희망인가 | 고급 |
+| `crown-c01-1-beginner.html` | 대군부인 · 인사·첫 느낌 | 초급 |
+| `crown-c05-2-intermediate.html` | 대군부인 · 첫인상 | 중급 |
+| `crown-c07-3-advanced.html` | 대군부인 · 기억에 남는 대사와 「전략」 | 고급 |
 
 - 틀은 공통 5칸(A 듣기 · B 표현 3 · C 단어 · D 연습 · E 쓰기), 모양은 `worksheets/sheet.css` 하나.
 - 난이도 차이: **초급** = 단어 빈칸+보기·고르기·따라 쓰기·일본어 뜻 전부 / **중급** = 어절 빈칸·활용 바꿔 쓰기·일본어 뜻 / **고급** = 구 단위 받아쓰기·한국어 뜻풀이·바꿔 쓰기·요약, 일본어 최소.

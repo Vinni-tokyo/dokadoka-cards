@@ -85,5 +85,31 @@
       "겹쳐 말하는 짧은 줄의 화자 추정"
     ],
     "chapters": "質問のテーマで手で区切った(動画に公式チャプター無し)"
-  }
+  },
+  "worksheets": [
+    {
+      "level": "초급",
+      "scene": "c01",
+      "titleKo": "난 준비됐어",
+      "title": "私は準備できたよ",
+      "where": "0:22~",
+      "href": "worksheets/crown-c01-1-beginner.html"
+    },
+    {
+      "level": "중급",
+      "scene": "c05",
+      "titleKo": "첫인상이 어땠어?",
+      "title": "第一印象はどうだった？",
+      "where": "2:39~",
+      "href": "worksheets/crown-c05-2-intermediate.html"
+    },
+    {
+      "level": "고급",
+      "scene": "c07",
+      "titleKo": "전략에서 의미로",
+      "title": "戦略から意味へ",
+      "where": "4:04~",
+      "href": "worksheets/crown-c07-3-advanced.html"
+    }
+  ]
 }
